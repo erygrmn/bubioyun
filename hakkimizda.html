@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hakkımızda – Oyun Dünyası</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+.about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-top:14px}
+.about-grid .panel p{line-height:1.7;margin-bottom:10px;color:#e6e3ff}
+.vals{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.member{text-align:center;padding:18px 12px}
+.member .av{width:80px;height:80px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font-size:44px;background:var(--grad);box-shadow:0 0 18px rgba(197,77,255,.5)}
+.member small{color:var(--muted);font-weight:700}
+@media(max-width:1100px){.about-grid{grid-template-columns:1fr}.vals,.team{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.vals,.team{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="hakkimizda">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero tall">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span>Hakkımızda</div>
+        <h1><span class="hi">🌍</span>Hakkımızda</h1>
+        <p class="lead">Oyun Dünyası; herkesin ücretsiz, güvenli ve eğlenceli HTML5 oyunlara tek tıkla ulaşabildiği bir oyun evrenidir.</p>
+        
+        <div class="hero-art"><span class="e" style="left:8%;top:40px;font-size:100px">🎮</span><span class="e" style="right:40px;top:20px;font-size:110px">🌍</span><span class="e" style="left:45%;top:110px;font-size:50px">⭐</span></div>
+      </section>
+      <div class="strip" style="--n:4;margin-top:14px">
+        <div><span class="ic">🎮</span><div><b>5.800+</b><small>HTML5 Oyun</small></div></div>
+        <div><span class="ic">👥</span><div><b>2,4 Milyon</b><small>Kayıtlı Oyuncu</small></div></div>
+        <div><span class="ic">🏆</span><div><b>320+</b><small>Aylık Turnuva</small></div></div>
+        <div><span class="ic">💻</span><div><b>1.150</b><small>Geliştirici Ortağı</small></div></div>
+      </div>
+
+      <div class="about-grid">
+        <section class="panel">
+          <div class="panel-head"><h2>📖 Hikayemiz</h2></div>
+          <p>Oyun Dünyası, 2021 yılında küçük bir oyun tutkunları ekibi tarafından tek bir fikirle kuruldu: <b>Oyun oynamak için indirme, kurulum ya da pahalı donanım gerekmemeli.</b></p>
+          <p>Bugün telefondan bilgisayara her cihazda çalışan binlerce HTML5 oyunu, turnuvaları, ligleri ve arkadaşlarınla birlikte oynayabileceğin çok oyunculu modları tek bir çatı altında sunuyoruz.</p>
+          <p>Bağımsız geliştiricilerle birlikte büyüyen kataloğumuzdaki her oyun, editör ekibimiz tarafından güvenlik, performans ve yaşa uygunluk açısından incelenir.</p>
+        </section>
+        <section class="panel glow">
+          <div class="panel-head"><h2>🎯 Misyonumuz</h2></div>
+          <p>Her yaştan oyuncuya <b>ücretsiz, güvenli ve adil</b> bir oyun deneyimi sunmak; geliştiricilere ise emeklerinin karşılığını alabilecekleri büyük bir sahne hazırlamak.</p>
+          <div class="panel-head" style="margin-top:10px"><h2>🔭 Vizyonumuz</h2></div>
+          <p>Türkiye'nin ve bölgenin en sevilen tarayıcı oyun platformu olmak.</p>
+        </section>
+      </div>
+
+      <div class="vals">
+        <div class="icon-card"><span class="ic">🛡️</span><h3>Güvenlik</h3><p>Her oyun yayından önce incelenir; çocuklar için ebeveyn kontrolleri sunulur.</p></div>
+        <div class="icon-card"><span class="ic">⚖️</span><h3>Adil Oyun</h3><p>Hile karşıtı sistemlerle turnuvalarda herkes eşit şartlarda yarışır.</p></div>
+        <div class="icon-card"><span class="ic">🤝</span><h3>Topluluk</h3><p>Oyuncularımızın geri bildirimleri yol haritamızı belirler.</p></div>
+        <div class="icon-card"><span class="ic">⚡</span><h3>Erişilebilirlik</h3><p>İndirme yok, kurulum yok. Tarayıcını aç ve oyna.</p></div>
+      </div>
+
+      <section class="panel" style="margin-top:14px">
+        <div class="panel-head"><h2>🗓️ Yolculuğumuz</h2></div>
+        <div class="timeline">
+          <div class="tl-item"><b>2021 – Kuruluş</b><small>İlk 50 oyunla yayına çıktık.</small></div>
+          <div class="tl-item"><b>2022 – Turnuvalar</b><small>Haftalık turnuvalar ve liderlik tabloları geldi.</small></div>
+          <div class="tl-item"><b>2023 – Geliştirici Programı</b><small>Bağımsız geliştiricilere açıldık, katalog 1.000 oyunu aştı.</small></div>
+          <div class="tl-item"><b>2024 – Çok Oyunculu Modlar</b><small>Gerçek zamanlı odalar ve iki kişilik oyunlar eklendi.</small></div>
+          <div class="tl-item"><b>2026 – 2,4 Milyon Oyuncu</b><small>Sezon 8 ve Oyun Olimpiyatları başladı.</small></div>
+        </div>
+      </section>
+
+      <section class="panel" style="margin-top:14px">
+        <div class="panel-head"><h2>👥 Ekibimiz</h2></div>
+        <div class="team">
+          <div class="member"><div class="av">👨‍💼</div><b>Kerem Aydın</b><br><small>Kurucu & CEO</small></div>
+          <div class="member"><div class="av">👩‍💻</div><b>Selin Yıldız</b><br><small>Teknoloji Direktörü</small></div>
+          <div class="member"><div class="av">👩</div><b>Elif Kaya</b><br><small>Baş Editör</small></div>
+          <div class="member"><div class="av">🧔</div><b>Murat Demir</b><br><small>Topluluk Yöneticisi</small></div>
+        </div>
+      </section>
+
+      <div class="cta-banner" style="margin-top:14px">
+        <div><h2>Bize katılmak ister misin?</h2><p>Oyununu yayınla ya da ekibimizle iletişime geç.</p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-orange" href="gelistirici-sozlesmesi.html">💻 Geliştirici Ol</a><a class="btn btn-outline" href="iletisim.html">✉️ İletişim</a></div>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+
+
+</body>
+</html>

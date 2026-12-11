@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>En Çok Beğenilenler – Oyun Dünyası</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:16px;align-items:end;padding:10px 30px 0}
+.pod{text-align:center}
+.pod .card{border-radius:16px;overflow:hidden;border:2px solid var(--line2);background:var(--panel-bg);transition:transform .15s;display:block}
+.pod .card:hover{transform:translateY(-4px)}
+.pod .t{aspect-ratio:16/10;display:grid;place-items:center;font-size:70px;position:relative}
+.pod .medal{position:absolute;top:8px;left:50%;transform:translateX(-50%);font-size:40px}
+.pod .info{padding:10px}
+.pod h3{font-size:20px}
+.pod .big{font-family:'Baloo 2';font-size:30px;color:var(--gold);line-height:1}
+.pod .step{margin-top:10px;border-radius:12px 12px 0 0;font-family:'Baloo 2';font-size:40px;font-weight:800;display:grid;place-items:center}
+.pod.p1 .card{border-color:#ffd84a;box-shadow:0 0 26px rgba(255,194,26,.45)}
+.pod.p1 .step{height:90px;background:linear-gradient(180deg,#ffd84a,#e09a00)}
+.pod.p2 .step{height:60px;background:linear-gradient(180deg,#eef1ff,#8a94b8);color:#223}
+.pod.p3 .step{height:44px;background:linear-gradient(180deg,#ffb06a,#c0581a)}
+.like{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--green)}
+.like .bar{flex:1;height:6px}
+.review{padding:10px 0;border-bottom:1px solid var(--line)}
+.review:last-child{border:none}
+.review .who{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px}
+.review p{font-size:13px;color:#e6e3ff;margin-top:4px}
+.review .on{color:var(--cyan);font-size:12px;font-weight:700}
+.rbar{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;margin:6px 0}
+.rbar .bar{flex:1}
+</style>
+</head>
+<body data-page="begenilen">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span>En Çok Beğenilenler</div>
+        <h1><span class="hi">💖</span>En Çok Beğenilenler</h1>
+        <p class="lead">Oyuncu değerlendirmelerine göre en yüksek puanı alan, gönüllere taht kuran oyunlar!</p>
+        <div class="hero-art"><span class="e" style="right:150px;top:20px;font-size:110px">⭐</span><span class="e" style="right:20px;top:50px;font-size:90px">👍</span><span class="e" style="right:110px;top:110px;font-size:50px">💖</span></div>
+      </section>
+      <div class="strip">
+        <div><span class="ic">⭐</span><div><b>4,7</b><small>Ortalama Puan</small></div></div>
+        <div><span class="ic">💬</span><div><b>1,8 M+</b><small>Değerlendirme</small></div></div>
+        <div><span class="ic">👍</span><div><b>%94</b><small>Olumlu Oy Oranı</small></div></div>
+        <div><span class="ic">🏅</span><div><b>Topluluk Seçimi</b><small>Puanlar her saat güncellenir</small></div></div>
+      </div>
+
+      <div class="ctabs" id="tabs">
+        <button class="ctab on" data-m="1">🏆 Tüm Zamanlar</button>
+        <button class="ctab" data-m="2">📅 Bu Yıl</button>
+        <button class="ctab" data-m="3">🗓️ Bu Ay</button>
+        <button class="ctab" data-m="4">⚡ Bu Hafta</button>
+      </div>
+
+      <section class="panel glow">
+        <div class="panel-head"><h2>🏆 Zirvedeki 3 Oyun</h2></div>
+        <div class="podium" id="podium"></div>
+      </section>
+
+      <div class="split">
+        <section class="panel">
+          <div class="panel-head"><h2>⭐ Puan Sıralaması</h2>
+            <select class="sel" id="fGenre" style="margin-left:auto"><option value="">Tür: Tümü</option></select>
+          </div>
+          <div class="grid cols-4" id="grid"></div>
+        </section>
+        <aside class="stack">
+          <section class="panel">
+            <div class="panel-head"><h3>📊 Puan Dağılımı</h3></div>
+            <div class="rbar">5 ★<div class="bar"><i style="width:71%"></i></div>%71</div>
+            <div class="rbar">4 ★<div class="bar"><i style="width:19%"></i></div>%19</div>
+            <div class="rbar">3 ★<div class="bar gold"><i style="width:6%"></i></div>%6</div>
+            <div class="rbar">2 ★<div class="bar gold"><i style="width:3%"></i></div>%3</div>
+            <div class="rbar">1 ★<div class="bar gold"><i style="width:1%"></i></div>%1</div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h3>💬 Öne Çıkan Yorumlar</h3></div>
+            <div class="review"><div class="who"><span class="avatar sm">👦</span>GameMaster <span class="star">★★★★★</span></div><p>“Kontroller çok akıcı, grafikler muhteşem. Saatlerce oynadım!”</p><span class="on">Şehir Yarışı 3D</span></div>
+            <div class="review"><div class="who"><span class="avatar sm">👧</span>PixelQueen <span class="star">★★★★★</span></div><p>“Bulmacalar hem zorlayıcı hem rahatlatıcı, bayıldım.”</p><span class="on">Renk Patlaması</span></div>
+            <div class="review"><div class="who"><span class="avatar sm">🧑‍🦱</span>Legend34 <span class="star">★★★★★</span></div><p>“Arkadaşlarla oynamak için en iyisi. Takım modu efsane!”</p><span class="on">Takım Savaşı 5v5</span></div>
+          </section>
+          <section class="panel purple" style="text-align:center">
+            <div style="font-size:44px">✍️</div>
+            <h3>Sen de puan ver!</h3>
+            <p style="font-size:13px;margin:4px 0 10px">Oynadığın oyunları değerlendir, her yorumda +20 XP kazan.</p>
+            <a href="oyun-detay.html#comments" class="btn btn-orange btn-sm">Değerlendirme Yap</a>
+          </section>
+        </aside>
+      </div>
+
+    </div>
+    <footer id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script>
+const fg = document.getElementById('fGenre');
+fg.innerHTML += Object.keys(GENRE).map(k => `<option>${k}</option>`).join('');
+let mode = 1;
+function sorted() {
+  // Zaman aralığı değiştikçe hafif farklı sıralama üret
+  return [...GAMES].sort((a, b) => (b.r * 1000 + (b.v * mode) % 997) - (a.r * 1000 + (a.v * mode) % 997));
+}
+function draw() {
+  const all = sorted();
+  const top = all.slice(0, 3), order = [top[1], top[0], top[2]], cls = ['p2','p1','p3'], medal = ['🥈','🥇','🥉'], no = [2,1,3];
+  document.getElementById('podium').innerHTML = order.map((g, i) => `
+    <div class="pod ${cls[i]}">
+      <a class="card" href="oyun-detay.html?id=${g.id}">
+        <div class="t" style="background:${genre(g).bg}"><span class="medal">${medal[i]}</span>${g.e}</div>
+        <div class="info"><h3>${g.n}</h3><div class="big">★ ${rating(g.r)}</div><small class="muted">${fmt(g.v)} değerlendirme · %${96 + (2 - i % 2)} beğeni</small></div>
+      </a>
+      <div class="step">${no[i]}</div>
+    </div>`).join('');
+  const rest = all.slice(3).filter(g => !fg.value || g.g === fg.value).slice(0, 16);
+  renderCards('#grid', rest, (g, i) => {
+    const pct = Math.round(g.r * 20 - 2);
+    return {rank: fg.value ? i + 1 : i + 4, extra:`<div class="like">👍<div class="bar"><i style="width:${pct}%"></i></div>%${pct}</div>`};
+  });
+}
+fg.onchange = draw;
+document.getElementById('tabs').addEventListener('select', e => { mode = +e.detail.dataset.m; draw(); });
+draw();
+</script>
+</body>
+</html>

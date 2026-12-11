@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Duyuru Detay – Oyun Dünyası</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+.art-row{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;margin-top:14px;align-items:start}
+.article{max-width:none;padding:22px 26px}
+.article h2{font-size:22px;margin:18px 0 6px}
+.article p{line-height:1.75;margin-bottom:10px;color:#e6e3ff;font-size:15px}
+.share{display:flex;gap:6px;flex-wrap:wrap}
+.rel a{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-weight:700;font-size:13.5px}
+.rel .ico{width:46px;height:46px;border-radius:10px;display:grid;place-items:center;font-size:24px;flex-shrink:0}
+@media(max-width:1100px){.art-row{grid-template-columns:1fr}}
+@media(max-width:600px){.article{padding:16px}}
+</style>
+</head>
+<body data-page="duyurular">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="duyurular.html">Duyurular</a><span class="sep">›</span><span id="aCrumb">Duyuru</span></div>
+        <h1><span class="hi">📣</span><span id="aTitle">Duyuru</span></h1>
+        <p class="lead"><span id="aMeta"></span></p>
+        
+        
+      </section>
+      <div class="art-row">
+        <article class="panel article" id="art"></article>
+        <aside style="display:flex;flex-direction:column;gap:14px">
+          <section class="panel rel"><div class="panel-head"><h2>📣 Diğer Duyurular</h2></div><div id="rel"></div></section>
+          <section class="panel"><div class="panel-head"><h2>🔗 Paylaş</h2></div><div class="share"><button class="btn btn-outline btn-sm" onclick="navigator.clipboard?.writeText(location.href);toast('Bağlantı kopyalandı')">🔗 Bağlantıyı Kopyala</button><button class="btn btn-outline btn-sm" id="like">👍 Faydalı</button></div></section>
+        </aside>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/content.js"></script>
+<script>
+const a = ANNOUNCEMENTS.find(x => x.id == qs('id')) || ANNOUNCEMENTS[0];
+document.title = a.title + ' – Oyun Dünyası';
+document.getElementById('aTitle').textContent = a.title;
+document.getElementById('aCrumb').textContent = a.cat;
+document.getElementById('aMeta').textContent = `📅 ${a.date} · ${a.cat}`;
+document.getElementById('art').innerHTML = `<div class="cover" style="background:${a.bg}">${a.e}</div>${a.body.map(p => `<p>${md(p)}</p>`).join('')}
+  <div class="doc-actions"><a class="btn btn-ghost btn-sm" href="duyurular.html">‹ Tüm Duyurular</a></div>`;
+document.getElementById('rel').innerHTML = ANNOUNCEMENTS.filter(x => x.id !== a.id).slice(0, 4).map(x =>
+  `<a href="duyuru-detay.html?id=${x.id}"><span class="ico" style="background:${x.bg}">${x.e}</span><span>${x.title}<br><small style="color:var(--muted)">${x.date}</small></span></a>`).join('');
+document.getElementById('like').onclick = e => { e.target.classList.toggle('btn-primary'); toast('Geri bildirimin için teşekkürler'); };
+</script>
+</body>
+</html>

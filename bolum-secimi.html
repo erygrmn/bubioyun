@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bölüm Seçimi – Oyun Dünyası</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+.hero .title-row{display:flex;align-items:center;gap:16px}
+.hero .cover-sm{width:110px;height:80px;border-radius:12px;display:grid;place-items:center;font-size:50px;border:2px solid rgba(255,255,255,.4)}
+.hero h1 small{display:block;font-size:24px;font-style:normal}
+.prog-strip{display:grid;grid-template-columns:auto auto auto 1fr;align-items:center}
+.regions{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.region{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:8px;border:2px solid var(--line2);cursor:pointer;text-align:center;font-weight:800}
+.region::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(10,8,40,.9))}
+.region .re{position:absolute;top:10%;font-size:48px}
+.region span{position:relative;z-index:1;font-family:'Baloo 2';font-size:16px;line-height:1.1}
+.region.on{border-color:#e0a0ff;box-shadow:0 0 18px rgba(197,77,255,.7)}
+.region.locked{filter:grayscale(.8) brightness(.6);cursor:not-allowed}
+.levels{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.lv-tile{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:8px;border:2px solid var(--line2);cursor:pointer;transition:transform .15s}
+.lv-tile:hover{transform:translateY(-3px)}
+.lv-tile::before{content:"";position:absolute;inset:0;background:var(--bg-g);opacity:.95}
+.lv-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(10,8,40,.85))}
+.lv-tile>*{position:relative;z-index:1}
+.lv-tile .no{position:absolute;top:6px;left:8px;font-family:'Baloo 2';font-size:26px;font-weight:800;text-shadow:0 2px 0 rgba(0,0,0,.5)}
+.lv-tile .done{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:var(--green);display:grid;place-items:center;font-weight:900;font-size:13px}
+.lv-tile .le{font-size:38px;margin-bottom:auto;margin-top:22%}
+.lv-tile .st{font-size:20px;letter-spacing:1px;color:var(--gold);text-shadow:0 0 6px rgba(255,194,26,.6)}
+.lv-tile .st i{font-style:normal;color:#666;text-shadow:none}
+.lv-tile.locked{cursor:not-allowed}
+.lv-tile.locked::before{filter:grayscale(1) brightness(.4)}
+.lv-tile.locked .le{font-size:40px}
+.lv-tile.current{border-color:#e0a0ff;box-shadow:0 0 20px rgba(197,77,255,.85)}
+.lv-tile.sel{outline:3px solid var(--cyan);outline-offset:2px}
+.detail .shot{border-radius:12px;aspect-ratio:16/10;display:grid;place-items:center;font-size:70px;position:relative;margin-bottom:10px}
+.detail .shot .play{position:static;width:54px;height:54px;font-size:22px;position:absolute}
+.goal{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:3px 0}
+.rewards{display:flex;gap:8px;margin:10px 0 12px}
+.rewards .tag{flex:1;text-align:center;padding:6px}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.rgrid div{text-align:center;padding:8px 4px;border-radius:10px;background:rgba(10,8,40,.5);border:1px solid var(--line2);font-size:11.5px;font-weight:800}
+.rgrid .ic{font-size:30px;display:block}
+</style>
+</head>
+<body data-page="kategoriler">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero" id="hero" style="min-height:150px">
+        <div class="crumb"><a href="index.html">🏠</a><span class="sep">›</span><a id="crumbCat" href="kategori.html">Yarış Oyunları</a><span class="sep">›</span><a id="crumbGame" class="gName" href="oyun-detay.html"></a><span class="sep">›</span>Bölüm Seçimi</div>
+        <div class="title-row"><div class="cover-sm" id="coverSm"></div><h1><span><span class="gName"></span><small>Bölüm Seçimi</small></span></h1></div>
+        <div class="hero-art"><span class="e" id="heroArt" style="right:40px;top:10px;font-size:120px"></span><span class="e" style="right:0;top:6px;font-size:60px">🏁</span></div>
+      </section>
+      <div class="strip prog-strip">
+        <div><span class="ic">⭐</span><div><b>24 / 60</b><small>Toplam Yıldız</small></div></div>
+        <div><span class="ic">🏆</span><div><b>8 / 20</b><small>Tamamlanan Bölüm</small></div></div>
+        <div><span class="ic">🏁</span><div><b>%40</b><small>Oyun İlerlemesi</small></div></div>
+        <div><div class="bar purple lg" style="width:100%"><i style="width:40%"></i></div></div>
+      </div>
+
+      <div class="regions" id="regions"></div>
+
+      <div class="split">
+        <section class="panel"><div class="levels" id="levels"></div></section>
+        <aside class="stack">
+          <section class="panel glow detail">
+            <div class="panel-head" style="margin-bottom:8px"><h2 class="plain">🚩 Bölüm <span id="dNo">9</span></h2></div>
+            <div class="shot" id="dShot"><span id="dEmoji"></span><span class="play">▶</span></div>
+            <h3 id="dName" style="font-size:19px">Liman Pisti</h3>
+            <p class="muted" style="font-size:13px;margin:4px 0 8px" id="dDesc">Deniz kenarında, zorlu virajlar ve uzun düzlüklerle dolu heyecan verici bir yarış!</p>
+            <div class="goal">⭐ 1: <span id="g1">3:10.000 altında bitir</span></div>
+            <div class="goal">⭐ 2: <span id="g2">2:50.000 altında bitir</span></div>
+            <div class="goal">⭐ 3: <span id="g3">2:30.000 altında bitir</span></div>
+            <div style="font-weight:800;margin-top:8px">🏅 Ödüller</div>
+            <div class="rewards"><span class="tag">⚡ +<span id="rXp">250</span> XP</span><span class="tag">🪙 +<span id="rCoin">100</span></span></div>
+            <a class="btn btn-orange btn-lg btn-block" id="playLvl" href="oyun-oyna.html">Bölümü Oyna ›</a>
+          </section>
+          <section class="panel">
+            <div class="panel-head" style="margin-bottom:6px"><h3>🎁 Bölge Ödülleri <small class="muted">(<span id="regName2">Şehir Pisti</span>)</small></h3></div>
+            <div style="display:flex;align-items:center;gap:10px"><span style="font-size:44px">🧰</span><span style="font-weight:700;font-size:13px">İlk bölgeyi tamamla, özel ödülleri kazan!</span></div>
+            <div class="rgrid"><div><span class="ic">🏎️</span>Özel Araç</div><div><span class="ic">🪙</span>1.000 Coin</div><div><span class="ic">⚡</span>+5.000 XP</div></div>
+          </section>
+        </aside>
+      </div>
+
+      <div class="grid" style="grid-template-columns:1.1fr 1fr">
+        <section class="panel">
+          <div class="panel-head" style="margin-bottom:8px"><h3>🏁 Bölge İlerlemesi: <span id="regName">Şehir Pisti</span></h3></div>
+          <div class="bar purple lg"><i style="width:40%"></i></div>
+          <p style="text-align:center;font-weight:700;margin-top:6px">8 / 20 Bölüm · 24 / 60 Yıldız</p>
+        </section>
+        <section class="panel" style="display:flex;align-items:center;gap:16px">
+          <span style="font-size:52px">🎁</span>
+          <div style="flex:1"><h3>🎁 Sonraki Ödül</h3><p style="font-weight:700">Bölgeyi %50 tamamla</p><b style="font-size:20px">+2.500 XP</b></div>
+          <span style="font-size:50px">💜</span>
+        </section>
+      </div>
+
+    </div>
+    <footer id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script>
+const g = byId(qs('id') || 1), gm = genre(g);
+document.title = g.n + ' – Bölüm Seçimi';
+document.querySelectorAll('.gName').forEach(e => e.textContent = g.n);
+const cs = document.getElementById('coverSm'); cs.textContent = g.e; cs.style.background = gm.bg;
+document.getElementById('heroArt').textContent = g.e;
+document.getElementById('crumbGame').href = `oyun-detay.html?id=${g.id}`;
+const cc = document.getElementById('crumbCat'); cc.textContent = g.g + ' Oyunları'; cc.href = `kategori.html?k=${encodeURIComponent(g.g)}`;
+
+const REGIONS = [
+  ['1. Bölge','Şehir Pisti','🌆','linear-gradient(135deg,#ff7a3d,#5a1fc8)'],
+  ['2. Bölge','Sahil Yolları','🏖️','linear-gradient(135deg,#3fd0ff,#1f8a9a)'],
+  ['3. Bölge','Dağ Virajları','🏔️','linear-gradient(135deg,#8ab0ff,#2a3a8a)'],
+  ['4. Bölge','Çöl Etabı','🏜️','linear-gradient(135deg,#ffb04a,#a0481a)'],
+  ['5. Bölge','Profesyonel Lig','🏟️','linear-gradient(135deg,#4a4a6a,#1a1a3a)']
+];
+const NAMES = ['Merkez Turu','Gece Işıkları','Köprü Geçişi','Park Yolu','Gökdelen Hattı','Tünel Koşusu','Neon Bulvar','Çarşı Virajı','Liman Pisti','Eski Şehir','Fabrika Yolu','Kule Turu','Metro Hattı','Stadyum Çevresi','Kanal Yolu','Fener Burnu','Sanayi Bölgesi','Havalimanı','Gece Finali','Şampiyonluk'];
+const LV_E = ['🌆','🌃','🌉','🌳','🏙️','🚇','🌌','🏪','⚓','🏛️','🏭','🗼','🚉','🏟️','🛶','🗽','⚙️','✈️','🌙','🏆'];
+const STARS = [3,3,2,2,3,2,2,1];
+let region = 0;
+
+document.getElementById('regions').innerHTML = REGIONS.map((r, i) =>
+  `<div class="region ${i === 0 ? 'on' : ''} ${i === 4 ? 'locked' : ''}" data-i="${i}" style="background:${r[3]}"><span class="re">${i === 4 ? '🔒' : r[2]}</span><span>${r[0]}<br>${r[1]}</span></div>`).join('');
+document.getElementById('regions').onclick = e => {
+  const r = e.target.closest('.region'); if (!r) return;
+  if (r.classList.contains('locked')) return toast('Bu bölgeyi açmak için önceki bölgeleri tamamla');
+  document.querySelectorAll('.region').forEach(x => x.classList.remove('on')); r.classList.add('on');
+  region = +r.dataset.i;
+  document.getElementById('regName').textContent = document.getElementById('regName2').textContent = REGIONS[region][1];
+  drawLevels();
+};
+
+function drawLevels() {
+  const bg = REGIONS[region][3], doneCount = region === 0 ? 8 : 0;
+  document.getElementById('levels').innerHTML = NAMES.map((n, i) => {
+    const done = i < doneCount, cur = i === doneCount, locked = i > doneCount;
+    const s = done ? STARS[i] : 0;
+    return `<div class="lv-tile ${cur ? 'current' : ''} ${locked ? 'locked' : ''}" data-i="${i}" style="--bg-g:${bg}">
+      <span class="no">${i + 1}</span>${done ? '<span class="done">✔</span>' : ''}
+      <span class="le">${locked ? '🔒' : cur ? '▶️' : LV_E[i]}</span>
+      <span class="st">${'★'.repeat(s)}<i>${'★'.repeat(3 - s)}</i></span></div>`;
+  }).join('');
+  select(doneCount);
+}
+function select(i) {
+  document.querySelectorAll('.lv-tile').forEach(l => l.classList.toggle('sel', +l.dataset.i === i));
+  document.getElementById('dNo').textContent = i + 1;
+  document.getElementById('dName').textContent = NAMES[i];
+  document.getElementById('dEmoji').textContent = LV_E[i];
+  document.getElementById('dShot').style.background = REGIONS[region][3];
+  const base = 190 + i * 4;
+  const t = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}.000 altında bitir`;
+  document.getElementById('g1').textContent = t(base); document.getElementById('g2').textContent = t(base - 20); document.getElementById('g3').textContent = t(base - 40);
+  document.getElementById('rXp').textContent = 150 + i * 25;
+  document.getElementById('rCoin').textContent = 50 + i * 10;
+  document.getElementById('playLvl').href = `oyun-oyna.html?id=${g.id}&bolum=${i + 1}`;
+}
+document.getElementById('levels').onclick = e => {
+  const l = e.target.closest('.lv-tile'); if (!l) return;
+  if (l.classList.contains('locked')) return toast('Bu bölüm kilitli. Önce önceki bölümü tamamla!');
+  select(+l.dataset.i);
+};
+drawLevels();
+</script>
+</body>
+</html>

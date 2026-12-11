@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Çerez Politikası – Oyun Dünyası</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+
+</head>
+<body data-page="legal">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="kullanim-kosullari.html">Yasal Metinler</a><span class="sep">›</span>Çerez Politikası</div>
+        <h1><span class="hi">🍪</span>Çerez Politikası</h1>
+        <p class="lead">Hangi çerezleri neden kullandığımızı öğren ve tercihlerini dilediğin zaman değiştir.</p>
+        <div class="meta-line"><span>📅 Son güncelleme: 1 Aralık 2026</span><span>⏱ Yürürlük: 1 Aralık 2026</span><span>📄 Sürüm 2.1</span></div>
+        <div class="hero-art"><span class="e" style="right:40px;top:30px;font-size:96px">🍪</span></div>
+      </section>
+      <div class="doc-layout">
+        <nav class="panel toc" id="toc" data-legal></nav>
+        <article class="panel doc">
+<div class="note">Bu metin örnek bir şablondur. Yayına almadan önce bir hukuk danışmanı tarafından şirketinize göre gözden geçirilmelidir.</div><h2>1. Çerez Nedir?</h2><p>Çerezler, ziyaret ettiğin web sitesinin tarayıcına kaydettiği küçük metin dosyalarıdır. Oturumunu açık tutmak, tercihlerini hatırlamak ve siteyi geliştirmek için kullanılır.</p><h2>2. Kullandığımız Çerezler</h2><table><tr><th>Tür</th><th>Amaç</th><th>Süre</th></tr><tr><td>Zorunlu</td><td>Oturum, güvenlik, sepet</td><td>Oturum / 1 yıl</td></tr><tr><td>Tercih</td><td>Dil, tema, ses ayarları</td><td>1 yıl</td></tr><tr><td>Analitik</td><td>Ziyaret istatistikleri, performans ölçümü</td><td>13 ay</td></tr><tr><td>Pazarlama</td><td>Kişiselleştirilmiş reklam ve kampanyalar</td><td>6 ay</td></tr></table><h2>3. Çerez Tercihlerin</h2><div id="cookiePrefs"></div><button class="btn btn-primary btn-sm" id="saveCk" style="margin-top:10px">💾 Tercihlerimi Kaydet</button><h2>4. Çerezleri Tarayıcıdan Yönetme</h2><p>Tarayıcının ayarlar menüsünden çerezleri silebilir veya engelleyebilirsin. Zorunlu çerezlerin engellenmesi halinde giriş yapma gibi bazı özellikler çalışmayabilir.</p><h2>5. Üçüncü Taraf Çerezleri</h2><p>Analitik ve reklam ortaklarımız kendi çerezlerini yerleştirebilir. Bu çerezler, yalnızca ilgili tercihi açman halinde kullanılır.</p><h2>6. İletişim</h2><p>Çerezlerle ilgili sorular için kvkk@oyundunyasi.com adresine yazabilirsin.</p>
+          <div class="doc-actions">
+            <button class="btn btn-outline btn-sm" onclick="print()">🖨️ Yazdır</button>
+            <a class="btn btn-ghost btn-sm" href="iletisim.html">✉️ Sorunuz mu var? Bize yazın</a>
+            <a class="btn btn-ghost btn-sm" href="#top" onclick="scrollTo({top:0,behavior:'smooth'});return false">⬆ Başa dön</a>
+          </div>
+        </article>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+
+
+<script>
+const CK = [['nec','Zorunlu Çerezler','Sitenin çalışması için gereklidir, kapatılamaz.',1],['pref','Tercih Çerezleri','Tema, dil ve ses ayarlarını hatırlar.'],['ana','Analitik Çerezler','Siteyi nasıl kullandığını anonim olarak ölçer.'],['mkt','Pazarlama Çerezleri','İlgi alanlarına göre kampanya gösterir.']];
+const cp = store.get('cookiePrefs', {nec:1, pref:1, ana:0, mkt:0});
+document.getElementById('cookiePrefs').innerHTML = CK.map(([k, t, d, lock]) => `<div class="cookie-row"><div class="grow"><b>${t}</b><small>${d}</small></div><span class="toggle ${cp[k] ? 'on' : ''} ${lock ? 'lock' : ''}" data-k="${k}"></span></div>`).join('');
+document.querySelectorAll('#cookiePrefs .toggle.lock').forEach(t => t.addEventListener('click', e => { e.stopImmediatePropagation(); toast('Zorunlu çerezler kapatılamaz'); }, true));
+document.getElementById('saveCk').onclick = () => { document.querySelectorAll('#cookiePrefs .toggle').forEach(t => cp[t.dataset.k] = t.classList.contains('on') ? 1 : 0); cp.nec = 1; store.set('cookiePrefs', cp); toast('Çerez tercihlerin kaydedildi'); };
+</script>
+</body>
+</html>

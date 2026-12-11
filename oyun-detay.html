@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oyun Detay – Oyun Dünyası</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+.ghead{display:flex;align-items:center;gap:16px}
+.ghead .cover-sm{width:96px;height:70px;border-radius:12px;display:grid;place-items:center;font-size:44px;border:2px solid var(--line2)}
+.ghead h1{font-size:36px;font-style:italic}
+.ghead .meta{display:flex;flex-wrap:wrap;gap:16px;font-weight:700;font-size:13.5px;margin-top:2px}
+.ghead .acts{margin-left:auto;display:flex;gap:8px}
+.cover{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/8.5;display:grid;place-items:center;border:2px solid var(--line2);box-shadow:0 0 30px rgba(139,61,255,.35)}
+.cover::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,transparent 30%,rgba(10,8,40,.75))}
+.cover .big{font-size:170px;filter:drop-shadow(0 14px 20px rgba(0,0,0,.5));animation:float 4s ease-in-out infinite}
+.cover .overlay{position:absolute;z-index:1;bottom:22px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.cover .shots{position:absolute;z-index:1;top:14px;right:14px;display:flex;gap:8px}
+.cover .shots span{width:64px;height:42px;border-radius:8px;display:grid;place-items:center;font-size:22px;background:rgba(10,8,40,.7);border:1px solid var(--line2)}
+.ctrlbar{display:flex;align-items:center;gap:18px;padding:10px 16px;font-weight:700;font-size:13.5px}
+.ctrlbar .sep{width:1px;height:18px;background:var(--line2)}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:8px 10px;font-size:13px;font-weight:700;margin-top:12px}
+.kv dt{color:var(--muted)}
+.diff{display:flex;gap:6px}
+.diff span{padding:2px 12px;border-radius:20px;border:1px solid var(--line2);font-size:12px}
+.diff span.on{background:var(--orange);border-color:var(--orange)}
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
+.badge .b{font-size:40px;position:relative;display:inline-block}
+.badge .b.ok::after{content:"✔";position:absolute;right:-4px;bottom:0;width:18px;height:18px;border-radius:50%;background:var(--green);font-size:10px;display:grid;place-items:center}
+.badge.locked{opacity:.4}
+.badge small{display:block;font-size:12px;font-weight:700}
+.side-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);font-weight:700;font-size:13px}
+.side-row:last-child{border:none}
+.side-row .grow{flex:1}
+.qtask{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:13px;font-weight:700}
+.qtask .grow{flex:1}
+.qtask .ok{color:var(--green)}
+.comment{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.comment:last-child{border:none}
+.comment .grow{flex:1}
+.comment .who{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:800}
+.comment .lv{background:var(--grad);font-size:11px;padding:1px 8px;border-radius:6px}
+.comment p{margin:4px 0 6px;font-size:13.5px}
+.comment .acts{display:flex;gap:16px;font-size:12.5px;color:var(--muted);font-weight:700}
+.comment .acts button{color:inherit;font-weight:700}
+.comment .acts button.on{color:var(--cyan)}
+.rate-summary{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin-bottom:12px}
+.rate-summary .score{text-align:center}
+.rate-summary .score b{font-family:'Baloo 2';font-size:44px;line-height:1}
+.rbar{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;margin:3px 0}
+.rbar .bar{flex:1;height:7px}
+.write{display:none;gap:10px;flex-direction:column;margin-bottom:12px}
+.write.open{display:flex}
+.write textarea{background:rgba(10,8,40,.7);border:1px solid var(--line2);border-radius:10px;padding:10px;color:#fff;font-family:inherit;min-height:70px;resize:vertical}
+.stars-input{font-size:24px;color:#555;cursor:pointer}
+.stars-input span.on{color:var(--gold)}
+.sim{display:flex;align-items:center;gap:10px;padding:6px 0}
+.sim .thumb-sm{width:76px;height:50px;border-radius:8px;display:grid;place-items:center;font-size:28px}
+.sim .grow{flex:1;font-weight:800;font-size:13.5px}
+</style>
+</head>
+<body data-page="oyunlar">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <div class="split">
+        <div class="stack">
+          <div>
+            <div class="crumb"><a href="index.html">🏠</a><span class="sep">›</span><a id="crumbCat" href="kategori.html">Yarış Oyunları</a><span class="sep">›</span><span class="gName">Oyun</span></div>
+            <div class="ghead">
+              <div class="cover-sm" id="coverSm"></div>
+              <div>
+                <h1 class="gName">Oyun</h1>
+                <div class="meta"><span><span class="star">★</span> <b id="gRate"></b> <span class="muted" id="gVotes"></span></span><span>🎮 <span id="gGenre"></span></span><span>🛡️ HTML5</span><span>📦 20 MB</span><span>⏱ <span id="gTime"></span></span></div>
+              </div>
+              <div class="acts">
+                <button class="btn btn-primary btn-sm" id="favBtn">♡ Favori</button>
+                <button class="btn btn-ghost btn-sm" id="shareBtn">🔗 Paylaş</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cover" id="cover">
+            <span class="big" id="coverBig"></span>
+            <div class="shots"><span>🌆</span><span>🌉</span><span>🌄</span></div>
+            <div class="overlay">
+              <a class="btn btn-orange btn-xl" id="playBtn" href="oyun-oyna.html">▶ Hemen Oyna</a>
+              <a class="btn btn-ghost" id="levelBtn" href="bolum-secimi.html">☰ Bölüm Seç</a>
+            </div>
+          </div>
+          <div class="panel ctrlbar">
+            <span><span class="star">★</span> <span class="gRate2"></span></span><span class="sep"></span>
+            <span id="gVotes2"></span><span class="sep"></span>
+            <span><span id="gPlays"></span> oynanma</span><span class="sep"></span>
+            <span>🖥️ 📱 Tüm cihazlarda</span>
+            <span style="margin-left:auto" class="muted">Son güncelleme: 3 gün önce</span>
+          </div>
+        </div>
+
+        <aside class="stack">
+          <section class="panel">
+            <div class="panel-head" style="margin-bottom:6px"><h3>📊 Oyun İlerlemen</h3></div>
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <div><small class="muted">Tamamlanan Bölüm</small><div style="font-weight:800;font-size:16px">17 / 25</div></div>
+              <div class="ring" style="--p:68"><div><b>%68</b></div></div>
+            </div>
+            <div class="side-row">Kişisel Rekor<span class="grow"></span><b>02:14:36</b></div>
+            <div class="side-row">Kazanılan XP<span class="grow"></span><b>2.450 XP</b></div>
+            <a href="bolum-secimi.html" class="btn btn-orange btn-block" style="margin-top:8px">Bölüm Seç ›</a>
+          </section>
+          <section class="panel">
+            <div class="panel-head" style="margin-bottom:6px"><h3>🎁 Hızlı Görevler</h3></div>
+            <div class="qtask"><span class="ok">✔</span><span class="grow">3 turu ilk 3'te bitir</span>3/3</div>
+            <div class="qtask"><span class="ok">✔</span><span class="grow">Nitro'yu 5 kez kullan</span>5/5</div>
+            <div class="qtask"><span>☐</span><span class="grow">Kendi rekorunu kır</span>0/1</div>
+            <div class="qtask" style="margin-top:6px">Ödül: <span class="tag">+100 XP</span><span class="tag">🪙 +250</span></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head" style="margin-bottom:6px"><h3>🏆 Bu Oyunun Liderleri</h3></div>
+            <div class="side-row"><span class="rank-num r1">1</span><span class="avatar sm">🧔</span><span class="grow">TurboTR</span>01:58:24</div>
+            <div class="side-row"><span class="rank-num r2">2</span><span class="avatar sm">👦</span><span class="grow">RaceMaster</span>02:01:37</div>
+            <div class="side-row"><span class="rank-num r3">3</span><span class="avatar sm">🧑</span><span class="grow">ShadowTR</span>02:14:36</div>
+            <a href="#" class="btn btn-outline btn-block btn-sm" style="margin-top:8px">Tüm Sıralama</a>
+          </section>
+        </aside>
+      </div>
+
+      <div class="ctabs" id="detailTabs">
+        <button class="ctab on" data-t="info">ℹ️ Oyun Bilgileri</button>
+        <button class="ctab" data-t="badges">🏆 Başarılar (10/15)</button>
+        <button class="ctab" data-t="comments">💬 Yorumlar (<span id="cCount">4.328</span>)</button>
+        <button class="ctab" data-t="tips">💡 İpuçları</button>
+        <button class="ctab" data-t="similar">🎮 Benzer Oyunlar</button>
+      </div>
+
+      <div class="grid" style="grid-template-columns:1.25fr 1fr .8fr">
+        <section class="panel" id="info">
+          <div style="display:flex;gap:12px">
+            <div class="cover-sm" id="coverSm2" style="width:110px;height:78px;border-radius:12px;display:grid;place-items:center;font-size:44px;flex-shrink:0"></div>
+            <div><h3 class="gName" style="font-size:22px"></h3><p class="muted" style="font-size:13px" id="gDesc"></p></div>
+          </div>
+          <div class="chips" style="margin-top:10px"><span class="chip sm" id="gGenre2"></span><span class="chip sm">Araba</span><span class="chip sm">3D</span><span class="chip sm">Hız</span><span class="chip sm">Çok Bölümlü</span></div>
+          <dl class="kv">
+            <dt>⚙️ Kontroller</dt><dd>← → Yön / ↑ Gaz / ↓ Fren</dd>
+            <dt>🎮 Oyun Modu</dt><dd id="gMode">Tek oyunculu</dd>
+            <dt>📈 Zorluk</dt><dd class="diff" id="gDiff"><span>Kolay</span><span>Orta</span><span>Zor</span><span>Uzman</span></dd>
+            <dt>☁️ Kayıt</dt><dd>Otomatik (Bulut) <span class="green">✔</span></dd>
+            <dt>⭐ İlerleme</dt><dd>Bölüm bazlı · 3 yıldız sistemi</dd>
+            <dt>🖥️ Cihaz</dt><dd>PC · Tablet · Mobil</dd>
+          </dl>
+        </section>
+        <section class="panel" id="badges">
+          <div class="panel-head"><h3>👑 Başarı Rozetleri (10/15)</h3><a href="#" class="more">Tümünü Gör ›</a></div>
+          <div class="badges">
+            <div class="badge"><div class="b ok">🟢</div><small>İlk Yarış</small></div>
+            <div class="badge"><div class="b ok">🏁</div><small>Hız Ustası</small></div>
+            <div class="badge"><div class="b ok">🧪</div><small>Nitro Ustası</small></div>
+            <div class="badge"><div class="b ok">🎖️</div><small>Kusursuz Tur</small></div>
+            <div class="badge"><div class="b ok">🔟</div><small>10 Bölüm</small></div>
+            <div class="badge"><div class="b">⛰️</div><small>Zor Pist</small></div>
+            <div class="badge"><div class="b">🏆</div><small>Şampiyon</small></div>
+            <div class="badge locked"><div class="b">🔒</div><small>Efsane Pilot</small></div>
+          </div>
+          <div id="tips" style="margin-top:14px;padding:10px 12px;border-radius:10px;background:rgba(34,227,255,.08);border:1px solid rgba(34,227,255,.3);font-size:13px;font-weight:600">
+            💡 <b>İpucu:</b> Virajlara girmeden önce frene bas, çıkışta nitroyu kullan. Düz yollarda nitroyu biriktir!
+          </div>
+        </section>
+        <section class="panel" id="similar">
+          <div class="panel-head"><h3>🎮 Benzer Oyunlar</h3></div>
+          <div id="simList"></div>
+        </section>
+      </div>
+
+      <section class="panel" id="comments">
+        <div class="panel-head"><h3>💬 Oyuncu Yorumları (<span id="cCount2">4.328</span>)</h3><button class="btn btn-primary btn-sm" style="margin-left:auto" id="writeBtn">Yorum Yaz</button></div>
+        <div class="rate-summary">
+          <div class="score"><b class="gRate2"></b><div class="star">★★★★★</div><small class="muted" id="gVotes3"></small></div>
+          <div>
+            <div class="rbar">5 ★<div class="bar"><i style="width:78%"></i></div>%78</div>
+            <div class="rbar">4 ★<div class="bar"><i style="width:14%"></i></div>%14</div>
+            <div class="rbar">3 ★<div class="bar gold"><i style="width:5%"></i></div>%5</div>
+            <div class="rbar">2 ★<div class="bar gold"><i style="width:2%"></i></div>%2</div>
+            <div class="rbar">1 ★<div class="bar gold"><i style="width:1%"></i></div>%1</div>
+          </div>
+        </div>
+        <form class="write" id="writeForm">
+          <div class="stars-input" id="starsIn"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <textarea id="cText" placeholder="Bu oyun hakkında ne düşünüyorsun?" required></textarea>
+          <div><button class="btn btn-primary btn-sm" type="submit">Gönder</button></div>
+        </form>
+        <div id="commentList">
+          <div class="comment"><span class="avatar">👦</span><div class="grow"><div class="who">GameMaster <span class="lv">Seviye 42</span><span class="star">★★★★★</span> 5/5<span class="muted" style="margin-left:auto;font-weight:600;font-size:12px">3 gün önce</span></div><p>Grafikler harika, kontrol hissi mükemmel! En iyi yarış oyunlarından biri olmuş. 👏</p><div class="acts"><button class="like">👍 <span>142</span></button><button>💬 Yanıtla</button></div></div></div>
+          <div class="comment"><span class="avatar">👧</span><div class="grow"><div class="who">SpeedQueen <span class="lv">Seviye 31</span><span class="star">★★★★★</span> 5/5<span class="muted" style="margin-left:auto;font-weight:600;font-size:12px">5 gün önce</span></div><p>Araç çeşitliliği ve bölüm tasarımları çok başarılı. Özellikle gece yarışı efsane! 🔥</p><div class="acts"><button class="like">👍 <span>86</span></button><button>💬 Yanıtla</button></div></div></div>
+          <div class="comment"><span class="avatar">🧑‍🦱</span><div class="grow"><div class="who">Legend34 <span class="lv">Seviye 27</span><span class="star">★★★★☆</span> 4/5<span class="muted" style="margin-left:auto;font-weight:600;font-size:12px">1 hafta önce</span></div><p>Çok eğlenceli ama 15. bölüm biraz zor. Yine de bayıldım.</p><div class="acts"><button class="like">👍 <span>41</span></button><button>💬 Yanıtla</button></div></div></div>
+        </div>
+      </section>
+
+    </div>
+    <footer id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script>
+const g = byId(qs('id') || 1), gm = genre(g);
+document.title = g.n + ' – Oyun Dünyası';
+document.querySelectorAll('.gName').forEach(e => e.textContent = g.n);
+['coverSm','coverSm2'].forEach(id => { const e = document.getElementById(id); e.textContent = g.e; e.style.background = gm.bg; });
+document.getElementById('cover').style.background = gm.bg;
+document.getElementById('coverBig').textContent = g.e;
+document.getElementById('gRate').textContent = rating(g.r);
+document.querySelectorAll('.gRate2').forEach(e => e.textContent = rating(g.r));
+document.getElementById('gVotes').textContent = `(${fmt(g.v)})`;
+document.getElementById('gVotes2').textContent = fmt(g.v) + ' oy';
+document.getElementById('gVotes3').textContent = fmt(g.v) + ' değerlendirme';
+document.getElementById('gGenre').textContent = document.getElementById('gGenre2').textContent = g.g;
+document.getElementById('gTime').textContent = `${Math.max(2, g.t - 3)} - ${g.t + 10} dk`;
+document.getElementById('gPlays').textContent = g.p;
+document.getElementById('gMode').textContent = g.mp ? 'Tek / Çok oyunculu' : g.two ? 'Tek / İki kişilik' : 'Tek oyunculu';
+document.getElementById('gDesc').textContent = `${g.n}, ${g.g.toLowerCase()} türünün en sevilen oyunlarından biri. Farklı bölümler, zorlu görevler ve ödüllerle dolu bu maceraya hazır mısın?`;
+[...document.getElementById('gDiff').children].forEach(s => s.classList.toggle('on', s.textContent === g.d));
+const crumb = document.getElementById('crumbCat');
+crumb.textContent = g.g + ' Oyunları'; crumb.href = `kategori.html?k=${encodeURIComponent(g.g)}`;
+document.getElementById('playBtn').href = `oyun-oyna.html?id=${g.id}`;
+document.getElementById('levelBtn').href = `bolum-secimi.html?id=${g.id}`;
+
+const sims = GAMES.filter(x => x.g === g.g && x.id !== g.id).concat(GAMES.filter(x => x.g !== g.g)).slice(0, 4);
+document.getElementById('simList').innerHTML = sims.map(s =>
+  `<a class="sim" href="oyun-detay.html?id=${s.id}"><div class="thumb-sm" style="background:${genre(s).bg}">${s.e}</div><div class="grow">${s.n}<div><span class="star">★</span> ${rating(s.r)}</div></div><span class="play" style="position:static">▶</span></a>`).join('');
+
+// Favori / paylaş
+document.getElementById('favBtn').onclick = e => { const b = e.currentTarget; b.classList.toggle('btn-red'); b.textContent = b.classList.contains('btn-red') ? '♥ Favoride' : '♡ Favori'; };
+document.getElementById('shareBtn').onclick = () => { navigator.clipboard?.writeText(location.href); toast('Bağlantı kopyalandı'); };
+
+// Sekmeler -> bölüme kaydır
+document.getElementById('detailTabs').addEventListener('select', e => document.getElementById(e.detail.dataset.t).scrollIntoView({behavior:'smooth', block:'center'}));
+
+// Beğen
+document.getElementById('commentList').addEventListener('click', e => {
+  const b = e.target.closest('.like'); if (!b) return;
+  const n = b.querySelector('span'); b.classList.toggle('on');
+  n.textContent = +n.textContent + (b.classList.contains('on') ? 1 : -1);
+});
+
+// Yorum yaz
+let stars = 5;
+const starEls = [...document.querySelectorAll('#starsIn span')];
+const paint = () => starEls.forEach((s, i) => s.classList.toggle('on', i < stars));
+starEls.forEach((s, i) => s.onclick = () => { stars = i + 1; paint(); }); paint();
+document.getElementById('writeBtn').onclick = () => document.getElementById('writeForm').classList.toggle('open');
+document.getElementById('writeForm').onsubmit = e => {
+  e.preventDefault();
+  const txt = document.getElementById('cText').value.trim(); if (!txt) return;
+  const div = document.createElement('div'); div.className = 'comment';
+  div.innerHTML = `<span class="avatar">🧑</span><div class="grow"><div class="who">ShadowTR <span class="lv">Seviye 24</span><span class="star">${'★'.repeat(stars)}${'☆'.repeat(5 - stars)}</span> ${stars}/5<span class="muted" style="margin-left:auto;font-weight:600;font-size:12px">şimdi</span></div><p></p><div class="acts"><button class="like">👍 <span>0</span></button><button>💬 Yanıtla</button></div></div>`;
+  div.querySelector('p').textContent = txt;
+  document.getElementById('commentList').prepend(div);
+  e.target.reset(); e.target.classList.remove('open');
+  ['cCount','cCount2'].forEach(id => document.getElementById(id).textContent = '4.329');
+  toast('Yorumun eklendi, teşekkürler!');
+};
+</script>
+</body>
+</html>

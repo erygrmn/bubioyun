@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Popüler Oyunlar – Oyun Dünyası</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>.grank.r1::before{content:"👑";position:absolute;top:-16px;font-size:16px}</style>
+</head>
+<body data-page="populer">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span>Popüler Oyunlar</div>
+        <h1><span class="hi">👑</span>Popüler Oyunlar</h1>
+        <p class="lead">Oyuncuların en çok oynadığı, en çok beğendiği ve listelerin zirvesindeki oyunlar!</p>
+        <div class="hero-art"><span class="e" style="right:60px;top:20px;font-size:130px">🎮</span><span class="e" style="right:120px;top:0;font-size:70px">👑</span></div>
+      </section>
+      <div class="strip">
+        <div><span class="ic">🎮</span><div><b>1,2 M+</b><small>Toplam Oynanma</small></div></div>
+        <div><span class="ic">👥</span><div><b>482 B+</b><small>Aktif Oyuncu</small></div></div>
+        <div><span class="ic">🏆</span><div><b>100</b><small>Popüler Oyun</small></div></div>
+        <div><span class="ic">🔥</span><div><b>Bugünün En Popülerleri</b><small>Gerçek zamanlı liste</small></div></div>
+      </div>
+
+      <div class="ctabs" id="tabs">
+        <button class="ctab on" data-s="play">🎮 En Çok Oynananlar</button>
+        <button class="ctab" data-s="rate">⭐ En Çok Beğenilenler</button>
+        <button class="ctab" data-s="trend">📈 Trend Oyunlar</button>
+        <button class="ctab" data-s="week">📅 Haftanın Popülerleri</button>
+        <button class="ctab" data-s="all">🏆 Tüm Zamanların Favorileri</button>
+      </div>
+
+      <div class="toolbar">
+        <span class="lbl">⛛ Filtrele</span>
+        <select class="sel" id="fGenre"><option value="">Tür: Tümü</option></select>
+        <select class="sel" id="fDiff"><option value="">Zorluk: Tümü</option><option>Kolay</option><option>Orta</option><option>Zor</option></select>
+        <select class="sel" id="fTime"><option value="">Süre: Tümü</option><option value="5">0-5 dk</option><option value="10">5-10 dk</option><option value="99">10+ dk</option></select>
+        <select class="sel" id="fPlayer"><option value="">Oyuncu: Tümü</option><option value="mp">Çok Oyunculu</option><option value="two">İki Kişilik</option></select>
+        <div class="end">
+          <select class="sel"><option>Sıralama: En Çok Oynanan</option><option>Sıralama: Puan</option></select>
+          <div class="view-toggle"><button class="on">▦</button><button>☰</button></div>
+        </div>
+      </div>
+
+      <div class="grid cols-5" id="grid"></div>
+
+      <div class="pagination">
+        <a href="#">‹ Önceki</a><a href="#" class="on">1</a><a href="#">2</a><a href="#">3</a><a href="#">4</a><a href="#">5</a><span>…</span><a href="#">20</a><a href="#">Sonraki ›</a>
+        <div class="per">Sayfa başına: <select class="sel"><option>20</option><option>40</option></select></div>
+      </div>
+    </div>
+    <footer id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script>
+const fg = document.getElementById('fGenre');
+fg.innerHTML += Object.keys(GENRE).map(k => `<option>${k}</option>`).join('');
+let sort = 'play';
+function draw() {
+  const ge = fg.value, d = fDiff.value, t = +fTime.value, p = fPlayer.value;
+  let list = GAMES.filter(x => (!ge || x.g === ge) && (!d || x.d === d) && (!p || x[p]) &&
+    (!t || (t === 5 ? x.t <= 5 : t === 10 ? x.t > 5 && x.t <= 10 : x.t > 10)));
+  const sorters = {
+    play:(a, b) => b.v - a.v, rate:(a, b) => b.r - a.r || b.v - a.v,
+    trend:(a, b) => (b.isNew * 1e5 + b.v) - (a.isNew * 1e5 + a.v),
+    week:(a, b) => (b.v * b.r % 997) - (a.v * a.r % 997), all:(a, b) => b.r * b.v - a.r * a.v
+  };
+  list.sort(sorters[sort]);
+  renderCards('#grid', list.slice(0, 20), (g, i) => ({rank:i + 1}));
+}
+[fg, fDiff, fTime, fPlayer].forEach(s => s.onchange = draw);
+document.getElementById('tabs').addEventListener('select', e => { sort = e.detail.dataset.s; draw(); });
+draw();
+</script>
+</body>
+</html>

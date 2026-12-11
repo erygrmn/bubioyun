@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Editörün Seçtikleri – Oyun Dünyası</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+.featured{position:relative;display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center;padding:18px 70px 18px 70px;border-color:#c54dff;box-shadow:0 0 30px rgba(197,77,255,.4)}
+.featured .ribbon{position:absolute;top:10px;left:20px;z-index:2;background:linear-gradient(90deg,#ffd84a,#ff9a1a);color:#2a1050;font-family:'Baloo 2';font-weight:800;font-size:20px;padding:4px 18px;border-radius:10px;transform:rotate(-4deg);box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.featured .shot{border-radius:14px;aspect-ratio:16/9;display:grid;place-items:center;font-size:130px;border:2px solid var(--line2);transition:background .3s}
+.featured h2{font-size:34px;font-style:italic;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.featured .eb{font-size:13px;font-style:normal;padding:3px 12px;border-radius:8px;background:var(--grad);border:1px solid #e0a0ff}
+.featured p{font-size:15px;font-weight:600;color:#e6e3ff;margin:6px 0}
+.featured .score{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;margin:6px 0 12px}
+.featured .feats{display:flex;gap:0;border:1px solid var(--line2);border-radius:12px;overflow:hidden;width:fit-content}
+.featured .feats span{padding:6px 14px;text-align:center;font-size:12px;font-weight:700;border-right:1px solid var(--line2)}
+.featured .feats span:last-child{border:none}
+.featured .feats b{display:block;font-size:20px}
+.featured .arrow-btn{position:absolute;top:50%;transform:translateY(-50%)}
+.coll{display:flex;align-items:center;gap:14px;padding:8px;border-radius:12px;border:1px solid var(--line2);background:rgba(10,8,40,.5);margin-bottom:10px;transition:border-color .15s}
+.coll:hover{border-color:#c54dff}
+.coll .t{width:120px;height:66px;border-radius:10px;display:grid;place-items:center;font-size:36px;flex-shrink:0}
+.coll h4{font-size:18px}
+.coll p{font-size:13px;color:var(--muted);font-weight:600}
+.coll .go{margin-left:auto;font-size:24px;padding-right:8px}
+.note blockquote{font-size:14px;font-weight:600;color:#e6e3ff;line-height:1.5;padding-right:120px}
+.note .cup{position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:90px;filter:drop-shadow(0 0 18px rgba(255,194,26,.7))}
+.theme{background:linear-gradient(120deg,#1a2a7a,#5a1fc8 70%,#2a1050)}
+.theme h3{font-size:26px;font-style:italic}
+.theme .astro{position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:96px}
+</style>
+</head>
+<body data-page="editor">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span>Editörün Seçtikleri</div>
+        <h1><span class="hi">🏅</span>Editörün Seçtikleri</h1>
+        <p class="lead">Oyun Dünyası editör ekibinin özenle seçtiği, kaçırmamanız gereken özel oyunlar!</p>
+        <div class="hero-art"><span class="e" style="left:0;top:40px"><span class="hero-stamp">👑<br>EDİTÖR<br>ÖNERİSİ</span></span><span class="e" style="right:10px;top:20px;font-size:120px">🧑‍💻</span></div>
+      </section>
+      <div class="strip">
+        <div><span class="ic">⭐</span><div><b>Özenle Seçildi</b><small>Editör Kürasyonu</small></div></div>
+        <div><span class="ic">💎</span><div><b>Kaliteli Oyunlar</b><small>Yüksek Oynanabilirlik</small></div></div>
+        <div><span class="ic">🎮</span><div><b>Farklı Türler</b><small>Her Zevke Uygun</small></div></div>
+        <div><span class="ic">🔥</span><div><b>Keşfet &amp; Oyna</b><small>Yeni Favorini Bul</small></div></div>
+      </div>
+
+      <section class="panel featured" id="featured">
+        <span class="ribbon">👑 Haftanın Editör Seçimi</span>
+        <button class="arrow-btn" id="fPrev" style="left:14px">‹</button>
+        <div class="shot" id="fShot"></div>
+        <div>
+          <h2><span id="fName"></span><span class="eb">⭐ Editör Önerisi</span></h2>
+          <p id="fDesc"></p>
+          <div class="score"><span class="star">★</span><span id="fRate"></span> <span class="muted" style="font-size:16px" id="fVotes"></span> <span class="tag" id="fGenre"></span></div>
+          <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+            <div class="feats"><span><b>⏱️</b>Yüksek Performans</span><span><b>🎮</b>Akıcı Oynanış</span><span><b>🔥</b>Bağımlılık Yapıcı</span></div>
+            <a class="btn btn-orange btn-lg" id="fPlay" href="#">Hemen Oyna ›</a>
+          </div>
+        </div>
+        <button class="arrow-btn" id="fNext" style="right:14px">›</button>
+      </section>
+      <div class="dots" id="fDots" data-group><i class="on"></i><i></i><i></i><i></i></div>
+
+      <section class="panel">
+        <div class="panel-head"><h2 class="plain">🎮 Editörün Öne Çıkan 6 Oyunu</h2></div>
+        <div class="grid cols-6" id="six"></div>
+      </section>
+
+      <div class="grid" style="grid-template-columns:1fr 1fr">
+        <section class="panel">
+          <div class="panel-head"><h2 class="plain">📚 Editör Koleksiyonları</h2></div>
+          <a class="coll" href="kategori.html?k=Yar%C4%B1%C5%9F"><div class="t" style="background:linear-gradient(135deg,#ff6a3d,#5a1fc8)">🏎️</div><div><h4>Hız Tutkunları İçin</h4><p>Adrenalin dolu yarış oyunları!</p></div><span class="go">›</span></a>
+          <a class="coll" href="kategori.html?k=Zeka"><div class="t" style="background:linear-gradient(135deg,#ff4fd8,#3b2fd8)">💎</div><div><h4>Zekâ Oyunları Koleksiyonu</h4><p>Düşün, planla, kazan!</p></div><span class="go">›</span></a>
+          <a class="coll" href="kategori.html?k=Macera"><div class="t" style="background:linear-gradient(135deg,#5fe0ff,#1f8a4a)">🏰</div><div><h4>Macera Severlere Özel</h4><p>Keşfet, topla, tamamla!</p></div><span class="go">›</span></a>
+        </section>
+        <div class="stack">
+          <section class="panel note" style="position:relative">
+            <div class="panel-head"><h2 class="plain">✏️ Editörün Notu</h2></div>
+            <blockquote>❝ Bu oyunlar; oynanabilirlik, grafik kalitesi, eğlence süresi ve kullanıcı geri bildirimleri dikkate alınarak editör ekibimiz tarafından özel olarak seçilmiştir. ❞</blockquote>
+            <span class="cup">🏆</span>
+          </section>
+          <section class="panel theme" style="position:relative">
+            <div class="panel-head" style="margin-bottom:4px"><h3>🎯 Bu Ayın Özel Teması</h3></div>
+            <h3>Uzay ve Keşif Oyunları</h3>
+            <p style="font-weight:600;margin:4px 0 12px">Uzayın derinliklerinde maceraya hazır mısın?</p>
+            <a href="kategori.html?k=Macera&ad=Uzay%20ve%20Ke%C5%9Fif" class="btn btn-orange">Koleksiyonu Gör ›</a>
+            <span class="astro">🧑‍🚀</span>
+          </section>
+        </div>
+      </div>
+
+    </div>
+    <footer id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script>
+const PICKS = GAMES.filter(g => g.editor);
+const FEAT = PICKS.slice(0, 4);
+const DESC = ['Gerçekçi grafikler, akıcı sürüş deneyimi ve heyecan dolu yarışlar!','Takımını kur, stratejini belirle ve arenada zafere koş!','Renkleri eşleştir, kombolar yap, rekorları kır!','Issız bir adada hayatta kal, üs kur ve keşfet!'];
+let idx = 0, timer;
+function showFeat(i) {
+  idx = (i + FEAT.length) % FEAT.length;
+  const g = FEAT[idx];
+  const s = document.getElementById('fShot'); s.textContent = g.e; s.style.background = genre(g).bg;
+  document.getElementById('fName').textContent = g.n;
+  document.getElementById('fDesc').textContent = DESC[idx];
+  document.getElementById('fRate').textContent = rating(g.r);
+  document.getElementById('fVotes').textContent = `(${fmt(g.v)})`;
+  document.getElementById('fGenre').textContent = g.g;
+  document.getElementById('fPlay').href = `oyun-oyna.html?id=${g.id}`;
+  [...document.getElementById('fDots').children].forEach((d, j) => d.classList.toggle('on', j === idx));
+  clearInterval(timer); timer = setInterval(() => showFeat(idx + 1), 6000);
+}
+document.getElementById('fPrev').onclick = () => showFeat(idx - 1);
+document.getElementById('fNext').onclick = () => showFeat(idx + 1);
+document.getElementById('fDots').addEventListener('select', e => showFeat([...e.currentTarget.children].indexOf(e.detail)));
+showFeat(0);
+renderCards('#six', [...PICKS, ...GAMES.filter(g => !g.editor)].slice(0, 6), {badge:'⭐ Editör Seçimi', badgeCls:'editor', fav:false, meta:false,
+  extra:''});
+document.querySelectorAll('#six .gbody').forEach((b, i) => {
+  const g = [...PICKS, ...GAMES.filter(g => !g.editor)][i];
+  b.querySelector('h4').insertAdjacentHTML('afterend', `<div class="gmeta"><span><span class="star">★</span> ${rating(g.r)}</span></div>`);
+});
+</script>
+</body>
+</html>

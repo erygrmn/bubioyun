@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Destek Talebi Detay – Oyun Dünyası</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>.det{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-top:14px;align-items:start}.msg .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,.1);flex-shrink:0}.msg.staff .av{background:var(--grad)}@media(max-width:1100px){.det{grid-template-columns:1fr}}</style>
+</head>
+<body data-page="talepler">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero ">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="destek-taleplerim.html">Destek Taleplerim</a><span class="sep">›</span>Talep Detayı</div>
+        <h1><span class="hi">🎫</span><span id="tTitle">Talep</span></h1>
+        <p class="lead"><span id="tSub"></span></p>
+        
+        <div class="hero-art"><span class="e" style="right:70px;top:30px;font-size:100px">💬</span></div>
+      </section>
+      <div class="det">
+        <section class="panel">
+          <div class="panel-head"><h2>💬 Yazışmalar</h2></div>
+          <div id="msgs"></div>
+          <form id="reply" style="display:flex;flex-direction:column;gap:8px;margin-top:6px">
+            <textarea class="textarea" name="msg" required placeholder="Yanıtını yaz..."></textarea>
+            <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary">📨 Yanıt Gönder</button><button type="button" class="btn btn-green" id="solved">✅ Sorunum Çözüldü</button></div>
+          </form>
+          <p id="closedNote" class="note" style="display:none">Bu talep kapatıldı. Sorun devam ediyorsa <a href="destek-talebi.html" style="color:var(--cyan)">yeni talep oluştur</a>.</p>
+        </section>
+        <aside class="panel">
+          <div class="panel-head"><h2>ℹ️ Talep Bilgileri</h2></div>
+          <div id="info"></div>
+          <div class="panel-head" style="margin-top:14px"><h2>⭐ Desteği Puanla</h2></div>
+          <div class="opt-cards" style="grid-template-columns:repeat(5,1fr)" id="rate"></div>
+        </aside>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/content.js"></script>
+<script>
+const T = allTickets(), id = qs('id');
+const t = T.find(x => x.id === id) || T[0];
+const own = store.get('tickets', []);
+function save() { const i = own.findIndex(x => x.id === t.id); if (i >= 0) { own[i] = t; store.set('tickets', own); } }
+document.title = `#${t.id} – Oyun Dünyası`;
+document.getElementById('tTitle').textContent = '#' + t.id;
+document.getElementById('tSub').textContent = t.subject;
+function draw() {
+  document.getElementById('msgs').innerHTML = t.msgs.map(([w, d, m]) => `<div class="msg ${w}"><div class="av">${w === 'staff' ? '🛟' : '😎'}</div><div class="bubble"><div class="who">${w === 'staff' ? 'Destek Ekibi' : 'ShadowTR (Sen)'}<small>${d}</small></div>${m.replace(/</g, '&lt;')}</div></div>`).join('');
+  document.getElementById('info').innerHTML = [['Durum', `<span class="status ${t.status}">${TICKET_STATUS[t.status]}</span>`], ['Kategori', t.cat], ['Oyun', t.game], ['Öncelik', t.prio], ['Oluşturma', t.date], ['Mesaj', t.msgs.length]]
+    .map(([k, v]) => `<div class="list-row"><span style="color:var(--muted);font-weight:700">${k}</span><b style="margin-left:auto">${v}</b></div>`).join('');
+  const closed = t.status === 'closed' || t.status === 'done';
+  document.getElementById('reply').style.display = closed ? 'none' : '';
+  document.getElementById('closedNote').style.display = closed ? '' : 'none';
+}
+document.getElementById('reply').addEventListener('submit', e => {
+  e.preventDefault(); const v = e.target.msg.value.trim(); if (!v) return toast('Mesaj boş olamaz');
+  t.msgs.push(['user', new Date().toLocaleString('tr-TR', {day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit'}), v]);
+  t.status = 'open'; e.target.reset(); save(); draw(); toast('Yanıtın gönderildi');
+});
+document.getElementById('solved').onclick = () => { t.status = 'done'; save(); draw(); toast('Talep çözüldü olarak işaretlendi'); };
+document.getElementById('rate').innerHTML = ['😡','😕','😐','🙂','🤩'].map((e, i) => `<label><input type="radio" name="r" onchange="toast('Puanın için teşekkürler!')"><span class="ic">${e}</span>${i + 1}</label>`).join('');
+draw();
+</script>
+</body>
+</html>

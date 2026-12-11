@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oyun Hata Bildirimi – Oyun Dünyası</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>.help-row{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-top:14px;align-items:start}@media(max-width:1100px){.help-row{grid-template-columns:1fr}}</style>
+</head>
+<body data-page="talepler">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero ">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="yardim-merkezi.html">Yardım Merkezi</a><span class="sep">›</span>Oyun Hata Bildirimi</div>
+        <h1><span class="hi">🐞</span>Oyun Hata <span class="grad">Bildirimi</span></h1>
+        <p class="lead">Bir oyunda hata mı buldun? Bildir, geliştiricilerle birlikte hemen düzeltelim.</p>
+        
+        <div class="hero-art"><span class="e" style="right:70px;top:30px;font-size:100px">🐞</span><span class="e" style="right:220px;top:80px;font-size:56px">🔧</span></div>
+      </section>
+      <div class="help-row">
+        <section class="panel glow">
+          <form id="mainForm" class="form" novalidate>
+            <div class="field"><label>Oyun <span class="req">*</span></label><select class="select" name="game" required><option value="">Oyun seç...</option><option>Şehir Yarışı 3D</option><option>Orman Macerası</option><option>Bulmaca Ustası</option><option>Kule Savunma</option><option>Futbol Ligi</option><option>Uzay Kaşifi</option><option>Zombi Kaçışı</option><option>Kaçış Odası</option><option>Diğer</option></select></div>
+            <div class="field"><label>Hata Türü <span class="req">*</span></label><select class="select" name="type" required><option value="">Seç...</option><option>Oyun açılmıyor</option><option>Donma / takılma</option><option>Görüntü hatası</option><option>Ses sorunu</option><option>İlerleme kaydedilmiyor</option><option>Kontroller çalışmıyor</option><option>Diğer</option></select></div>
+            <div class="field full"><label>Ne sıklıkla oluyor?</label>
+              <div class="opt-cards">
+                <label><input type="radio" name="freq" value="Her zaman" checked><span class="ic">🔁</span>Her zaman</label>
+                <label><input type="radio" name="freq" value="Bazen"><span class="ic">🔀</span>Bazen</label>
+                <label><input type="radio" name="freq" value="Bir kez"><span class="ic">1️⃣</span>Bir kez</label>
+              </div></div>
+            <div class="field"><label>Cihaz</label><select class="select" name="device"><option>Masaüstü</option><option>Dizüstü</option><option>Telefon</option><option>Tablet</option></select></div>
+            <div class="field"><label>Tarayıcı</label><input class="input" name="browser" id="ua" readonly></div>
+            <div class="field full"><label>Hatayı tekrar oluşturma adımları <span class="req">*</span></label><textarea class="textarea" name="msg" required placeholder="1. Oyunu açtım&#10;2. 3. bölüme geçtim&#10;3. Ekran siyah kaldı"></textarea></div>
+            <div class="field full"><label>Ekran Görüntüsü / Video</label><label class="dropzone">🎬 Dosya seç (en fazla 20 MB)<input type="file" accept="image/*,video/*" hidden onchange="this.parentElement.firstChild.textContent='🎬 '+(this.files[0]?.name||'')"></label></div>
+            <label class="check full"><input type="checkbox" name="contact" checked> Hata düzeltildiğinde bana bildirim gönder</label>
+            <div class="full" style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-primary btn-lg" type="submit">📨 Gönder</button>
+              <button class="btn btn-ghost" type="reset">Temizle</button>
+            </div>
+          </form>
+          <div class="success" id="success">
+            <div class="big">✅</div><h2>Bildirimin için teşekkürler!</h2>
+            <p id="successText" style="color:var(--muted);font-weight:700"></p>
+            <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap">
+              <a class="btn btn-primary" href="destek-taleplerim.html">📋 Taleplerime Git</a>
+              <a class="btn btn-outline" href="index.html">🏠 Ana Sayfa</a>
+            </div>
+          </div>
+        </section>
+        <aside style="display:flex;flex-direction:column;gap:14px">
+<section class="panel"><div class="panel-head"><h2>🧪 Bildirmeden önce dene</h2></div><ul class="check-list"><li>Sayfayı yenile (Ctrl + F5)</li><li>Tarayıcını güncelle</li><li>Reklam engelleyiciyi kapat</li><li>Farklı bir tarayıcıda dene</li></ul></section><section class="panel"><div class="panel-head"><h2>🏅 Hata Avcısı Rozeti</h2></div><p style="color:var(--muted);font-weight:600;font-size:13px">Onaylanan her hata bildirimi için <b style="color:#fff">50 coin</b> kazan. 10 onaylı bildirimde Hata Avcısı rozeti senin!</p></section>
+        </aside>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/content.js"></script>
+<script>document.getElementById('ua').value = (navigator.userAgent.match(/(Edg|OPR|Chrome|Firefox|Safari)\/[\d.]+/) || ['Bilinmiyor'])[0].replace('Edg','Edge').replace('OPR','Opera');
+handleForm(document.getElementById('mainForm'), fd => {
+  const id = 'DT-' + (10500 + Math.floor(Math.random() * 400));
+  const now = new Date().toLocaleString('tr-TR', {day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit'});
+  const t = {id, subject: fd.get('game') + ': ' + fd.get('type'), cat: 'Oyun Hatası', game: fd.get('game') || '-', prio: fd.get('prio') || 'Normal',
+    status: 'open', date: now.split(' ').slice(0, 3).join(' '), msgs: [['user', now, fd.get('msg') || '']]};
+  store.set('tickets', [t, ...store.get('tickets', [])]);
+  document.getElementById('mainForm').style.display = 'none';
+  document.getElementById('successText').innerHTML = `Talep numaran: <b style="color:#fff">${id}</b>. Durumunu Destek Taleplerim sayfasından takip edebilirsin.`;
+  document.getElementById('success').classList.add('show');
+  scrollTo({top: 0, behavior: 'smooth'});
+});
+</script>
+</body>
+</html>

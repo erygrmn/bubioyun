@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nasıl Çalışır? – Oyun Dünyası</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+.how-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.cur{display:flex;gap:12px;align-items:flex-start}
+.cur .ic{font-size:40px}
+.cur p{font-size:13px;color:var(--muted);font-weight:600}
+.lvls{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+@media(max-width:1100px){.how-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="nasil">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero ">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span>Nasıl Çalışır?</div>
+        <h1><span class="hi">⚙️</span>Nasıl <span class="grad">Çalışır?</span></h1>
+        <p class="lead">Oyun Dünyası'nda oynamak, puan kazanmak ve ödül toplamak çok kolay. Hemen öğren!</p>
+        
+        <div class="hero-art"><span class="e" style="left:10%;top:40px;font-size:100px">🕹️</span><span class="e" style="right:30px;top:40px"><span class="hero-stamp">4 ADIMDA<br>BAŞLA</span></span></div>
+      </section>
+      <section class="panel" style="margin-top:14px;padding-top:26px">
+        <div class="steps">
+          <div class="step"><div class="ic">📝</div><h3>Ücretsiz Kayıt Ol</h3><p>E-posta ya da sosyal hesabınla 30 saniyede hesabını oluştur.</p></div>
+          <div class="step"><div class="ic">🔍</div><h3>Oyununu Seç</h3><p>5.800+ oyun arasından kategoriye, süreye veya zorluğa göre seç.</p></div>
+          <div class="step"><div class="ic">🎮</div><h3>Oyna ve Kazan</h3><p>Her bölümde XP ve coin kazan, görevleri tamamla, rozet topla.</p></div>
+          <div class="step"><div class="ic">🏆</div><h3>Yarış ve Yüksel</h3><p>Turnuvalara katıl, ligde yüksel, arkadaşlarınla rekabet et.</p></div>
+        </div>
+      </section>
+
+      <div class="how-row">
+        <section class="panel">
+          <div class="panel-head"><h2>🪙 Coin</h2></div>
+          <div class="cur"><span class="ic">🪙</span><p>Oyun oynayarak, görev tamamlayarak ve günlük girişlerle kazanılır. Mağazada kostüm, tema ve güçlendirmeler için harcanır.</p></div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>💎 Elmas</h2></div>
+          <div class="cur"><span class="ic">💎</span><p>Turnuva derecelerinde ve sezon ödüllerinde verilen nadir para birimidir. Özel içeriklerin kilidini açar.</p></div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>⭐ XP ve Seviye</h2></div>
+          <div class="cur"><span class="ic">⭐</span><p>Oynadıkça XP kazanır, seviye atlarsın. Her seviyede yeni rozetler ve ödüller açılır.</p></div>
+          <div class="lvls"><span class="tag">Çaylak</span><span class="tag">Usta</span><span class="tag">Şampiyon</span><span class="tag">Efsane</span></div>
+        </section>
+      </div>
+
+      <section class="panel" style="margin-top:14px">
+        <div class="panel-head"><h2>🧭 Platformda Neler Var?</h2></div>
+        <div class="grid cols-4">
+          <a class="icon-card" href="oyunlar.html"><span class="ic">🎮</span><h3>Tüm Oyunlar</h3><p>Filtrele, sırala, hemen oyna.</p></a>
+          <a class="icon-card" href="cok-oyunculu.html"><span class="ic">🌐</span><h3>Çok Oyunculu</h3><p>Odalara katıl, gerçek rakiplerle yarış.</p></a>
+          <a class="icon-card" href="iki-kisilik.html"><span class="ic">👫</span><h3>İki Kişilik</h3><p>Arkadaşını davet et, aynı ekranda oyna.</p></a>
+          <a class="icon-card" href="turnuva-kurallari.html"><span class="ic">🏆</span><h3>Turnuvalar</h3><p>Haftalık turnuvalarda ödül kazan.</p></a>
+        </div>
+      </section>
+
+      <section class="panel" style="margin-top:14px">
+        <div class="panel-head"><h2>❓ Hâlâ sorun mu var?</h2><a class="more" href="sss.html">Tüm SSS ›</a></div>
+        <details class="acc"><summary>Oyunlar gerçekten ücretsiz mi?</summary><div class="ans">Evet. Tüm oyunlar ücretsiz oynanabilir. Premium üyelik yalnızca reklamsız deneyim ve ek ayrıcalıklar sunar.</div></details>
+        <details class="acc"><summary>İndirme yapmam gerekiyor mu?</summary><div class="ans">Hayır. Tüm oyunlar tarayıcıda çalışan HTML5 oyunlarıdır.</div></details>
+        <details class="acc"><summary>Kayıt olmadan oynayabilir miyim?</summary><div class="ans">Evet, misafir olarak oynayabilirsin; ancak ilerlemeni kaydetmek ve ödül kazanmak için hesap gerekir.</div></details>
+      </section>
+
+      <div class="cta-banner" style="margin-top:14px">
+        <div><h2>Hazır mısın?</h2><p>İlk oyununu şimdi oyna, 100 coin hoş geldin hediyesini kap!</p></div>
+        <a class="btn btn-orange btn-lg" href="oyunlar.html">▶ Hemen Oyna</a>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+
+
+</body>
+</html>

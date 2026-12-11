@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yardım Merkezi – Oyun Dünyası</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+.help-row{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-top:14px}
+.pop a{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:1px solid var(--line);font-weight:700;font-size:14px}
+.pop a:hover{color:var(--cyan)}
+.contact-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+@media(max-width:1100px){.help-row{grid-template-columns:1fr}.contact-opts{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="yardim">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero tall">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span>Yardım Merkezi</div>
+        <h1><span class="hi">🛟</span>Yardım <span class="grad">Merkezi</span></h1>
+        <p class="lead">Merhaba! Sana nasıl yardımcı olabiliriz?</p>
+        <form class="big-search2" action="sss.html"><input name="q" placeholder="Sorununu birkaç kelimeyle yaz..."><button class="btn btn-primary">🔍 Ara</button></form>
+        <div class="hero-art"><span class="e" style="right:60px;top:24px;font-size:110px">🛟</span><span class="e" style="right:230px;top:70px;font-size:60px">🤖</span></div>
+      </section>
+      <section class="panel" style="margin-top:14px">
+        <div class="panel-head"><h2>📚 Konulara Göz At</h2></div>
+        <div class="grid cols-4"><a class="icon-card" href="sss.html?q=hesap"><span class="ic">👤</span><h3>Hesap & Giriş</h3><p>Kayıt, şifre, profil ayarları</p><span class="count">12 makale ›</span></a><a class="icon-card" href="oyun-hata-bildirimi.html"><span class="ic">🎮</span><h3>Oyun Sorunları</h3><p>Açılmayan, donan, kaydetmeyen oyunlar</p><span class="count">18 makale ›</span></a><a class="icon-card" href="premium-kosullari.html"><span class="ic">💳</span><h3>Ödeme & Premium</h3><p>Abonelik, iade, fatura</p><span class="count">9 makale ›</span></a><a class="icon-card" href="turnuva-kurallari.html"><span class="ic">🏆</span><h3>Turnuva & Ödüller</h3><p>Katılım, sonuçlar, ödüller</p><span class="count">11 makale ›</span></a><a class="icon-card" href="sanal-para-kosullari.html"><span class="ic">🪙</span><h3>Coin & Elmas</h3><p>Kazanma, harcama, kayıp bakiye</p><span class="count">7 makale ›</span></a><a class="icon-card" href="gizlilik-politikasi.html"><span class="ic">🛡️</span><h3>Güvenlik & Gizlilik</h3><p>Veriler, ebeveyn kontrolü</p><span class="count">8 makale ›</span></a><a class="icon-card" href="topluluk-kurallari.html"><span class="ic">🤝</span><h3>Topluluk</h3><p>Sohbet, bildirme, yaptırımlar</p><span class="count">6 makale ›</span></a><a class="icon-card" href="gelistirici-sozlesmesi.html"><span class="ic">💻</span><h3>Geliştiriciler</h3><p>Oyun yükleme, gelir paylaşımı</p><span class="count">10 makale ›</span></a></div>
+      </section>
+
+      <div class="help-row">
+        <section class="panel pop">
+          <div class="panel-head"><h2>🔥 Popüler Makaleler</h2><a class="more" href="sss.html">Tümü ›</a></div>
+          <a href="sss.html?q=şifre">Şifremi unuttum, nasıl sıfırlarım? <span>›</span></a>
+          <a href="sss.html?q=açılmıyor">Oyun açılmıyor veya siyah ekran kalıyor <span>›</span></a>
+          <a href="sss.html?q=ödül">Turnuva ödülüm hesabıma geçmedi <span>›</span></a>
+          <a href="sss.html?q=premium">Premium üyeliğimi nasıl iptal ederim? <span>›</span></a>
+          <a href="sss.html?q=ilerleme">Oyun ilerlemem kayboldu <span>›</span></a>
+          <a href="sss.html?q=çocuğum">Ebeveyn kontrolü nasıl açılır? <span>›</span></a>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>⚡ Hızlı İşlemler</h2></div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <a class="btn btn-primary btn-block" href="destek-talebi.html">🎫 Destek Talebi Oluştur</a>
+            <a class="btn btn-outline btn-block" href="destek-taleplerim.html">📋 Destek Taleplerim</a>
+            <a class="btn btn-outline btn-block" href="oyun-hata-bildirimi.html">🐞 Oyun Hatası Bildir</a>
+            <a class="btn btn-outline btn-block" href="yeni-oyun-talebi.html">🎮 Yeni Oyun İste</a>
+            <a class="btn btn-outline btn-block" href="geri-bildirim.html">💡 Öneri & Geri Bildirim</a>
+          </div>
+          <div class="note" style="margin-top:12px">🟢 Tüm sistemler çalışıyor. <a href="sistem-durumu.html" style="color:var(--cyan)">Durumu gör ›</a></div>
+        </section>
+      </div>
+
+      <div class="contact-opts">
+        <div class="icon-card"><span class="ic">💬</span><h3>Canlı Destek</h3><p>Her gün 09:00 – 23:00 arası ortalama 3 dakikada yanıt.</p><button class="btn btn-green btn-sm" onclick="toast('Canlı destek bağlantısı kuruluyor...')">Sohbet Başlat</button></div>
+        <div class="icon-card"><span class="ic">✉️</span><h3>E-posta</h3><p>destek@oyundunyasi.com – 24 saat içinde yanıt.</p><a class="btn btn-outline btn-sm" href="iletisim.html">Yaz</a></div>
+        <div class="icon-card"><span class="ic">📣</span><h3>Duyurular</h3><p>Bakım, güncelleme ve etkinlik duyurularını takip et.</p><a class="btn btn-outline btn-sm" href="duyurular.html">Duyurular</a></div>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+
+
+</body>
+</html>

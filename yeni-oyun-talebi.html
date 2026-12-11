@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yeni Oyun Talebi – Oyun Dünyası</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>.help-row{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-top:14px;align-items:start}@media(max-width:1100px){.help-row{grid-template-columns:1fr}}</style>
+</head>
+<body data-page="talepler">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero ">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="yardim-merkezi.html">Yardım Merkezi</a><span class="sep">›</span>Yeni Oyun Talebi</div>
+        <h1><span class="hi">🎮</span>Yeni Oyun <span class="grad">Talebi</span></h1>
+        <p class="lead">Platformda görmek istediğin oyunu bize söyle. En çok oy alan talepler önceliklendirilir!</p>
+        
+        <div class="hero-art"><span class="e" style="right:70px;top:30px;font-size:100px">🎮</span><span class="e" style="right:220px;top:60px;font-size:56px">✨</span></div>
+      </section>
+      <div class="help-row">
+        <section class="panel glow">
+          <form id="mainForm" class="form" novalidate>
+            <div class="field full"><label>Oyun Adı veya Fikri <span class="req">*</span></label><input class="input" name="subject" required placeholder="Örn: Uzayda geçen kule savunma oyunu"></div>
+            <div class="field"><label>Tür <span class="req">*</span></label><select class="select" name="genre" required><option value="">Seç...</option><option>Yarış</option><option>Aksiyon</option><option>Bulmaca</option><option>Strateji</option><option>Spor</option><option>Macera</option><option>Simülasyon</option><option>Eğitici</option></select></div>
+            <div class="field"><label>Oyuncu Sayısı</label><select class="select" name="players"><option>Tek kişilik</option><option>İki kişilik</option><option>Çok oyunculu</option></select></div>
+            <div class="field full"><label>Benzer oyun bağlantısı (varsa)</label><input class="input" name="link" type="url" placeholder="https://"></div>
+            <div class="field full"><label>Neden bu oyunu istiyorsun? <span class="req">*</span></label><textarea class="textarea" name="msg" required placeholder="Oyunun nasıl oynandığını ve seni neden heyecanlandırdığını anlat."></textarea></div>
+            <div class="full" style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-primary btn-lg" type="submit">📨 Gönder</button>
+              <button class="btn btn-ghost" type="reset">Temizle</button>
+            </div>
+          </form>
+          <div class="success" id="success">
+            <div class="big">✅</div><h2>Talebin alındı!</h2>
+            <p id="successText" style="color:var(--muted);font-weight:700"></p>
+            <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap">
+              <a class="btn btn-primary" href="destek-taleplerim.html">📋 Taleplerime Git</a>
+              <a class="btn btn-outline" href="index.html">🏠 Ana Sayfa</a>
+            </div>
+          </div>
+        </section>
+        <aside style="display:flex;flex-direction:column;gap:14px">
+          <section class="panel"><div class="panel-head"><h2>🔥 En Çok Oylanan Talepler</h2></div>
+            <div id="votes"></div>
+          </section>
+        </aside>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/content.js"></script>
+<script>
+const VOTES = store.get('gameVotes', {'Online Satranç Turnuvası':1240,'Uzay Kule Savunması':986,'Kart Koleksiyon Oyunu':742,'Parkur Koşusu 3D':615,'Çiftlik Kooperatif Modu':488});
+const voted = new Set(store.get('gameVoted', []));
+function drawVotes() {
+  document.getElementById('votes').innerHTML = Object.entries(VOTES).sort((a, b) => b[1] - a[1]).map(([n, v]) =>
+    `<div class="list-row"><span style="flex:1;font-weight:700">${n}</span><button class="btn btn-sm ${voted.has(n) ? 'btn-primary' : 'btn-outline'}" data-v="${n}">👍 ${fmt(v)}</button></div>`).join('');
+}
+document.getElementById('votes').addEventListener('click', e => {
+  const b = e.target.closest('[data-v]'); if (!b) return; const n = b.dataset.v;
+  if (voted.has(n)) { voted.delete(n); VOTES[n]--; } else { voted.add(n); VOTES[n]++; }
+  store.set('gameVotes', VOTES); store.set('gameVoted', [...voted]); drawVotes();
+});
+drawVotes();
+handleForm(document.getElementById('mainForm'), fd => {
+  VOTES[fd.get('subject')] = 1; voted.add(fd.get('subject')); store.set('gameVotes', VOTES); store.set('gameVoted', [...voted]); drawVotes();
+  document.getElementById('mainForm').style.display = 'none';
+  document.getElementById('successText').textContent = 'Talebin oylamaya açıldı. Arkadaşlarını oy vermeye davet et!';
+  document.getElementById('success').classList.add('show');
+});
+</script>
+</body>
+</html>

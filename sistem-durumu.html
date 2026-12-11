@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistem Durumu – Oyun Dünyası</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+.big-status{display:flex;align-items:center;gap:16px;padding:18px 22px;margin-top:14px;border-color:rgba(39,224,122,.6);box-shadow:0 0 24px rgba(39,224,122,.25)}
+.big-status .ic{font-size:46px}
+.big-status h2{font-size:24px}
+.big-status small{color:var(--muted);font-weight:700}
+.st-row{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-top:14px;align-items:start}
+.uptime-legend{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);font-weight:700}
+@media(max-width:1100px){.st-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="durum">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero ">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span>Sistem Durumu</div>
+        <h1><span class="hi">🟢</span>Sistem <span class="grad">Durumu</span></h1>
+        <p class="lead">Oyun Dünyası servislerinin anlık durumu ve son 90 günlük çalışma süresi.</p>
+        
+        <div class="hero-art"><span class="e" style="right:70px;top:30px;font-size:100px">📡</span></div>
+      </section>
+      <section class="panel big-status">
+        <span class="ic">✅</span>
+        <div style="flex:1"><h2>Tüm sistemler çalışıyor</h2><small>Son kontrol: <span id="last"></span> · her 60 saniyede yenilenir</small></div>
+        <button class="btn btn-outline btn-sm" id="refresh">🔄 Yenile</button>
+      </section>
+      <div class="st-row">
+        <section class="panel">
+          <div class="panel-head"><h2>🖥️ Servisler</h2><span class="tag">90 günlük çalışma süresi</span></div>
+          <div id="svcs"></div>
+        </section>
+        <aside style="display:flex;flex-direction:column;gap:14px">
+          <section class="panel">
+            <div class="panel-head"><h2>📅 Planlı Bakım</h2></div>
+            <div class="note warn"><b>14 Aralık 2026, 03:00 – 04:00</b><br>Sunucu altyapısı güncellemesi. Çevrimiçi oyunlar ve mağaza kısa süreli kullanılamayabilir.</div>
+            <a class="btn btn-outline btn-sm" href="duyuru-detay.html?id=3">Duyuruyu oku ›</a>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h2>📈 Performans</h2></div>
+            <div class="list-row"><span>Ortalama yanıt süresi</span><b style="margin-left:auto" id="ms">84 ms</b></div>
+            <div class="list-row"><span>Çevrimiçi oyuncu</span><b style="margin-left:auto" id="online">48.215</b></div>
+            <div class="list-row"><span>Aktif oda</span><b style="margin-left:auto">3.902</b></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h2>🔔 Bildirim Al</h2></div>
+            <form id="sub" style="display:flex;gap:6px"><input class="input" type="email" required placeholder="E-posta adresin"><button class="btn btn-primary btn-sm">Abone Ol</button></form>
+          </section>
+        </aside>
+      </div>
+      <section class="panel" style="margin-top:14px">
+        <div class="panel-head"><h2>🗂️ Geçmiş Olaylar</h2></div>
+        <div class="timeline">
+          <div class="tl-item"><b>Turnuva sonuçlarında gecikme <span class="status done">Çözüldü</span></b><small>2 Aralık 2026 · 42 dakika · Sonuç hesaplama kuyruğunda yoğunluk yaşandı.</small></div>
+          <div class="tl-item"><b>Mobilde giriş hatası <span class="status done">Çözüldü</span></b><small>18 Kasım 2026 · 18 dakika · Bazı Android cihazlarda oturum açılamadı.</small></div>
+          <div class="tl-item"><b>Çok oyunculu sunucu kesintisi <span class="status done">Çözüldü</span></b><small>3 Kasım 2026 · 1 saat 05 dakika · Avrupa bölgesi oda sunucularında kesinti.</small></div>
+        </div>
+      </section>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+
+<script>
+const SVC = [['🌐','Web Sitesi',99.99],['🎮','Oyun Sunucuları',99.95],['🌍','Çok Oyunculu Odalar',99.82],['🏆','Turnuvalar & Sıralama',99.90],['👤','Giriş & Hesaplar',99.97],['🛒','Mağaza & Ödemeler',100],['💬','Sohbet',99.88],['🖼️','İçerik Dağıtımı (CDN)',100]];
+const bad = {2:[31,62],3:[71],4:[22],6:[48]};
+document.getElementById('svcs').innerHTML = SVC.map(([i, n, u], k) => `<div class="svc"><div class="top"><span>${i}</span>${n}<span class="status done">Çalışıyor</span></div>
+  <div class="uptime">${Array.from({length: 90}, (_, d) => `<i class="${(bad[k] || []).includes(d) ? (d % 2 ? 'd' : 'p') : ''}" title="${90 - d} gün önce"></i>`).join('')}</div>
+  <div class="uptime-legend"><span>90 gün önce</span><span>%${u.toFixed(2).replace('.', ',')} çalışma süresi</span><span>Bugün</span></div></div>`).join('');
+function tick() {
+  document.getElementById('last').textContent = new Date().toLocaleTimeString('tr-TR');
+  document.getElementById('ms').textContent = (70 + Math.round(Math.random() * 30)) + ' ms';
+  document.getElementById('online').textContent = fmt(47000 + Math.round(Math.random() * 3000));
+}
+tick(); setInterval(tick, 60000);
+document.getElementById('refresh').onclick = () => { tick(); toast('Durum güncellendi'); };
+document.getElementById('sub').onsubmit = e => { e.preventDefault(); e.target.reset(); toast('Kesinti bildirimlerine abone oldun'); };
+</script>
+</body>
+</html>

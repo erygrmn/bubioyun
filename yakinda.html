@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yakında Gelecek Oyunlar – Oyun Dünyası</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+.cal-head{display:flex;align-items:center;gap:10px}
+.cal-head .month{margin-left:auto;display:flex;align-items:center;gap:14px;font-family:'Baloo 2';font-size:22px;font-weight:800}
+.cal-head .month button{width:32px;height:32px;border-radius:8px;background:var(--grad);font-weight:900}
+.cal{display:flex;align-items:center;gap:10px}
+.days{flex:1;display:grid;grid-template-columns:repeat(10,1fr);gap:8px;position:relative;padding-bottom:22px}
+.days::after{content:"";position:absolute;left:4%;right:4%;bottom:7px;height:3px;background:linear-gradient(90deg,#22e3ff,#c54dff,#ffd84a);border-radius:3px}
+.day{text-align:center;padding:8px 4px;border-radius:10px;border:1px solid var(--line2);background:rgba(10,8,40,.5);cursor:pointer;position:relative}
+.day b{display:block;font-family:'Baloo 2';font-size:22px;line-height:1}
+.day small{font-weight:700;color:#ddd}
+.day::after{content:"";position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);width:12px;height:12px;border-radius:50%;background:var(--c,#22e3ff);box-shadow:0 0 8px var(--c,#22e3ff);z-index:1}
+.day.on{background:var(--grad);border-color:#e0a0ff;box-shadow:0 0 14px rgba(197,77,255,.6)}
+.up-row{display:grid;grid-template-columns:150px 1.2fr 1.3fr 150px 160px auto auto;align-items:center;gap:14px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:rgba(10,8,40,.45);margin-bottom:8px;transition:border-color .15s}
+.up-row.hl{border-color:var(--cyan);box-shadow:0 0 14px rgba(34,227,255,.35)}
+.up-row .t{height:80px;border-radius:10px;display:grid;place-items:center;font-size:44px;position:relative}
+.up-row .t .play{width:28px;height:28px;font-size:11px;right:6px;bottom:6px}
+.up-row h4{font-size:20px}
+.up-row .tags{display:flex;gap:6px;margin-top:4px}
+.up-row p{font-size:13px;font-weight:600;color:#e6e3ff}
+.up-row .date{padding:6px 10px;border-radius:10px;border:1px solid var(--line2);font-weight:800;font-size:14px}
+.up-row .date small{display:block;font-weight:600;color:var(--muted)}
+.up-row .dev small{font-weight:700}
+.up-row .heart{font-size:22px;color:#fff}
+.up-row .heart.on{color:var(--red)}
+.remind.on{background:var(--green);border-color:var(--green)}
+.cta{position:relative;overflow:hidden;min-height:180px;padding:20px 24px}
+.cta h3{font-size:30px;font-style:italic;line-height:1.05}
+.cta p{font-weight:600;margin:6px 0 14px;max-width:340px}
+.cta .art{position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:100px}
+.cta input{background:rgba(10,8,40,.7);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;color:#fff;width:240px;margin-right:8px}
+</style>
+</head>
+<body data-page="yakinda">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span>Yakında Gelecek Oyunlar</div>
+        <h1><span class="hi">📅</span>Yakında Gelecek Oyunlar</h1>
+        <p class="lead">Oyun Dünyası'na eklenecek yeni oyunları keşfet, yayın takvimini takip et ve ilk oynayan sen ol!</p>
+        <div class="hero-art"><span class="e" style="left:0;top:20px;font-size:80px">🎮</span><span class="e" style="right:40px;top:10px;font-size:120px">🧑‍🎤</span><span class="e" style="right:0;top:110px;font-size:50px">🏰</span></div>
+      </section>
+      <div class="strip" style="--n:5">
+        <div><span class="ic">📅</span><div><b>12</b><small>Yakında Gelecek Oyun</small></div></div>
+        <div><span class="ic">🚀</span><div><b>3</b><small>Bu Ay Yayında</small></div></div>
+        <div><span class="ic">⭐</span><div><b>5</b><small>Ön Kayıt Açık</small></div></div>
+        <div><span class="ic">🔔</span><div><b>Hatırlat</b><small>Kaçırma</small></div></div>
+        <div><span class="ic">❤️</span><div><b>İstek Listesi</b><small>Favorilerini Ekle</small></div></div>
+      </div>
+
+      <div class="ctabs" id="tabs">
+        <button class="ctab on" data-f="all">📅 Yayın Takvimi</button>
+        <button class="ctab" data-f="soon">🚀 Yakında Geliyor (12)</button>
+        <button class="ctab" data-f="pre">⭐ Ön Kayıt Açık (5)</button>
+        <button class="ctab" data-f="dev">&lt;/&gt; Geliştirme Aşamasında (7)</button>
+        <button class="ctab" data-f="vision">✔ Vizyona Girenler</button>
+      </div>
+
+      <section class="panel">
+        <div class="cal-head panel-head"><h2 class="plain">📅 Yayın Takvimi</h2><div class="month"><button>‹</button>Aralık 2026<button>›</button></div></div>
+        <div class="cal"><button class="arrow-btn">‹</button><div class="days" id="days" data-group></div><button class="arrow-btn">›</button></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2 class="plain">🚀 Yakında Eklenecek Oyunlar</h2></div>
+        <div id="upList"></div>
+      </section>
+
+      <div class="grid cols-2">
+        <section class="panel purple cta">
+          <h3>HİÇBİR YENİ OYUNU<br>KAÇIRMA!</h3>
+          <p>Yeni oyunlar yayına girdiğinde hemen haber al.</p>
+          <button class="btn btn-orange btn-lg" id="notifyBtn">🔔 Bildirimleri Aç</button>
+          <span class="art">🔔</span>
+        </section>
+        <section class="panel cta" style="background:linear-gradient(120deg,#1a2a8a,#3a1290)">
+          <h3>İstek Listeni<br>Sen Belirle!</h3>
+          <p>Hangi oyunları görmek istiyorsan ekle, editör ekibimiz değerlendirsin.</p>
+          <form id="suggest"><input placeholder="Oyun fikrini yaz..." required><button class="btn btn-orange">📝 Oyun Öner</button></form>
+          <span class="art">📋</span>
+        </section>
+      </div>
+
+    </div>
+    <footer id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script>
+const UP = [
+  {n:'Turbo Yarış 2D',e:'🏎️',g:['Yarış','Aksiyon'],d:'Daha hızlı, daha zorlu pistler! Yeni bölümlerle geri dönüyor.',day:12,w:'Cumartesi',p:100,bg:'linear-gradient(135deg,#ff6a3d,#5a1fc8)',s:'pre'},
+  {n:'Kale Savunması 3',e:'🏰',g:['Strateji','Aksiyon'],d:'Yeni kuleler, güçlü düşmanlar ve epik savunma mücadeleleri!',day:15,w:'Salı',p:90,bg:'linear-gradient(135deg,#ffc24a,#6a3a9a)',s:'pre'},
+  {n:'Uzay Kaşifi',e:'🧑‍🚀',g:['Macera','Eğitim'],d:'Bilinmeyen gezegenleri keşfet, görevleri tamamla!',day:18,w:'Cuma',p:75,bg:'linear-gradient(135deg,#3a5aff,#10104a)',s:'dev',fav:true},
+  {n:'Zombi Hayatta Kalma',e:'🧟',g:['Aksiyon','Macera'],d:'Zombi istilasında ne kadar uzun dayanabilirsin?',day:22,w:'Salı',p:60,bg:'linear-gradient(135deg,#9a4a6a,#2a1030)',s:'dev'},
+  {n:'Çiftlik Dünyası 2',e:'🚜',g:['Simülasyon','Eğitim'],d:'Kendi çiftliğini kur, üret, büyüt ve geliştir.',day:25,w:'Cuma',p:50,bg:'linear-gradient(135deg,#9af05a,#2a8ac0)',s:'pre'},
+  {n:'Renk Patlaması 2',e:'💎',g:['Bulmaca','Kart'],d:'Daha fazla bölüm, daha renkli macera!',day:31,w:'Perşembe',p:40,bg:'linear-gradient(135deg,#ff4fd8,#3b2fd8)',s:'dev'}
+];
+const DAYS = [[9,'Çar'],[10,'Per'],[12,'Cmt'],[15,'Sal'],[18,'Cum'],[20,'Paz'],[22,'Sal'],[25,'Cum'],[28,'Pzt'],[31,'Per']];
+const COL = ['#22e3ff','#22e3ff','#22e3ff','#ffd84a','#c54dff','#c54dff','#ffd84a','#22e3ff','#ffd84a','#22e3ff'];
+document.getElementById('days').innerHTML = DAYS.map(([d, w], i) => `<div class="day ${d === 12 ? 'on' : ''}" data-d="${d}" style="--c:${COL[i]}"><b>${d}</b><small>${w}</small></div>`).join('');
+
+let filter = 'all', hlDay = 12;
+function draw() {
+  const list = UP.filter(u => filter === 'all' || filter === 'soon' || u.s === filter);
+  document.getElementById('upList').innerHTML = list.map(u => `
+    <div class="up-row ${u.day === hlDay ? 'hl' : ''}">
+      <div class="t" style="background:${u.bg}">${u.e}<span class="play">▶</span></div>
+      <div><h4>${u.n}</h4><div class="tags">${u.g.map(x => `<span class="gtag ${GENRE[x].c}">${x}</span>`).join('')}</div></div>
+      <p>${u.d}</p>
+      <div class="date">📅 ${u.day} Aralık 2026<small>${u.w}</small></div>
+      <div class="dev"><small>Geliştirme: %${u.p}</small><div class="bar ${u.p === 100 ? '' : 'purple'}"><i style="width:${u.p}%"></i></div></div>
+      <button class="btn btn-ghost btn-sm remind">🔔 Hatırlat</button>
+      <button class="heart ${u.fav ? 'on' : ''}">${u.fav ? '♥' : '♡'}</button>
+    </div>`).join('') || '<p class="muted">Bu filtrede oyun yok.</p>';
+}
+document.getElementById('upList').onclick = e => {
+  const r = e.target.closest('.remind'), h = e.target.closest('.heart');
+  if (r) { r.classList.toggle('on'); r.textContent = r.classList.contains('on') ? '✔ Hatırlatılacak' : '🔔 Hatırlat'; toast(r.classList.contains('on') ? 'Yayın gününde seni haberdar edeceğiz' : 'Hatırlatıcı kaldırıldı'); }
+  if (h) { h.classList.toggle('on'); h.textContent = h.classList.contains('on') ? '♥' : '♡'; }
+};
+document.getElementById('days').addEventListener('select', e => { hlDay = +e.detail.dataset.d; draw(); document.querySelector('.up-row.hl')?.scrollIntoView({behavior:'smooth', block:'center'}); });
+document.getElementById('tabs').addEventListener('select', e => { filter = e.detail.dataset.f; draw(); });
+document.getElementById('notifyBtn').onclick = e => { e.currentTarget.textContent = '✔ Bildirimler Açık'; toast('Bildirimler açıldı'); };
+document.getElementById('suggest').onsubmit = e => { e.preventDefault(); e.target.reset(); toast('Önerin editör ekibine iletildi, teşekkürler!'); };
+draw();
+</script>
+</body>
+</html>

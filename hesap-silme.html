@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hesap Silme ve Veri Talepleri – Oyun Dünyası</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+
+</head>
+<body data-page="legal">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="kullanim-kosullari.html">Yasal Metinler</a><span class="sep">›</span>Hesap Silme ve Veri Talepleri</div>
+        <h1><span class="hi">🗑️</span>Hesap Silme ve Veri Talepleri</h1>
+        <p class="lead">Hesabını silebilir, verilerinin bir kopyasını isteyebilir veya düzeltme talep edebilirsin.</p>
+        <div class="meta-line"><span>📅 Son güncelleme: 1 Aralık 2026</span><span>⏱ Yürürlük: 1 Aralık 2026</span><span>📄 Sürüm 2.1</span></div>
+        <div class="hero-art"><span class="e" style="right:40px;top:30px;font-size:96px">🗑️</span></div>
+      </section>
+      <div class="doc-layout">
+        <nav class="panel toc" id="toc" data-legal></nav>
+        <article class="panel doc">
+<h2>1. Talep Türleri</h2><table><tr><th>Talep</th><th>Ne olur?</th><th>Süre</th></tr><tr><td>📦 Verilerimi indir</td><td>Tüm hesap ve oyun verilerin JSON dosyası olarak e-postana gönderilir</td><td>7 gün</td></tr><tr><td>✏️ Verilerimi düzelt</td><td>Hatalı kişisel bilgilerin düzeltilir</td><td>7 gün</td></tr><tr><td>⏸️ Hesabımı dondur</td><td>Hesabın gizlenir, istediğinde geri açabilirsin</td><td>Anında</td></tr><tr><td>🗑️ Hesabımı sil</td><td>Hesap ve tüm veriler kalıcı olarak silinir</td><td>30 gün</td></tr></table><h2>2. Silmeden Önce Bilmen Gerekenler</h2><div class="note red"><b>Hesap silme geri alınamaz.</b> 30 günlük bekleme süresi dolduğunda oyun ilerlemen, rozetlerin, coin ve elmas bakiyen, satın aldığın sanal öğeler ve arkadaş listen kalıcı olarak silinir.</div><ul><li>Aktif Premium aboneliğin varsa önce iptal etmelisin</li><li>Bekleme süresi içinde giriş yaparak silme talebini iptal edebilirsin</li><li>Yasal saklama yükümlülüğü olan fatura kayıtları ilgili süre boyunca saklanır</li></ul><h2>3. Talep Formu</h2><form id="dform" class="form" novalidate>
+   <div class="field full"><label>Talep Türü <span class="req">*</span></label><div class="opt-cards">
+     <label><input type="radio" name="type" value="Verilerimi indir" required><span class="ic">📦</span>Verilerimi indir</label>
+     <label><input type="radio" name="type" value="Verilerimi düzelt"><span class="ic">✏️</span>Düzelt</label>
+     <label><input type="radio" name="type" value="Hesabımı dondur"><span class="ic">⏸️</span>Dondur</label>
+     <label><input type="radio" name="type" value="Hesabımı sil"><span class="ic">🗑️</span>Hesabımı sil</label></div></div>
+   <div class="field"><label>Kullanıcı Adı <span class="req">*</span></label><input class="input" name="user" required></div>
+   <div class="field"><label>Kayıtlı E-posta <span class="req">*</span></label><input class="input" type="email" name="email" required></div>
+   <div class="field full" id="whyBox" style="display:none"><label>Neden ayrılıyorsun? (isteğe bağlı)</label><select class="select" name="why"><option>Belirtmek istemiyorum</option><option>Artık oynamıyorum</option><option>Gizlilik endişesi</option><option>Çok fazla reklam</option><option>Başka platforma geçtim</option></select></div>
+   <div class="field full"><label>Açıklama</label><textarea class="textarea" name="msg" style="min-height:80px"></textarea></div>
+   <label class="check full" id="confirmBox" style="display:none"><input type="checkbox" id="confirmDel"> Hesabımın ve tüm verilerimin 30 gün sonra kalıcı olarak silineceğini ve bunun geri alınamayacağını anlıyorum.</label>
+   <div class="full"><button class="btn btn-primary" id="dsubmit">📨 Talebi Gönder</button></div>
+ </form>
+ <div class="success" id="dsuccess"><div class="big">📬</div><h3 style="font-size:24px">Talebin alındı</h3><p id="dmsg" style="color:var(--muted);font-weight:700"></p></div><h2>4. Kimlik Doğrulama</h2><p>Güvenliğin için talebin, kayıtlı e-posta adresine gönderilen onay bağlantısına tıklanmasıyla işleme alınır. Onaylanmayan talepler 7 gün sonra iptal olur.</p><h2>5. Veli Talepleri</h2><p>18 yaş altındaki çocuğunun hesabıyla ilgili talepler için kvkk@oyundunyasi.com adresine velayet belgesiyle başvurabilirsin.</p>
+          <div class="doc-actions">
+            <button class="btn btn-outline btn-sm" onclick="print()">🖨️ Yazdır</button>
+            <a class="btn btn-ghost btn-sm" href="iletisim.html">✉️ Sorunuz mu var? Bize yazın</a>
+            <a class="btn btn-ghost btn-sm" href="#top" onclick="scrollTo({top:0,behavior:'smooth'});return false">⬆ Başa dön</a>
+          </div>
+        </article>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+
+
+<script>
+const df = document.getElementById('dform'), cb = document.getElementById('confirmDel');
+df.addEventListener('change', () => {
+  const del = df.querySelector('[name=type]:checked')?.value === 'Hesabımı sil';
+  document.getElementById('whyBox').style.display = document.getElementById('confirmBox').style.display = del ? '' : 'none';
+  cb.required = del;
+  const b = document.getElementById('dsubmit'); b.className = 'btn ' + (del ? 'btn-red' : 'btn-primary'); b.textContent = del ? '🗑️ Hesabımı Silme Talebi Gönder' : '📨 Talebi Gönder';
+});
+handleForm(df, fd => {
+  df.style.display = 'none';
+  document.getElementById('dmsg').innerHTML = `<b style="color:#fff">${fd.get('type')}</b> talebin için <b style="color:#fff">${fd.get('email')}</b> adresine onay bağlantısı gönderdik. Talebin, bağlantıya tıkladığında işleme alınacak.`;
+  document.getElementById('dsuccess').classList.add('show');
+});
+</script>
+</body>
+</html>
