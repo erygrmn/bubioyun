@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XP Geçmişi – Oyun Dünyası</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>.table tr[data-id]{cursor:pointer}.table tr[data-id]:hover{background:rgba(139,61,255,.15)}.table tr.neg td{color:#ffb3c0}code{font-size:12px;color:var(--muted)}</style>
+</head>
+<body data-page="" data-acct="xp">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="panel.html">Hesabım</a><span class="sep">›</span>XP Geçmişi</div>
+        <h1><span class="hi">⚡</span>XP Geçmişi</h1>
+        <p class="lead">Kazandığın her XP’nin kaynağı. Kayıtlar değiştirilemez; hatalı ödüller ters kayıtla düzeltilir.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">⚡</span></div>
+      </section>
+      <nav class="panel acct-nav" id="acctNav" aria-label="Hesap menüsü"></nav>
+      <div class="grid cols-4" id="sum"></div>
+      <section class="panel">
+        <div class="toolbar" style="margin-bottom:10px">
+          <div class="chips" id="per" data-single><span class="chip" data-d="7">7 gün</span><span class="chip on" data-d="30">30 gün</span><span class="chip" data-d="90">90 gün</span></div>
+          <select class="sel" id="evSel"><option value="">Olay: Tümü</option></select>
+          <select class="sel" id="catSel"><option value="">Kategori: Tümü</option></select>
+          <button class="btn btn-ghost btn-sm" id="csv" style="margin-left:auto">⬇️ CSV indir</button>
+        </div>
+        <div class="tbl-wrap"><table class="table" id="tbl"></table></div>
+        <div style="text-align:center;margin-top:10px"><button class="btn btn-ghost btn-sm" id="more">Daha fazla göster</button></div>
+      </section>
+      <div class="modal" id="det" role="dialog" aria-modal="true"><div class="panel glow box"><button class="x" data-close aria-label="Kapat">✕</button><div id="detBody"></div></div></div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script>
+const evs = [...new Set(LEDGER.map(l => l.ev))], cats = [...new Set(LEDGER.map(l => l.cat))];
+evSel.innerHTML += evs.map(e => `<option>${e}</option>`).join(''); catSel.innerHTML += cats.map(e => `<option>${e}</option>`).join('');
+let days = 30, shown = 15;
+const list = () => LEDGER.filter(l => l.at > NOW - days * DAY && (!evSel.value || l.ev === evSel.value) && (!catSel.value || l.cat === catSel.value));
+function draw() {
+  const L = list(), plus = L.filter(l => l.xp > 0).reduce((s, l) => s + l.xp, 0), minus = L.filter(l => l.xp < 0).reduce((s, l) => s + l.xp, 0);
+  document.getElementById('sum').innerHTML = [['⚡', '+' + fmt(plus), 'Kazanılan XP'], ['↩️', fmt(minus), 'Düzeltmeler'], ['🧾', L.length, 'Hareket'], ['📅', Math.round((plus + minus) / days), 'Günlük ortalama']]
+    .map(s => `<div class="big-stat"><span class="ic">${s[0]}</span><div><b>${s[1]}</b><small>${s[2]} · son ${days} gün</small></div></div>`).join('');
+  document.getElementById('tbl').innerHTML = '<thead><tr><th>Tarih</th><th>Oyun</th><th>Olay</th><th>Kayıt No</th><th style="text-align:right">XP</th></tr></thead><tbody>' +
+    (L.slice(0, shown).map(l => { const g = byId(l.g); return `<tr class="${l.xp < 0 ? 'neg' : ''}" data-id="${l.id}" tabindex="0"><td>${fmtDT(l.at)}</td><td>${g.e} ${g.n}</td><td>${l.ev}${l.ref ? ` <small class="muted">(${l.ref})</small>` : ''}</td><td><code>${l.id}</code></td><td style="text-align:right;font-weight:900" class="${l.xp > 0 ? 'green' : ''}">${l.xp > 0 ? '+' : ''}${l.xp}</td></tr>`; }).join('')
+    || '<tr><td colspan="5" class="empty-state">Bu filtrede XP hareketi yok.</td></tr>') + '</tbody>';
+  document.getElementById('more').style.display = L.length > shown ? '' : 'none';
+}
+document.getElementById('per').addEventListener('select', e => { days = +e.detail.dataset.d; shown = 15; draw(); });
+evSel.onchange = catSel.onchange = () => { shown = 15; draw(); };
+document.getElementById('more').onclick = () => { shown += 15; draw(); };
+const det = document.getElementById('det');
+document.getElementById('tbl').addEventListener('click', e => { const tr = e.target.closest('tr[data-id]'); if (!tr) return; const l = LEDGER.find(x => x.id === tr.dataset.id), g = byId(l.g);
+  document.getElementById('detBody').innerHTML = `<h3>🧾 ${l.id}</h3><div class="kv-list" style="margin-top:10px">${[['Tarih', fmtDT(l.at)], ['Oyun', g.e + ' ' + g.n], ['Kategori', l.cat], ['Olay', l.ev], ['XP', (l.xp > 0 ? '+' : '') + l.xp], ['Kaynak oturum', 'OT-' + (52000 + (parseInt(l.id.slice(3)) % 48))], ['Durum', l.xp < 0 ? '↩️ Ters kayıt' : '✅ Doğrulandı']].map(r => `<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>
+    ${l.note ? `<div class="note" style="margin-top:10px">${l.note}</div>` : ''}<a class="btn btn-ghost btn-sm" style="margin-top:12px" href="destek-talebi.html?konu=xp&kayit=${l.id}">❓ Bu kayıtla ilgili itiraz et</a>`;
+  det.classList.add('show'); });
+det.addEventListener('click', e => { if (e.target === det || e.target.closest('[data-close]')) det.classList.remove('show'); });
+addEventListener('keydown', e => { if (e.key === 'Escape') det.classList.remove('show'); if (e.key === 'Enter' && e.target.matches('tr[data-id]')) e.target.click(); });
+document.getElementById('csv').onclick = () => {
+  const rows = [['Tarih','Oyun','Olay','Kayıt','XP','Referans'], ...list().map(l => [new Date(l.at).toISOString(), byId(l.g).n, l.ev, l.id, l.xp, l.ref || ''])];
+  const csv = '﻿' + rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(';')).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv'})); a.download = 'xp-gecmisi.csv'; a.click(); URL.revokeObjectURL(a.href);
+};
+draw();
+</script>
+</body>
+</html>

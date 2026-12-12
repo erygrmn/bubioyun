@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oyun Kayıtlarım – Oyun Dünyası</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>.quota{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.quota>div:first-child{min-width:240px}.quota #qBar{display:block;height:100%;background:var(--grad);border-radius:8px}</style>
+</head>
+<body data-page="kayit" data-acct="kayit">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="panel.html">Hesabım</a><span class="sep">›</span>Oyun Kayıtlarım</div>
+        <h1><span class="hi">☁️</span>Bulut Kayıtların</h1>
+        <p class="lead">Kayıt yuvaları, oyun sürümü, zaman ve cihaz. Kaydı yükle veya sil.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">☁️</span></div>
+      </section>
+      <nav class="panel acct-nav" id="acctNav" aria-label="Hesap menüsü"></nav>
+      <section class="panel quota"><div><b>☁️ Bulut alanı</b><small class="muted" id="qTxt"></small></div><div class="prog" style="flex:1;height:12px"><i id="qBar"></i></div></section>
+      <section class="panel"><div class="tbl-wrap"><table class="table" id="tbl"></table></div>
+        <p class="muted" style="font-size:12px;font-weight:600;margin-top:10px">🔐 Kayıtlar hesabına bağlıdır. Yüklemeden önce sahiplik, oyun sürümü uyumu ve veri bütünlüğü (sağlama toplamı) kontrol edilir. Silinen kayıt geri alınamaz.</p></section>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script>
+function draw() {
+  const S = allSaves(), used = S.reduce((t, s) => t + s.size, 0);
+  document.getElementById('qTxt').textContent = ` ${used.toFixed(1)} MB / ${QUOTA_MB} MB kullanılıyor · ${S.length} kayıt`;
+  document.getElementById('qBar').style.width = used / QUOTA_MB * 100 + '%';
+  document.getElementById('tbl').innerHTML = '<thead><tr><th>Oyun</th><th>Yuva</th><th>Sürüm</th><th>Kayıt zamanı</th><th>Cihaz</th><th>İlerleme</th><th>Boyut</th><th></th></tr></thead><tbody>' +
+    (S.map(s => { const g = byId(s.g), cur = '2.' + (g.id % 3) + '.0', compat = !s.old;
+      return `<tr><td><span style="font-size:20px">${g.e}</span> <b>${g.n}</b>${s.conflict ? ' <span class="tag" style="font-size:10px;background:var(--red);border-color:var(--red)">Çakışma</span>' : ''}</td><td>#${s.slot}</td>
+        <td>v${s.ver} ${compat ? '<span class="green" title="Güncel sürümle uyumlu">✔</span>' : '<span style="color:var(--gold)" title="Eski sürüm: dönüştürülerek yüklenir">⚠️</span>'}</td>
+        <td>${fmtDT(s.at)}</td><td>${s.dev}</td><td>%${s.pct}</td><td>${s.size} MB</td>
+        <td style="white-space:nowrap"><button class="btn btn-primary btn-sm" data-load="${s.g}" data-old="${s.old ? 1 : ''}">⬆ Yükle</button> <button class="btn btn-ghost btn-sm" data-del="${s.g}:${s.slot}" data-key="${s.key || ''}" aria-label="Sil">🗑️</button></td></tr>`; }).join('')
+    || '<tr><td colspan="8" class="empty-state">Bulutta kayıt yok.</td></tr>') + '</tbody>';
+}
+document.getElementById('tbl').addEventListener('click', e => {
+  const l = e.target.closest('[data-load]'), d = e.target.closest('[data-del]');
+  if (l) { if (l.dataset.old && !confirm('Bu kayıt eski bir oyun sürümüne ait. Yüklenirken yeni sürüme dönüştürülecek. Devam edilsin mi?')) return;
+    l.disabled = true; l.innerHTML = '⏳ Doğrulanıyor'; setTimeout(() => { toast('✔ Kayıt doğrulandı, oyun açılıyor'); location.href = 'oyun-oyna.html?id=' + l.dataset.load; }, 900); }
+  if (d) { const g = byId(+d.dataset.del.split(':')[0]);
+    if (!confirm(`${g.n} için #${d.dataset.del.split(':')[1]} numaralı kayıt kalıcı olarak silinecek. Bu işlem geri alınamaz. Emin misin?`)) return;
+    if (d.dataset.key) localStorage.removeItem(d.dataset.key); else { DELETED_SAVES.add(d.dataset.del); store.set('deletedSaves', [...DELETED_SAVES]); }
+    toast('🗑️ Kayıt silindi'); draw(); }
+});
+draw();
+</script>
+</body>
+</html>

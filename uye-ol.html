@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Üye Ol – Oyun Dünyası</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+body{min-height:100vh}
+.auth{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+
+/* Sol: tanıtım alanı */
+.promo{position:relative;overflow:hidden;padding:30px 44px;display:flex;flex-direction:column;
+  background:
+    radial-gradient(600px 400px at 80% 30%,rgba(255,79,216,.30),transparent 60%),
+    radial-gradient(500px 400px at 20% 90%,rgba(34,227,255,.22),transparent 60%),
+    linear-gradient(140deg,#120d40 0%,#24125f 55%,#33157a 100%);
+  border-right:1px solid var(--line2)}
+.promo .logo{padding:0}
+.promo h1{font-size:48px;font-style:italic;margin-top:auto;line-height:1.05;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.promo h1 .grad{background:linear-gradient(90deg,#ff6ad5,#c54dff,#22e3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.promo .lead{font-size:17px;font-weight:600;color:#e6e3ff;max-width:460px;margin-top:10px}
+.perks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;max-width:520px}
+.perk{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(10,8,40,.45);border:1px solid var(--line2);font-weight:800;font-size:13px}
+.perk .ic{font-size:24px}
+.promo .stats{display:flex;gap:26px;margin-top:22px;margin-bottom:auto}
+.promo .stats b{display:block;font-family:'Baloo 2';font-size:26px;line-height:1}
+.promo .stats small{color:var(--muted);font-weight:700}
+.floaty{position:absolute;filter:drop-shadow(0 6px 12px rgba(0,0,0,.5)) drop-shadow(0 0 18px rgba(197,77,255,.5));animation:float 4s ease-in-out infinite;pointer-events:none}
+.floaty:nth-of-type(2n){animation-delay:-2s}
+
+/* Sağ: form */
+.side{display:flex;align-items:center;justify-content:center;padding:30px 20px}
+.card{width:100%;max-width:420px;padding:28px 28px 24px;border-radius:20px;background:var(--panel-bg);border:1px solid var(--line2);box-shadow:0 0 40px rgba(139,61,255,.35)}
+.card h2{font-size:30px;font-style:italic;text-align:center}
+.card .sub{text-align:center;color:var(--muted);font-weight:700;margin:4px 0 18px}
+.card .field{margin-bottom:14px}
+.pw{position:relative}
+.pw .input{padding-right:44px}
+.pw .eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:8px;font-size:16px}
+.pw .eye:hover{background:rgba(255,255,255,.08)}
+.caps{display:none;color:var(--gold);font-size:12px;font-weight:800;margin-top:4px}
+.row-between{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:-2px 0 16px;flex-wrap:wrap}
+.link{color:var(--cyan);font-weight:800;font-size:13px;cursor:pointer}
+.link:hover{text-decoration:underline}
+.or{display:flex;align-items:center;gap:10px;color:var(--dim);font-weight:800;font-size:12px;margin:18px 0 12px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line2)}
+.socials{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.socials button{padding:10px 4px;border-radius:12px;border:1px solid var(--line2);background:rgba(10,8,40,.5);font-weight:800;font-size:12.5px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.socials button .ic{font-size:20px}
+.socials button:hover{border-color:#c54dff;background:rgba(139,61,255,.18)}
+.foot{text-align:center;margin-top:18px;font-weight:700;color:#d8d4ff}
+.guest{display:block;text-align:center;margin-top:10px;color:var(--muted);font-weight:700;font-size:13px}
+.guest:hover{color:#fff}
+.err-box{display:none;padding:10px 12px;border-radius:10px;background:rgba(255,59,92,.12);border:1px solid rgba(255,59,92,.5);color:#ffb3c0;font-weight:700;font-size:13px;margin-bottom:14px}
+.err-box.show{display:block}
+.btn[disabled]{opacity:.7;cursor:wait}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-3px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.legal{text-align:center;color:var(--dim);font-size:11.5px;font-weight:600;margin-top:14px;line-height:1.5}
+.legal a{color:#b9b4e6;text-decoration:underline}
+
+/* Modal (şifremi unuttum) */
+.modal{position:fixed;inset:0;background:rgba(5,3,25,.75);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px;z-index:80}
+.modal.show{display:flex}
+.modal .card{max-width:400px;position:relative}
+.modal .x{position:absolute;right:12px;top:10px;width:32px;height:32px;border-radius:8px;font-size:18px}
+.modal .x:hover{background:rgba(255,255,255,.08)}
+
+/* Oturum açık */
+.logged{display:none;text-align:center}
+.logged .avatar{margin:0 auto 10px}
+
+@media (max-width:980px){
+  .auth{grid-template-columns:1fr}
+  .promo{padding:20px 22px;border-right:none;border-bottom:1px solid var(--line2)}
+  .promo h1{font-size:32px;margin-top:18px}
+  .promo .lead{font-size:15px}
+  .perks,.promo .stats,.floaty{display:none}
+}
+@media (max-width:420px){
+  .card{padding:22px 16px 18px}
+  .socials button{font-size:11px}
+}
+
+.steps-dots{display:flex;justify-content:center;gap:6px;margin-bottom:14px}
+.steps-dots i{width:28px;height:6px;border-radius:6px;background:rgba(255,255,255,.15)}
+.steps-dots i.on{background:var(--grad)}
+.two{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px}
+.hint{font-size:12px;font-weight:700;margin-top:4px;color:var(--muted)}
+.hint.ok{color:var(--green)}.hint.bad{color:var(--red)}
+.pwm{height:6px;border-radius:6px;background:rgba(255,255,255,.12);margin-top:6px;overflow:hidden}
+.pwm i{display:block;height:100%;width:0;transition:width .2s}
+.parent{display:none;padding:10px 12px;border-radius:12px;border:1px solid var(--gold);background:rgba(255,178,58,.1);margin-bottom:14px}
+.parent.show{display:block}
+.agree{display:grid;gap:8px;margin:4px 0 16px}
+.agree .check{font-size:13px;align-items:flex-start;line-height:1.4}
+.agree a{color:var(--cyan);text-decoration:underline}
+.ok-box{display:none;padding:10px 12px;border-radius:10px;background:rgba(39,224,122,.12);border:1px solid rgba(39,224,122,.5);color:#b6ffd4;font-weight:700;font-size:13px;margin-bottom:14px}
+.ok-box.show{display:block}
+.code{display:flex;gap:8px;justify-content:center;margin:6px 0 14px}
+.code input{width:46px;height:56px;text-align:center;font-size:24px;font-weight:900;border-radius:12px;border:2px solid var(--line2);background:rgba(10,8,40,.6);color:#fff}
+.code input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 12px rgba(34,227,255,.4)}
+.code.err input{border-color:var(--red);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.demo{font-size:12px;font-weight:700;color:var(--gold);text-align:center;margin-top:8px}
+.big-ic{text-align:center;font-size:56px;line-height:1;margin-bottom:6px}
+.card .btn{white-space:normal}
+@media(max-width:980px){.auth{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.code input{width:40px;height:50px;font-size:20px}.two{grid-template-columns:1fr 1fr}.two>:last-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="auth">
+  <section class="promo">
+    <a href="index.html" class="logo"><div class="logo-icon">🎮</div><div class="logo-text">OYUN<span>DÜNYASI</span></div></a>
+    <span class="floaty" style="right:60px;top:90px;font-size:100px">🚀</span><span class="floaty" style="right:210px;top:230px;font-size:64px">🎮</span><span class="floaty" style="right:40px;top:300px;font-size:70px">⭐</span><span class="floaty" style="right:160px;bottom:60px;font-size:56px">🎁</span>
+    <h1>Oyun dünyasına<br><span class="grad">katıl!</span></h1>
+    <p class="lead">Ücretsiz hesap aç; ilerlemeni kaydet, XP kazan, turnuvalara katıl.</p>
+    <div class="perks"><div class="perk"><span class="ic">☁️</span>Bulut kaydı</div><div class="perk"><span class="ic">⭐</span>XP ve seviyeler</div><div class="perk"><span class="ic">🏆</span>Turnuva ve ligler</div><div class="perk"><span class="ic">🎁</span>Hoş geldin: 500 🪙</div></div>
+    <div class="stats"><div><b>5.800+</b><small>Oyun</small></div><div><b>2,4 M</b><small>Oyuncu</small></div><div><b>320+</b><small>Turnuva</small></div></div>
+  </section>
+  <section class="side">
+    <div class="card">
+      <div class="steps-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+      <h2>Üye Ol</h2>
+      <p class="sub">Bir dakikada ücretsiz hesabını oluştur</p>
+      <div class="err-box" id="err" role="alert"></div>
+      <form id="f" novalidate>
+        <div class="field"><label for="un">Kullanıcı adı</label><input class="input" id="un" name="un" autocomplete="username" maxlength="16" placeholder="OyuncuAdın" required><div class="hint" id="unH">3–16 karakter; harf, rakam, _ ve . kullanılabilir.</div></div>
+        <div class="field"><label for="em">E-posta</label><input class="input" id="em" name="em" type="email" autocomplete="email" placeholder="ornek@mail.com" required></div>
+        <div class="field"><label for="pw">Şifre</label><div class="pw"><input class="input" id="pw" name="pw" type="password" autocomplete="new-password" placeholder="••••••••" required><button type="button" class="eye" id="eye" aria-label="Şifreyi göster">👁️</button></div>
+          <div class="pwm"><i id="pwBar"></i></div><div class="hint" id="pwH">En az 8 karakter; büyük-küçük harf ve rakam kullan.</div></div>
+        <div class="field"><label>Doğum tarihi</label><div class="two"><select class="select" name="d" aria-label="Gün"></select><select class="select" name="m" aria-label="Ay"></select><select class="select" name="y" aria-label="Yıl"></select></div>
+          <div class="hint">Yaşına uygun oyunları göstermek için gerekli; profilinde görünmez.</div></div>
+        <div class="parent" id="parent"><b>👨‍👩‍👧 13 yaşından küçüksün</b><p style="font-size:13px;font-weight:600;margin:4px 0 8px">Hesabın, velinin e-posta onayından sonra açılır. Sohbet ve satın alma varsayılan olarak kapalıdır.</p>
+          <input class="input" name="pe" type="email" placeholder="Velinin e-posta adresi" autocomplete="off"></div>
+        <div class="agree">
+          <label class="check"><input type="checkbox" name="terms"> <span><a href="kullanim-kosullari.html" target="_blank">Kullanım Koşulları</a>’nı ve <a href="topluluk-kurallari.html" target="_blank">Topluluk Kuralları</a>’nı okudum, kabul ediyorum. <b style="color:var(--red)">*</b></span></label>
+          <label class="check"><input type="checkbox" name="kvkk"> <span><a href="kvkk.html" target="_blank">KVKK Aydınlatma Metni</a>’ni ve <a href="gizlilik-politikasi.html" target="_blank">Gizlilik Politikası</a>’nı okudum. <b style="color:var(--red)">*</b></span></label>
+          <label class="check"><input type="checkbox" name="mkt"> <span>Kampanya ve yeni oyun duyurularını e-posta ile almak istiyorum. <small class="muted">(isteğe bağlı)</small></span></label>
+        </div>
+        <button class="btn btn-primary btn-lg btn-block" id="go">🚀 Hesabımı Oluştur</button>
+      </form>
+      <div class="or">veya şununla kayıt ol</div>
+      <div class="socials"><button type="button" data-p="Google"><span class="ic">🌐</span>Google</button><button type="button" data-p="Apple"><span class="ic">🍎</span>Apple</button><button type="button" data-p="Discord"><span class="ic">🎧</span>Discord</button></div>
+      <p class="foot">Zaten hesabın var mı? <a class="link" href="giris.html">Giriş yap</a></p>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* Bu sayfa ortak kabuğu kullanmaz. NOT: Statik önyüz; gerçek kayıt, kod gönderimi ve token
+   doğrulaması sunucuda (HTTPS) yapılmalıdır. Şifreler hiçbir yerde saklanmaz. */
+
+function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600); }
+const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set: (k, v) => localStorage.setItem(k, JSON.stringify(v)) };
+const qp = k => new URLSearchParams(location.search).get(k);
+const mask = e => e.replace(/^(.{2})[^@]*(@.*)$/, '$1•••$2');
+function strength(p) { let s = 0; if (p.length >= 8) s++; if (p.length >= 12) s++; if (/[A-ZÇĞİÖŞÜ]/.test(p) && /[a-zçğıöşü]/.test(p)) s++; if (/\d/.test(p)) s++; if (/[^\wÇĞİÖŞÜçğıöşü]/.test(p)) s++; if (/^(1234|qwer|sifre|password|abc)/i.test(p)) s = 0; return s; }
+function meter(inp, bar, txt) { inp.addEventListener('input', () => { const s = strength(inp.value), C = ['#ff3b5c','#ff3b5c','#ffb23a','#ffd84a','#27e07a','#27e07a'], T = ['Çok zayıf','Zayıf','Orta','İyi','Güçlü','Çok güçlü'];
+  bar.style.cssText = `width:${s / 5 * 100}%;background:${C[s]}`; txt.textContent = inp.value ? 'Şifre gücü: ' + T[s] : 'En az 8 karakter; büyük-küçük harf ve rakam kullan.'; txt.className = 'hint ' + (inp.value ? (s >= 3 ? 'ok' : 'bad') : ''); }); }
+function eye(btn, inp) { btn.onclick = () => { const s = inp.type === 'password'; inp.type = s ? 'text' : 'password'; btn.textContent = s ? '🙈' : '👁️'; btn.setAttribute('aria-label', s ? 'Şifreyi gizle' : 'Şifreyi göster'); }; }
+
+const f = document.getElementById('f'), err = document.getElementById('err');
+const M = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'], Y = new Date().getFullYear();
+f.d.innerHTML = '<option value="">Gün</option>' + Array.from({length: 31}, (_, i) => `<option>${i + 1}</option>`).join('');
+f.m.innerHTML = '<option value="">Ay</option>' + M.map((m, i) => `<option value="${i}">${m}</option>`).join('');
+f.y.innerHTML = '<option value="">Yıl</option>' + Array.from({length: 95}, (_, i) => `<option>${Y - 4 - i}</option>`).join('');
+eye(document.getElementById('eye'), f.pw); meter(f.pw, document.getElementById('pwBar'), document.getElementById('pwH'));
+/* Kullanıcı adı benzersizliği (demo liste; gerçekte sunucu sorgusu) */
+const TAKEN = ['admin','moderator','destek','oyundunyasi','shadowtr','nightwolf','pixelqueen','gamemaster'];
+const unH = document.getElementById('unH'); let unT;
+function unCheck() { const v = f.un.value.trim();
+  if (!v) { unH.className = 'hint'; unH.textContent = '3–16 karakter; harf, rakam, _ ve . kullanılabilir.'; return false; }
+  if (!/^[A-Za-z0-9_.ÇĞİÖŞÜçğıöşü]{3,16}$/.test(v)) { unH.className = 'hint bad'; unH.textContent = '✖ 3–16 karakter olmalı; boşluk ve özel karakter kullanılamaz.'; return false; }
+  if (TAKEN.includes(v.toLocaleLowerCase('tr'))) { const s = [v + Math.floor(Math.random() * 90 + 10), v + '_tr', v + '.oyun']; unH.className = 'hint bad'; unH.innerHTML = '✖ Bu kullanıcı adı alınmış. Öneriler: ' + s.map(x => `<a class="link" data-s="${x}">${x}</a>`).join(', '); return false; }
+  unH.className = 'hint ok'; unH.textContent = '✔ Kullanılabilir'; return true; }
+f.un.addEventListener('input', () => { clearTimeout(unT); unH.className = 'hint'; unH.textContent = '⏳ Kontrol ediliyor…'; unT = setTimeout(unCheck, 400); });
+unH.onclick = e => { const a = e.target.closest('[data-s]'); if (a) { f.un.value = a.dataset.s; unCheck(); } };
+/* Yaş politikası: 13 altı veli onayı; 5 altı kayıt yok */
+function age() { if (!f.d.value || f.m.value === '' || !f.y.value) return null; const b = new Date(+f.y.value, +f.m.value, +f.d.value), n = new Date(); let a = n.getFullYear() - b.getFullYear(); if (n < new Date(n.getFullYear(), b.getMonth(), b.getDate())) a--; return a; }
+['d','m','y'].forEach(k => f[k].onchange = () => { const a = age(); document.getElementById('parent').classList.toggle('show', a !== null && a < 13); });
+function fail(msg, el) { err.textContent = msg; err.classList.add('show'); if (el) { el.classList.add('err'); el.focus(); } return false; }
+f.addEventListener('input', e => { e.target.classList.remove('err'); err.classList.remove('show'); });
+f.onsubmit = e => { e.preventDefault(); err.classList.remove('show');
+  if (!unCheck()) return fail('Geçerli ve kullanılabilir bir kullanıcı adı seç.', f.un);
+  if (!/^\S+@\S+\.\S+$/.test(f.em.value)) return fail('Geçerli bir e-posta adresi yaz.', f.em);
+  if (f.pw.value.length < 8 || strength(f.pw.value) < 3) return fail('Şifre en az 8 karakter olmalı ve harf ile rakam içermeli.', f.pw);
+  if (f.pw.value.toLocaleLowerCase('tr').includes(f.un.value.trim().toLocaleLowerCase('tr'))) return fail('Şifre kullanıcı adını içermemeli.', f.pw);
+  const a = age(); if (a === null) return fail('Doğum tarihini seç.', f.d);
+  const bd = new Date(+f.y.value, +f.m.value, +f.d.value); if (bd.getMonth() !== +f.m.value) return fail('Geçersiz tarih (ör. 31 Şubat).', f.d);
+  if (a < 5) return fail('Oyun Dünyası’na kayıt için en az 5 yaşında olmalısın.', f.y);
+  if (a < 13 && (!/^\S+@\S+\.\S+$/.test(f.pe.value) || f.pe.value === f.em.value)) return fail('Velinin e-posta adresini yaz (senin adresinden farklı olmalı).', f.pe);
+  if (!f.terms.checked || !f.kvkk.checked) return fail('Devam etmek için zorunlu (*) onay kutularını işaretle.');
+  const btn = document.getElementById('go'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Hesap oluşturuluyor…';
+  setTimeout(() => {
+    // Bekleyen kayıt: doğrulama tamamlanana kadar hesap etkin değil (şifre saklanmaz)
+    sessionStorage.setItem('pendingReg', JSON.stringify({name: f.un.value.trim(), email: f.em.value.trim(), child: a < 13, parent: a < 13 ? f.pe.value.trim() : '', by: +f.y.value, mkt: f.mkt.checked, at: Date.now()}));
+    location.href = 'eposta-dogrulama.html';
+  }, 900);
+};
+document.querySelectorAll('.socials button').forEach(b => b.onclick = () => toast(b.dataset.p + ' ile kayıt yakında aktif olacak'));
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oyun Geçmişim – Oyun Dünyası</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>.dayh{margin:14px 0 6px;color:var(--cyan);font-size:14px;text-transform:capitalize}.dayh:first-child{margin-top:0}.res{font-weight:800;font-size:13px;white-space:nowrap}@media(max-width:700px){#out .list-row{flex-wrap:wrap}#out .list-row .grow{flex-basis:60%}}</style>
+</head>
+<body data-page="" data-acct="gecmis">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="panel.html">Hesabım</a><span class="sep">›</span>Oyun Geçmişim</div>
+        <h1><span class="hi">🕹️</span>Oyun Geçmişim</h1>
+        <p class="lead">Oynadığın her oturum: tarih, süre, sonuç ve kazandığın XP.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🕹️</span></div>
+      </section>
+      <nav class="panel acct-nav" id="acctNav" aria-label="Hesap menüsü"></nav>
+      <section class="panel">
+        <div class="toolbar" style="margin-bottom:10px">
+          <div class="chips" id="per" data-single><span class="chip" data-d="1">Bugün</span><span class="chip" data-d="7">7 gün</span><span class="chip on" data-d="30">30 gün</span><span class="chip" data-d="90">Tümü</span></div>
+          <select class="sel" id="gSel"><option value="">Tür: Tümü</option></select>
+          <select class="sel" id="rSel"><option value="">Sonuç: Tümü</option></select>
+          <label class="check"><input type="checkbox" id="grp"> Oyuna göre grupla</label>
+        </div>
+        <div id="out"></div>
+      </section>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script>
+gSel.innerHTML += Object.keys(GENRE).map(k => `<option>${k}</option>`).join('');
+rSel.innerHTML += [...new Set(SESSIONS.map(s => s.res))].map(r => `<option>${r}</option>`).join('');
+let days = 30;
+const RI = {'Tamamlandı':'✅','1. oldu':'🥇','3. oldu':'🥉','Rekor kırdı':'🏅','Yarıda bıraktı':'⏸️','Kaybetti':'❌'};
+function draw() {
+  const L = SESSIONS.filter(s => s.start > NOW - days * DAY && (!gSel.value || byId(s.g).g === gSel.value) && (!rSel.value || s.res === rSel.value));
+  const out = document.getElementById('out');
+  if (!L.length) { out.innerHTML = '<div class="empty-state"><span class="e">🕹️</span>Bu filtrede oturum yok.</div>'; return; }
+  if (document.getElementById('grp').checked) {
+    const G = {}; L.forEach(s => (G[s.g] = G[s.g] || []).push(s));
+    out.innerHTML = Object.entries(G).sort((a, b) => b[1].length - a[1].length).map(([id, A]) => { const g = byId(+id);
+      return `<div class="list-row"><div class="thumb-sm" style="background:${genre(g).bg}">${g.e}</div><div class="grow"><h4>${g.n}</h4><p>${A.length} oturum · ${A.reduce((t, s) => t + s.dur, 0)} dk · ${A.reduce((t, s) => t + s.xp, 0)} XP · son: ${ago(A[0].start)}</p></div><a class="btn btn-orange btn-sm" href="oyun-oyna.html?id=${g.id}">▶ Oyna</a></div>`; }).join('');
+    return;
+  }
+  let lastDay = '';
+  out.innerHTML = L.map(s => { const g = byId(s.g), day = new Date(s.start).toLocaleDateString('tr-TR', {weekday: 'long', day: 'numeric', month: 'long'});
+    const h = day !== lastDay ? `<h4 class="dayh">${day}</h4>` : ''; lastDay = day;
+    return h + `<div class="list-row"><div class="thumb-sm" style="background:${genre(g).bg}">${g.e}</div>
+      <div class="grow"><h4>${g.n}</h4><p>🕐 ${new Date(s.start).toLocaleTimeString('tr-TR', {hour: '2-digit', minute: '2-digit'})}–${new Date(s.end).toLocaleTimeString('tr-TR', {hour: '2-digit', minute: '2-digit'})} · ⏱ ${s.dur} dk · Bölüm ${s.lvl} · ${s.dev}</p></div>
+      <span class="res">${RI[s.res]} ${s.res}</span><b class="${s.xp ? 'gold' : 'muted'}" style="width:70px;text-align:right">${s.xp ? '+' + s.xp + ' XP' : '—'}</b>
+      <a class="btn btn-ghost btn-sm" href="oyun-oyna.html?id=${g.id}">▶ Oyuna Dön</a></div>`; }).join('');
+}
+document.getElementById('per').addEventListener('select', e => { days = +e.detail.dataset.d; draw(); });
+gSel.onchange = rSel.onchange = document.getElementById('grp').onchange = draw; draw();
+</script>
+</body>
+</html>

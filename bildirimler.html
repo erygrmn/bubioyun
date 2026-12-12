@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bildirimlerim – Oyun Dünyası</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page>.grid{grid-template-columns:1fr!important}}
+.nrow{display:flex;align-items:flex-start;gap:10px;padding:10px;border-radius:12px;border:1px solid var(--line);margin-bottom:8px;background:rgba(255,255,255,.03)}
+.nrow.unread{border-color:#c54dff;background:rgba(139,61,255,.14)}
+.nrow .ic{font-size:26px}
+.nrow .grow{flex:1;min-width:0;color:#fff}
+.nrow p{font-size:13px;color:#d8d4ff;font-weight:600}
+.nrow small{color:var(--muted);font-weight:700;font-size:11.5px}
+.nrow.unread b::before{content:"● ";color:var(--pink,#ff4fd8)}</style>
+</head>
+<body data-page="bildirim" data-acct="bildirim">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="panel.html">Hesabım</a><span class="sep">›</span>Bildirimlerim</div>
+        <h1><span class="hi">🔔</span>Bildirimlerin</h1>
+        <p class="lead">Sistem, ödül, turnuva ve arkadaş bildirimleri. Okundu işaretle veya tercihlerini değiştir.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🔔</span></div>
+      </section>
+      <nav class="panel acct-nav" id="acctNav" aria-label="Hesap menüsü"></nav>
+      <div class="grid" style="grid-template-columns:1.6fr 1fr">
+        <section class="panel">
+          <div class="toolbar" style="margin-bottom:10px"><div class="ctabs" id="tabs"></div>
+            <div style="margin-left:auto;display:flex;gap:6px"><button class="btn btn-ghost btn-sm" id="allRead">✔ Tümünü okundu yap</button><button class="btn btn-ghost btn-sm" id="clear">🧹 Okunanları temizle</button></div></div>
+          <div id="list"></div>
+        </section>
+        <aside class="panel">
+          <div class="panel-head"><h2>⚙️ Bildirim Tercihleri</h2></div>
+          <div id="prefs"></div>
+          <p class="muted" style="font-size:12px;font-weight:600;margin-top:8px">🔒 Güvenlik bildirimleri (yeni cihazdan giriş, şifre değişikliği) kapatılamaz. Engellediğin oyunculardan bildirim gelmez.</p>
+        </aside>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script>
+let tab = 'all', st = notifState();
+const save = () => { store.set('notifState', st); syncUnread(); buildShell(); buildAcctNav(); };
+function draw() {
+  const vis = NOTIF_SEED.filter(n => !st.gone.includes(n.id));
+  const un = t => vis.filter(n => (t === 'all' || (t === 'unread' ? true : n.type === t)) && !st.read.includes(n.id)).length;
+  document.getElementById('tabs').innerHTML = [['all','Tümü'],['unread','Okunmamış'],...Object.entries(NOTIF_TYPES)].map(([k, v]) => `<button class="ctab ${k === tab ? 'on' : ''}" data-t="${k}">${v}${un(k) ? ` <span class="pill red" style="margin-left:4px">${un(k)}</span>` : ''}</button>`).join('');
+  const L = vis.filter(n => tab === 'all' || (tab === 'unread' ? !st.read.includes(n.id) : n.type === tab));
+  document.getElementById('list').innerHTML = L.map(n => { const r = st.read.includes(n.id);
+    return `<div class="nrow ${r ? '' : 'unread'}" data-id="${n.id}"><span class="ic">${n.ic}</span><a class="grow" href="${n.href}" data-open="${n.id}"><b>${n.title}</b>${n.body ? `<p>${n.body}</p>` : ''}<small>${NOTIF_TYPES[n.type]} · ${ago(n.at)}</small></a>
+      <button class="btn btn-ghost btn-sm" data-r="${n.id}" title="${r ? 'Okunmadı yap' : 'Okundu yap'}">${r ? '○' : '✔'}</button><button class="btn btn-ghost btn-sm" data-x="${n.id}" aria-label="Sil">✕</button></div>`; }).join('')
+    || '<div class="empty-state"><span class="e">📭</span>Burada bildirim yok.</div>';
+}
+document.getElementById('tabs').addEventListener('click', e => { const b = e.target.closest('.ctab'); if (b) { tab = b.dataset.t; draw(); } });
+document.getElementById('list').addEventListener('click', e => {
+  const r = e.target.closest('[data-r]'), x = e.target.closest('[data-x]'), o = e.target.closest('[data-open]');
+  if (r) { const id = r.dataset.r; st.read = st.read.includes(id) ? st.read.filter(i => i !== id) : [...st.read, id]; save(); draw(); }
+  if (x) { st.gone.push(x.dataset.x); save(); draw(); toast('Bildirim silindi'); }
+  if (o && !st.read.includes(o.dataset.open)) { st.read.push(o.dataset.open); save(); }
+});
+document.getElementById('allRead').onclick = () => { st.read = NOTIF_SEED.map(n => n.id); save(); draw(); toast('Tümü okundu'); };
+document.getElementById('clear').onclick = () => { st.gone = [...new Set([...st.gone, ...st.read])]; save(); draw(); toast('Okunan bildirimler temizlendi'); };
+const PREF = [['push','📲 Anlık bildirimler','Tarayıcı ve uygulama bildirimleri'],['email','✉️ E-posta özetleri','Haftalık özet ve önemli duyurular'],['friend','👥 Arkadaş etkinlikleri','İstekler, davetler, beğeniler'],['tour','🏆 Turnuva ve lig','Başlama hatırlatmaları, sonuçlar'],['reward','🎁 Ödüller','Günlük ödül, rozet, seviye'],['news','📰 Kampanya ve haberler','Yeni oyunlar, etkinlikler'],['sound','🔊 Bildirim sesi','']];
+document.getElementById('prefs').innerHTML = PREF.map(p => `<div class="set-row"><div class="grow"><h4>${p[1]}</h4>${p[2] ? `<p>${p[2]}</p>` : ''}</div><span class="toggle ${PROFILE.notif[p[0]] ? 'on' : ''}" role="switch" tabindex="0" aria-checked="${!!PROFILE.notif[p[0]]}" aria-label="${p[1]}" data-k="${p[0]}"></span></div>`).join('')
+  + `<div class="set-row"><div class="grow"><h4>🔒 Güvenlik uyarıları</h4><p>Her zaman açık</p></div><span class="toggle on" style="opacity:.5;cursor:not-allowed" aria-disabled="true"></span></div>`;
+document.getElementById('prefs').addEventListener('click', e => { const t = e.target.closest('.toggle[data-k]'); if (!t) return;
+  setTimeout(() => { const on = t.classList.contains('on'); t.setAttribute('aria-checked', on); saveProfile({notif: Object.assign({}, PROFILE.notif, {[t.dataset.k]: on})}); toast('Tercih kaydedildi'); }, 0);
+  if (t.dataset.k === 'push' && !t.classList.contains('on') && 'Notification' in window && Notification.permission === 'default') Notification.requestPermission();
+});
+draw();
+</script>
+</body>
+</html>

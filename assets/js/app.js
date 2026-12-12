@@ -181,9 +181,16 @@ const NAV = [
   ['#','🛡️','Ligler'],
   ['#','👥','Arkadaşlar','', '<span class="pill blue">12</span>'],
   ['#','🧑‍🤝‍🧑','Takımlar & Klanlar'],
-  ['#','☁️','Oyun Kayıtlarım'],
+  ['oyun-kayitlarim.html','☁️','Oyun Kayıtlarım','kayit'],
   ['#','⭐','Oyun Geliştirici Paneli'],
-  ['#','📈','İstatistiklerim'],
+  ['istatistiklerim.html','📈','İstatistiklerim','istatistik'],
+  ['title','HESABIM'],
+  ['panel.html','🧭','Kontrol Paneli','panel'],
+  ['profil.html','🧑','Profilim','profil'],
+  ['favorilerim.html','♥','Favorilerim','favori'],
+  ['yarim-kalanlar.html','⏯️','Yarım Kalanlar','yarim'],
+  ['bildirimler.html','🔔','Bildirimler','bildirim'],
+  ['hesap-ayarlari.html','⚙️','Ayarlar','ayarlar'],
   ['title','KEŞFET'],
   ['sana-ozel.html','👑','Sana Özel Oyunlar','ozel'],
   ['rastgele.html','🎲','Rastgele Oyun','rastgele'],
@@ -226,16 +233,18 @@ function buildShell() {
       <div class="side-island">🏰</div>`;
   }
   const top = document.getElementById('topbar');
+  // Okunmamış bildirim sayısı (bildirimler sayfasıyla aynı kaynak)
+  const unread = +(localStorage.getItem('notifUnread') ?? 5) || 0;
   if (top) {
     top.innerHTML = `
       <form class="search" action="arama.html" role="search">🔍<input type="search" name="q" placeholder="Oyun, kategori veya oyuncu ara..." value="${page === 'arama' ? (qs('q') || '') : ''}"></form>
       <a href="#" class="top-btn">🎮 <span>Oyun Yükle</span></a>
       <button class="icon-btn gift" aria-label="Hediyeler">🎁</button>
-      <button class="icon-btn" aria-label="Bildirimler">🔔<span class="dot">3</span></button>
+      <a class="icon-btn" href="bildirimler.html" aria-label="Bildirimler">🔔${unread ? `<span class="dot">${unread}</span>` : ''}</a>
       <button class="icon-btn" aria-label="Mesajlar">✉️</button>
-      <a class="user" href="giris.html" title="Hesabım / Giriş">
+      <a class="user" href="${SESSION ? 'panel.html' : 'giris.html'}" title="${SESSION ? 'Kontrol Paneli' : 'Giriş Yap'}">
         <div class="avatar">🧑</div>
-        <div class="user-info"><div class="name">ShadowTR</div><div class="lvl">Seviye 24 <b>24.750 XP</b></div><div class="bar"><i style="width:72%"></i></div></div>
+        <div class="user-info"><div class="name">${(SESSION && SESSION.name || 'ShadowTR').replace(/[<>&"]/g, '')}</div><div class="lvl">Seviye 24 <b>24.750 XP</b></div><div class="bar"><i style="width:72%"></i></div></div>
       </a>
       <div class="wallet">🪙 5.320</div>
       <div class="wallet gem">💎 480 <button class="plus" aria-label="Elmas ekle">+</button></div>`;

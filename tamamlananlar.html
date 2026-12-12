@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tamamladığım Oyunlar – Oyun Dünyası</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>.done-card{border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:rgba(10,8,40,.5)}
+.done-card .t{height:96px;display:grid;place-items:center;font-size:52px;position:relative}
+.done-card .mb{position:absolute;top:6px;left:6px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:8px;background:rgba(0,0,0,.55)}
+.done-card .b{padding:10px 12px}.done-card h4{font-size:16px}
+.done-card .stars{color:var(--gold);font-size:18px;letter-spacing:2px}.done-card .stars i{font-style:normal;color:rgba(255,255,255,.2)}
+.done-card small{display:block;color:var(--muted);font-weight:700;font-size:12px}
+.done-card .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+@media(max-width:900px){#grid{grid-template-columns:1fr 1fr!important}}@media(max-width:480px){#grid{grid-template-columns:1fr!important}}</style>
+</head>
+<body data-page="" data-acct="tamam">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="panel.html">Hesabım</a><span class="sep">›</span>Tamamladığım Oyunlar</div>
+        <h1><span class="hi">✅</span>Tamamladığın Oyunlar</h1>
+        <p class="lead">Bitirdiğin oyunlar, kazandığın yıldızlar ve bitiş tarihin. En iyilerini müzende sergile.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">✅</span></div>
+      </section>
+      <nav class="panel acct-nav" id="acctNav" aria-label="Hesap menüsü"></nav>
+      <div class="grid cols-4" id="sum"></div>
+      <section class="panel">
+        <div class="toolbar" style="margin-bottom:10px"><div class="chips" id="st" data-single><span class="chip on" data-s="0">Tümü</span><span class="chip" data-s="3">★★★</span><span class="chip" data-s="2">★★</span><span class="chip" data-s="1">★</span></div>
+          <label class="check" style="margin-left:auto"><input type="checkbox" id="mus"> Yalnız müzedekiler</label></div>
+        <div class="grid cols-4" id="grid"></div>
+      </section>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script>
+const MUS = new Set(store.get('museum', COMPLETED.filter(c => c.museum).map(c => c.g)));
+let star = 0;
+function draw() {
+  document.getElementById('sum').innerHTML = [['✅', COMPLETED.length, 'Tamamlanan oyun'], ['⭐', COMPLETED.reduce((s, c) => s + c.stars, 0) + '/' + COMPLETED.length * 3, 'Toplam yıldız'], ['🏆', COMPLETED.filter(c => c.stars === 3).length, 'Kusursuz (3 yıldız)'], ['🏛️', MUS.size + '/6', 'Müzede sergilenen']]
+    .map(s => `<div class="big-stat"><span class="ic">${s[0]}</span><div><b>${s[1]}</b><small>${s[2]}</small></div></div>`).join('');
+  const L = COMPLETED.filter(c => (!star || c.stars === star) && (!document.getElementById('mus').checked || MUS.has(c.g)));
+  document.getElementById('grid').innerHTML = L.map(c => { const g = byId(c.g);
+    return `<div class="done-card"><div class="t" style="background:${genre(g).bg}">${g.e}${MUS.has(c.g) ? '<span class="mb">🏛️ Müzede</span>' : ''}</div>
+      <div class="b"><h4>${g.n}</h4><div class="stars">${'★'.repeat(c.stars)}<i>${'★'.repeat(3 - c.stars)}</i></div>
+      <small>🏁 ${fmtD(c.at)} · ${c.lv} bölüm · sürüm ${c.ver}</small>
+      <div class="acts"><a class="btn btn-primary btn-sm" href="oyun-oyna.html?id=${g.id}">↻ Yeniden Oyna</a><button class="btn btn-ghost btn-sm" data-m="${c.g}">${MUS.has(c.g) ? '✖ Müzeden çıkar' : '🏛️ Sergile'}</button></div></div></div>`; }).join('')
+    || '<div class="empty-state" style="grid-column:1/-1">Bu filtrede oyun yok.</div>';
+}
+document.getElementById('st').addEventListener('select', e => { star = +e.detail.dataset.s; draw(); });
+document.getElementById('mus').onchange = draw;
+document.getElementById('grid').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b) return; const id = +b.dataset.m;
+  if (MUS.has(id)) MUS.delete(id); else { if (MUS.size >= 6) return toast('Müzede en fazla 6 oyun sergilenebilir'); MUS.add(id); }
+  store.set('museum', [...MUS]); toast(MUS.has(id) ? '🏛️ Müzene eklendi' : 'Müzeden çıkarıldı'); draw(); });
+draw();
+</script>
+</body>
+</html>

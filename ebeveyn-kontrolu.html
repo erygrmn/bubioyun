@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ebeveyn Kontrolü – Oyun Dünyası</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page>.grid{grid-template-columns:1fr!important}}</style>
+</head>
+<body data-page="ayarlar" data-acct="ebeveyn">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="panel.html">Hesabım</a><span class="sep">›</span>Ebeveyn Kontrolü</div>
+        <h1><span class="hi">👨‍👩‍👧</span>Ebeveyn Kontrolü</h1>
+        <p class="lead">Çocuğunun hesabı için yaş filtresi, günlük süre sınırı, sohbet ve satın alma izinleri.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">👨‍👩‍👧</span></div>
+      </section>
+      <nav class="panel acct-nav" id="acctNav" aria-label="Hesap menüsü"></nav>
+      <section class="panel" id="link"></section>
+      <div class="grid" style="grid-template-columns:1.5fr 1fr" id="ctl">
+        <section class="panel">
+          <div class="panel-head"><h2>🎚️ Sınırlar</h2><span class="more" id="pinState"></span></div>
+          <div class="set-row"><div class="grow"><h4>🔞 Yaş filtresi</h4><p>Bu yaş sınırının üstündeki oyunlar gizlenir</p></div><div class="seg" id="age"></div></div>
+          <div class="set-row"><div class="grow"><h4>⏱ Günlük oyun süresi</h4><p id="minTxt"></p></div><input type="range" id="min" min="15" max="240" step="15" style="width:200px" aria-label="Günlük süre"></div>
+          <div class="set-row"><div class="grow"><h4>🌙 Yatma saati</h4><p>Bu saatten sonra oyunlar açılmaz</p></div><input class="input" type="time" id="bed" style="max-width:130px"></div>
+          <div class="set-row"><div class="grow"><h4>💬 Sohbet</h4></div><div class="seg" id="chat"></div></div>
+          <div class="set-row"><div class="grow"><h4>👥 Çok oyunculu</h4></div><div class="seg" id="mp"></div></div>
+          <div class="set-row"><div class="grow"><h4>🛒 Satın alma</h4><p>Coin ve elmas harcamaları</p></div><div class="seg" id="buy"></div></div>
+          <div style="margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn btn-primary" id="save">🔐 PIN ile Kaydet</button><span id="st" class="muted" style="font-weight:700"></span></div>
+        </section>
+        <aside class="panel">
+          <div class="panel-head"><h2>📈 Bu Haftaki Kullanım</h2></div>
+          <div id="use"></div>
+          <div class="kv-list" style="margin-top:12px" id="req"></div>
+          <p class="muted" style="font-size:12px;font-weight:600;margin-top:10px">Sınırlar sunucuda uygulanır; çocuk hesabı ayarları değiştiremez. Ayrıntılar için <a href="gizlilik-politikasi.html" style="color:var(--cyan)">Gizlilik Politikası</a> ve <a href="kvkk.html" style="color:var(--cyan)">KVKK</a> metnine bakabilirsin.</p>
+        </aside>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script>
+// Bölümlü seçici: <div class="seg" data-k="..."> düğmeleri
+function seg(el, val, opts, onChange) {
+  el.innerHTML = opts.map(([v, t]) => `<button type="button" data-v="${v}" class="${v === val ? 'on' : ''}" aria-pressed="${v === val}">${t}</button>`).join('');
+  el.onclick = e => { const b = e.target.closest('button'); if (!b) return; el.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); onChange(b.dataset.v); };
+}
+
+const PC = Object.assign({}, PROFILE.parental);
+const link = document.getElementById('link'), ctl = document.getElementById('ctl');
+function drawLink() {
+  if (!PC.enabled) {
+    link.innerHTML = `<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><span style="font-size:54px">👨‍👩‍👧</span><div style="flex:1;min-width:240px"><h3>Çocuk hesabı bağla</h3>
+      <p class="muted" style="font-weight:600">Çocuğunun kullanıcı adını yaz. Bağlantının doğrulanması için çocuğun hesabına bir onay kodu gönderilir; kod girilince sınırları yönetebilirsin.</p></div>
+      <form id="lf" style="display:flex;gap:8px;flex-wrap:wrap"><input class="input" name="child" placeholder="Çocuğun kullanıcı adı" style="max-width:220px" maxlength="16"><button class="btn btn-primary">🔗 Bağla</button></form></div>
+      <div id="codeStep"></div>`;
+    ctl.style.display = 'none';
+    document.getElementById('lf').onsubmit = e => { e.preventDefault(); const c = e.target.child.value.trim();
+      if (!/^[\wÇĞİÖŞÜçğıöşü.]{3,16}$/.test(c)) { e.target.child.classList.add('err'); return toast('Geçerli bir kullanıcı adı yaz'); }
+      document.getElementById('codeStep').innerHTML = `<div class="note" style="margin-top:12px">📨 <b>${esc(c)}</b> hesabına 6 haneli onay kodu gönderildi. Kod 15 dakika geçerli. <i>(Demo: herhangi 6 rakam)</i>
+        <form id="cf" style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><input class="input" name="code" inputmode="numeric" maxlength="6" placeholder="Onay kodu" style="max-width:140px;letter-spacing:3px;font-weight:900">
+        <input class="input" name="pin" type="password" inputmode="numeric" maxlength="4" placeholder="Yeni 4 haneli PIN" style="max-width:170px"><button class="btn btn-primary">Onayla</button></form></div>`;
+      document.getElementById('cf').onsubmit = ev => { ev.preventDefault(); const f = ev.target;
+        if (!/^\d{6}$/.test(f.code.value)) return toast('Onay kodu 6 rakam olmalı');
+        if (!/^\d{4}$/.test(f.pin.value)) return toast('PIN 4 rakam olmalı');
+        PC.enabled = true; PC.child = c; store.set('parentPin', btoa(f.pin.value)); saveProfile({parental: Object.assign({}, PC)}); toast('✅ ' + c + ' hesabı bağlandı'); drawLink(); }; };
+    return;
+  }
+  ctl.style.display = '';
+  link.innerHTML = `<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div class="av" style="--s:56px;background:linear-gradient(135deg,#27e07a,#22e3ff)"><span style="font-size:30px">🧒</span></div>
+    <div style="flex:1"><h3>${esc(PC.child)}</h3><p class="green" style="font-weight:800">✔ Bağlı çocuk hesabı · sınırlar etkin</p></div><button class="btn btn-ghost btn-sm" id="unlink">Bağlantıyı kaldır</button></div>`;
+  document.getElementById('unlink').onclick = () => askPin(() => { if (!confirm('Bağlantı kaldırılsın mı? Tüm sınırlar devre dışı kalır.')) return; PC.enabled = false; saveProfile({parental: Object.assign({}, PC)}); drawLink(); toast('Bağlantı kaldırıldı'); });
+  drawCtl();
+}
+function drawCtl() {
+  seg(document.getElementById('age'), String(PC.ageLimit), [['3','3+'],['7','7+'],['13','13+'],['18','18+']], v => { PC.ageLimit = +v; dirty(); });
+  seg(document.getElementById('chat'), PC.chat, [['off','Kapalı'],['preset','Hazır mesajlar'],['friends','Arkadaşlar']], v => { PC.chat = v; dirty(); });
+  seg(document.getElementById('mp'), PC.mp, [['off','Kapalı'],['friends','Arkadaşlarla'],['all','Herkesle']], v => { PC.mp = v; dirty(); });
+  seg(document.getElementById('buy'), PC.buy, [['off','Kapalı'],['ask','Onayımla'],['on','Serbest']], v => { PC.buy = v; dirty(); });
+  const mn = document.getElementById('min'); mn.value = PC.dailyMin; const mt = () => document.getElementById('minTxt').textContent = `Günde en fazla ${Math.floor(mn.value / 60) ? Math.floor(mn.value / 60) + ' sa ' : ''}${mn.value % 60 ? mn.value % 60 + ' dk' : ''}`; mt();
+  mn.oninput = () => { PC.dailyMin = +mn.value; mt(); dirty(); };
+  const bd = document.getElementById('bed'); bd.value = PC.bedtime; bd.onchange = () => { PC.bedtime = bd.value; dirty(); };
+  const used = [42, 55, 60, 38, 61, 75, 20], days = ['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
+  document.getElementById('use').innerHTML = barChart(used, days, 'linear-gradient(180deg,#27e07a,#22e3ff)', 130) + `<p class="muted" style="font-weight:700;font-size:12.5px;margin-top:6px">Sınır: ${PC.dailyMin} dk/gün · ${used.filter(u => u > PC.dailyMin).length} gün sınıra ulaşıldı</p>`;
+  document.getElementById('req').innerHTML = `<div><span>🛒 Bekleyen satın alma isteği</span><b>1 · 250 🪙</b></div><div><span>👥 Bekleyen arkadaşlık isteği</span><b>2</b></div>`;
+  document.getElementById('pinState').textContent = '🔐 Değişiklikler PIN ister';
+}
+const dirty = () => document.getElementById('st').textContent = '● Kaydedilmemiş değişiklik';
+function askPin(cb) { const p = prompt('Ebeveyn PIN’ini gir (4 rakam):'); if (p == null) return; if (btoa(p) !== store.get('parentPin', '')) return toast('❌ PIN hatalı'); cb(); }
+document.getElementById('save').onclick = () => askPin(() => { saveProfile({parental: Object.assign({}, PC)}); document.getElementById('st').textContent = '✔ Kaydedildi'; toast('✅ Sınırlar kaydedildi ve çocuk hesabına uygulandı'); drawCtl(); });
+drawLink();
+</script>
+</body>
+</html>

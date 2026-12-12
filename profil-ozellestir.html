@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profil Özelleştirme – Oyun Dünyası</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>.prev-card{padding:0;overflow:hidden}
+.prev-card .cvb{height:110px}
+.prev-card .pm{display:flex;align-items:flex-end;gap:14px;padding:0 18px 14px;margin-top:-46px;flex-wrap:wrap}
+.prev-card .ring2{border-radius:50%;padding:4px;background:#1a1258;display:inline-block}
+.cos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.cos.small{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
+.ci{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;border-radius:12px;border:2px solid var(--line2);background:rgba(10,8,40,.5)}
+.ci.on{border-color:var(--cyan);box-shadow:0 0 12px rgba(34,227,255,.4)}
+.ci.locked{opacity:.75}
+.ci small{font-weight:800;font-size:12px}
+.ci em{position:absolute;top:4px;right:4px;font-style:normal;font-size:10px;font-weight:800;padding:1px 6px;border-radius:8px;background:rgba(0,0,0,.6);color:var(--gold)}
+.cv{width:100%;height:56px;border-radius:8px}
+.dot{width:40px;height:40px;border-radius:50%}
+.fr{border-radius:50%;padding:3px;display:inline-block}
+#apply[disabled]{opacity:.5;cursor:not-allowed}
+@media(max-width:900px){.page>.grid{grid-template-columns:1fr!important}}</style>
+</head>
+<body data-page="" data-acct="ozellestir">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="panel.html">Hesabım</a><span class="sep">›</span>Profil Özelleştirme</div>
+        <h1><span class="hi">🖼️</span>Profil Özelleştirme</h1>
+        <p class="lead">Kapak, tema rengi ve avatar çerçevesi seç. Yalnız sahip olduğun kozmetikler uygulanabilir.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🖼️</span></div>
+      </section>
+      <nav class="panel acct-nav" id="acctNav" aria-label="Hesap menüsü"></nav>
+      <section class="panel prev-card" id="prev"></section>
+      <section class="panel"><div class="panel-head"><h2>🌄 Kapak</h2></div><div class="cos" id="covers"></div></section>
+      <div class="grid" style="grid-template-columns:1fr 1fr">
+        <section class="panel"><div class="panel-head"><h2>🎨 Tema Rengi</h2></div><div class="cos small" id="themes"></div></section>
+        <section class="panel"><div class="panel-head"><h2>⭕ Avatar Çerçevesi</h2></div><div class="cos small" id="frames"></div></section>
+      </div>
+      <section class="panel"><div class="panel-head"><h2>🏆 Vitrin Rekorları <small class="muted">(en fazla 3)</small></h2></div><div class="chips" id="show"></div></section>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary btn-lg" id="apply">✅ Değişiklikleri Uygula</button><button class="btn btn-ghost btn-lg" id="revert">↺ Vazgeç</button><span id="msg" style="align-self:center;font-weight:800"></span></div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script>
+let sel = {cover: PROFILE.cover, theme: PROFILE.theme, frame: PROFILE.frame, showcase: [...PROFILE.showcase]};
+function cosItems(id, list, key, render) {
+  document.getElementById(id).innerHTML = list.map((c, i) => { const lk = cosLock(list, key, i); return `<button class="ci ${sel[key] === i ? 'on' : ''} ${lk ? 'locked' : ''}" data-k="${key}" data-i="${i}">${render(c)}<small>${c[1]}</small>${lk ? `<em>${lockTxt(lk)}</em>` : ''}</button>`; }).join('');
+}
+function draw() {
+  cosItems('covers', COVERS, 'cover', c => `<span class="cv" style="background:${c[0]}"></span>`);
+  cosItems('themes', THEMES, 'theme', c => `<span class="dot" style="background:${c[0]}"></span>`);
+  cosItems('frames', FRAMES, 'frame', c => `<span class="fr" style="box-shadow:${c[0] === 'none' ? 'inset 0 0 0 2px rgba(255,255,255,.2)' : c[0]}">${avatarHTML(PROFILE.avatar, 40)}</span>`);
+  document.getElementById('show').innerHTML = RECORDS.slice(0, 10).map(r => `<span class="chip ${sel.showcase.includes(r.g) ? 'on' : ''}" data-g="${r.g}">${byId(r.g).e} ${byId(r.g).n}</span>`).join('') || '<div class="empty-state"><span class="e">🌱</span>Rekor kırdığında burada seçebileceksin.</div>';
+  const th = THEMES[sel.theme][0];
+  document.getElementById('prev').innerHTML = `<div class="cvb" style="background:${COVERS[sel.cover][0]}"></div><div class="pm"><span class="ring2" style="box-shadow:${FRAMES[sel.frame][0]}">${avatarHTML(PROFILE.avatar, 92)}</span>
+    <div><h2>${esc(PROFILE.name)}</h2><span class="tag" style="background:${th};border-color:${th}">⭐ Seviye ${LV.level}</span> <b style="color:${th}">👑 ${esc(PROFILE.title)}</b></div><small class="muted" style="margin-left:auto;font-weight:800">ÖNİZLEME</small></div>`;
+  const lockedSel = [['cover', COVERS], ['theme', THEMES], ['frame', FRAMES]].filter(([k, l]) => cosLock(l, k, sel[k]));
+  const changed = JSON.stringify(sel) !== JSON.stringify({cover: PROFILE.cover, theme: PROFILE.theme, frame: PROFILE.frame, showcase: PROFILE.showcase});
+  const m = document.getElementById('msg');
+  m.textContent = lockedSel.length ? '🔒 Kilitli kozmetik seçili. Önce satın al veya kilidi aç.' : changed ? '● Uygulanmamış değişiklik' : '✔ Güncel';
+  m.style.color = lockedSel.length ? 'var(--gold)' : '';
+  document.getElementById('apply').disabled = !!lockedSel.length || !changed;
+}
+document.addEventListener('click', e => {
+  const c = e.target.closest('.ci'); if (c) { sel[c.dataset.k] = +c.dataset.i; draw(); }
+  const s = e.target.closest('#show .chip');
+  if (s) { const g = +s.dataset.g; e.stopPropagation(); if (sel.showcase.includes(g)) sel.showcase = sel.showcase.filter(x => x !== g); else if (sel.showcase.length >= 3) return toast('Vitrine en fazla 3 rekor eklenebilir'); else sel.showcase.push(g); draw(); }
+}, true);
+document.getElementById('apply').onclick = () => { saveProfile({cover: sel.cover, theme: sel.theme, frame: sel.frame, showcase: [...sel.showcase]}); toast('✅ Profil görünümü güncellendi'); draw(); };
+document.getElementById('revert').onclick = () => { sel = {cover: PROFILE.cover, theme: PROFILE.theme, frame: PROFILE.frame, showcase: [...PROFILE.showcase]}; draw(); };
+draw();
+</script>
+</body>
+</html>

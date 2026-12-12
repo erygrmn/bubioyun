@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Favori Oyunlarım – Oyun Dünyası</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+
+</head>
+<body data-page="favori" data-acct="favori">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="panel.html">Hesabım</a><span class="sep">›</span>Favori Oyunlarım</div>
+        <h1><span class="hi">♥</span>Favori Oyunlarım</h1>
+        <p class="lead">Kalple kaydettiğin oyunlar. Kategoriye göre filtrele, oyna ya da listeden çıkar.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">♥</span></div>
+      </section>
+      <nav class="panel acct-nav" id="acctNav" aria-label="Hesap menüsü"></nav>
+      <section class="panel">
+        <div class="toolbar" style="margin-bottom:10px"><div class="chips" id="cats" data-single></div>
+          <select class="sel" id="srt" style="margin-left:auto"><option value="add">Sırala: Eklenme</option><option value="rate">Sırala: Puan</option><option value="name">Sırala: Ad</option></select></div>
+        <div class="grid cols-5" id="grid"></div>
+      </section>
+      <section class="panel" id="sugP"><div class="panel-head"><h2>💡 Favorilerine Benzer Oyunlar</h2></div><div class="grid cols-5" id="sug"></div></section>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script>
+// Üye-oyun ilişkisi tekil: aynı oyun bir kez favori olabilir (Set)
+const favs = () => [...new Set(JSON.parse(localStorage.getItem('favs') || '[]'))].filter(id => GAMES.some(g => g.id === id));
+let cat = 'Tümü';
+function draw() {
+  const F = favs(), cats = ['Tümü', ...new Set(F.map(id => byId(id).g))];
+  if (!cats.includes(cat)) cat = 'Tümü';
+  document.getElementById('cats').innerHTML = cats.map(c => `<span class="chip ${c === cat ? 'on' : ''}" data-c="${c}">${c === 'Tümü' ? '✨' : GENRE[c].ic} ${c} (${c === 'Tümü' ? F.length : F.filter(id => byId(id).g === c).length})</span>`).join('');
+  let L = F.map(byId).filter(g => cat === 'Tümü' || g.g === cat);
+  const s = document.getElementById('srt').value;
+  if (s === 'rate') L.sort((a, b) => b.r - a.r); else if (s === 'name') L.sort((a, b) => a.n.localeCompare(b.n, 'tr')); else L.reverse();
+  if (!L.length) document.getElementById('grid').innerHTML = `<div class="empty-state" style="grid-column:1/-1"><span class="e">💔</span>Henüz favori oyunun yok.<br>Oyun kartlarındaki ♡ simgesine tıklayarak ekleyebilirsin.<br><a class="btn btn-primary btn-sm" style="margin-top:10px" href="oyunlar.html">🎮 Oyunları Keşfet</a></div>`;
+  else renderCards('#grid', L, {});
+  const genres = new Set(F.map(id => byId(id).g));
+  const sug = GAMES.filter(g => !F.includes(g.id) && (genres.size ? genres.has(g.g) : true)).sort((a, b) => b.r - a.r).slice(0, 5);
+  renderCards('#sug', sug, {});
+}
+document.getElementById('cats').addEventListener('select', e => { cat = e.detail.dataset.c; draw(); });
+document.getElementById('srt').onchange = draw;
+// Kalp tıklamaları app.js'te kaydedilir; liste ondan sonra yenilenir
+document.addEventListener('click', e => { if (e.target.closest('.fav')) setTimeout(draw, 30); });
+draw();
+</script>
+</body>
+</html>

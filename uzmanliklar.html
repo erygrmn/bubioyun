@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kategori Uzmanlıkları – Oyun Dünyası</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>.mcard{padding:0;overflow:hidden;border-color:var(--c)}
+.mh{display:flex;align-items:center;gap:12px;padding:12px 14px}
+.mh>span{font-size:40px}
+.mh h3{font-size:20px}
+.mh .tier{font-size:13px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.mb{padding:12px 14px 14px}
+@media(max-width:900px){#list{grid-template-columns:1fr 1fr!important}}@media(max-width:600px){#list{grid-template-columns:1fr!important}}</style>
+</head>
+<body data-page="" data-acct="uzmanlik">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="panel.html">Hesabım</a><span class="sep">›</span>Kategori Uzmanlıkları</div>
+        <h1><span class="hi">🎖️</span>Kategori Uzmanlıkları</h1>
+        <p class="lead">Her kategoride ayrı biriken XP ve uzmanlık seviyen. Eksik hedefini gör, kategoriye geç.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🎖️</span></div>
+      </section>
+      <nav class="panel acct-nav" id="acctNav" aria-label="Hesap menüsü"></nav>
+      <div class="toolbar"><div class="chips" id="sort" data-single><span class="chip on" data-s="xp">En yüksek</span><span class="chip" data-s="near">Eşiğe en yakın</span><span class="chip" data-s="az">A–Z</span></div>
+        <span class="muted" style="margin-left:auto;font-weight:700;font-size:13px">Eşikler: Çaylak 800 · Deneyimli 2.000 · Uzman 4.000 · Usta 7.500 · Efsane 12.000 XP</span></div>
+      <div class="grid cols-3" id="list"></div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script>
+const TC = ['#8a86b8','#27e07a','#22e3ff','#c54dff','#ffb23a','#ff4fd8'];
+function draw(s = 'xp') {
+  const L = [...MASTERY_ALL];
+  if (s === 'near') L.sort((a, b) => (a.next ? (a.next - a.xp) : 1e9) - (b.next ? (b.next - b.xp) : 1e9));
+  if (s === 'az') L.sort((a, b) => a.k.localeCompare(b.k, 'tr'));
+  document.getElementById('list').innerHTML = L.map(m => { const gm = GENRE[m.k], pct = m.next ? Math.round((m.xp - m.cur) / (m.next - m.cur) * 100) : 100;
+    return `<div class="panel mcard" style="--c:${TC[m.tier]}"><div class="mh" style="background:${gm.bg}"><span>${gm.ic}</span><div><h3>${m.k}</h3><b class="tier">${'★'.repeat(m.tier)}${'☆'.repeat(5 - m.tier)} ${m.name}</b></div></div>
+      <div class="mb"><div class="kv-list"><div><span>Kategori XP</span><b>${fmt(m.xp)}</b></div><div><span>Oynanan oyun</span><b>${m.games}</b></div></div>
+      ${m.next ? `<div class="prog" style="margin:10px 0 4px"><i style="width:${pct}%;background:var(--c)"></i></div><small class="muted" style="font-weight:700">${m.nextName} için <b style="color:#fff">${fmt(m.next - m.xp)} XP</b> kaldı</small>` : '<p class="gold" style="font-weight:800;margin-top:8px">🏆 En üst seviye!</p>'}
+      <a class="btn btn-outline btn-sm btn-block" style="margin-top:10px" href="kategori.html?k=${encodeURIComponent(m.k)}">${gm.ic} ${m.k} oyunlarına git ›</a></div></div>`; }).join('');
+}
+document.getElementById('sort').addEventListener('select', e => draw(e.detail.dataset.s)); draw();
+</script>
+</body>
+</html>

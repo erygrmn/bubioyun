@@ -151,7 +151,7 @@ body{min-height:100vh}
       <div class="avatar lg">🧑</div>
       <h2>Zaten giriş yaptın</h2>
       <p class="sub" id="loggedAs"></p>
-      <a class="btn btn-primary btn-lg btn-block" href="index.html">🏠 Ana Sayfaya Git</a>
+      <a class="btn btn-primary btn-lg btn-block" href="panel.html">🧭 Kontrol Paneline Git</a>
       <button class="btn btn-ghost btn-block" id="logout" style="margin-top:8px">🚪 Çıkış Yap</button>
     </div>
   </section>
@@ -178,7 +178,7 @@ body{min-height:100vh}
 function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200); }
 const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set: (k, v) => localStorage.setItem(k, JSON.stringify(v)) };
 const next = new URLSearchParams(location.search).get('next');
-const safeNext = next && /^[a-z0-9-]+\.html(\?[\w=&%-]*)?$/i.test(next) ? next : 'index.html';   // yalnızca site içi sayfalara yönlendir
+const safeNext = next && /^[a-z0-9-]+\.html(\?[\w=&%-]*)?$/i.test(next) ? next : 'panel.html';   // yalnızca site içi sayfalara yönlendir
 
 /* Oturum açıksa farklı kart göster */
 const user = store.get('session', null);
@@ -228,13 +228,14 @@ form.addEventListener('input', e => { e.target.classList.remove('err'); err.clas
 
 /* Sosyal giriş ve kayıt: henüz bağlı değil */
 document.querySelectorAll('.socials button').forEach(b => b.onclick = () => toast(b.dataset.p + ' ile giriş yakında aktif olacak'));
-document.getElementById('registerLink').onclick = () => toast('Kayıt sayfası yakında');
+document.getElementById('registerLink').href = 'uye-ol.html';
 
 /* Şifremi unuttum modalı */
 const modal = document.getElementById('forgot');
 function openM() { modal.classList.add('show'); modal.querySelector('input').value = form.uid.value.includes('@') ? form.uid.value : ''; setTimeout(() => modal.querySelector('input').focus(), 50); }
 function closeM() { modal.classList.remove('show'); document.getElementById('forgotForm').style.display = ''; document.getElementById('fDone').style.display = 'none'; }
-document.getElementById('forgotLink').onclick = openM;
+// Ayrı şifre sıfırlama sayfası (ekran 023); e-posta yazılmışsa taşınır
+document.getElementById('forgotLink').onclick = () => location.href = 'sifremi-unuttum.html' + (form.uid.value.includes('@') ? '?e=' + encodeURIComponent(form.uid.value.trim()) : '');
 modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('[data-close]')) closeM(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('show')) closeM(); });
 document.getElementById('forgotForm').addEventListener('submit', e => {

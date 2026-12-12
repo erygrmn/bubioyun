@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gizlilik Ayarları – Oyun Dünyası</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page>.grid{grid-template-columns:1fr!important}}</style>
+</head>
+<body data-page="ayarlar" data-acct="gizlilik">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="panel.html">Hesabım</a><span class="sep">›</span>Gizlilik Ayarları</div>
+        <h1><span class="hi">👁️</span>Gizlilik Ayarları</h1>
+        <p class="lead">Profilinin hangi bölümünü kimlerin göreceğini alan bazında seç.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">👁️</span></div>
+      </section>
+      <nav class="panel acct-nav" id="acctNav" aria-label="Hesap menüsü"></nav>
+      <div class="grid" style="grid-template-columns:1.5fr 1fr">
+        <section class="panel">
+          <div class="panel-head"><h2>👁️ Görünürlük</h2><span class="more">Herkes · Arkadaşlar · Yalnız ben</span></div>
+          <div id="rows"></div>
+          <div class="set-row"><div class="grow"><h4>🔍 Aramada görün</h4><p>Diğer oyuncular seni kullanıcı adınla bulabilsin</p></div><span class="toggle" id="search" role="switch" tabindex="0" aria-label="Aramada görün"></span></div>
+          <div class="panel-head" style="margin-top:14px"><h2>🚫 Engellenen Oyuncular</h2></div>
+          <div id="blocked"></div>
+        </section>
+        <aside class="panel">
+          <div class="panel-head"><h2>👀 Başkaları Nasıl Görüyor?</h2></div>
+          <div class="seg" id="as" style="margin-bottom:10px"></div>
+          <div id="peek"></div>
+          <a class="btn btn-outline btn-sm btn-block" href="profil.html" style="margin-top:10px">Profilimi aç ›</a>
+          <p class="muted" style="font-size:12px;font-weight:600;margin-top:10px">Ayarlar kaydedilir kaydedilmez profil, arama, liderlik tablosu ve sohbet dahil tüm sayfalarda uygulanır. 13 yaş altı hesaplarda profil varsayılan olarak “Arkadaşlar”dır.</p>
+        </aside>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script>
+// Bölümlü seçici: <div class="seg" data-k="..."> düğmeleri
+function seg(el, val, opts, onChange) {
+  el.innerHTML = opts.map(([v, t]) => `<button type="button" data-v="${v}" class="${v === val ? 'on' : ''}" aria-pressed="${v === val}">${t}</button>`).join('');
+  el.onclick = e => { const b = e.target.closest('button'); if (!b) return; el.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); onChange(b.dataset.v); };
+}
+
+const FIELDS = [['profile','🧑 Profil ayrıntıları','Açıklama, rozetler, vitrin'],['online','🟢 Çevrimiçi durumu','Şu an oynadığın oyun dahil'],['msg','✉️ Kimler mesaj atabilir',''],['stats','📊 İstatistiklerim','Süre, başarı oranı, kategoriler'],['history','🕹️ Oyun geçmişim','Son oynanan oyunlar'],['friends','👥 Arkadaş listem','']];
+const OPT = [['all','Herkes'],['friends','Arkadaşlar'],['me','Yalnız ben']];
+const pv = Object.assign({}, PROFILE.privacy);
+function save(msg) { saveProfile({privacy: Object.assign({}, pv)}); toast(msg || '✔ Gizlilik ayarı kaydedildi'); peek(); }
+document.getElementById('rows').innerHTML = FIELDS.map(f => `<div class="set-row"><div class="grow"><h4>${f[1]}</h4>${f[2] ? `<p>${f[2]}</p>` : ''}</div><div class="seg" data-k="${f[0]}"></div></div>`).join('');
+document.querySelectorAll('#rows .seg').forEach(el => seg(el, pv[el.dataset.k], el.dataset.k === 'msg' ? [['all','Herkes'],['friends','Arkadaşlar'],['me','Kimse']] : OPT, v => { pv[el.dataset.k] = v; save(); }));
+const sr = document.getElementById('search'); sr.classList.toggle('on', pv.search);
+sr.addEventListener('click', () => setTimeout(() => { pv.search = sr.classList.contains('on'); save(); }));
+let as = 'all'; seg(document.getElementById('as'), as, [['all','Yabancı'],['friends','Arkadaş']], v => { as = v; peek(); });
+function peek() {
+  const can = k => pv[k] === 'all' || (pv[k] === 'friends' && as === 'friends');
+  document.getElementById('peek').innerHTML = FIELDS.map(f => `<div class="list-row" style="padding:6px 10px"><span>${f[1]}</span><b style="margin-left:auto">${can(f[0]) ? '<span class="green">👁️ Görür</span>' : '<span class="muted">🔒 Göremez</span>'}</b></div>`).join('')
+    + `<div class="list-row" style="padding:6px 10px"><span>🔍 Aramada bulur</span><b style="margin-left:auto">${pv.search ? '<span class="green">✔ Evet</span>' : '<span class="muted">✖ Hayır</span>'}</b></div>`;
+}
+function drawBlocked() { const B = store.get('blocked', []);
+  document.getElementById('blocked').innerHTML = B.length ? B.map(n => `<div class="list-row"><span style="font-size:22px">🚫</span><b class="grow">${esc(n)}</b><button class="btn btn-ghost btn-sm" data-u="${esc(n)}">Engeli kaldır</button></div>`).join('')
+    : '<p class="muted" style="font-weight:700">Engellediğin oyuncu yok. Bir profildeki 🚫 Engelle düğmesiyle ekleyebilirsin.</p>'; }
+document.getElementById('blocked').onclick = e => { const b = e.target.closest('[data-u]'); if (!b) return; store.set('blocked', store.get('blocked', []).filter(x => x !== b.dataset.u)); drawBlocked(); toast('Engel kaldırıldı'); };
+peek(); drawBlocked();
+</script>
+</body>
+</html>

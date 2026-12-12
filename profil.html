@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oyuncu Profili – Oyun Dünyası</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>.prof-card{padding:0;overflow:hidden}
+.prof-card .cover{height:150px}
+.prof-main{display:flex;gap:18px;align-items:flex-end;padding:0 20px;margin-top:-56px;flex-wrap:wrap}
+.prof-main .pav{border-radius:50%;padding:6px;background:#1a1258}
+.prof-main .grow{flex:1;min-width:220px;padding-bottom:6px}
+.prof-main h2{font-size:30px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.prof-main .acts{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:8px}
+.prof-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:14px 20px 18px}
+.prof-stats div{text-align:center;padding:8px;border-radius:12px;background:rgba(10,8,40,.5);border:1px solid var(--line2)}
+.prof-stats b{font-family:'Baloo 2';font-size:22px;display:block;line-height:1}
+.prof-stats small{color:var(--muted);font-weight:700;font-size:12px}
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.badge{text-align:center;padding:10px 4px;border-radius:12px;background:rgba(139,61,255,.15);border:1px solid var(--line2)}
+.badge span{font-size:30px;display:block}
+.badge small{font-weight:800;font-size:11.5px}
+.badge.off{opacity:.35;filter:grayscale(1)}
+@media(max-width:900px){.page>.grid{grid-template-columns:1fr!important}.prof-stats{grid-template-columns:repeat(2,1fr)}}</style>
+</head>
+<body data-page="profil" data-acct="profil">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="panel.html">Hesabım</a><span class="sep">›</span>Oyuncu Profili</div>
+        <h1><span class="hi">🧑</span>Oyuncu Profili</h1>
+        <p class="lead">Rozetler, lig, unvan ve seçili rekorlar. Görünen alanlar oyuncunun gizlilik ayarlarına göre değişir.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🧑</span></div>
+      </section>
+      <nav class="panel acct-nav" id="acctNav" aria-label="Hesap menüsü"></nav>
+      <section class="panel prof-card" id="card"></section>
+      <div class="grid" style="grid-template-columns:1fr 1fr">
+        <section class="panel" id="badgesP"><div class="panel-head"><h2>🏅 Rozetler</h2><a class="more" href="kariyer.html">Kariyer ›</a></div><div class="badges" id="badges"></div></section>
+        <section class="panel" id="recP"><div class="panel-head"><h2>🏆 Vitrindeki Rekorlar</h2><a class="more" href="rekorlarim.html">Tümü ›</a></div><div id="recs"></div></section>
+      </div>
+      <div class="grid" style="grid-template-columns:1fr 1fr">
+        <section class="panel" id="statP"><div class="panel-head"><h2>📊 Özet</h2></div><div class="kv-list" id="sum"></div></section>
+        <section class="panel" id="actP"><div class="panel-head"><h2>🕹️ Son Oynananlar</h2></div><div id="act"></div></section>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script>
+// ?u=Ad ile başka oyuncu; yoksa kendi profilin (ziyaretçi gözüyle önizleme)
+const u = (qs('u') || '').replace(/[^\wÇĞİÖŞÜçğıöşü.-]/g, '').slice(0, 20);
+const own = !u || u === PROFILE.name;
+const OTHERS = {NightWolf:{a:{skin:2,hair:2,hairColor:0,eyes:1,mouth:2,acc:1,bg:3},lv:26,league:'Elmas I',title:'Gece Avcısı',priv:{profile:'all',stats:'friends',history:'friends'},bio:'Aksiyon ve strateji. Klan: GeceKurtları 🐺'},
+  PixelQueen:{a:{skin:0,hair:3,hairColor:3,eyes:0,mouth:1,acc:0,bg:1},lv:31,league:'Usta',title:'Bulmaca Kraliçesi',priv:{profile:'all',stats:'all',history:'all'},bio:'Her gün bir bulmaca 🧩'},
+  GizliOyuncu:{a:{skin:1,hair:0,hairColor:0,eyes:2,mouth:2,acc:2,bg:0},lv:12,league:'Gümüş',title:'Acemi',priv:{profile:'friends'},bio:''}};
+const P = own ? {name: PROFILE.name, a: PROFILE.avatar, lv: LV.level, league: PROFILE.league, title: PROFILE.title, priv: PROFILE.privacy, bio: PROFILE.bio, frame: PROFILE.frame, cover: PROFILE.cover}
+  : Object.assign({name: u, frame: 0, cover: (u.length % 3)}, OTHERS[u] || {a:{skin:u.length % 4,hair:u.length % 4,hairColor:1,eyes:0,mouth:0,acc:u.length % 3,bg:u.length % 3},lv:5 + u.length,league:'Altın',title:'Oyuncu',priv:{profile:'all',stats:'all',history:'friends'},bio:''});
+const isFriend = store.get('following', []).includes(P.name);
+const can = f => own || P.priv[f] === 'all' || (P.priv[f] === 'friends' && isFriend);
+const blocked = store.get('blocked', []).includes(P.name);
+document.title = P.name + ' – Oyuncu Profili';
+const card = document.getElementById('card');
+if (blocked) {
+  card.innerHTML = `<div class="empty-state"><span class="e">🚫</span>Bu oyuncuyu engelledin. Profilini ve mesajlarını göremezsin.<br><button class="btn btn-ghost btn-sm" id="unblock" style="margin-top:10px">Engeli kaldır</button></div>`;
+  document.getElementById('unblock').onclick = () => { store.set('blocked', store.get('blocked', []).filter(x => x !== P.name)); location.reload(); };
+  ['badgesP','recP','statP','actP'].forEach(id => document.getElementById(id).style.display = 'none');
+} else {
+  card.innerHTML = `<div class="cover" style="background:${COVERS[P.cover][0]}"></div>
+    <div class="prof-main"><div class="pav" style="box-shadow:${FRAMES[P.frame][0]}">${avatarHTML(P.a, 110)}</div>
+      <div class="grow"><h2>${esc(P.name)} <span class="tag" style="font-size:12px">⭐ Seviye ${P.lv}</span></h2>
+        <p class="gold" style="font-weight:800">👑 ${esc(P.title)} · 🛡️ ${P.league} Ligi</p>
+        ${can('profile') && P.bio ? `<p style="font-weight:600;color:#d8d4ff;margin-top:4px">${esc(P.bio)}</p>` : ''}
+        ${own ? '' : `<p class="muted" style="font-size:12.5px;font-weight:700;margin-top:4px">${isFriend ? '✔ Takip ediyorsun' : 'Bazı bilgiler yalnız arkadaşlarına açık'}</p>`}</div>
+      <div class="acts">${own
+        ? `<a class="btn btn-primary btn-sm" href="profil-duzenle.html">✏️ Profili Düzenle</a><button class="btn btn-ghost btn-sm" id="share">🔗 Profili Paylaş</button><a class="btn btn-ghost btn-sm" href="profil.html?u=GizliOyuncu">👁️ Başka profil örneği</a>`
+        : `<button class="btn btn-primary btn-sm" id="follow">${isFriend ? '✔ Takip Ediliyor' : '➕ Takip Et'}</button><button class="btn btn-outline btn-sm" id="friendReq">👥 Arkadaşlık İsteği</button><button class="btn btn-ghost btn-sm" id="block">🚫 Engelle</button><button class="btn btn-ghost btn-sm" onclick="location.href='destek-talebi.html?konu=sikayet'">⚠️ Şikayet Et</button>`}</div></div>
+    <div class="prof-stats">${[['👥', PROFILE.followers, 'Takipçi'],['➡️', PROFILE.following, 'Takip'],['🤝', PROFILE.friends, 'Arkadaş'],['🏅', 24, 'Rozet']].map(s => `<div><b>${fmt(s[1])}</b><small>${s[0]} ${s[2]}</small></div>`).join('')}</div>`;
+  if (!can('profile')) {
+    ['badgesP','recP','statP','actP'].forEach(id => document.getElementById(id).style.display = 'none');
+    card.insertAdjacentHTML('beforeend', '<div class="note" style="margin-top:12px">🔒 Bu profil gizli. Yalnız arkadaşları ayrıntıları görebilir.</div>');
+  }
+  const B = [['🏎️','Hız Şeytanı'],['🧩','Bulmaca Ustası'],['🔥','30 Gün Seri'],['🏆','Turnuva Galibi'],['🎯','Keskin Nişancı'],['🌍','Kâşif'],['🤝','Takım Oyuncusu'],['💎','Koleksiyoncu']];
+  document.getElementById('badges').innerHTML = B.map((b, i) => `<div class="badge ${i > 5 ? 'off' : ''}" title="${b[1]}${i > 5 ? ' (kilitli)' : ''}"><span>${b[0]}</span><small>${b[1]}</small></div>`).join('');
+  const sc = !RECORDS.length ? [] : own ? PROFILE.showcase : [RECORDS[0].g, RECORDS[3].g, RECORDS[5].g];
+  document.getElementById('recs').innerHTML = sc.map(id => RECORDS.find(r => r.g === id) || RECORDS[0]).map(r => { const g = byId(r.g); return `<a class="list-row" href="oyun-detay.html?id=${g.id}"><div class="mini-thumb" style="background:${genre(g).bg}">${g.e}</div><div class="grow"><h4 style="font-size:14px">${g.n}</h4><p>${r.time ? '⏱ ' + fmtMs(r.time) : '🎯 ' + fmt(r.score) + ' puan'} · Bölüm ${r.lvl}</p></div><b class="gold">#${r.rank}</b></a>`; }).join('') || '<div class="empty-state"><span class="e">🏅</span>Henüz rekor yok. İlk oyununu oyna!</div>';
+  document.getElementById('sum').innerHTML = can('stats') ? [['📅 Katılım', fmtD(PROFILE.joined)],['🎮 Oynanan oyun', PLAYED.length],['✅ Tamamlanan', COMPLETED.length],['⏱ Toplam süre', Math.round(SESSIONS.reduce((s, x) => s + x.dur, 0) / 60) + ' saat'],['❤️ Favori tür', MASTERY_ALL[0].k]].map(r => `<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')
+    : '<div class="empty-state"><span class="e">🔒</span>İstatistikler gizli</div>';
+  document.getElementById('act').innerHTML = can('history') ? SESSIONS.slice(0, 4).map(s => { const g = byId(s.g); return `<div class="list-row"><div class="mini-thumb" style="background:${genre(g).bg}">${g.e}</div><div class="grow"><h4 style="font-size:14px">${g.n}</h4><p>${s.res} · ${ago(s.start)}</p></div></div>`; }).join('') || '<div class="empty-state"><span class="e">🌱</span>Henüz oyun oynanmadı.</div>'
+    : '<div class="empty-state"><span class="e">🔒</span>Oyun geçmişi yalnız arkadaşlara açık</div>';
+  const $ = id => document.getElementById(id);
+  if ($('share')) $('share').onclick = async () => { const url = location.href.split('?')[0] + '?u=' + encodeURIComponent(P.name); try { if (navigator.share) await navigator.share({title: P.name, url}); else { await navigator.clipboard.writeText(url); toast('Profil bağlantısı kopyalandı'); } } catch {} };
+  if ($('follow')) $('follow').onclick = () => { const f = store.get('following', []); const on = !f.includes(P.name); store.set('following', on ? [...f, P.name] : f.filter(x => x !== P.name)); toast(on ? P.name + ' takip ediliyor' : 'Takip bırakıldı'); setTimeout(() => location.reload(), 500); };
+  if ($('friendReq')) $('friendReq').onclick = e => { e.currentTarget.disabled = true; e.currentTarget.textContent = '⏳ İstek gönderildi'; toast('Arkadaşlık isteği gönderildi'); };
+  if ($('block')) $('block').onclick = () => { if (!confirm(P.name + ' engellensin mi? Sana mesaj gönderemez ve profilini göremezsin.')) return; store.set('blocked', [...store.get('blocked', []), P.name]); location.reload(); };
+}
+</script>
+</body>
+</html>

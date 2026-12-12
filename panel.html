@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kontrol Paneli – Oyun Dünyası</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page>.grid{grid-template-columns:1fr!important}}</style>
+</head>
+<body data-page="panel" data-acct="panel">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="panel.html">Hesabım</a><span class="sep">›</span>Kontrol Paneli</div>
+        <h1><span class="hi">🧭</span>Kontrol Paneli</h1>
+        <p class="lead">Seviyen, bakiyen, görevlerin ve yarım kalan oyunların tek bakışta.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🧭</span></div>
+      </section>
+      <nav class="panel acct-nav" id="acctNav" aria-label="Hesap menüsü"></nav>
+      <section class="panel glow" id="hello" style="display:flex;align-items:center;gap:18px;flex-wrap:wrap"></section>
+      <div class="grid cols-4" id="stats"></div>
+      <div class="grid" style="grid-template-columns:1.3fr 1fr">
+        <section class="panel">
+          <div class="panel-head"><h2>⏯️ Kaldığın Yerden Devam Et</h2><a class="more" href="yarim-kalanlar.html">Tümü ›</a></div>
+          <div id="cont"></div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>🎯 Bugünün Görevleri</h2><span class="more" id="taskReset"></span></div>
+          <div id="tasks"></div>
+        </section>
+      </div>
+      <div class="grid" style="grid-template-columns:1fr 1fr 1fr">
+        <section class="panel">
+          <div class="panel-head"><h2>🗺️ Oyun Dünyam</h2></div>
+          <div class="kv-list" id="world"></div>
+          <p class="muted" style="font-size:12px;font-weight:600;margin-top:8px">Kişisel dünya modülü (046–065) yakında açılacak.</p>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>⚡ Son XP Hareketleri</h2><a class="more" href="xp-gecmisi.html">Tümü ›</a></div>
+          <div id="xpList"></div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>🔔 Bildirimler</h2><a class="more" href="bildirimler.html">Tümü ›</a></div>
+          <div id="nList"></div>
+        </section>
+      </div>
+      <section class="panel">
+        <div class="panel-head"><h2>🚀 Kısayollar</h2></div>
+        <div class="grid cols-6" id="shortcuts"></div>
+      </section>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script>
+document.getElementById('hello').innerHTML = `${avatarHTML(PROFILE.avatar, 84)}
+  <div style="flex:1;min-width:200px"><h2 style="font-size:26px">Merhaba, ${esc(PROFILE.name)}! 👋</h2>
+    <p class="muted" style="font-weight:700">Seviye ${LV.level} · ${LV.title} · ${PROFILE.league} Ligi</p>
+    <div style="display:flex;align-items:center;gap:10px;margin-top:8px;max-width:460px"><div class="prog" style="flex:1"><i style="width:${LV.pct}%"></i></div><b style="font-size:13px">%${LV.pct}</b></div>
+    <small class="muted" style="font-weight:700">Seviye ${LV.level + 1} için ${fmt(LV.need)} XP kaldı</small></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-primary" href="profil.html">🧑 Profilim</a><a class="btn btn-ghost" href="kariyer.html">📈 Kariyer</a></div>`;
+// Bakiye gerçek sistemde yalnızca sunucudan okunur; burada örnek değer
+const week = LEDGER.filter(l => l.at > NOW - 7 * DAY).reduce((s, l) => s + l.xp, 0);
+const playMin = SESSIONS.filter(s => s.start > NOW - 7 * DAY).reduce((s, x) => s + x.dur, 0);
+document.getElementById('stats').innerHTML = [
+  ['⭐', fmt(PROFILE.xp), 'Toplam XP', `+${fmt(week)} bu hafta`],
+  ['🪙', fmt(PROFILE.coin), 'Coin', 'Sunucu bakiyesi'],
+  ['💎', fmt(PROFILE.gem), 'Elmas', 'Sunucu bakiyesi'],
+  ['⏱', Math.round(playMin / 60 * 10) / 10 + ' sa', 'Bu hafta oyun', SESSIONS.filter(s => s.start > NOW - 7 * DAY).length + ' oturum']
+].map(s => `<div class="big-stat"><span class="ic">${s[0]}</span><div><b>${s[1]}</b><small>${s[2]} · ${s[3]}</small></div></div>`).join('');
+
+const sv = allSaves().filter((s, i, a) => a.findIndex(x => x.g === s.g) === i).slice(0, 3);
+document.getElementById('cont').innerHTML = sv.map(s => { const g = byId(s.g); return `<div class="list-row"><div class="thumb-sm" style="background:${genre(g).bg}">${g.e}</div>
+  <div class="grow"><h4>${g.n}</h4><p>Bölüm ${s.lvl} · ${s.dev} · ${ago(s.at)}</p><div class="prog" style="margin-top:6px"><i style="width:${s.pct}%"></i></div></div>
+  <a class="btn btn-orange btn-sm" href="oyun-oyna.html?id=${g.id}">▶ Devam</a></div>`; }).join('') || '<div class="empty-state"><span class="e">🎮</span>Yarım kalan oyunun yok.</div>';
+
+const TASKS = [['Herhangi bir oyunda 3 bölüm bitir', 2, 3, 50], ['Bir yarış oyununda ilk 3’e gir', 1, 1, 80], ['15 dakika bulmaca oyna', 6, 15, 40], ['Bir arkadaşınla oyna', 0, 1, 60]];
+document.getElementById('tasks').innerHTML = TASKS.map(t => `<div class="list-row"><span style="font-size:22px">${t[1] >= t[2] ? '✅' : '🎯'}</span>
+  <div class="grow"><h4 style="font-size:14px">${t[0]}</h4><div class="prog" style="margin-top:5px"><i style="width:${t[1] / t[2] * 100}%"></i></div></div>
+  <b class="gold" style="white-space:nowrap">${t[1]}/${t[2]} · +${t[3]} XP</b></div>`).join('');
+const mid = new Date(); mid.setHours(24, 0, 0, 0);
+document.getElementById('taskReset').textContent = '⏳ ' + Math.ceil((mid - Date.now()) / HOUR) + ' saat içinde yenilenir';
+
+document.getElementById('world').innerHTML = [['🏝️ Ada seviyesi','7'],['🏠 Bina','12'],['🚗 Garaj','4 araç'],['🌾 Çiftlik üretimi','%68']].map(r => `<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
+document.getElementById('xpList').innerHTML = LEDGER.slice(0, 5).map(l => `<div class="list-row" style="padding:6px 8px"><span>${byId(l.g).e}</span><div class="grow"><b style="font-size:13px">${l.ev}</b><p>${byId(l.g).n} · ${ago(l.at)}</p></div><b class="${l.xp < 0 ? '' : 'green'}" style="${l.xp < 0 ? 'color:var(--red)' : ''}">${l.xp > 0 ? '+' : ''}${l.xp}</b></div>`).join('') || '<div class="empty-state"><span class="e">🌱</span>Henüz XP hareketi yok. İlk oyununu oyna!</div>';
+const ns = notifState();
+document.getElementById('nList').innerHTML = NOTIF_SEED.filter(n => !ns.gone.includes(n.id)).slice(0, 5).map(n => `<a class="list-row" style="padding:6px 8px" href="${n.href}"><span>${n.ic}</span><div class="grow"><b style="font-size:13px">${n.title}</b><p>${ago(n.at)}</p></div>${ns.read.includes(n.id) ? '' : '<span class="pill red" style="margin:0">Yeni</span>'}</a>`).join('');
+document.getElementById('shortcuts').innerHTML = [['♥','Favorilerim','favorilerim.html'],['☁️','Bulut Kayıtları','oyun-kayitlarim.html'],['🏅','Rekorlarım','rekorlarim.html'],['🧠','Beceri Analizi','beceri-analizi.html'],['🎨','Avatar','avatar.html'],['🔒','Güvenlik','guvenlik-ayarlari.html']]
+  .map(s => `<a class="stat-box" href="${s[2]}" style="display:block"><div style="font-size:30px">${s[0]}</div><b>${s[1]}</b></a>`).join('');
+</script>
+</body>
+</html>

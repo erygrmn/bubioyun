@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profil Düzenleme – Oyun Dünyası</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page>.grid{grid-template-columns:1fr!important}}</style>
+</head>
+<body data-page="" data-acct="duzenle">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="panel.html">Hesabım</a><span class="sep">›</span>Profil Düzenleme</div>
+        <h1><span class="hi">✏️</span>Profil Düzenleme</h1>
+        <p class="lead">Kullanıcı adı, açıklama, dil ve profil bilgilerini güncelle.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">✏️</span></div>
+      </section>
+      <nav class="panel acct-nav" id="acctNav" aria-label="Hesap menüsü"></nav>
+      <div class="grid" style="grid-template-columns:1.4fr 1fr">
+        <section class="panel">
+          <form class="form" id="pf" novalidate>
+            <div class="field"><label for="name">Kullanıcı adı</label><input class="input" id="name" name="uname" maxlength="16" autocomplete="nickname">
+              <small class="muted" id="nameHint" style="font-weight:700">3–16 karakter; harf, rakam, _ ve . kullanılabilir. 30 günde bir değiştirilebilir.</small></div>
+            <div class="field"><label for="title">Unvan</label><select class="select" id="title" name="ptitle"></select></div>
+            <div class="field full"><label for="bio">Hakkımda <small class="muted" id="bioCnt"></small></label><textarea class="textarea" id="bio" name="bio" maxlength="160" style="min-height:80px"></textarea></div>
+            <div class="field"><label for="lang">Dil</label><select class="select" id="lang" name="plang"><option value="tr">Türkçe</option><option value="en">English</option><option value="de">Deutsch</option><option value="ar">العربية</option></select></div>
+            <div class="field"><label for="country">Ülke</label><select class="select" id="country" name="country"><option>Türkiye</option><option>Almanya</option><option>Azerbaycan</option><option>Hollanda</option><option>Diğer</option></select></div>
+            <div class="field"><label>E-posta</label><div style="display:flex;gap:6px"><input class="input" id="email" disabled><button type="button" class="btn btn-ghost btn-sm" id="chEmail">Değiştir</button></div>
+              <small class="muted" style="font-weight:700">E-posta değişikliği şifre ile doğrulanır; yeni adrese onay kodu gider.</small></div>
+            <div class="field"><label>Doğum yılı</label><input class="input" id="by" disabled><small class="muted" style="font-weight:700">Yaş politikası gereği yalnız destek ekibi değiştirebilir.</small></div>
+            <div class="full" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary">💾 Kaydet</button><button type="button" class="btn btn-ghost" id="reset">↺ Vazgeç</button><span id="dirty" class="muted" style="font-weight:700;align-self:center"></span></div>
+          </form>
+        </section>
+        <aside class="panel">
+          <div class="panel-head"><h2>👁️ Önizleme</h2></div>
+          <div id="prev" style="text-align:center"></div>
+          <div class="note" style="margin-top:12px;font-size:12.5px">🛡️ Kullanıcı adı ve açıklama otomatik içerik denetiminden geçer. Hakaret, kişisel bilgi veya reklam içeren metinler kabul edilmez.</div>
+          <div style="display:grid;gap:6px;margin-top:10px"><a class="btn btn-outline btn-sm" href="avatar.html">🎨 Avatarı Düzenle</a><a class="btn btn-outline btn-sm" href="profil-ozellestir.html">🖼️ Kapak ve Çerçeve</a></div>
+        </aside>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script>
+const f = document.getElementById('pf');
+const TAKEN = ['admin','moderator','oyundunyasi','nightwolf','pixelqueen','shadow'];
+const BAD = ['salak','aptal','gerizekalı','www.','http','@'];
+const ownedTitles = ['Hız Ustası','Bulmaca Sever','Gece Kuşu','Uzman','Kâşif'];
+f.ptitle.innerHTML = ownedTitles.map(t => `<option>${t}</option>`).join('');
+function fill() { f.uname.value = PROFILE.name; f.ptitle.value = PROFILE.title; f.bio.value = PROFILE.bio; f.plang.value = PROFILE.lang; f.country.value = PROFILE.country; document.getElementById('email').value = PROFILE.email; document.getElementById('by').value = PROFILE.birthYear; upd(); }
+function check() {
+  const n = f.uname.value.trim(), h = document.getElementById('nameHint');
+  let e = '';
+  if (!/^[A-Za-z0-9_.ÇĞİÖŞÜçğıöşü]{3,16}$/.test(n)) e = 'Kullanıcı adı 3–16 karakter olmalı; boşluk ve özel karakter kullanılamaz.';
+  else if (n.toLowerCase() !== PROFILE.name.toLowerCase() && TAKEN.includes(n.toLowerCase())) e = 'Bu kullanıcı adı alınmış.';
+  else if (BAD.some(b => n.toLowerCase().includes(b))) e = 'Kullanıcı adı uygunsuz ifade içeriyor.';
+  h.textContent = e || (n !== PROFILE.name ? '✔ Kullanılabilir' : '3–16 karakter; harf, rakam, _ ve . kullanılabilir. 30 günde bir değiştirilebilir.');
+  h.style.color = e ? 'var(--red)' : n !== PROFILE.name ? 'var(--green)' : '';
+  f.uname.classList.toggle('err', !!e);
+  const be = BAD.some(b => f.bio.value.toLowerCase().includes(b));
+  f.bio.classList.toggle('err', be);
+  return e || (be ? 'Açıklama bağlantı, e-posta veya uygunsuz ifade içeremez.' : '');
+}
+function upd() {
+  document.getElementById('bioCnt').textContent = `(${f.bio.value.length}/160)`;
+  document.getElementById('prev').innerHTML = `<div style="display:inline-block;border-radius:50%;padding:5px;box-shadow:${FRAMES[PROFILE.frame][0]}">${avatarHTML(PROFILE.avatar, 90)}</div>
+    <h3 style="margin-top:8px">${esc(f.uname.value || '—')}</h3><p class="gold" style="font-weight:800">👑 ${esc(f.ptitle.value)}</p><p style="font-weight:600;color:#d8d4ff;font-size:13px">${esc(f.bio.value)}</p>`;
+  const dirty = f.uname.value !== PROFILE.name || f.ptitle.value !== PROFILE.title || f.bio.value !== PROFILE.bio || f.plang.value !== PROFILE.lang || f.country.value !== PROFILE.country;
+  document.getElementById('dirty').textContent = dirty ? '● Kaydedilmemiş değişiklik var' : '';
+  check();
+}
+f.addEventListener('input', upd);
+f.onsubmit = e => {
+  e.preventDefault();
+  const err = check(); if (err) return toast(err);
+  const nameChanged = f.uname.value.trim() !== PROFILE.name;
+  const doSave = () => { saveProfile({name: f.uname.value.trim(), title: f.ptitle.value, bio: f.bio.value.trim(), lang: f.plang.value, country: f.country.value});
+    if (nameChanged && SESSION) { SESSION.name = PROFILE.name; (localStorage.getItem('session') ? localStorage : sessionStorage).setItem('session', JSON.stringify(SESSION)); }
+    toast('✅ Profil kaydedildi'); upd(); };
+  nameChanged ? reauth('Kullanıcı adını değiştirmek', doSave) : doSave();
+};
+document.getElementById('reset').onclick = fill;
+document.getElementById('chEmail').onclick = () => reauth('E-posta adresini değiştirmek', () => { const v = prompt('Yeni e-posta adresi:'); if (!v) return; if (!/^\S+@\S+\.\S+$/.test(v)) return toast('Geçerli bir e-posta yaz'); toast('Onay kodu ' + v.replace(/(.{2}).+(@.+)/, '$1•••$2') + ' adresine gönderildi'); setTimeout(() => location.href = 'eposta-dogrulama.html?e=' + encodeURIComponent(v), 900); });
+addEventListener('beforeunload', e => { if (document.getElementById('dirty').textContent) { e.preventDefault(); e.returnValue = ''; } });
+fill();
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kişisel Rekorlar – Oyun Dünyası</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+
+</head>
+<body data-page="" data-acct="rekor">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="panel.html">Hesabım</a><span class="sep">›</span>Kişisel Rekorlar</div>
+        <h1><span class="hi">🏅</span>Kişisel Rekorların</h1>
+        <p class="lead">Her oyundaki en iyi geçerli skorun ya da süren. Rekoru incele, yeniden dene.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🏅</span></div>
+      </section>
+      <nav class="panel acct-nav" id="acctNav" aria-label="Hesap menüsü"></nav>
+      <section class="panel">
+        <div class="toolbar" style="margin-bottom:10px"><input class="input" id="q" placeholder="🔍 Oyun ara..." style="max-width:240px">
+          <select class="sel" id="srt"><option value="date">Sırala: En yeni</option><option value="rank">Sırala: En iyi sıralama</option><option value="name">Sırala: Oyun adı</option></select>
+          <span class="muted" style="margin-left:auto;font-weight:700;font-size:12.5px">Süreli oyunlarda en kısa süre, puanlı oyunlarda en yüksek puan rekor sayılır.</span></div>
+        <div class="tbl-wrap"><table class="table" id="tbl"></table></div>
+      </section>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script>
+function draw() {
+  const q = document.getElementById('q').value.toLocaleLowerCase('tr'), s = document.getElementById('srt').value;
+  let L = RECORDS.filter(r => byId(r.g).n.toLocaleLowerCase('tr').includes(q));
+  L.sort(s === 'rank' ? (a, b) => a.rank - b.rank : s === 'name' ? (a, b) => byId(a.g).n.localeCompare(byId(b.g).n, 'tr') : (a, b) => b.at - a.at);
+  document.getElementById('tbl').innerHTML = '<thead><tr><th>Oyun</th><th>Bölüm</th><th>Rekor</th><th>Gelişim</th><th>Sıralama</th><th>Tarih</th><th></th></tr></thead><tbody>' +
+    (L.map(r => { const g = byId(r.g), imp = r.time ? null : Math.round((r.score - r.prev) / r.prev * 100);
+      return `<tr><td><span style="font-size:20px">${g.e}</span> <b>${g.n}</b></td><td>${r.lvl}</td><td><b class="gold">${r.time ? '⏱ ' + fmtMs(r.time) : '🎯 ' + fmt(r.score)}</b></td>
+        <td>${imp != null ? `<span class="green">▲ %${imp}</span>` : `<span class="green">▼ ${(1 + r.g % 9)}.${r.g % 10} sn</span>`}</td><td>#${fmt(r.rank)}</td><td>${fmtD(r.at)}<br><small class="muted">${r.tries} denemede</small></td>
+        <td><a class="btn btn-orange btn-sm" href="oyun-oyna.html?id=${g.id}&bolum=${r.lvl}">↻ Yeniden Dene</a></td></tr>`; }).join('') || '<tr><td colspan="7" class="empty-state">Eşleşen rekor yok</td></tr>') + '</tbody>';
+}
+document.getElementById('q').oninput = document.getElementById('srt').onchange = draw; draw();
+</script>
+</body>
+</html>
