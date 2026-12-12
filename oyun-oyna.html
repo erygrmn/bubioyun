@@ -77,12 +77,15 @@
                   <h2 id="ovTitle">Hazır mısın?</h2>
                   <p id="ovText">← → ile şerit değiştir, ↑ gaz, ↓ fren. Diğer araçlara çarpma!</p>
                   <button class="btn btn-orange btn-lg" id="startBtn">▶ Yarışı Başlat</button>
+                  <div><button class="btn btn-ghost btn-sm" id="altBtn" style="display:none;margin-top:8px"></button></div>
                 </div>
               </div>
             </div>
             <div class="panel ctrlbar">
               <button id="fsBtn" title="Tam ekran">⛶</button>
               <button id="restartBtn" title="Yeniden başlat">↻</button>
+              <button id="saveBtn" title="Oyunu kaydet">💾</button>
+              <span id="saveInfo" style="font-size:12px;color:var(--muted);font-weight:700"></span>
               <span>🎮</span><span class="sep"></span>
               <span><span class="star">★</span> <span class="gRate2"></span></span><span class="sep"></span>
               <span id="gVotes"></span><span class="sep"></span>
@@ -138,7 +141,10 @@ document.getElementById('gPlays').textContent = g.p;
 document.getElementById('crumbGame').href = `oyun-detay.html?id=${g.id}`;
 const cc = document.getElementById('crumbCat'); cc.textContent = g.g + ' Oyunları'; cc.href = `kategori.html?k=${encodeURIComponent(g.g)}`;
 document.getElementById('levelBtn').href = `bolum-secimi.html?id=${g.id}`;
-document.getElementById('favBtn').onclick = e => { const b = e.currentTarget; b.classList.toggle('btn-red'); b.textContent = b.classList.contains('btn-red') ? '♥ Favoride' : '♡ Favori'; };
+const favB = document.getElementById('favBtn');
+const paintFav = () => { const on = FAVS.has(g.id); favB.classList.toggle('btn-red', on); favB.textContent = on ? '♥ Favoride' : '♡ Favori'; };
+favB.onclick = () => { FAVS.has(g.id) ? FAVS.delete(g.id) : FAVS.add(g.id); localStorage.setItem('favs', JSON.stringify([...FAVS])); paintFav(); toast(FAVS.has(g.id) ? 'Favorilere eklendi' : 'Favorilerden çıkarıldı'); };
+paintFav();
 
 /* ================= Basit HTML5 yarış oyunu =================
    3 şerit, üstten gelen araçlardan kaç; mesafe ile tur ve pozisyon hesaplanır. */
@@ -213,11 +219,13 @@ function finish() {
   st.run = false; st.over = true;
   const pos = hud();
   sessionStorage.setItem('lastRace', JSON.stringify({pos, time:st.t, hits:st.hits, id:g.id}));
+  localStorage.removeItem(SAVE_KEY); paintSave();   // yarış bitti, kayıt temizlenir
   showOverlay('🏁 Yarış Bitti!', `${pos}. oldun · Süre ${fmtTime(st.t)} · ${st.hits} çarpışma`, 'Sonuçları Gör ›', () => location.href = `bolum-sonuc.html?id=${g.id}`);
 }
-function showOverlay(t, p, b, fn) {
+function showOverlay(t, p, b, fn, alt) {
   document.getElementById('ovTitle').textContent = t; document.getElementById('ovText').textContent = p;
   const btn = document.getElementById('startBtn'); btn.textContent = b; btn.onclick = fn;
+  const ab = document.getElementById('altBtn'); ab.style.display = alt ? '' : 'none'; if (alt) { ab.textContent = alt[0]; ab.onclick = alt[1]; }
   document.getElementById('overlay').classList.remove('hide');
 }
 let last = 0;
@@ -241,14 +249,41 @@ document.getElementById('tLeft').onclick = () => move(-1);
 document.getElementById('tRight').onclick = () => move(1);
 function togglePause() {
   if (st.over) return;
-  if (st.run) { st.run = false; showOverlay('Duraklatıldı', 'Devam etmek için tıkla', '▶ Devam Et', start); }
+  if (st.run) { st.run = false; saveGame(true); showOverlay('Duraklatıldı', 'İlerlemen otomatik kaydedildi. Devam etmek için tıkla.', '▶ Devam Et', start); }
   else start();
 }
 document.getElementById('pauseBtn').onclick = togglePause;
 document.getElementById('restartBtn').onclick = () => { reset(); showOverlay('Hazır mısın?', '← → ile şerit değiştir, ↑ gaz, ↓ fren.', '▶ Yarışı Başlat', start); };
 document.getElementById('fsBtn').onclick = () => document.getElementById('frame').requestFullscreen?.();
 document.getElementById('startBtn').onclick = start;
-reset(); requestAnimationFrame(loop);
+
+/* ---- Kaydet / kayıttan devam et (tarayıcıda saklanır; gerçek sistemde bulut kaydı) ---- */
+const SAVE_KEY = 'save_' + g.id;
+function paintSave() {
+  const sv = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
+  document.getElementById('saveInfo').textContent = sv ? 'Kayıt: ' + new Date(sv.at).toLocaleTimeString('tr-TR', {hour:'2-digit', minute:'2-digit'}) : '';
+}
+function saveGame(quiet) {
+  if (st.over || st.dist <= 0) { if (!quiet) toast('Kaydedilecek ilerleme yok'); return; }
+  localStorage.setItem(SAVE_KEY, JSON.stringify({at:Date.now(), st:{...st, run:false}}));
+  paintSave(); if (!quiet) toast('💾 Oyun kaydedildi');
+}
+document.getElementById('saveBtn').onclick = () => saveGame(false);
+addEventListener('pagehide', () => { if (st.run) saveGame(true); });
+
+/* ---- Bağlantı kesilirse oyunu duraklat ve kurtar ---- */
+addEventListener('offline', () => { if (st.run) { st.run = false; saveGame(true); } showOverlay('📡 Bağlantı koptu', 'İlerlemen kaydedildi. Bağlantı gelince kaldığın yerden devam edebilirsin.', '▶ Devam Et', start); });
+addEventListener('online', () => toast('Bağlantı yeniden kuruldu'));
+
+reset(); paintSave();
+const saved = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
+if (saved) {
+  const lapNo = Math.min(LAPS, Math.floor(saved.st.dist / LAP_LEN) + 1);
+  showOverlay('💾 Kayıtlı oyun bulundu', `Tur ${lapNo}/${LAPS} · Süre ${fmtTime(saved.st.t)} · ${new Date(saved.at).toLocaleString('tr-TR')}`, '▶ Kaldığın Yerden Devam Et',
+    () => { st = saved.st; draw(); hud(); start(); },
+    ['Yeni yarış başlat', () => { localStorage.removeItem(SAVE_KEY); paintSave(); reset(); showOverlay('Hazır mısın?', '← → ile şerit değiştir, ↑ gaz, ↓ fren.', '▶ Yarışı Başlat', start); }]);
+}
+requestAnimationFrame(loop);
 </script>
 </body>
 </html>

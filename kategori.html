@@ -76,10 +76,10 @@
 
       <div class="toolbar">
         <span class="lbl">⛛ Filtrele</span>
-        <select class="sel"><option>Tür: Tümü</option><option>Araba</option><option>Motosiklet</option></select>
+        <select class="sel" id="subSel"><option value="">Alt Tür: Tümü</option></select>
         <select class="sel" id="diffSel"><option value="">Zorluk: Tümü</option><option>Kolay</option><option>Orta</option><option>Zor</option></select>
-        <select class="sel"><option>Süre: Tümü</option><option>0-5 dk</option><option>5-10 dk</option></select>
-        <select class="sel"><option>Oyuncu: Tümü</option><option>Tek Oyunculu</option><option>Çok Oyunculu</option></select>
+        <select class="sel" id="timeSel"><option value="">Süre: Tümü</option><option value="0-5">0-5 dk</option><option value="6-10">6-10 dk</option><option value="11-999">10+ dk</option></select>
+        <select class="sel" id="plSel"><option value="">Oyuncu: Tümü</option><option value="single">Tek Oyunculu</option><option value="mp">Çok Oyunculu</option></select>
         <div class="end">
           <select class="sel" id="sortSel"><option value="pop">Sıralama: Popüler</option><option value="rate">Sıralama: Puan</option><option value="new">Sıralama: En Yeni</option></select>
           <div class="view-toggle"><button class="on">▦</button><button>☰</button></div>
@@ -126,10 +126,18 @@ document.getElementById('heroIcon').textContent = GENRE[k].ic;
 document.getElementById('tourName').textContent = k;
 document.querySelector('.hero').style.background = GENRE[k].bg.replace('135deg', '110deg');
 
+const subSel = document.getElementById('subSel');
+subSel.innerHTML += (SUBS[k] || []).map(x => `<option>${x}</option>`).join('');
+if (qs('alt')) subSel.value = qs('alt');
 function draw() {
-  const d = document.getElementById('diffSel').value;
-  let list = GAMES.filter(g => g.g === k && (!d || g.d === d));
-  if (list.length < 10) list = list.concat(GAMES.filter(g => g.g !== k)).slice(0, 20);
+  const d = document.getElementById('diffSel').value, sub = subSel.value, pl = document.getElementById('plSel').value;
+  const [t0, t1] = (document.getElementById('timeSel').value || '0-999').split('-').map(Number);
+  const filtered = !!(d || sub || pl || document.getElementById('timeSel').value);
+  let list = GAMES.filter(g => g.g === k && (!d || g.d === d) && (!sub || g.sub === sub) && g.t >= t0 && g.t <= t1 &&
+    (!pl || (pl === 'mp' ? g.mp : !g.mp)));
+  // Filtre yokken liste kısaysa benzer oyunlarla tamamla
+  if (!filtered && list.length < 10) list = list.concat(GAMES.filter(g => g.g !== k)).slice(0, 20);
+  if (!list.length) { document.getElementById('grid').innerHTML = '<div class="empty" style="grid-column:1/-1;text-align:center;padding:30px">Bu alt türde oyun bulunamadı.</div>'; document.getElementById('tabCount').textContent = 0; return; }
   const s = document.getElementById('sortSel').value;
   list.sort(s === 'rate' ? (a, b) => b.r - a.r : s === 'new' ? (a, b) => b.id - a.id : (a, b) => b.v - a.v);
   list = list.slice(0, 20);
@@ -140,7 +148,7 @@ function draw() {
     badgeCls: i === 0 ? '' : 'purple', tag:false
   }));
 }
-document.getElementById('diffSel').onchange = draw;
+['diffSel','subSel','timeSel','plSel'].forEach(id => document.getElementById(id).onchange = draw);
 document.getElementById('sortSel').onchange = draw;
 draw();
 </script>

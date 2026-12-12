@@ -78,6 +78,7 @@
             <div class="goal">⭐ 3: <span id="g3">2:30.000 altında bitir</span></div>
             <div style="font-weight:800;margin-top:8px">🏅 Ödüller</div>
             <div class="rewards"><span class="tag">⚡ +<span id="rXp">250</span> XP</span><span class="tag">🪙 +<span id="rCoin">100</span></span></div>
+            <p class="note" id="replayNote" style="display:none;margin:0 0 8px;font-size:12.5px"></p>
             <a class="btn btn-orange btn-lg btn-block" id="playLvl" href="oyun-oyna.html">Bölümü Oyna ›</a>
           </section>
           <section class="panel">
@@ -161,7 +162,14 @@ function select(i) {
   document.getElementById('g1').textContent = t(base); document.getElementById('g2').textContent = t(base - 20); document.getElementById('g3').textContent = t(base - 40);
   document.getElementById('rXp').textContent = 150 + i * 25;
   document.getElementById('rCoin').textContent = 50 + i * 10;
-  document.getElementById('playLvl').href = `oyun-oyna.html?id=${g.id}&bolum=${i + 1}`;
+  // Tamamlanan bölüm: "Tekrar Oyna" + en iyi yıldız; açık bölüm: "Bölümü Oyna"
+  const tile = document.querySelector(`.lv-tile[data-i="${i}"]`), done = tile && !!tile.querySelector('.done');
+  const pl = document.getElementById('playLvl');
+  pl.href = `oyun-oyna.html?id=${g.id}&bolum=${i + 1}${done ? '&tekrar=1' : ''}`;
+  pl.textContent = done ? '↻ Tekrar Oyna (rekorunu geliştir)' : 'Bölümü Oyna ›';
+  pl.classList.toggle('btn-orange', !done); pl.classList.toggle('btn-primary', done);
+  document.getElementById('replayNote').style.display = done ? '' : 'none';
+  if (done) document.getElementById('replayNote').innerHTML = `✔ Bu bölümü ${'★'.repeat(STARS[i])} ile tamamladın. Tekrar oynarsan yalnız daha iyi sonuç kaydedilir; ödüller bir kez verilir.`;
 }
 document.getElementById('levels').onclick = e => {
   const l = e.target.closest('.lv-tile'); if (!l) return;

@@ -67,9 +67,11 @@
       <div class="split">
         <section class="panel">
           <div class="panel-head"><h2>⭐ Puan Sıralaması</h2>
-            <select class="sel" id="fGenre" style="margin-left:auto"><option value="">Tür: Tümü</option></select>
+            <select class="sel" id="fRange" style="margin-left:auto"><option value="">Puan: Tümü</option><option value="4.8-5">★ 4,8 – 5,0</option><option value="4.6-4.79">★ 4,6 – 4,7</option><option value="0-4.59">★ 4,5 ve altı</option></select>
+            <select class="sel" id="fGenre"><option value="">Tür: Tümü</option></select>
           </div>
-          <div class="grid cols-4" id="grid"></div>
+          <p id="minNote" class="note" style="margin:10px 0"></p>
+            <div class="grid cols-4" id="grid"></div>
         </section>
         <aside class="stack">
           <section class="panel">
@@ -104,9 +106,10 @@
 const fg = document.getElementById('fGenre');
 fg.innerHTML += Object.keys(GENRE).map(k => `<option>${k}</option>`).join('');
 let mode = 1;
+const MIN_VOTES = 3000;   // Asgari örneklem: daha az oy alan oyunlar sıralamaya girmez
 function sorted() {
   // Zaman aralığı değiştikçe hafif farklı sıralama üret
-  return [...GAMES].sort((a, b) => (b.r * 1000 + (b.v * mode) % 997) - (a.r * 1000 + (a.v * mode) % 997));
+  return GAMES.filter(g => g.v >= MIN_VOTES).sort((a, b) => (b.r * 1000 + (b.v * mode) % 997) - (a.r * 1000 + (a.v * mode) % 997));
 }
 function draw() {
   const all = sorted();
@@ -115,17 +118,19 @@ function draw() {
     <div class="pod ${cls[i]}">
       <a class="card" href="oyun-detay.html?id=${g.id}">
         <div class="t" style="background:${genre(g).bg}"><span class="medal">${medal[i]}</span>${g.e}</div>
-        <div class="info"><h3>${g.n}</h3><div class="big">★ ${rating(g.r)}</div><small class="muted">${fmt(g.v)} değerlendirme · %${96 + (2 - i % 2)} beğeni</small></div>
+        <div class="info"><h3>${g.n}</h3><div class="big">★ ${rating(g.r)}</div><small class="muted">${fmt(g.v)} oy · %${g.like} beğeni</small></div>
       </a>
       <div class="step">${no[i]}</div>
     </div>`).join('');
-  const rest = all.slice(3).filter(g => !fg.value || g.g === fg.value).slice(0, 16);
-  renderCards('#grid', rest, (g, i) => {
-    const pct = Math.round(g.r * 20 - 2);
-    return {rank: fg.value ? i + 1 : i + 4, extra:`<div class="like">👍<div class="bar"><i style="width:${pct}%"></i></div>%${pct}</div>`};
-  });
+  const [r0, r1] = (document.getElementById('fRange').value || '0-5').split('-').map(Number);
+  const filtered = fg.value || document.getElementById('fRange').value;
+  const rest = (filtered ? all : all.slice(3)).filter(g => (!fg.value || g.g === fg.value) && g.r >= r0 && g.r <= r1).slice(0, 16);
+  renderCards('#grid', rest, (g, i) => ({rank: filtered ? i + 1 : i + 4,
+    extra:`<div class="like" title="Beğeni oranı">👍<div class="bar"><i style="width:${g.like}%"></i></div>%${g.like}</div><div class="gmeta" style="margin-top:2px"><span>🗳 ${fmt(g.v)} oy</span><span style="color:var(--cyan)">💬 Yorumları incele ›</span></div>`}));
+  if (!rest.length) document.getElementById('grid').innerHTML = '<div class="empty" style="grid-column:1/-1;text-align:center;padding:24px">Bu puan aralığında oyun yok.</div>';
+  document.getElementById('minNote').textContent = `Yalnız en az ${fmt(MIN_VOTES)} oy alan oyunlar sıralanır. ${GAMES.length - GAMES.filter(g => g.v >= MIN_VOTES).length} oyun yetersiz oy nedeniyle listede değil.`;
 }
-fg.onchange = draw;
+fg.onchange = document.getElementById('fRange').onchange = draw;
 document.getElementById('tabs').addEventListener('select', e => { mode = +e.detail.dataset.m; draw(); });
 draw();
 </script>

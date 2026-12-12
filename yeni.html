@@ -42,10 +42,11 @@
 
       <div class="ctabs" id="tabs">
         <button class="ctab on" data-f="all">▦ Tümü (24)</button>
-        <button class="ctab" data-f="week">📅 Bu Hafta (12)</button>
-        <button class="ctab" data-f="month">📅 Bu Ay (24)</button>
+        <button class="ctab" data-f="week">📅 Bu Hafta</button>
+        <button class="ctab" data-f="month">📅 Bu Ay</button>
         <button class="ctab" data-f="dev">&lt;/&gt; Geliştiricilerden (8)</button>
         <button class="ctab" data-f="beta">🧪 Beta (5)</button>
+        <button class="ctab" data-f="upd">🔄 Güncellenenler</button>
       </div>
 
       <div class="toolbar">
@@ -54,7 +55,7 @@
         <select class="sel"><option>Tür: Tümü</option></select>
         <select class="sel" id="fDiff"><option value="">Zorluk: Tümü</option><option>Kolay</option><option>Orta</option><option>Zor</option></select>
         <select class="sel"><option>Süre: Tümü</option></select>
-        <div class="end"><select class="sel"><option>Sıralama: En Yeni</option><option>Sıralama: Puan</option></select><div class="view-toggle"><button class="on">▦</button><button>☰</button></div></div>
+        <div class="end"><select class="sel" id="sortSel"><option value="rel">Sıralama: Yayın Tarihi</option><option value="upd">Sıralama: Son Güncelleme</option><option value="rate">Sıralama: Puan</option></select><div class="view-toggle"><button class="on">▦</button><button>☰</button></div></div>
       </div>
 
       <div class="grid cols-5" id="grid"></div>
@@ -84,20 +85,26 @@
 const fg = document.getElementById('fGenre');
 fg.innerHTML += Object.keys(GENRE).map(k => `<option>${k}</option>`).join('');
 const AGO = ['3 saat önce','4 saat önce','5 saat önce','6 saat önce','8 saat önce','12 saat önce','14 saat önce','18 saat önce','20 saat önce','22 saat önce','1 gün önce','1 gün önce','1 gün önce','2 gün önce','2 gün önce'];
-// "yeni" listesi: en yüksek id'liler
-const NEWS = [...GAMES].sort((a, b) => (b.isNew - a.isNew) || b.id - a.id).slice(0, 24);
+// "yeni" listesi: yayın tarihine göre en yeni 24 oyun (yayın ve güncelleme tarihleri ayrı tutulur)
+const NEWS = [...GAMES].sort((a, b) => b.released - a.released).slice(0, 24);
+const ago = d => { const n = Math.round((TODAY - d) / 864e5); return n === 0 ? 'bugün' : n === 1 ? 'dün' : n < 30 ? n + ' gün önce' : fmtDate(d); };
 let tab = 'all';
 function draw() {
-  let list = NEWS.filter(g => (!fg.value || g.g === fg.value) && (!fDiff.value || g.d === fDiff.value));
-  if (tab === 'week') list = list.slice(0, 12);
+  let list = (tab === 'upd' ? GAMES.filter(g => g.wasUpdated) : NEWS).filter(g => (!fg.value || g.g === fg.value) && (!fDiff.value || g.d === fDiff.value));
+  const so = document.getElementById('sortSel').value;
+  if (tab === 'upd' || so === 'upd') list.sort((a, b) => b.updated - a.updated);
+  else if (so === 'rate') list.sort((a, b) => b.r - a.r);
+  if (tab === 'week') list = list.filter(g => TODAY - g.released <= 7 * 864e5);
+  if (tab === 'month') list = list.filter(g => TODAY - g.released <= 31 * 864e5);
   if (tab === 'dev') list = list.filter((g, i) => i % 3 === 0);
   if (tab === 'beta') list = list.filter((g, i) => i % 5 === 4);
   renderCards('#grid', list.slice(0, 15), (g, i) => ({
-    badge: tab === 'beta' || i === 14 ? 'Beta' : 'Yeni', badgeCls: tab === 'beta' || i === 14 ? 'purple' : '',
-    foot:`<span>${AGO[i] || '3 gün önce'}</span>`
+    badge: tab === 'beta' ? 'Beta' : tab === 'upd' ? 'Güncellendi' : 'Yeni', badgeCls: tab === 'beta' ? 'purple' : tab === 'upd' ? 'blue' : '',
+    foot:`<span title="Yayın tarihi">📅 ${ago(g.released)}</span>`,
+    extra: g.wasUpdated ? `<div class="gmeta" style="margin-top:2px"><span title="Son güncelleme">🔄 Güncelleme: ${ago(g.updated)}</span></div>` : ''
   }));
 }
-fg.onchange = fDiff.onchange = draw;
+fg.onchange = fDiff.onchange = document.getElementById('sortSel').onchange = draw;
 document.getElementById('tabs').addEventListener('select', e => { tab = e.detail.dataset.f; draw(); });
 draw();
 

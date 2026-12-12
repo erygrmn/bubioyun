@@ -26,6 +26,9 @@
 .genre-card .ic{font-size:44px;display:block}
 .weekly{position:relative;overflow:hidden}
 .weekly .gift{position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:96px}
+.reason{font-size:11.5px;font-weight:700;color:#ffd84a;margin-top:4px}
+.nope{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:800;border:1px solid var(--line2);color:#d8d4ff;cursor:pointer}
+.nope:hover{background:rgba(255,59,92,.25);border-color:var(--red);color:#fff}
 </style>
 </head>
 <body data-page="ozel">
@@ -62,7 +65,9 @@
 
       <section class="panel">
         <div class="panel-head"><h2>⭐ Senin İçin Önerilen Oyunlar</h2><a href="oyunlar.html" class="more">Tümünü Gör ›</a></div>
+        <p id="genNote" class="note" style="margin-bottom:10px">👋 Henüz giriş yapmadığın için genel öneriler gösteriliyor. <a href="giris.html?next=sana-ozel.html" style="color:var(--cyan)">Giriş yap</a>, öneriler oyun geçmişine göre kişiselleşsin.</p>
         <div class="grid cols-5" id="recs"></div>
+        <p id="hiddenInfo" style="margin-top:8px;font-weight:700;color:var(--muted);font-size:13px"></p>
       </section>
 
       <div class="grid" style="grid-template-columns:1fr 1fr">
@@ -111,19 +116,33 @@
 <script src="assets/js/app.js"></script>
 <script>
 const SIM_TXT = ['Hız tutkunları için yeni pistler!','Zorlu parkurlarda keşif ve yolculuk!','Renkli bulmacalarla beynini çalıştır!','Takımını kur, zafere koş!'];
+const HIDDEN = new Set(JSON.parse(localStorage.getItem('notInterested') || '[]'));
+const saveHidden = () => localStorage.setItem('notInterested', JSON.stringify([...HIDDEN]));
+// Kayıtlı tür tercihlerini geri yükle
+const PREF = JSON.parse(localStorage.getItem('prefGenres') || 'null');
+if (PREF) document.querySelectorAll('#favGenres .chip').forEach(c => c.classList.toggle('on', PREF.includes(c.textContent.split(' ').slice(1).join(' '))));
+const reason = (g, fav) => fav.includes(g.g) ? `Sevdiğin tür: ${g.g}` : g.editor ? 'Editör seçimi' : g.r >= 4.8 ? 'Benzer oyuncular çok beğendi' : 'Popüler ve yüksek puanlı';
 function draw() {
   const fav = [...document.querySelectorAll('#favGenres .chip.on')].map(c => c.textContent.split(' ').slice(1).join(' '));
-  let list = GAMES.filter(g => !fav.length || fav.includes(g.g)).sort((a, b) => b.r * b.v - a.r * a.v);
+  localStorage.setItem('prefGenres', JSON.stringify(fav));
+  let list = GAMES.filter(g => !HIDDEN.has(g.id) && (!fav.length || fav.includes(g.g))).sort((a, b) => b.r * b.v - a.r * a.v);
   // Her türden dengeli dağılım
   const picked = [], seen = {};
   list.forEach(g => { if ((seen[g.g] = (seen[g.g] || 0) + 1) <= 2 && picked.length < 5) picked.push(g); });
-  renderCards('#recs', picked, {meta:true});
+  renderCards('#recs', picked, g => ({meta:true, extra:`<div class="reason">💡 ${reason(g, fav)}</div><span class="nope" data-id="${g.id}" role="button">✕ İlgilenmiyorum</span>`}));
+  document.getElementById('hiddenInfo').innerHTML = HIDDEN.size ? `${HIDDEN.size} oyunu gizledin. <a href="#" id="unhide" style="color:var(--cyan)">Gizlenenleri geri getir</a>` : '';
+  const genNote = document.getElementById('genNote'); if (genNote) genNote.style.display = SESSION ? 'none' : '';
   const sims = list.filter(g => !picked.includes(g)).slice(0, 3);
   document.getElementById('similar').innerHTML = sims.map((g, i) => `
     <a class="sim-row" href="oyun-detay.html?id=${g.id}"><div class="t" style="background:${genre(g).bg}">${g.e}</div>
       <div class="grow"><h4>${g.n}</h4><p>${SIM_TXT[i]}</p></div><b><span class="star">★</span> ${rating(g.r)}</b><span class="play">▶</span></a>`).join('');
 }
 document.getElementById('favGenres').addEventListener('click', () => setTimeout(draw));
+document.addEventListener('click', e => {
+  const n = e.target.closest('.nope');
+  if (n) { e.preventDefault(); e.stopPropagation(); HIDDEN.add(+n.dataset.id); saveHidden(); draw(); toast('Bu oyunu bir daha önermeyeceğiz'); }
+  if (e.target.id === 'unhide') { e.preventDefault(); HIDDEN.clear(); saveHidden(); draw(); toast('Gizlenen oyunlar geri geldi'); }
+}, true);
 draw();
 </script>
 </body>

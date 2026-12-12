@@ -30,6 +30,10 @@
 .theme{background:linear-gradient(120deg,#1a2a7a,#5a1fc8 70%,#2a1050)}
 .theme h3{font-size:26px;font-style:italic}
 .theme .astro{position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:96px}
+.why{margin-top:6px;padding:6px 8px;border-radius:8px;background:rgba(139,61,255,.15);border:1px solid var(--line2)}
+.why b{font-size:12px;display:block}
+.why p{font-size:11.5px;color:#d8d4ff;font-weight:600;line-height:1.35;margin:2px 0}
+.why small{font-size:10.5px;color:var(--muted);font-weight:700}
 </style>
 </head>
 <body data-page="editor">
@@ -126,9 +130,22 @@ document.getElementById('fDots').addEventListener('select', e => showFeat([...e.
 showFeat(0);
 renderCards('#six', [...PICKS, ...GAMES.filter(g => !g.editor)].slice(0, 6), {badge:'⭐ Editör Seçimi', badgeCls:'editor', fav:false, meta:false,
   extra:''});
+// Her seçim için editör gerekçesi ve seçim tarihi (seçimler tarih ve yayın durumuyla yönetilir)
+const WHY = {
+  'Yarış':['🎯 Akıcı kontroller','Mobilde bile pürüzsüz sürüş fiziği ve adil zorluk eğrisi.'],
+  'Aksiyon':['⚔️ Takım oyunu','Takım rolleri iyi dengelenmiş; her maç farklı bir strateji istiyor.'],
+  'Bulmaca':['🧠 Özgün mekanik','Kombo sistemi kısa sürede öğreniliyor ama ustalaşmak zaman alıyor.'],
+  'Macera':['🧭 Keşif hissi','Açık harita ve gizli bölgeler tekrar oynamayı ödüllendiriyor.'],
+  'Yarış2':['🏁 Rekabet','Hayalet sürüş ve günlük rekor tablosu rekabeti canlı tutuyor.'],
+  'Kelime':['📚 Eğitici','Kelime dağarcığını geliştiren, her yaşa uygun bir yapı.'],
+  'Spor':['⛳ Herkese uygun','Tek tuşla oynanıyor, aileyle oynamak için ideal.']
+};
+const SIX = [...PICKS, ...GAMES.filter(g => !g.editor)].slice(0, 6);
 document.querySelectorAll('#six .gbody').forEach((b, i) => {
-  const g = [...PICKS, ...GAMES.filter(g => !g.editor)][i];
-  b.querySelector('h4').insertAdjacentHTML('afterend', `<div class="gmeta"><span><span class="star">★</span> ${rating(g.r)}</span></div>`);
+  const g = SIX[i], w = WHY[g.g + (i === 5 ? '2' : '')] || WHY[g.g] || ['⭐ Kalite','Yüksek oyuncu puanı ve özenli tasarım.'];
+  const d = daysAgo(3 + i * 5);
+  b.querySelector('h4').insertAdjacentHTML('afterend', `<div class="gmeta"><span><span class="star">★</span> ${rating(g.r)}</span></div>
+    <div class="why"><b>${w[0]}</b><p>${w[1]}</p><small>✏️ Seçildi: ${fmtDate(d)}</small></div>`);
 });
 </script>
 </body>

@@ -37,6 +37,13 @@
       </div>
 
       <div class="toolbar">
+        <span class="lbl">📅 Dönem</span>
+        <div class="chips" data-single id="period">
+          <span class="chip" data-per="day">Günlük</span><span class="chip on" data-per="week">Haftalık</span><span class="chip" data-per="month">Aylık</span><span class="chip" data-per="all">Tüm Zamanlar</span>
+        </div>
+        <small style="color:var(--muted);font-weight:700">Yalnız geçerli oyun oturumları sayılır, bot trafiği hariç.</small>
+      </div>
+      <div class="toolbar">
         <span class="lbl">⛛ Filtrele</span>
         <select class="sel" id="fGenre"><option value="">Tür: Tümü</option></select>
         <select class="sel" id="fDiff"><option value="">Zorluk: Tümü</option><option>Kolay</option><option>Orta</option><option>Zor</option></select>
@@ -62,20 +69,25 @@
 <script>
 const fg = document.getElementById('fGenre');
 fg.innerHTML += Object.keys(GENRE).map(k => `<option>${k}</option>`).join('');
-let sort = 'play';
+let sort = 'play', per = 'week';
+// Dönemlik geçerli oturum sayısı (demo: oy sayısından türetilir)
+const PER = {day:[0.012, 7], week:[0.08, 19], month:[0.31, 41], all:[1, 0]};
+const plays = (g, p) => Math.round(g.v * PER[p][0] * (p === 'all' ? 1 : 0.55 + ((g.id * 31 + PER[p][1]) % 90) / 100));
+const PER_LBL = {day:'bugün', week:'bu hafta', month:'bu ay', all:'toplam'};
 function draw() {
   const ge = fg.value, d = fDiff.value, t = +fTime.value, p = fPlayer.value;
   let list = GAMES.filter(x => (!ge || x.g === ge) && (!d || x.d === d) && (!p || x[p]) &&
     (!t || (t === 5 ? x.t <= 5 : t === 10 ? x.t > 5 && x.t <= 10 : x.t > 10)));
   const sorters = {
-    play:(a, b) => b.v - a.v, rate:(a, b) => b.r - a.r || b.v - a.v,
+    play:(a, b) => plays(b, per) - plays(a, per), rate:(a, b) => b.r - a.r || b.v - a.v,
     trend:(a, b) => (b.isNew * 1e5 + b.v) - (a.isNew * 1e5 + a.v),
     week:(a, b) => (b.v * b.r % 997) - (a.v * a.r % 997), all:(a, b) => b.r * b.v - a.r * a.v
   };
   list.sort(sorters[sort]);
-  renderCards('#grid', list.slice(0, 20), (g, i) => ({rank:i + 1}));
+  renderCards('#grid', list.slice(0, 20), (g, i) => ({rank:i + 1, extra:`<div class="gmeta" style="margin-top:2px"><span>▶ ${fmt(plays(g, per))} ${PER_LBL[per]}</span></div>`}));
 }
 [fg, fDiff, fTime, fPlayer].forEach(s => s.onchange = draw);
+document.getElementById('period').addEventListener('select', e => { per = e.detail.dataset.per; if (sort !== 'play') document.querySelector('#tabs .ctab').click(); else draw(); });
 document.getElementById('tabs').addEventListener('select', e => { sort = e.detail.dataset.s; draw(); });
 draw();
 </script>

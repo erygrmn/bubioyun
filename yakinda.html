@@ -20,6 +20,18 @@
 .day.on{background:var(--grad);border-color:#e0a0ff;box-shadow:0 0 14px rgba(197,77,255,.6)}
 .up-row{display:grid;grid-template-columns:150px 1.2fr 1.3fr 150px 160px auto auto;align-items:center;gap:14px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:rgba(10,8,40,.45);margin-bottom:8px;transition:border-color .15s}
 .up-row.hl{border-color:var(--cyan);box-shadow:0 0 14px rgba(34,227,255,.35)}
+.up-row .acts{display:flex;flex-direction:column;gap:6px}
+.up-row .t{cursor:pointer}
+.trailer .screen{aspect-ratio:16/9;border-radius:12px;display:grid;place-items:center;font-size:110px;position:relative;overflow:hidden;margin:10px 0}
+.trailer .screen .e{animation:trl 2.4s ease-in-out infinite}
+@keyframes trl{0%{transform:translateX(-120%) scale(.8)}50%{transform:translateX(0) scale(1.15)}100%{transform:translateX(120%) scale(.8)}}
+.trailer .prog{height:4px;border-radius:4px;background:rgba(255,255,255,.15);overflow:hidden}
+.trailer .prog i{display:block;height:100%;width:0;background:var(--grad);animation:prg 12s linear forwards}
+@keyframes prg{to{width:100%}}
+.modal{position:fixed;inset:0;background:rgba(5,3,25,.75);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px;z-index:80}
+.modal.show{display:flex}
+.modal .box{width:100%;max-width:560px;position:relative}
+.modal .x{position:absolute;right:10px;top:8px;width:32px;height:32px;border-radius:8px;font-size:18px}
 .up-row .t{height:80px;border-radius:10px;display:grid;place-items:center;font-size:44px;position:relative}
 .up-row .t .play{width:28px;height:28px;font-size:11px;right:6px;bottom:6px}
 .up-row h4{font-size:20px}
@@ -96,6 +108,22 @@
     <footer id="footer"></footer>
   </main>
 </div>
+<div class="modal trailer" id="trailer" role="dialog" aria-modal="true"><div class="panel glow box">
+  <button class="x" aria-label="Kapat">✕</button><h3 style="font-size:20px">Fragman</h3>
+  <div class="screen"></div><div class="prog"></div><p class="desc" style="margin-top:8px;font-weight:600;color:#d8d4ff"></p>
+</div></div>
+<div class="modal" id="betaModal" role="dialog" aria-modal="true"><div class="panel glow box">
+  <button class="x" aria-label="Kapat">✕</button><h3 style="font-size:20px">Beta Başvurusu</h3>
+  <p style="color:var(--muted);font-weight:600;margin:4px 0 12px">Beta testçiler oyunu yayından önce dener ve geri bildirim verir. Kontenjan sınırlıdır.</p>
+  <form id="betaForm" class="form" novalidate>
+    <div class="field"><label>E-posta</label><input class="input" name="email" type="email" required placeholder="ornek@mail.com"></div>
+    <div class="field"><label>Cihaz</label><select class="select" name="dev"><option>Masaüstü</option><option>Telefon</option><option>Tablet</option></select></div>
+    <div class="field full"><label>Neden test etmek istiyorsun? (isteğe bağlı)</label><textarea class="textarea" name="why" style="min-height:70px"></textarea></div>
+    <label class="check full"><input type="checkbox" name="ok"> Beta sürümünde hatalar olabileceğini ve içeriği paylaşmayacağımı kabul ediyorum.</label>
+    <div class="full"><button class="btn btn-primary">🧪 Başvur</button></div>
+  </form>
+  <div class="done note" style="display:none">✅ Başvurun alındı. Seçilirsen beta daveti e-postana gelecek.</div>
+</div></div>
 <script src="assets/js/app.js"></script>
 <script>
 const UP = [
@@ -111,6 +139,9 @@ const COL = ['#22e3ff','#22e3ff','#22e3ff','#ffd84a','#c54dff','#c54dff','#ffd84
 document.getElementById('days').innerHTML = DAYS.map(([d, w], i) => `<div class="day ${d === 12 ? 'on' : ''}" data-d="${d}" style="--c:${COL[i]}"><b>${d}</b><small>${w}</small></div>`).join('');
 
 let filter = 'all', hlDay = 12;
+const REM = new Set(JSON.parse(localStorage.getItem('reminders') || '[]'));
+const BETA = new Set(JSON.parse(localStorage.getItem('betaApps') || '[]'));
+const saveSet = (k, set) => localStorage.setItem(k, JSON.stringify([...set]));
 function draw() {
   const list = UP.filter(u => filter === 'all' || filter === 'soon' || u.s === filter);
   document.getElementById('upList').innerHTML = list.map(u => `
@@ -120,13 +151,18 @@ function draw() {
       <p>${u.d}</p>
       <div class="date">📅 ${u.day} Aralık 2026<small>${u.w}</small></div>
       <div class="dev"><small>Geliştirme: %${u.p}</small><div class="bar ${u.p === 100 ? '' : 'purple'}"><i style="width:${u.p}%"></i></div></div>
-      <button class="btn btn-ghost btn-sm remind">🔔 Hatırlat</button>
+      <div class="acts">
+        <button class="btn btn-ghost btn-sm remind ${REM.has(u.n) ? 'on' : ''}" data-n="${u.n}">${REM.has(u.n) ? '✔ Hatırlatılacak' : '🔔 Hatırlat'}</button>
+        ${u.s === 'dev' ? `<button class="btn btn-outline btn-sm beta" data-n="${u.n}">${BETA.has(u.n) ? '✔ Beta başvurun alındı' : '🧪 Beta\'ya Katıl'}</button>` : ''}
+      </div>
       <button class="heart ${u.fav ? 'on' : ''}">${u.fav ? '♥' : '♡'}</button>
     </div>`).join('') || '<p class="muted">Bu filtrede oyun yok.</p>';
 }
 document.getElementById('upList').onclick = e => {
-  const r = e.target.closest('.remind'), h = e.target.closest('.heart');
-  if (r) { r.classList.toggle('on'); r.textContent = r.classList.contains('on') ? '✔ Hatırlatılacak' : '🔔 Hatırlat'; toast(r.classList.contains('on') ? 'Yayın gününde seni haberdar edeceğiz' : 'Hatırlatıcı kaldırıldı'); }
+  const r = e.target.closest('.remind'), h = e.target.closest('.heart'), b = e.target.closest('.beta'), t = e.target.closest('.t');
+  if (r) { const on = !REM.has(r.dataset.n); on ? REM.add(r.dataset.n) : REM.delete(r.dataset.n); saveSet('reminders', REM); draw(); toast(on ? 'Yayın gününde seni haberdar edeceğiz. Tarih değişirse de bildiririz.' : 'Hatırlatıcı kaldırıldı'); }
+  if (b) { if (BETA.has(b.dataset.n)) return toast('Bu oyun için beta başvurun zaten alındı'); openBeta(b.dataset.n); }
+  if (t) openTrailer(UP.find(u => u.n === t.closest('.up-row').querySelector('h4').textContent));
   if (h) { h.classList.toggle('on'); h.textContent = h.classList.contains('on') ? '♥' : '♡'; }
 };
 document.getElementById('days').addEventListener('select', e => { hlDay = +e.detail.dataset.d; draw(); document.querySelector('.up-row.hl')?.scrollIntoView({behavior:'smooth', block:'center'}); });
@@ -134,6 +170,28 @@ document.getElementById('tabs').addEventListener('select', e => { filter = e.det
 document.getElementById('notifyBtn').onclick = e => { e.currentTarget.textContent = '✔ Bildirimler Açık'; toast('Bildirimler açıldı'); };
 document.getElementById('suggest').onsubmit = e => { e.preventDefault(); e.target.reset(); toast('Önerin editör ekibine iletildi, teşekkürler!'); };
 draw();
+
+/* Fragman (demo animasyon) */
+const trl = document.getElementById('trailer');
+function openTrailer(u) {
+  trl.querySelector('h3').textContent = u.n + ' – Fragman';
+  trl.querySelector('.screen').style.background = u.bg;
+  trl.querySelector('.screen').innerHTML = `<span class="e">${u.e}</span>`;
+  const pr = trl.querySelector('.prog'); pr.innerHTML = '<i></i>';
+  trl.querySelector('.desc').textContent = u.d + ` Yayın: ${u.day} Aralık 2026.`;
+  trl.classList.add('show');
+}
+/* Beta başvurusu */
+const bm = document.getElementById('betaModal'), bf = document.getElementById('betaForm');
+function openBeta(n) { bm.dataset.n = n; bm.querySelector('h3').textContent = n + ' – Beta Başvurusu'; bf.style.display = ''; bm.querySelector('.done').style.display = 'none'; bm.classList.add('show'); }
+bf.onsubmit = e => {
+  e.preventDefault();
+  if (!/^\S+@\S+\.\S+$/.test(bf.email.value)) { bf.email.classList.add('err'); return toast('Geçerli bir e-posta yaz'); }
+  if (!bf.ok.checked) return toast('Beta koşullarını onaylamalısın');
+  BETA.add(bm.dataset.n); saveSet('betaApps', BETA); bf.reset(); bf.style.display = 'none'; bm.querySelector('.done').style.display = ''; draw();
+};
+document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m || e.target.closest('.x')) m.classList.remove('show'); }));
+addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal.show').forEach(m => m.classList.remove('show')); });
 </script>
 </body>
 </html>

@@ -82,6 +82,41 @@ const GAMES = RAW.map(r => ({
   mp:r[9].includes('m'), two:r[9].includes('2'), isNew:r[9].includes('n'), editor:r[9].includes('e')
 }));
 
+/* Türetilmiş alanlar (gerçek sistemde katalog API'sinden gelir) */
+const TODAY = new Date(2026, 11, 10);
+const daysAgo = n => new Date(TODAY - n * 864e5);
+const fmtDate = d => d.toLocaleDateString('tr-TR', {day:'numeric', month:'long', year:'numeric'});
+GAMES.forEach(g => {
+  // Cihaz: uzun strateji/simülasyon oyunları ve bazı oyunlar yalnız masaüstü
+  g.mobile = !(g.id % 9 === 0 || (['Strateji', 'Simülasyon'].includes(g.g) && g.t >= 20));
+  g.desktop = true;
+  // Yayın ve güncelleme tarihleri ayrı tutulur
+  const rel = g.isNew ? (g.id * 3) % 20 + 1 : 40 + (g.id * 37) % 600;
+  g.released = daysAgo(rel);
+  g.updated = daysAgo(Math.max(0, rel - ((g.id * 13) % Math.max(1, rel))));
+  g.wasUpdated = g.updated - g.released > 864e5;
+  // Beğeni oranı: puan ve oy sayısından
+  g.like = Math.min(99, Math.round(60 + (g.r - 4.4) * 70 + (g.v % 5)));
+  // Modlar
+  g.modes = ['Tek oyunculu', g.two && 'İki kişilik', g.mp && 'Çok oyunculu'].filter(Boolean);
+  // Bölüm sayısı bazı oyunlarda bilinmiyor (null)
+  g.levels = g.id % 5 === 0 ? null : 10 + (g.id * 7) % 60;
+  g.save = true; g.ach = g.id % 3 !== 0; g.lb = g.mp || g.id % 2 === 0;
+  g.age = g.d === 'Zor' || g.g === 'Aksiyon' ? 13 : g.g === 'Eğitim' || g.d === 'Kolay' ? 3 : 7;
+});
+/* Alt türler (kategori → alt tür) */
+const SUBS = {
+  'Yarış':['Araba','Motosiklet','Drift','Ralli'], 'Aksiyon':['Nişancı','Savaş','Hayatta Kalma'], 'Bulmaca':['Eşleştirme','Fizik','Kaçış'],
+  'Macera':['Keşif','Hayatta Kalma','Dedektif'], 'Spor':['Futbol','Basketbol','Golf'], 'Strateji':['Kule Savunma','Masa','İnşa'],
+  'Simülasyon':['Çiftlik','Şehir','İşletme','Araç'], 'Zeka':['Hafıza','Mantık'], 'Eğitim':['Matematik','Dil'], 'Kelime':['Bulmaca','Hız'],
+  'Kart':['Düello','Solitaire'], 'Platform':['Koşu','Zıplama'], 'Beceri':['Nişan','Refleks']
+};
+GAMES.forEach(g => { const l = SUBS[g.g] || ['Genel']; g.sub = l[g.id % l.length]; });
+/* Kategori uzmanlığı (üyeye özel; demo değerleri) */
+const MASTERY = {'Yarış':[4,'Usta',72],'Bulmaca':[3,'Uzman',55],'Macera':[3,'Uzman',41],'Strateji':[2,'Deneyimli',63],'Spor':[2,'Deneyimli',30],'Aksiyon':[1,'Çaylak',80]};
+const SESSION = JSON.parse(localStorage.getItem('session') || sessionStorage.getItem('session') || 'null');
+const FAVS = new Set(JSON.parse(localStorage.getItem('favs') || '[]'));
+
 const fmt = n => n.toLocaleString('tr-TR');
 const rating = n => n.toFixed(1).replace('.', ',');
 const byId = id => GAMES.find(g => g.id === +id) || GAMES[0];
@@ -100,7 +135,7 @@ function gameCard(g, o = {}) {
       ${o.rank ? `<span class="grank ${o.rank <= 3 ? 'r' + o.rank : ''}">${o.rank}</span>` : ''}
       ${o.time ? `<span class="gtime">⏱ ${o.time}</span>` : ''}
       ${o.count ? `<span class="gcount">👥 ${o.count}</span>` : ''}
-      ${o.fav !== false ? `<span class="fav" role="button" aria-label="Favorilere ekle">♡</span>` : ''}
+      ${o.fav !== false ? `<span class="fav ${FAVS.has(g.id) ? 'on' : ''}" data-id="${g.id}" role="button" aria-label="Favorilere ekle">${FAVS.has(g.id) ? '♥' : '♡'}</span>` : ''}
       ${o.play !== false ? `<span class="play ${o.playCls || ''}">▶</span>` : ''}
     </div>
     <div class="gbody">
@@ -223,6 +258,7 @@ document.addEventListener('click', e => {
     e.preventDefault(); e.stopPropagation();
     fav.classList.toggle('on');
     fav.textContent = fav.classList.contains('on') ? '♥' : '♡';
+    if (fav.dataset.id) { const id = +fav.dataset.id; fav.classList.contains('on') ? FAVS.add(id) : FAVS.delete(id); localStorage.setItem('favs', JSON.stringify([...FAVS])); }
     toast(fav.classList.contains('on') ? 'Favorilere eklendi' : 'Favorilerden çıkarıldı');
     return;
   }

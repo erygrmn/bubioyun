@@ -102,7 +102,9 @@ const COLORS = ['#ffb23a','#c54dff','#22e3ff','#27e07a'];
 let sel = (qs('ids') || '1,2,3').split(',').map(Number).filter(id => GAMES.some(g => g.id === id)).slice(0, 4);
 const DIFF = {Kolay:[2,'#27e07a'], Orta:[3,'#ffb23a'], Zor:[4,'#ff3b5c'], Uzman:[5,'#c54dff']};
 const plays = g => fmt(Math.round(g.v * 21.5 / 1000) * 1000) + '+';
-const levels = g => (50 + (g.id * 37) % 160) + '+ Bölüm';
+// Bölüm verisi olmayan oyunlarda null → tabloda "Bilinmiyor" gösterilir
+const levels = g => g.levels == null ? null : g.levels;
+const UNK = '<span class="muted" title="Bu oyun için veri yok">— Bilinmiyor</span>';
 const edScore = g => Math.min(9.9, g.r * 2 - .2 + (g.v % 5) / 10);
 
 function drawPicker() {
@@ -127,11 +129,15 @@ function drawTable() {
     ['⭐ Genel Değerlendirme', g => `<span class="star">★</span> ${rating(g.r)} <small class="muted">(${fmt(g.v)})</small>`, best(g => g.r)],
     ['📶 Zorluk Seviyesi', g => `${g.d} <span class="dots5">${[1,2,3,4,5].map(i => `<i style="${i <= DIFF[g.d][0] ? 'background:' + DIFF[g.d][1] : ''}"></i>`).join('')}</span>`, gs.map(() => false)],
     ['⏱ Ortalama Oyun Süresi', g => `~ ${g.t} Dakika`, gs.map(() => false)],
-    ['📚 Bölüm Sayısı', g => levels(g), best(g => parseInt(levels(g)))],
+    ['🕹️ Oyun Modları', g => g.modes.map(m => `<span class="tag" style="font-size:11px;padding:1px 7px;margin:1px">${m}</span>`).join(' '), best(g => g.modes.length)],
+    ['📚 Bölüm Sayısı', g => levels(g) == null ? UNK : levels(g) + ' Bölüm', best(g => levels(g) ?? -1)],
+    ['🔞 Yaş Sınırı', g => g.age + '+', gs.map(() => false)],
+    ['📅 Yayın / Güncelleme', g => `${fmtDate(g.released)}<br><small class="muted">${g.wasUpdated ? 'Güncellendi: ' + fmtDate(g.updated) : 'Güncelleme yok'}</small>`, gs.map(() => false)],
     ['👥 Oynanma Sayısı', g => plays(g), best(g => g.v)],
     ['🎮 Çok Oyunculu', g => g.mp || g.two ? '<span class="yes">✔</span> Var' : '<span class="no">✖</span> Yok', gs.map(g => g.mp || g.two)],
     ['📶 Çevrimdışı Oynama', g => g.id % 2 ? '<span class="yes">✔</span> Var' : '<span class="no">✖</span> Yok', gs.map(g => !!(g.id % 2))],
-    ['🖥️ Cihaz Uyumluluğu', () => '🖥️ 📱 📲', gs.map(() => false)],
+    ['🖥️ Cihaz Uyumluluğu', g => '🖥️ Masaüstü' + (g.mobile ? ' · 📱 Mobil' : ' · <span class="no">✖</span> Mobil yok'), gs.map(g => g.mobile)],
+    ['🏆 Başarım / Sıralama', g => `${g.ach ? '<span class="yes">✔</span>' : '<span class="no">✖</span>'} Başarım · ${g.lb ? '<span class="yes">✔</span>' : '<span class="no">✖</span>'} Sıralama`, gs.map(() => false)],
     ['👑 Editör Puanı', g => `<span class="score-pill">${edScore(g).toFixed(1).replace('.', ',')} / 10</span>`, gs.map(() => false)]
   ];
   let html = `<div class="corner lbl">📊 Karşılaştırma<br>Kriterleri</div>` + gs.map(g => {
@@ -153,7 +159,7 @@ function drawTable() {
 function drawRadar(gs) {
   const axes = ['Eğlence','Zorluk','Süre','Bölüm','Popülerlik'], R = 90;
   const pt = (i, v) => { const a = -Math.PI / 2 + i * 2 * Math.PI / axes.length; return [Math.cos(a) * R * v, Math.sin(a) * R * v]; };
-  const val = g => [g.r / 5, DIFF[g.d][0] / 5, Math.min(1, g.t / 20), parseInt(levels(g)) / 210, Math.min(1, g.v / 60000)];
+  const val = g => [g.r / 5, DIFF[g.d][0] / 5, Math.min(1, g.t / 20), (levels(g) ?? 0) / 70, Math.min(1, g.v / 60000)];
   let svg = '';
   [.25,.5,.75,1].forEach(s => svg += `<polygon points="${axes.map((_, i) => pt(i, s).join(',')).join(' ')}" fill="none" stroke="rgba(160,120,255,.3)"/>`);
   axes.forEach((a, i) => { const [x, y] = pt(i, 1); const [lx, ly] = pt(i, 1.2); svg += `<line x1="0" y1="0" x2="${x}" y2="${y}" stroke="rgba(160,120,255,.3)"/><text x="${lx}" y="${ly}" fill="#ddd" font-size="11" font-weight="700" text-anchor="middle" dominant-baseline="middle">${a}</text>`; });

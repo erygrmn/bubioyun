@@ -16,6 +16,13 @@
 .room .grow{flex:1;font-weight:800;font-size:14px}
 .room .cnt{font-weight:800;font-size:14px;width:70px}
 .room .btn{min-width:70px}
+.room .ping{font-size:12px;font-weight:800;width:92px;white-space:nowrap}
+.room .ping i{font-style:normal}
+.room .lock{font-size:13px}
+.room-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.create{display:none;margin-top:10px;padding:12px;border-radius:12px;border:1px solid #c54dff;background:rgba(139,61,255,.12)}
+.create.show{display:block}
+@media(max-width:600px){.room{flex-wrap:wrap}.room .ping{width:auto}}
 .quick{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
 .quick h2{font-size:30px}
 .quick .pad{font-size:110px;text-align:center;filter:drop-shadow(0 0 20px rgba(197,77,255,.8))}
@@ -70,6 +77,19 @@
       <div class="grid" style="grid-template-columns:1fr 1fr">
         <section class="panel">
           <div class="panel-head"><h2>🎮 Aktif Oyun Odaları</h2><span class="more"><span class="green">●</span> Şu an çevrimiçi <b id="online">24.860</b> oyuncu var!</span></div>
+          <div class="room-tools">
+            <select class="sel" id="regSel" aria-label="Bölge"><option value="">🌍 Tüm Bölgeler</option><option>Türkiye</option><option>Avrupa</option><option>Orta Doğu</option></select>
+            <label class="check"><input type="checkbox" id="hideFull"> Dolu odaları gizle</label>
+            <button class="btn btn-primary btn-sm" id="createBtn" style="margin-left:auto">➕ Oda Kur</button>
+          </div>
+          <form class="create form" id="createForm" novalidate>
+            <div class="field"><label>Oyun</label><select class="select" name="game"></select></div>
+            <div class="field"><label>Oda adı</label><input class="input" name="rname" maxlength="20" placeholder="Örn. Akşam Turu"></div>
+            <div class="field"><label>Kapasite</label><select class="select" name="cap"><option>2</option><option>4</option><option selected>8</option><option>10</option></select></div>
+            <div class="field"><label>Bölge</label><select class="select" name="reg"><option>Türkiye</option><option>Avrupa</option><option>Orta Doğu</option></select></div>
+            <label class="check full"><input type="checkbox" name="priv"> Özel oda (yalnız kodla katılım)</label>
+            <div class="full"><button class="btn btn-orange btn-sm">Odayı Oluştur</button></div>
+          </form>
           <div id="rooms"></div>
         </section>
         <section class="panel purple quick" id="quick">
@@ -133,14 +153,30 @@ document.getElementById('genreChips').addEventListener('select', draw);
 draw();
 
 // Oyun odaları
-const ROOMS = [[2,'Oda 382',8,10],[9,'Oda 117',10,10],[50,'(5v5)',4,10],[4,'Oda 54',6,8],[30,'Oda 21',3,8]];
+// [oyun id, ad, oyuncu, kapasite, bölge, ping ms, özel]
+const ROOMS = [[2,'Oda 382',8,10,'Türkiye',28],[9,'Oda 117',10,10,'Avrupa',64],[50,'(5v5)',4,10,'Türkiye',31],[4,'Oda 54',6,8,'Orta Doğu',92],[30,'Oda 21',3,8,'Avrupa',58]];
+const pingCls = p => p < 50 ? 'green' : p < 90 ? 'gold' : 'red';
 function drawRooms() {
-  document.getElementById('rooms').innerHTML = ROOMS.map(([id, name, n, max], i) => {
+  const reg = document.getElementById('regSel').value, hide = document.getElementById('hideFull').checked;
+  document.getElementById('rooms').innerHTML = ROOMS.map((r, i) => [r, i]).filter(([r]) => (!reg || r[4] === reg) && !(hide && r[2] >= r[3])).map(([[id, name, n, max, reg, ping, priv], i]) => {
     const g = byId(id), full = n >= max;
-    return `<div class="room"><div class="t" style="background:${genre(g).bg}">${g.e}</div><span class="grow">${g.n} - ${name}</span><span class="cnt">👥 ${n} / ${max}</span>
+    return `<div class="room"><div class="t" style="background:${genre(g).bg}">${g.e}</div><span class="grow">${priv ? '<span class="lock" title="Özel oda">🔒</span> ' : ''}${g.n} - ${name}</span>
+      <span class="ping" title="${reg} sunucusu, gecikme"><i class="${pingCls(ping)}">●</i> ${ping} ms · ${reg}</span><span class="cnt">👥 ${n} / ${max}</span>
       <button class="btn btn-sm ${full ? 'btn-red' : 'btn-orange'}" data-i="${i}" ${full ? 'disabled' : ''}>${full ? 'Dolu' : 'Katıl'}</button></div>`;
-  }).join('');
+  }).join('') || '<p class="muted">Bu filtrede açık oda yok. Kendi odanı kurabilirsin.</p>';
 }
+document.getElementById('regSel').onchange = document.getElementById('hideFull').onchange = drawRooms;
+const cf = document.getElementById('createForm');
+cf.game.innerHTML = MP.slice(0, 12).map(g => `<option value="${g.id}">${g.e} ${g.n}</option>`).join('');
+document.getElementById('createBtn').onclick = () => cf.classList.toggle('show');
+cf.onsubmit = e => {
+  e.preventDefault();
+  const name = cf.rname.value.trim() || 'Oda ' + (100 + Math.floor(Math.random() * 900));
+  const code = Math.random().toString(36).slice(2, 8).toUpperCase();
+  ROOMS.unshift([+cf.game.value, name, 1, +cf.cap.value, cf.reg.value, 20 + Math.floor(Math.random() * 40), cf.priv.checked]);
+  cf.reset(); cf.classList.remove('show'); drawRooms();
+  toast(`Oda kuruldu. Oda kodu: ${code}. Arkadaşlarınla paylaş.`);
+};
 document.getElementById('rooms').onclick = e => {
   const b = e.target.closest('button[data-i]'); if (!b || b.disabled) return;
   const r = ROOMS[b.dataset.i]; r[2]++; drawRooms();

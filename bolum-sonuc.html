@@ -114,6 +114,7 @@
 
         <div class="actions">
           <a class="btn btn-primary btn-lg" id="againBtn" href="oyun-oyna.html">↻ Tekrar Oyna</a>
+          <button class="btn btn-outline btn-lg" id="shareBtn">📤 Sonucu Paylaş</button>
           <a class="btn btn-orange btn-lg" id="nextBtn" href="bolum-secimi.html" style="padding-left:60px;padding-right:60px">Sonraki Bölüm ›</a>
           <a class="btn btn-primary btn-lg" id="levelsBtn" href="bolum-secimi.html">Bölümler</a>
         </div>
@@ -147,7 +148,22 @@ if (race && race.id === g.id) {
   if (race.hits) { const p = document.getElementById('perfect'); p.textContent = '✖'; p.className = ''; }
   const starCount = pos <= 3 ? 3 : pos <= 5 ? 2 : 1;
   [...document.getElementById('stars').children].forEach((s, i) => s.classList.toggle('off', i >= starCount));
+  // Ödül tekil işlenir: aynı sonuç sayfası yenilenirse ikinci kez verilmez
+  const key = 'awarded_' + g.id + '_' + race.time;
+  if (sessionStorage.getItem(key)) setTimeout(() => toast('Bu yarışın ödülleri zaten hesabına işlendi'), 600);
+  else sessionStorage.setItem(key, '1');
 }
+
+/* Sonuç paylaşma: cihaz paylaşım menüsü varsa onu, yoksa panoya kopyalama */
+document.getElementById('shareBtn').onclick = async () => {
+  const stars = [...document.getElementById('stars').children].filter(x => !x.classList.contains('off')).length;
+  const text = `🏁 ${g.n} yarışında ${pos}. oldum! ${'⭐'.repeat(stars)} · Skor ${document.getElementById('scoreVal').textContent} · Süre ${document.getElementById('time').textContent}. Sen de dene:`;
+  const url = location.href.replace(/bolum-sonuc\.html.*/, `oyun-detay.html?id=${g.id}`);
+  try {
+    if (navigator.share) await navigator.share({title:'Oyun Dünyası', text, url});
+    else { await navigator.clipboard.writeText(text + ' ' + url); toast('Sonuç panoya kopyalandı, istediğin yere yapıştırabilirsin'); }
+  } catch (e) { if (e.name !== 'AbortError') toast('Paylaşılamadı: ' + e.message); }
+};
 document.getElementById('place').innerHTML = `${pos}.<small>Sıra</small>`;
 const names = ['TurboTR','RaceMaster','SpeedX','DriftQueen','NightWolf'];
 const rows = names.slice(0, 4); rows.splice(pos - 1, 0, 'ShadowTR');

@@ -28,6 +28,13 @@
 .section.show{display:block}
 mark{background:rgba(255,194,26,.35);color:#fff;border-radius:3px}
 .empty{grid-column:1/-1;text-align:center;padding:24px;color:var(--muted);font-weight:700}
+.sugg{display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;list-style:none;margin:0;padding:6px;border-radius:12px;background:#16134a;border:1px solid #c54dff;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.sugg.show{display:block}
+.hero:has(.sugg.show){overflow:visible;z-index:20}
+.hero:has(.sugg.show) .hero-art{display:none}
+.sugg li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer;font-weight:700;color:#fff}
+.sugg li small{margin-left:auto;color:var(--muted);font-size:11px}
+.sugg li:hover,.sugg li.on{background:rgba(139,61,255,.3)}
 </style>
 </head>
 <body data-page="arama">
@@ -42,7 +49,8 @@ mark{background:rgba(255,194,26,.35);color:#fff;border-radius:3px}
         <h1><span class="hi">🔍</span>Arama Sonuçları</h1>
         <p class="lead">“<span id="qText"></span>” için toplam <b class="gold" id="total">0</b> sonuç bulundu.</p>
         <form class="big-search" id="sForm">
-          <div class="box">🔍<input id="sInput" name="q" autocomplete="off"><button type="button" class="clear" id="clearBtn">✕</button></div>
+          <div class="box" style="position:relative">🔍<input id="sInput" name="q" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="sugg" aria-expanded="false"><button type="button" class="clear" id="clearBtn">✕</button>
+            <ul class="sugg" id="sugg" role="listbox"></ul></div>
           <button class="btn btn-orange" type="submit">Ara</button>
         </form>
         <div class="hero-art"><span class="e" style="left:10%;top:30px;font-size:90px">🔎</span><span class="e" style="right:10px;top:60px;font-size:120px">🏎️</span><span class="e" style="right:40px;top:0;font-size:60px">🏁</span></div>
@@ -52,13 +60,15 @@ mark{background:rgba(255,194,26,.35);color:#fff;border-radius:3px}
         <button class="ctab on" data-s="games">🎮 Oyunlar (<span id="cGames">0</span>)</button>
         <button class="ctab" data-s="players">👥 Oyuncular (<span id="cPlayers">0</span>)</button>
         <button class="ctab" data-s="cats">▦ Kategoriler (<span id="cCats">0</span>)</button>
+        <button class="ctab" data-s="teams">🛡️ Takımlar (<span id="cTeams">0</span>)</button>
+        <button class="ctab" data-s="tours">🏆 Turnuvalar (<span id="cTours">0</span>)</button>
       </div>
 
       <div class="toolbar">
         <select class="sel" id="sortSel"><option value="rel">Sırala: En İlgili</option><option value="rate">Sırala: Puan</option><option value="pop">Sırala: Popüler</option></select>
         <select class="sel" id="fGenre"><option value="">Tür: Tümü</option></select>
         <select class="sel" id="fDiff"><option value="">Zorluk: Tümü</option><option>Kolay</option><option>Orta</option><option>Zor</option></select>
-        <select class="sel"><option>Oyun Türü: Tümü</option><option>Tek Oyunculu</option><option>Çok Oyunculu</option></select>
+        <select class="sel" id="fMode"><option value="">Oyun Türü: Tümü</option><option value="single">Tek Oyunculu</option><option value="mp">Çok Oyunculu</option></select>
         <div class="end" style="font-weight:800"><span class="toggle on"></span> Sadece HTML5</div>
       </div>
 
@@ -73,6 +83,15 @@ mark{background:rgba(255,194,26,.35);color:#fff;border-radius:3px}
       <section class="panel section show" id="cats">
         <div class="panel-head"><h2 class="plain">▦ Kategori Sonuçları (<span class="cC">0</span>)</h2><a href="kategoriler.html" class="more">Tüm Kategorileri Gör ›</a></div>
         <div class="grid cols-5" id="catRes"></div>
+      </section>
+
+      <section class="panel section show" id="teams">
+        <div class="panel-head"><h2 class="plain">🛡️ Takım Sonuçları (<span class="cT">0</span>)</h2></div>
+        <div class="grid cols-4" id="teamRes"></div>
+      </section>
+      <section class="panel section show" id="tours">
+        <div class="panel-head"><h2 class="plain">🏆 Turnuva Sonuçları (<span class="cTo">0</span>)</h2><a href="turnuva-kurallari.html" class="more">Turnuva Kuralları ›</a></div>
+        <div class="grid cols-3" id="tourRes"></div>
       </section>
 
       <div class="grid" style="grid-template-columns:1fr 1fr">
@@ -103,6 +122,8 @@ const CATS = [
   ['Bulmaca Oyunları','🧩',394,'Bulmaca'],['Strateji Oyunları','🏰',521,'Strateji'],['Macera Oyunları','🗺️',418,'Macera'],['Spor Oyunları','⚽',312,'Spor'],['Zeka Oyunları','🧠',367,'Zeka'],
   ['Simülasyon','🚜',508,'Simülasyon'],['Aksiyon Oyunları','⚔️',445,'Aksiyon'],['Kelime Oyunları','🔤',325,'Kelime']
 ];
+const TEAMS = [['TurboKlan','🏎️',48,'Yarış'],['YarışAvcıları','🏁',32,'Yarış'],['OyunAvcıları','🎮',50,'Aksiyon'],['ZaferEkibi','🏆',41,'Strateji'],['BulmacaBeyinleri','🧩',27,'Bulmaca'],['FutbolDevleri','⚽',36,'Spor'],['GeceKurtları','🐺',22,'Aksiyon']];
+const TOURS = [['Haftalık Yarış Turnuvası','🏁','Yarış','Kayıt açık','2.500 🪙'],['Formula Kupası','🏎️','Yarış','Yarın başlıyor','5.000 🪙'],['Bulmaca Maratonu','🧩','Bulmaca','Devam ediyor','1.500 🪙'],['Futbol Ligi Sezon 8','⚽','Spor','Kayıt açık','3.000 🪙'],['Strateji Ustaları','🏰','Strateji','Kayıt açık','2.000 🪙'],['Aksiyon Arenası 5v5','⚔️','Aksiyon','Devam ediyor','10 💎']];
 const POPULAR = ['yarış','araba','moto','hız','formula','3d','offroad','bulmaca','futbol','zombi'];
 
 const norm = s => s.toLocaleLowerCase('tr').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i');
@@ -122,16 +143,22 @@ function search() {
   const alias = {araba:'yaris', hiz:'yaris', formula:'yaris', offroad:'yaris', '3d':'3d', moto:'moto'};
   const extra = alias[nq];
   let games = GAMES.filter(g => (match(g.n) || match(g.g) || (extra && (norm(g.n).includes(extra) || norm(g.g).includes(extra)))) &&
-    (!fg.value || g.g === fg.value) && (!fDiff.value || g.d === fDiff.value));
+    (!fg.value || g.g === fg.value) && (!fDiff.value || g.d === fDiff.value) && (!fMode.value || (fMode.value === 'mp' ? g.mp : !g.mp)));
   const s = document.getElementById('sortSel').value;
   if (s === 'rate') games.sort((a, b) => b.r - a.r);
   if (s === 'pop') games.sort((a, b) => b.v - a.v);
   if (s === 'rel') games.sort((a, b) => (norm(b.n).includes(nq) - norm(a.n).includes(nq)) || b.v - a.v);
   let players = PLAYERS.filter(p => match(p[0]) || (extra && norm(p[0]).includes(extra)));
   let cats = CATS.filter(c => match(c[0]) || (extra && norm(c[0]).includes(extra)));
+  const teams = TEAMS.filter(t => match(t[0]) || match(t[3]) || (extra && norm(t[3]).includes(extra)));
+  const tours = TOURS.filter(t => match(t[0]) || match(t[2]) || (extra && norm(t[2]).includes(extra)));
 
   document.getElementById('qText').textContent = q || 'tümü';
-  document.getElementById('total').textContent = games.length + players.length + cats.length;
+  document.getElementById('total').textContent = games.length + players.length + cats.length + teams.length + tours.length;
+  document.getElementById('cTeams').textContent = document.querySelector('.cT').textContent = teams.length;
+  document.getElementById('cTours').textContent = document.querySelector('.cTo').textContent = tours.length;
+  document.getElementById('teamRes').innerHTML = teams.map(([n, e, m, g]) => `<div class="list-row" style="border:1px solid var(--line2);border-radius:12px;padding:10px"><span style="font-size:30px">${e}</span><div style="flex:1"><b>${hl(n)}</b><br><small class="muted">${m} üye · ${g}</small></div><button class="btn btn-outline btn-sm" onclick="toast('Takım sayfaları yakında')">Gör</button></div>`).join('') || '<div class="empty">Takım bulunamadı.</div>';
+  document.getElementById('tourRes').innerHTML = tours.map(([n, e, g, st, pr]) => `<div class="list-row" style="border:1px solid var(--line2);border-radius:12px;padding:10px;background:${GENRE[g].bg.replace('135deg','90deg')}"><span style="font-size:30px">${e}</span><div style="flex:1"><b>${hl(n)}</b><br><small>${st} · Ödül ${pr}</small></div><button class="btn btn-orange btn-sm" onclick="toast('Turnuva kaydı yakında')">Katıl</button></div>`).join('') || '<div class="empty">Turnuva bulunamadı.</div>';
   document.getElementById('cGames').textContent = document.querySelector('.cG').textContent = games.length;
   document.getElementById('cPlayers').textContent = document.querySelector('.cP').textContent = players.length;
   document.getElementById('cCats').textContent = document.querySelector('.cC').textContent = cats.length;
@@ -152,9 +179,30 @@ function search() {
 }
 const inp = document.getElementById('sInput'); inp.value = q;
 document.getElementById('sForm').onsubmit = e => { e.preventDefault(); q = inp.value.trim(); history.replaceState(null, '', '?q=' + encodeURIComponent(q)); search(); };
-inp.oninput = () => { q = inp.value.trim(); search(); };
+inp.oninput = () => { q = inp.value.trim(); search(); suggest(); };
+/* Yazarken öneriler: oyun, kategori, oyuncu, takım, turnuva */
+const sg = document.getElementById('sugg'); let sgi = -1;
+function suggest() {
+  const nq = norm(inp.value.trim());
+  if (nq.length < 2) { sg.classList.remove('show'); inp.setAttribute('aria-expanded', 'false'); return; }
+  const pool = [...GAMES.map(g => [g.e, g.n, 'Oyun', 'oyun-detay.html?id=' + g.id]), ...CATS.map(c => [c[1], c[0], 'Kategori', `kategori.html?k=${encodeURIComponent(c[3])}&ad=${encodeURIComponent(c[0])}`]),
+    ...PLAYERS.map(p => [p[1], p[0], 'Oyuncu', null]), ...TEAMS.map(t => [t[1], t[0], 'Takım', null]), ...TOURS.map(t => [t[1], t[0], 'Turnuva', null])];
+  const L = pool.filter(x => norm(x[1]).includes(nq)).sort((a, b) => norm(a[1]).indexOf(nq) - norm(b[1]).indexOf(nq)).slice(0, 7);
+  sgi = -1;
+  sg.innerHTML = L.map((x, i) => `<li role="option" data-i="${i}" data-href="${x[3] || ''}" data-v="${x[1]}"><span>${x[0]}</span>${hl(x[1])}<small>${x[2]}</small></li>`).join('');
+  sg.classList.toggle('show', L.length > 0); inp.setAttribute('aria-expanded', L.length > 0);
+}
+sg.addEventListener('mousedown', e => { const li = e.target.closest('li'); if (!li) return; e.preventDefault(); pick(li); });
+function pick(li) { if (li.dataset.href) location.href = li.dataset.href; else { inp.value = q = li.dataset.v; sg.classList.remove('show'); search(); } }
+inp.addEventListener('keydown', e => {
+  const items = [...sg.children]; if (!sg.classList.contains('show') || !items.length) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sgi = (sgi + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; items.forEach((x, i) => x.classList.toggle('on', i === sgi)); }
+  if (e.key === 'Enter' && sgi >= 0) { e.preventDefault(); pick(items[sgi]); }
+  if (e.key === 'Escape') sg.classList.remove('show');
+});
+inp.addEventListener('blur', () => setTimeout(() => sg.classList.remove('show'), 150));
 document.getElementById('clearBtn').onclick = () => { inp.value = ''; q = ''; search(); inp.focus(); };
-[fg, fDiff, sortSel].forEach(s => s.onchange = search);
+[fg, fDiff, sortSel, fMode].forEach(s => s.onchange = search);
 document.getElementById('tabs').addEventListener('select', e => {
   const s = e.detail.dataset.s;
   document.getElementById(s).scrollIntoView({behavior:'smooth', block:'start'});

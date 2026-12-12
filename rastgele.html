@@ -28,6 +28,8 @@
 .mode-opts.show{display:flex}
 .challenge{position:relative;overflow:hidden}
 .challenge .gift{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:90px}
+.rnd-extra{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding:10px 12px;border-radius:12px;border:1px solid var(--line2);background:rgba(10,8,40,.45)}
+.rnd-extra .lbl{font-weight:800}
 </style>
 </head>
 <body data-page="rastgele">
@@ -75,6 +77,11 @@
         </div>
         <div class="mode-opts chips" id="catOpts" data-single></div>
         <div class="mode-opts chips" id="diffOpts" data-single><span class="chip on">Kolay</span><span class="chip">Orta</span><span class="chip">Zor</span></div>
+        <div class="rnd-extra">
+          <span class="lbl">⏱ Süre:</span>
+          <div class="chips" id="timeOpts" data-single><span class="chip on" data-t="0-999">Farketmez</span><span class="chip" data-t="0-5">5 dk ve altı</span><span class="chip" data-t="6-10">5–10 dk</span><span class="chip" data-t="11-999">10 dk üstü</span></div>
+          <label class="check" style="margin-left:auto"><input type="checkbox" id="noRepeat" checked> Son 10 keşfimi tekrar getirme</label>
+        </div>
       </section>
 
       <div class="grid" style="grid-template-columns:1fr 1fr">
@@ -99,10 +106,17 @@
 const DESC = g => `${g.n} ile ${g.g.toLowerCase()} dünyasına dal! Farklı bölümler, zorlu görevler ve ödüllerle dolu eğlenceli bir deneyim seni bekliyor.`;
 let mode = 'all', current = null;
 const recent = JSON.parse(localStorage.getItem('randomRecent') || '[35,4,19]');
+const rndHist = JSON.parse(localStorage.getItem('randomHistory') || '[]');   // keşif geçmişi (son 10)
 
 document.getElementById('catOpts').innerHTML = Object.keys(GENRE).map((k, i) => `<span class="chip ${i === 0 ? 'on' : ''}">${GENRE[k].ic} ${k}</span>`).join('');
 
 function pool() {
+  const [t0, t1] = document.querySelector('#timeOpts .chip.on').dataset.t.split('-').map(Number);
+  let list = basePool().filter(g => g.t >= t0 && g.t <= t1);
+  if (document.getElementById('noRepeat').checked) { const fresh = list.filter(g => !rndHist.includes(g.id)); if (fresh.length) list = fresh; else toast('Bu seçimdeki tüm oyunları yakın zamanda keşfettin, geçmiş yok sayıldı'); }
+  return list;
+}
+function basePool() {
   if (mode === 'cat') { const k = document.querySelector('#catOpts .chip.on').textContent.split(' ').slice(1).join(' '); return GAMES.filter(g => g.g === k); }
   if (mode === 'diff') { const d = document.querySelector('#diffOpts .chip.on').textContent; return GAMES.filter(g => g.d === d); }
   if (mode === 'new') return GAMES.filter(g => g.isNew);
@@ -130,6 +144,7 @@ function roll() {
       clearInterval(iv); pick.classList.remove('spin');
       recent.unshift(current.id); recent.splice(3);
       localStorage.setItem('randomRecent', JSON.stringify(recent)); drawRecent();
+      rndHist.unshift(current.id); rndHist.splice(10); localStorage.setItem('randomHistory', JSON.stringify(rndHist));
       pick.scrollIntoView({behavior:'smooth', block:'center'});
     }
   }, 70);

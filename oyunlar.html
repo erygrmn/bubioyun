@@ -87,20 +87,28 @@
           <div class="fgroup"><h4>🎂 Yaş Grubu <span>⌃</span></h4>
             <div class="fbody">
               <label class="fopt"><input type="radio" name="a" value="" checked> Tümü</label>
-              <label class="fopt"><input type="radio" name="a"> 3 – 6 yaş</label>
-              <label class="fopt"><input type="radio" name="a"> 7 – 12 yaş</label>
-              <label class="fopt"><input type="radio" name="a"> 13 – 17 yaş</label>
-              <label class="fopt"><input type="radio" name="a"> 18+</label>
+              <label class="fopt"><input type="radio" name="a" value="3"> 3 – 6 yaş</label>
+              <label class="fopt"><input type="radio" name="a" value="7"> 7 – 12 yaş</label>
+              <label class="fopt"><input type="radio" name="a" value="13"> 13 – 17 yaş</label>
+              <label class="fopt"><input type="radio" name="a" value="18"> 18+</label>
+            </div>
+          </div>
+          <div class="fgroup"><h4>📱 Cihaz <span>⌃</span></h4>
+            <div class="fbody">
+              <label class="fopt"><input type="radio" name="dev" value="" checked> Tümü</label>
+              <label class="fopt"><input type="radio" name="dev" value="mobile"> 📱 Mobil uyumlu</label>
+              <label class="fopt"><input type="radio" name="dev" value="desktop"> 🖥️ Masaüstü</label>
             </div>
           </div>
           <div class="fgroup"><h4>👥 Özellikler <span>⌃</span></h4>
             <div class="fbody">
+              <label class="fopt"><input type="checkbox" name="f" value="fav"> ♥ Favorilerim</label>
               <label class="fopt"><input type="checkbox" name="f" value="two"> İki Kişilik Oyunlar</label>
               <label class="fopt"><input type="checkbox" name="f" value="mp"> Çok Oyunculu</label>
-              <label class="fopt"><input type="checkbox"> Seviyeli / Bölümlü</label>
-              <label class="fopt"><input type="checkbox"> Kayıtlı İlerleme</label>
-              <label class="fopt"><input type="checkbox"> Başarımlar</label>
-              <label class="fopt"><input type="checkbox"> Liderlik Tablosu</label>
+              <label class="fopt"><input type="checkbox" name="f" value="levels"> Seviyeli / Bölümlü</label>
+              <label class="fopt"><input type="checkbox" name="f" value="save"> Kayıtlı İlerleme</label>
+              <label class="fopt"><input type="checkbox" name="f" value="ach"> Başarımlar</label>
+              <label class="fopt"><input type="checkbox" name="f" value="lb"> Liderlik Tablosu</label>
             </div>
           </div>
           <button class="btn btn-primary apply" id="applyBtn">🔍 Filtrele (<span id="applyCount">0</span> Oyun)</button>
@@ -149,9 +157,12 @@ function apply() {
   const val = n => [...document.querySelectorAll(`input[name=${n}]:checked`)].map(i => i.value);
   const c = val('c').filter(Boolean), d = val('d').filter(Boolean), f = val('f');
   const [tMin, tMax] = (document.querySelector('input[name=t]:checked').value).split('-').map(Number);
+  const age = +(document.querySelector('input[name=a]:checked').value || 99);
+  const dev = document.querySelector('input[name=dev]:checked').value;
   let list = GAMES.filter(g =>
     (!c.length || c.includes(g.g)) && (!d.length || d.includes(g.d)) &&
-    g.t >= tMin && g.t <= tMax && f.every(k => g[k]));
+    g.t >= tMin && g.t <= tMax && g.age <= age && (!dev || g[dev]) &&
+    f.every(k => k === 'fav' ? FAVS.has(g.id) : g[k]));
   if (quick === 'new') list = list.filter(g => g.isNew);
   if (quick === 'editor') list = list.filter(g => g.editor);
   if (quick === 'fast') list = list.filter(g => g.t <= 10);
@@ -166,7 +177,7 @@ function apply() {
     const b = g.isNew ? BADGES.new : g.editor ? BADGES.editor : i < 2 ? BADGES.pop : [g.g, 'purple'];
     return {badge:b[0], badgeCls:b[1], tag:false};
   });
-  if (!list.length) document.getElementById('gameGrid').innerHTML = '<div class="empty">Bu filtrelere uygun oyun bulunamadı.</div>';
+  if (!list.length) document.getElementById('gameGrid').innerHTML = '<div class="empty">Bu filtrelere uygun oyun bulunamadı.<br><button class="btn btn-primary btn-sm" style="margin-top:10px" onclick="document.getElementById(\'resetBtn\').click()">↺ Filtreleri Sıfırla</button></div>';
   document.getElementById('resultCount').textContent = fmt(list.length);
   document.getElementById('applyCount').textContent = fmt(list.length);
 }
@@ -178,10 +189,10 @@ document.querySelectorAll('input[name=c], input[name=d]').forEach(inp => inp.add
   else if (inp.value !== '') group[0].checked = ![...group].some(i => i.value && i.checked);
   apply();
 }));
-document.querySelectorAll('input[name=t], input[name=f]').forEach(i => i.addEventListener('change', apply));
+document.querySelectorAll('input[name=t], input[name=f], input[name=a], input[name=dev]').forEach(i => i.addEventListener('change', apply));
 document.getElementById('sortSel').onchange = apply;
 document.getElementById('applyBtn').onclick = apply;
-document.getElementById('resetBtn').onclick = () => { document.querySelectorAll('.filters input').forEach(i => i.checked = i.value === '' || i.value === '0-999'); apply(); };
+document.getElementById('resetBtn').onclick = () => { document.querySelectorAll('.filters input').forEach(i => i.checked = i.value === '' || i.value === '0-999'); apply(); toast('Filtreler sıfırlandı'); };
 document.getElementById('quickTabs').addEventListener('select', e => { quick = e.detail.dataset.q; apply(); });
 document.getElementById('viewToggle').addEventListener('select', e => document.getElementById('gameGrid').classList.toggle('list', e.detail.dataset.v === 'list'));
 apply();

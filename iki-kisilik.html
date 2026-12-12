@@ -7,7 +7,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <style>
-.how{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.how{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.how-card.red{background:linear-gradient(135deg,#ff3b5c,#7a1fc8)}
+.join{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.join input{flex:1;min-width:140px;text-transform:uppercase;letter-spacing:3px;font-weight:900}
+@media(max-width:600px){.how{grid-template-columns:1fr}}
 .how-card{text-align:center;padding:18px 14px;border-radius:16px;cursor:pointer;transition:transform .15s;border:3px solid transparent}
 .how-card:hover{transform:translateY(-3px)}
 .how-card .ic{font-size:56px}
@@ -68,6 +72,7 @@
           <div class="how" id="how" data-group>
             <div class="how-card orange" data-m="local"><div class="ic">🎮🎮</div><h3>Aynı Cihazda Oyna</h3><p>Aynı ekranda, yan yana hızlıca oyna!</p></div>
             <div class="how-card blue" data-m="online"><div class="ic">📡</div><h3>Çevrimiçi Oyna</h3><p>Bir arkadaşını davet et ve internet üzerinden oyna!</p></div>
+            <div class="how-card red" data-m="duel"><div class="ic">⚔️</div><h3>Düello</h3><p>Rastgele bir rakiple 1'e 1 dereceli maç!</p></div>
           </div>
         </section>
         <section class="panel purple invite">
@@ -75,6 +80,11 @@
           <p style="font-weight:700;font-size:15px;max-width:55%">Arkadaşlarınla birlikte iki kişilik oyunların tadını çıkar!</p>
           <button class="btn btn-orange btn-lg" id="inviteBtn" style="margin-top:14px">🔗 Davet Linki Oluştur</button>
           <div class="link" id="linkBox"><input id="linkInput" readonly><button class="btn btn-primary btn-sm" id="copyBtn">Kopyala</button></div>
+          <form class="join" id="joinForm" novalidate>
+            <b>🔑 Oda kodun var mı?</b>
+            <input class="input" id="roomCode" maxlength="6" placeholder="ABC123" aria-label="Oda kodu" autocomplete="off">
+            <button class="btn btn-primary btn-sm">Odaya Katıl</button>
+          </form>
           <span class="art">🔗</span>
         </section>
       </div>
@@ -120,9 +130,29 @@ function draw() {
   if (!list.length) document.getElementById('featured').innerHTML = '<p class="muted">Bu seçimde oyun yok.</p>';
 }
 document.getElementById('modeTabs').addEventListener('select', e => { mode = e.detail.dataset.m; syncHow(); draw(); });
+/* Düello: rastgele rakip eşleştirme (demo) */
+function duel() {
+  const RIV = ['NightWolf','PixelKing','DriftQueen','Legend34','AtlasTR'];
+  toast('⚔️ Düello rakibi aranıyor…');
+  setTimeout(() => {
+    const r = RIV[Math.floor(Math.random() * RIV.length)], gg = TWO[Math.floor(Math.random() * Math.min(8, TWO.length))];
+    toast(`Rakip bulundu: ${r} · ${gg.n}. Maç başlıyor…`);
+    setTimeout(() => location.href = `oyun-oyna.html?id=${gg.id}&mod=duello`, 1400);
+  }, 1300);
+}
+/* Oda koduna katıl: 6 karakter, harf+rakam */
+document.getElementById('joinForm').onsubmit = e => {
+  e.preventDefault();
+  const c = document.getElementById('roomCode'), v = c.value.trim().toUpperCase();
+  if (!/^[A-Z0-9]{6}$/.test(v)) { c.classList.add('err'); return toast('Oda kodu 6 harf/rakamdan oluşmalı'); }
+  c.classList.remove('err'); toast(`${v} odasına bağlanılıyor…`);
+  setTimeout(() => toast('Oda bulundu, oyun yükleniyor'), 1000);
+  setTimeout(() => location.href = `oyun-oyna.html?id=${TWO[0].id}&oda=${v}`, 2000);
+};
 document.getElementById('genreChips').addEventListener('select', draw);
 function syncHow() { document.querySelectorAll('.how-card').forEach(c => c.classList.toggle('on', c.dataset.m === mode)); }
 document.getElementById('how').addEventListener('select', e => {
+  if (e.detail.dataset.m === 'duel') return duel();
   mode = e.detail.dataset.m;
   document.querySelectorAll('#modeTabs .ctab').forEach(t => t.classList.toggle('on', t.dataset.m === mode));
   draw(); document.getElementById('featured').scrollIntoView({behavior:'smooth', block:'center'});

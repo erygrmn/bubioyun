@@ -14,6 +14,11 @@
 .cat-card:hover .ce{transform:translateX(-50%) scale(1.12)}
 .cat-card h4{position:relative;z-index:1;font-size:18px}
 .cat-card small{position:relative;z-index:1;font-weight:700;font-size:13px}
+.cat-card .subs{position:relative;z-index:1;display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.cat-card .sub{padding:1px 8px;border-radius:10px;font-size:11px;font-weight:800;background:rgba(10,8,40,.65);border:1px solid rgba(255,255,255,.25)}
+.cat-card .sub:hover{background:var(--grad)}
+.cat-card .mast{position:absolute;z-index:2;top:8px;left:8px;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:800;background:linear-gradient(90deg,#ffb23a,#ff7a12)}
+.cat-card .mast.lock{background:rgba(10,8,40,.75);color:#d8d4ff}
 .cat-card .go{position:absolute;z-index:1;right:10px;bottom:12px;width:30px;height:30px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;font-weight:900}
 .wide-row{display:grid;grid-template-columns:1fr 1.65fr;gap:14px}
 .mp-card{display:flex;align-items:center;gap:18px;padding:18px 22px;background:linear-gradient(135deg,#1f3a9a,#1a1660)}
@@ -90,8 +95,16 @@ const CATS = [
 ];
 document.getElementById('catGrid').innerHTML = CATS.map(([n, e, c, g], i) => {
   const href = i === 24 ? 'iki-kisilik.html' : `kategori.html?k=${encodeURIComponent(g)}&ad=${encodeURIComponent(n)}`;
-  return `<a href="${href}" class="cat-card" style="background:${GENRE[g].bg}"><span class="ce">${e}</span><h4>${n}</h4><small>🎮 ${c} Oyun</small><span class="go">›</span></a>`;
+  const subs = i === 24 ? [] : (SUBS[g] || []).slice(0, 3);
+  const m = MASTERY[g];
+  const mast = !SESSION ? '<span class="mast lock" title="Uzmanlık üyelere özeldir">🔒 Uzmanlık</span>'
+    : m ? `<span class="mast" title="Kategori uzmanlığın">🏅 Sv.${m[0]} ${m[1]}</span>` : '<span class="mast">🌱 Yeni başla</span>';
+  return `<a href="${href}" class="cat-card" style="background:${GENRE[g].bg}">${i === 24 ? '' : mast}<span class="ce">${e}</span><h4>${n}</h4><small>🎮 ${c} Oyun</small>
+    ${subs.length ? `<div class="subs">${subs.map(x => `<span class="sub" data-href="kategori.html?k=${encodeURIComponent(g)}&ad=${encodeURIComponent(n)}&alt=${encodeURIComponent(x)}">${x}</span>`).join('')}</div>` : ''}<span class="go">›</span></a>`;
 }).join('');
+
+// Alt tür etiketine tıklayınca o alt türle kategori detayına git
+document.getElementById('catGrid').addEventListener('click', e => { const sb = e.target.closest('.sub'); if (sb) { e.preventDefault(); location.href = sb.dataset.href; } });
 
 const COLLS = [
   ['Hız Tutkunları','Yarış, Moto ve Beceri oyunlarının en iyileri!','🏎️','Yarış'],
