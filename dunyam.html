@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Benim Oyun Dünyam – Oyun Dünyası</title>
+<meta name="description" content="Oyun oynadıkça büyüyen kişisel adan: binalar, kaynaklar ve gelişim hedeflerin.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="dunya" data-w="dunyam">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="dunyam.html">Oyun Dünyam</a><span class="sep">›</span>Benim Oyun Dünyam</div>
+        <h1><span class="hi" id="hIc">🏝️</span><span id="hT">Benim Oyun Dünyam</span></h1>
+        <p class="lead" id="hL">Oyun oynadıkça büyüyen kişisel adan: binalar, kaynaklar ve gelişim hedeflerin.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🏝️</span></div>
+      </section>
+      <nav class="panel acct-nav" id="wNav" aria-label="Dünya menüsü"></nav>
+      <div class="grid cols-4" id="stats"></div>
+      <div class="grid" style="grid-template-columns:1.5fr 1fr">
+        <section class="panel">
+          <div class="panel-head"><h2 id="mapT">🏝️ Adam</h2><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-green btn-sm" id="collect">🧺 Üretimi Topla</button><a class="btn btn-ghost btn-sm" href="ada-gelistirme.html">✏️ Düzenle</a></div></div>
+          <div id="map"></div>
+          <p class="muted" style="font-size:12.5px;font-weight:700;margin-top:8px">Bir binaya dokun: ayrıntı ve yükseltme. Boş yeşil parsele dokun: yeni yapı. Kesik çizgili parsel: satın alınabilir.</p>
+        </section>
+        <aside>
+          <section class="panel" id="selP"></section>
+          <section class="panel" style="margin-top:14px"><div class="panel-head"><h2>👷 İnşaat Kuyruğu</h2><a class="more" href="insaat-merkezi.html">İnşaat Merkezi ›</a></div><div id="queue"></div></section>
+          <section class="panel" style="margin-top:14px"><div class="panel-head"><h2>🎯 Gelişim Hedefleri</h2></div><div id="goals"></div></section>
+        </aside>
+      </div>
+      <section class="panel"><div class="panel-head"><h2>🧭 Dünyanda Gezin</h2></div><div class="wcards" id="links"></div></section>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script>
+let sel = null;
+function draw() {
+  const st = STAGES[W.stage];
+  document.getElementById('mapT').textContent = `${st.ic} ${st.n} · ${st.size}×${st.size}`;
+  document.getElementById('map').innerHTML = gridHTML({sel});
+  const hourly = {}; W.b.forEach(b => { const p = b.st === 'build' ? null : prodOf(b); if (p) Object.entries(p).forEach(([k, v]) => hourly[k] = (hourly[k] || 0) + v); });
+  document.getElementById('stats').innerHTML = [['✨', fmt(prestige()), 'Prestij'], ['👥', pop(), 'Nüfus'], ['🏠', W.b.length + ' bina', W.open.length + ' açık parsel'], ['⏱️', resTxt(hourly) || '—', 'Saatlik üretim']]
+    .map(x => `<div class="big-stat"><span class="ic">${x[0]}</span><div><b style="font-size:19px">${x[1]}</b><small>${x[2]}</small></div></div>`).join('');
+  const Q = W.b.filter(b => b.st !== 'ok');
+  document.getElementById('queue').innerHTML = (Q.length ? Q.map(b => `<div class="list-row"><span style="font-size:26px">${bIc(b.t)}</span><div class="grow"><h4>${bName(b.t)}</h4><p>${b.st === 'up' ? `Seviye ${b.lv + 1} yükseltmesi` : 'İnşaat'}</p></div><b data-left="${b.end}">${fmtLeft(b.end - Date.now())}</b></div>`).join('')
+    : '<p class="muted" style="font-weight:700">İnşaat yok. İşçilerin boşta.</p>') + `<p class="muted" style="font-size:12px;font-weight:700;margin-top:6px">👷 ${builders()}/${MAX_BUILDERS} işçi çalışıyor</p>`;
+  if (W.stage >= 3) document.getElementById('goals').innerHTML = '<p class="green" style="font-weight:800">👑 En üst aşamadasın. Krallığını güzelleştirmeye devam et!</p><a class="btn btn-outline btn-sm" href="krallik.html">Krallığa git ›</a>';
+  else { const nx = STAGES[W.stage + 1], G = goalsOf(W.stage + 1);
+    document.getElementById('goals').innerHTML = `<p style="font-weight:800;margin-bottom:8px">Sonraki aşama: ${nx.ic} ${nx.n}</p>` + G.map(g => `<div class="goal ${g.ok ? 'ok' : ''}"><span>${g.ok ? '✔' : '○'}</span><span style="flex:1">${g.n}</span><div class="prog"><i style="width:${Math.round(g.c / g.t * 100)}%"></i></div><small>${fmt(g.c)}/${fmt(g.t)}</small></div>`).join('')
+      + `<button class="btn ${canAdvance() ? 'btn-primary' : 'btn-ghost'} btn-block" id="adv" ${canAdvance() ? '' : 'disabled'}>${nx.ic} ${nx.n} aşamasına geç</button>`;
+    document.getElementById('adv').onclick = advanceStage; }
+  const b = W.b.find(x => x.u === sel), sp = document.getElementById('selP');
+  if (!b) sp.innerHTML = `<div class="panel-head"><h2>🔎 Seçili Bina</h2></div><p class="muted" style="font-weight:700">Haritadan bir bina seç.</p>`;
+  else { const p = pending(b), page = BLD[b.t][9];
+    sp.innerHTML = `<div class="panel-head"><h2>${bIc(b.t)} ${bName(b.t)}</h2><span class="pill purple">Sv ${b.lv}/${MAXLV}</span></div><p class="muted" style="font-weight:600;margin-bottom:8px">${BLD[b.t][8]}</p>
+      <div class="kv-list"><div><span>Durum</span><b>${b.st === 'ok' ? '🟢 Hazır' : `🏗️ <span data-left="${b.end}">${fmtLeft(b.end - Date.now())}</span>`}</b></div>${p ? `<div><span>Biriken üretim</span><b>${resTxt(p) || '—'}</b></div>` : ''}<div><span>Prestij</span><b>✨ ${BLD[b.t][7] * b.lv}</b></div></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><a class="btn btn-primary btn-sm" href="bina.html?u=${b.u}">Ayrıntı ve yükselt ›</a>${page ? `<a class="btn btn-ghost btn-sm" href="${page}">${bIc(b.t)} İçeri gir</a>` : ''}</div>`; }
+}
+document.getElementById('map').onclick = e => {
+  const c = e.target.closest('.cell'); if (!c) return;
+  if (c.dataset.u) { sel = c.dataset.u; draw(); return; }
+  if (c.classList.contains('open') && !c.dataset.d) location.href = `insaat-merkezi.html?x=${c.dataset.x}&y=${c.dataset.y}`;
+  else if (c.classList.contains('buy')) location.href = 'ada-gelistirme.html';
+};
+document.getElementById('collect').onclick = collectAll;
+document.getElementById('links').innerHTML = [['dunya-haritasi.html', '🗺️', 'Dünya Haritası', 'Bölgeleri keşfet'], ['insaat-merkezi.html', '🏗️', 'İnşaat Merkezi', 'Yeni bina kur'], ['dekorasyon.html', '🌷', 'Dekorasyon', 'Adanı süsle'], ['envanterim.html', '🎒', 'Envanterim', 'Sahip olduğun eşyalar'], ['garajim.html', '🚗', 'Garajım', 'Araç koleksiyonu'], ['dunya-ziyaretleri.html', '👥', 'Ziyaretler', 'Arkadaş dünyaları']]
+  .map(l => `<a class="icon-card" href="${l[0]}"><span class="ic">${l[1]}</span><h3>${l[2]}</h3><p>${l[3]}</p></a>`).join('');
+wRefresh();
+</script>
+</body>
+</html>

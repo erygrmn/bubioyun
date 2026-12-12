@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oyun Odam – Oyun Dünyası</title>
+<meta name="description" content="Kupa rafın, avatarın ve oyun temalı dekorasyonun. Yalnız kazandığın ya da satın aldığın öğeler sergilenir.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="dunya" data-w="oyunodasi">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="dunyam.html">Oyun Dünyam</a><span class="sep">›</span><a href="garajim.html">Alanlarım</a><span class="sep">›</span>Oyun Odası</div>
+        <h1><span class="hi" id="hIc">🕹️</span><span id="hT">Oyun Odam</span></h1>
+        <p class="lead" id="hL">Kupa rafın, avatarın ve oyun temalı dekorasyonun. Yalnız kazandığın ya da satın aldığın öğeler sergilenir.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🕹️</span></div>
+      </section>
+      <nav class="panel acct-nav" id="wNav" aria-label="Dünya menüsü"></nav>
+      <div id="root"></div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script>
+function needB(t, el) {
+  const b = W.b.find(x => x.t === t);
+  if (b && b.st !== 'build') return b;
+  const d = BLD[t];
+  el.innerHTML = `<section class="panel"><div class="empty-state"><span class="e">${d[1]}</span>${b ? `${d[0]} inşa ediliyor. Kalan süre: <b data-left="${b.end}">${fmtLeft(b.end - Date.now())}</b>` : `Henüz bir <b>${d[0]}</b> yapın yok.`}<br>
+    <small>${W.stage < d[5] ? `Bu yapı ${STAGES[d[5]].ic} ${STAGES[d[5]].n} aşamasında açılır.` : `Maliyet: ${resTxt(d[3])} · Süre: ${d[4]} dk`}</small><br>
+    ${b ? '' : `<a class="btn btn-primary" style="margin-top:10px" href="insaat-merkezi.html?t=${t}">🏗️ İnşaat Merkezine Git</a>`}</div></section>`;
+  return null;
+}
+
+const EARNED = [...RECORDS.filter(r => r.rank <= 300).map(r => ({k: 'r' + r.g, ic: '🏆', n: byId(r.g).n + ' rekoru', s: 'Sıra #' + r.rank})), ...COMPLETED.map(c => ({k: 'c' + c.g, ic: '⭐', n: byId(c.g).n, s: 'Tamamlandı · ' + '★'.repeat(c.stars)}))];
+const achEarned = () => WACH.filter(a => W.claimed.includes(a[0])).map(a => ({k: 'a' + a[0], ic: a[1], n: a[2], s: 'Dünya başarısı'}));
+const THEMES_R = {neon: ['🌌', 'Neon', 'linear-gradient(160deg,#1a0f4a,#3b1fa8 60%,#22e3ff33)', null], retro: ['👾', 'Retro Arcade', 'linear-gradient(160deg,#2a0a2a,#8a1f5a 60%,#ffb23a55)', {lv: 15}], uzay: ['🪐', 'Uzay İstasyonu', 'linear-gradient(160deg,#050a20,#0d2a5a 55%,#8b3dff55)', {coin: 400}]};
+let pickS = null;
+function draw() {
+  const root = document.getElementById('root'), ob = needB('oyunodasi', root); if (!ob) return;
+  const R = W.room, slots = 4 + ob.lv * 2, ALL = [...EARNED, ...achEarned()], get = k => ALL.find(x => x.k === k);
+  R.shelf = R.shelf.filter(get);
+  const themeOwned = k => k === 'neon' || (THEMES_R[k][3].lv && LV.level >= THEMES_R[k][3].lv) || (R.bought || []).includes(k);
+  root.innerHTML = `<div class="grid" style="grid-template-columns:1.5fr 1fr">
+    <section class="panel" style="background:${THEMES_R[R.theme][2]}"><div class="panel-head"><h2>🕹️ ${esc(PROFILE.name)} Oyun Odası</h2><span class="pill purple">${{all: '🌍 Herkese açık', friends: '👥 Arkadaşlara açık', me: '🔒 Yalnız ben'}[R.vis]}</span></div>
+      <div style="display:flex;gap:16px;align-items:center;margin-bottom:12px">${avatarHTML(PROFILE.avatar, 96)}<div><b style="font-family:'Baloo 2';font-size:20px">${esc(PROFILE.title)}</b><p class="muted" style="font-weight:700">Seviye ${LV.level} · ${ALL.length} kazanılmış öğe</p></div></div>
+      <p style="font-weight:800;margin-bottom:6px">🏆 Kupa Rafı (${R.shelf.length}/${slots})</p>
+      <div class="slots">${Array.from({length: slots}, (_, i) => { const it = get(R.shelf[i]); return `<button class="slot ${it ? 'full' : ''}" data-s="${i}" title="${it ? it.n : 'Boş raf'}">${it ? `<span class="ic">${it.ic}</span>${it.n.length > 16 ? it.n.slice(0, 15) + '…' : it.n}` : '<span class="ic" style="opacity:.25">▭</span>Boş'}</button>`; }).join('')}</div>
+      <p class="muted" style="font-size:12px;font-weight:700;margin-top:8px">Raftaki bir öğeye dokunursan kaldırılır. Oda seviyesi arttıkça raf büyür.</p></section>
+    <aside><section class="panel"><div class="panel-head"><h2>👁️ Kimler görebilir?</h2></div><div class="seg" id="vis"></div></section>
+      <section class="panel" style="margin-top:14px"><div class="panel-head"><h2>🎨 Oda Teması</h2></div>${Object.entries(THEMES_R).map(([k, t]) => `<div class="list-row"><span style="font-size:24px">${t[0]}</span><b class="grow">${t[1]}</b>${R.theme === k ? '<span class="green" style="font-weight:800">✔ Seçili</span>' : themeOwned(k) ? `<button class="btn btn-primary btn-sm" data-t="${k}">Uygula</button>` : t[3].lv ? `<small class="muted">🔒 Seviye ${t[3].lv}</small>` : `<button class="btn btn-ghost btn-sm" data-b="${k}">🪙 ${fmt(t[3].coin)} Satın al</button>`}</div>`).join('')}</section>
+      <section class="panel" style="margin-top:14px"><div class="panel-head"><h2>🎖️ Kazandıkların</h2></div>${ALL.map(x => `<button class="list-row" style="width:100%" data-k="${x.k}" ${R.shelf.includes(x.k) ? 'disabled style="width:100%;opacity:.5"' : ''}><span style="font-size:22px">${x.ic}</span><span class="grow" style="text-align:left"><b style="font-size:13.5px">${x.n}</b><br><small class="muted">${x.s}</small></span><small>${R.shelf.includes(x.k) ? 'Rafta' : '+ Rafa koy'}</small></button>`).join('') || '<p class="muted" style="font-weight:700">Henüz kazanılmış öğen yok. Oyun oynayıp rekor kırdıkça burası dolar.</p>'}</section></aside></div>`;
+  seg(document.getElementById('vis'), R.vis, [['all', 'Herkes'], ['friends', 'Arkadaşlar'], ['me', 'Yalnız ben']], v => wTx(s => { s.room.vis = v; }, '👁️ Görünürlük kaydedildi'));
+  root.querySelectorAll('[data-k]').forEach(b => b.onclick = () => wTx(s => { const k = b.dataset.k; if (!get(k)) throw new Error('Bu öğeyi kazanmadın'); if (s.room.shelf.length >= slots) throw new Error('Raf dolu'); if (!s.room.shelf.includes(k)) s.room.shelf.push(k); }));
+  root.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { const i = +b.dataset.s; if (W.room.shelf[i]) wTx(s => { s.room.shelf.splice(i, 1); }); else toast('Soldaki listeden bir öğe seçerek rafa koy'); });
+  root.querySelectorAll('[data-t]').forEach(b => b.onclick = () => wTx(s => { if (!themeOwned(b.dataset.t)) throw new Error('Bu temaya sahip değilsin'); s.room.theme = b.dataset.t; }, '🎨 Tema uygulandı'));
+  root.querySelectorAll('[data-b]').forEach(b => b.onclick = () => { const k = b.dataset.b; confirm(`${THEMES_R[k][1]} teması 🪙 ${THEMES_R[k][3].coin} karşılığında satın alınsın mı?`) && wTx(s => { const d = pay(s, {coin: THEMES_R[k][3].coin}); s.room.bought = [...(s.room.bought || []), k]; wlog(s, 'Envanter', `Oyun odası teması satın alındı: ${THEMES_R[k][1]}`, d, 'oyunodasi'); }, '🛒 Tema satın alındı'); });
+}
+wRefresh();
+</script>
+</body>
+</html>

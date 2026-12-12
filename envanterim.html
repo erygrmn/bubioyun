@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Envanterim – Oyun Dünyası</title>
+<meta name="description" content="Sahip olduğun eşyalar: tür, adet ve kullanım durumu. Her değişiklik işlem kaydına yazılır.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="dunya" data-w="envanter">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="dunyam.html">Oyun Dünyam</a><span class="sep">›</span>Envanterim</div>
+        <h1><span class="hi" id="hIc">🎒</span><span id="hT">Envanterim</span></h1>
+        <p class="lead" id="hL">Sahip olduğun eşyalar: tür, adet ve kullanım durumu. Her değişiklik işlem kaydına yazılır.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🎒</span></div>
+      </section>
+      <nav class="panel acct-nav" id="wNav" aria-label="Dünya menüsü"></nav>
+      <div class="grid cols-5" id="sum"></div>
+      <div class="toolbar" style="margin-bottom:14px"><div class="chips" id="types"></div><div class="end"><input class="input" id="q" placeholder="Eşya ara..." style="width:180px" aria-label="Eşya ara"><label class="check"><input type="checkbox" id="free"> Yalnız boşta olanlar</label></div></div>
+      <div class="grid" style="grid-template-columns:1.6fr 1fr">
+        <section class="panel"><div class="tbl-wrap"><table class="table" id="tbl"></table></div></section>
+        <aside class="panel"><div class="panel-head"><h2>📜 Son Envanter Hareketleri</h2><a class="more" href="dunya-gecmisi.html?k=Envanter">Tümü ›</a></div><div id="log"></div></aside>
+      </div>
+      <div class="modal" id="hzM"><div class="box panel"><button class="x btn-ghost" id="hzX" aria-label="Kapat">✖</button><div class="panel-head"><h2>⏩ Hangi inşaatı hızlandıralım?</h2></div><div id="hzL"></div></div></div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script>
+let type = 'Tümü', hzItem = null;
+const used = i => { const t = ITEMS[i][2];
+  if (t === 'Dekorasyon') return W.deco.filter(d => d.i === i).length;
+  if (t === 'Mobilya') return Object.values(W.man.rooms).flat().filter(f => f.i === i).length;
+  if (t === 'Araç') return W.garage.show.includes(i) ? 1 : 0; return 0; };
+const useTxt = {'Dekorasyon': '🌳 Yerleştir', 'Mobilya': '🛋️ Yerleştir', 'Araç': '🅿️ Garaja git', 'Tohum': '🌱 Ek', 'Hızlandırıcı': '⏩ Kullan'};
+document.getElementById('types').innerHTML = ['Tümü', ...Object.keys(ITYPES)].map(t => `<button class="chip sm ${t === type ? 'on' : ''}" data-t="${t}">${t === 'Tümü' ? '🎒' : ITYPES[t][0]} ${t}</button>`).join('');
+document.getElementById('types').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; type = b.dataset.t; document.querySelectorAll('#types .chip').forEach(x => x.classList.toggle('on', x === b)); draw(); };
+q.oninput = draw; free.onchange = draw;
+function draw() {
+  const own = Object.keys(W.inv).filter(i => ITEMS[i] && W.inv[i] > 0);
+  document.getElementById('sum').innerHTML = Object.entries(ITYPES).map(([t, v]) => `<div class="stat-box"><div class="ic">${v[0]}</div><b>${own.filter(i => ITEMS[i][2] === t).reduce((a, i) => a + W.inv[i], 0)}</b><small>${t}</small></div>`).join('');
+  const L = own.filter(i => (type === 'Tümü' || ITEMS[i][2] === type) && iName(i).toLocaleLowerCase('tr').includes(q.value.trim().toLocaleLowerCase('tr')) && (!free.checked || W.inv[i] - used(i) > 0));
+  document.getElementById('tbl').innerHTML = `<thead><tr><th>Eşya</th><th>Tür</th><th>Adet</th><th>Kullanımda</th><th></th></tr></thead><tbody>${L.map(i => { const u = used(i);
+    return `<tr><td><span style="font-size:22px">${iIc(i)}</span> <b>${iName(i)}</b></td><td>${ITEMS[i][2]}</td><td><b>${W.inv[i]}</b></td><td>${u ? `${u} <small class="muted">(${W.inv[i] - u} boşta)</small>` : '<small class="muted">Boşta</small>'}</td><td>${ITEMS[i][2] === 'Hızlandırıcı' ? `<button class="btn btn-primary btn-sm" data-hz="${i}">${useTxt[ITEMS[i][2]]}</button>` : `<a class="btn btn-ghost btn-sm" href="${ITYPES[ITEMS[i][2]][1]}">${useTxt[ITEMS[i][2]]}</a>`}</td></tr>`; }).join('')
+    || '<tr><td colspan="5"><div class="empty-state"><span class="e">🎒</span>Bu filtrede eşya yok.</div></td></tr>'}</tbody>`;
+  const E = W.log.filter(l => l.k === 'Envanter').slice(-8).reverse();
+  document.getElementById('log').innerHTML = E.length ? `<div class="timeline">${E.map(l => `<div class="tl-item"><b style="font-size:13.5px">${l.txt}</b><small>${fmtDT(l.t)}</small></div>`).join('')}</div>` : '<p class="muted" style="font-weight:700">Hareket yok.</p>';
+  document.querySelectorAll('[data-hz]').forEach(b => b.onclick = () => { hzItem = b.dataset.hz; hzList(); hzM.classList.add('show'); });
+}
+function hzList() { const B = W.b.filter(b => b.st !== 'ok');
+  hzL.innerHTML = B.length ? B.map(b => `<div class="list-row"><span style="font-size:24px">${bIc(b.t)}</span><div class="grow"><h4 style="font-size:14px">${bName(b.t)}</h4><p data-left="${b.end}">${fmtLeft(b.end - Date.now())}</p></div><button class="btn btn-green btn-sm" data-u="${b.u}">${iIc(hzItem)} Kullan</button></div>`).join('') : '<div class="empty-state"><span class="e">😴</span>Devam eden inşaat yok.<br><a class="btn btn-primary btn-sm" style="margin-top:8px" href="insaat-merkezi.html">İnşaat Merkezi ›</a></div>';
+  hzL.querySelectorAll('[data-u]').forEach(x => x.onclick = () => { const b = W.b.find(q => q.u === x.dataset.u); if (b && speed(b.u, b.ver, hzItem)) hzM.classList.remove('show'); }); }
+hzX.onclick = () => hzM.classList.remove('show');
+hzM.onclick = e => { if (e.target === hzM) hzM.classList.remove('show'); };
+wRefresh();
+</script>
+</body>
+</html>

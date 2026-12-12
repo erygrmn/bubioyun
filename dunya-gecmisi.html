@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dünya Gelişim Geçmişi – Oyun Dünyası</title>
+<meta name="description" content="İnşaat, yükseltme ve kaynak hareketlerinin değişmez kaydı.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="dunya" data-w="gecmis">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="dunyam.html">Oyun Dünyam</a><span class="sep">›</span>Geçmiş</div>
+        <h1><span class="hi" id="hIc">📜</span><span id="hT">Dünya Gelişim Geçmişi</span></h1>
+        <p class="lead" id="hL">İnşaat, yükseltme ve kaynak hareketlerinin değişmez kaydı.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">📜</span></div>
+      </section>
+      <nav class="panel acct-nav" id="wNav" aria-label="Dünya menüsü"></nav>
+      <div class="grid cols-3" id="sum"></div>
+      <div class="toolbar" style="margin-bottom:14px"><div class="seg" id="per"></div><select class="select" id="k" aria-label="Olay türü"></select><select class="select" id="b" aria-label="Bina türü"></select><div class="end"><button class="btn btn-ghost btn-sm" id="csv">⬇️ CSV</button></div></div>
+      <section class="panel"><div id="tl"></div></section>
+      <p class="muted" style="font-size:12px;font-weight:700">🔏 Dünya olayları değişmez geçmişe yazılır: kayıtlar düzenlenemez ya da silinemez. Hatalı bir işlem ters kayıtla düzeltilir.</p>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script>
+const Q = new URLSearchParams(location.search); let per = 'all';
+const KS = [...new Set(W.log.map(l => l.k))].sort();
+k.innerHTML = '<option value="">Tüm olaylar</option>' + KS.map(x => `<option ${Q.get('k') === x ? 'selected' : ''}>${x}</option>`).join('');
+b.innerHTML = '<option value="">Tüm binalar</option>' + Object.keys(BLD).map(t => `<option value="${t}" ${Q.get('b') === t ? 'selected' : ''}>${bIc(t)} ${bName(t)}</option>`).join('');
+const KIC = {'İnşaat': '🏗️', 'Yükseltme': '⬆️', 'Kaynak': '🧺', 'Parsel': '🟩', 'Envanter': '🎒', 'Aşama': '🏆', 'Bölge': '🗺️', 'Dekorasyon': '🌷', 'Taşıma': '↔️', 'Kaldırma': '🗑️', 'Hızlandırma': '⏩', 'Başarı': '🏅', 'Ziyaret': '👥'};
+const rows = () => { const lim = {d7: 7, d30: 30, d90: 90}[per]; return W.log.filter(l => (!lim || l.t >= Date.now() - lim * DAY) && (!k.value || l.k === k.value) && (!b.value || l.b === b.value)).sort((x, y) => y.t - x.t); };
+const dTxt = d => Object.entries(d).filter(([, v]) => v).map(([r, v]) => `<span class="chip sm" style="color:${v > 0 ? 'var(--green)' : 'var(--red)'}">${RES[r][0]} ${v > 0 ? '+' : '−'}${fmt(Math.abs(v))}</span>`).join(' ');
+function draw() {
+  const L = rows(), spent = {}, got = {};
+  L.forEach(l => Object.entries(l.d).forEach(([r, v]) => { if (v < 0) spent[r] = (spent[r] || 0) - v; else got[r] = (got[r] || 0) + v; }));
+  document.getElementById('sum').innerHTML = [['📜', L.length + ' kayıt', 'Seçili dönemde'], ['📉', resTxt(spent) || '—', 'Harcanan'], ['📈', resTxt(got) || '—', 'Kazanılan']].map(x => `<div class="big-stat"><span class="ic">${x[0]}</span><div><b style="font-size:17px">${x[1]}</b><small>${x[2]}</small></div></div>`).join('');
+  let last = '';
+  document.getElementById('tl').innerHTML = L.length ? '<div class="timeline">' + L.map(l => { const day = fmtD(l.t), h = day !== last ? `<h3 style="margin:${last ? 14 : 0}px 0 8px -26px;font-size:15px">📅 ${day}</h3>` : ''; last = day;
+    return h + `<div class="tl-item"><b>${KIC[l.k] || '•'} ${l.txt}</b><small>${new Date(l.t).toLocaleTimeString('tr-TR', {hour: '2-digit', minute: '2-digit'})} · ${l.k}${l.b ? ' · ' + bIc(l.b) + ' ' + bName(l.b) : ''}</small><div style="margin-top:4px">${dTxt(l.d)}</div></div>`; }).join('') + '</div>'
+    : '<div class="empty-state"><span class="e">📭</span>Bu filtrede kayıt yok.</div>';
+}
+seg(document.getElementById('per'), per, [['d7', '7 gün'], ['d30', '30 gün'], ['d90', '90 gün'], ['all', 'Tümü']], v => { per = v; draw(); });
+k.onchange = b.onchange = draw;
+document.getElementById('csv').onclick = () => { const L = rows(), c = ['tarih;olay;açıklama;bina;coin;odun;taş;elmas', ...L.map(l => [new Date(l.t).toISOString(), l.k, '"' + l.txt.replace(/"/g, '""') + '"', l.b ? bName(l.b) : '', l.d.coin || 0, l.d.wood || 0, l.d.stone || 0, l.d.gem || 0].join(';'))].join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + c], {type: 'text/csv'})); a.download = 'dunya-gecmisi.csv'; a.click(); URL.revokeObjectURL(a.href); toast('⬇️ CSV indirildi'); };
+wRefresh();
+</script>
+</body>
+</html>

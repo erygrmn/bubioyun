@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bina Detayı – Oyun Dünyası</title>
+<meta name="description" content="Seviye, fayda ve yükseltme şartları.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="dunya" data-w="insaat">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="dunyam.html">Oyun Dünyam</a><span class="sep">›</span><a href="insaat-merkezi.html">İnşaat Merkezi</a><span class="sep">›</span>Bina</div>
+        <h1><span class="hi" id="hIc">🏠</span><span id="hT">Bina</span></h1>
+        <p class="lead" id="hL">Seviye, fayda ve yükseltme şartları.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🏠</span></div>
+      </section>
+      <nav class="panel acct-nav" id="wNav" aria-label="Dünya menüsü"></nav>
+      <div id="root"></div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script>
+function needB(t, el) {
+  const b = W.b.find(x => x.t === t);
+  if (b && b.st !== 'build') return b;
+  const d = BLD[t];
+  el.innerHTML = `<section class="panel"><div class="empty-state"><span class="e">${d[1]}</span>${b ? `${d[0]} inşa ediliyor. Kalan süre: <b data-left="${b.end}">${fmtLeft(b.end - Date.now())}</b>` : `Henüz bir <b>${d[0]}</b> yapın yok.`}<br>
+    <small>${W.stage < d[5] ? `Bu yapı ${STAGES[d[5]].ic} ${STAGES[d[5]].n} aşamasında açılır.` : `Maliyet: ${resTxt(d[3])} · Süre: ${d[4]} dk`}</small><br>
+    ${b ? '' : `<a class="btn btn-primary" style="margin-top:10px" href="insaat-merkezi.html?t=${t}">🏗️ İnşaat Merkezine Git</a>`}</div></section>`;
+  return null;
+}
+
+const uid = new URLSearchParams(location.search).get('u') || (W.b[0] && W.b[0].u);
+let ver = null, moving = false;
+function draw() {
+  const b = W.b.find(x => x.u === uid), root = document.getElementById('root');
+  if (!b) { root.innerHTML = '<section class="panel"><div class="empty-state"><span class="e">🏚️</span>Bu bina bulunamadı. Kaldırılmış olabilir.<br><a class="btn btn-primary" style="margin-top:10px" href="dunyam.html">Dünyama dön</a></div></section>'; return; }
+  if (ver === null || !moving) ver = b.ver;
+  const d = BLD[b.t]; document.title = d[0] + ' – Oyun Dünyası';
+  document.getElementById('hIc').textContent = d[1]; document.getElementById('hT').textContent = d[0]; document.getElementById('hL').textContent = d[8];
+  const nx = b.lv < MAXLV, p = prodOf(b), pn = nx && d[6] ? Object.fromEntries(Object.entries(d[6]).map(([k, v]) => [k, v * (b.lv + 1)])) : null, why = removable(b);
+  const rows = [['Seviye', b.lv + ' / ' + MAXLV, nx ? b.lv + 1 : '—'], ['Prestij', '✨ ' + d[7] * b.lv, nx ? '✨ ' + d[7] * (b.lv + 1) : '—']];
+  if (p) rows.push(['Üretim / saat', resTxt(p), pn ? resTxt(pn) : '—']);
+  if (b.t === 'ev') rows.push(['Nüfus', '👥 ' + b.lv * 4, nx ? '👥 ' + (b.lv + 1) * 4 : '—']);
+  if (b.t === 'garaj') rows.push(['Araç kapasitesi', 2 + W.garage.lv * 2, '—']);
+  const H = W.log.filter(l => l.b === b.t).slice(-6).reverse();
+  root.innerHTML = `<div class="grid" style="grid-template-columns:1.4fr 1fr">
+    <section class="panel"><div class="panel-head"><h2>${d[1]} ${d[0]}</h2><span class="pill purple">${d[2]}</span></div>
+      <div class="kv-list" style="margin-bottom:12px"><div><span>Durum</span><b>${b.st === 'ok' ? '🟢 Hazır' : `${b.st === 'up' ? '⬆️ Seviye ' + (b.lv + 1) + ' yükseltmesi' : '🏗️ İnşaat'} · <span data-left="${b.end}">${fmtLeft(b.end - Date.now())}</span>`}</b></div><div><span>Konum</span><b>Parsel ${b.x + 1},${b.y + 1}</b></div><div><span>Kayıt sürümü</span><b>v${b.ver}</b></div></div>
+      <div class="tbl-wrap"><table class="table"><thead><tr><th>Fayda</th><th>Şimdi</th><th>Sonraki seviye</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td class="green"><b>${r[2]}</b></td></tr>`).join('')}</tbody></table></div>
+      ${nx ? `<div class="note" style="margin-top:12px">⬆️ Yükseltme: <b>${resTxt(upCost(b.t, b.lv))}</b> · ⏱️ ${upMins(b.t, b.lv)} dk</div>` : '<div class="note" style="margin-top:12px">🏆 En yüksek seviyede.</div>'}
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-primary" id="up" ${b.st !== 'ok' || !nx ? 'disabled' : ''}>⬆️ Yükselt</button>
+        ${b.st !== 'ok' ? `<button class="btn btn-orange" id="sg">💎 ${Math.max(1, Math.ceil((b.end - Date.now()) / MIN))} ile bitir</button>${['hz15', 'hz60'].filter(i => W.inv[i]).map(i => `<button class="btn btn-ghost" data-hz="${i}">${iIc(i)} ${iName(i)} (${W.inv[i]})</button>`).join('')}` : ''}
+        <button class="btn btn-ghost" id="mv" ${b.st !== 'ok' ? 'disabled' : ''}>${moving ? '✖ Taşımayı iptal et' : '↔️ Taşı'}</button>
+        <button class="btn btn-red" id="rm" ${why ? 'disabled' : ''} title="${why}">🗑️ Kaldır</button>
+        ${d[9] ? `<a class="btn btn-green" href="${d[9]}">${d[1]} İçeri gir ›</a>` : ''}
+      </div>
+      ${why ? `<p class="muted" style="font-size:12px;font-weight:700;margin-top:8px">🗑️ ${why}.</p>` : `<p class="muted" style="font-size:12px;font-weight:700;margin-top:8px">Kaldırınca coin maliyetinin %50'si iade edilir.</p>`}
+    </section>
+    <aside><section class="panel"><div class="panel-head"><h2>${moving ? '↔️ Yeni parseli seç' : '🗺️ Konum'}</h2></div><div id="mini"></div></section>
+      <section class="panel" style="margin-top:14px"><div class="panel-head"><h2>📜 Bu Yapının Geçmişi</h2><a class="more" href="dunya-gecmisi.html?b=${b.t}">Tümü ›</a></div>${H.length ? `<div class="timeline">${H.map(l => `<div class="tl-item"><b>${l.txt}</b><small>${fmtDT(l.t)}${resTxt(Object.fromEntries(Object.entries(l.d).map(([k, v]) => [k, Math.abs(v)]))) ? ' · ' + resTxt(Object.fromEntries(Object.entries(l.d).map(([k, v]) => [k, Math.abs(v)]))) : ''}</small></div>`).join('')}</div>` : '<p class="muted" style="font-weight:700">Kayıt yok.</p>'}</section></aside></div>`;
+  document.getElementById('mini').innerHTML = gridHTML({sel: b.u, ro: !moving});
+  if (moving) document.querySelectorAll('#mini .cell.open:not(.b):not(.d)').forEach(c => c.classList.add('hl'));
+  document.getElementById('up').onclick = () => confirm(`${d[0]} seviye ${b.lv + 1}'e yükseltilsin mi?\nMaliyet: ${resTxt(upCost(b.t, b.lv))}`) && upgrade(b.u, ver);
+  const sg = document.getElementById('sg'); if (sg) sg.onclick = () => confirm('Elmas harcanarak hemen bitirilsin mi?') && speed(b.u, ver, 'gem');
+  document.querySelectorAll('[data-hz]').forEach(x => x.onclick = () => speed(b.u, ver, x.dataset.hz));
+  document.getElementById('mv').onclick = () => { moving = !moving; draw(); };
+  document.getElementById('rm').onclick = () => confirm(`${d[0]} kaldırılsın mı? Bu işlem geri alınamaz. İade: 🪙 ${fmt(Math.round(d[3].coin * b.lv * 0.5))}`) && removeB(b.u, ver);
+  document.getElementById('mini').onclick = e => { if (!moving) return; const c = e.target.closest('.cell.hl'); if (!c) return; moving = false; moveB(b.u, ver, +c.dataset.x, +c.dataset.y); };
+}
+wRefresh();
+</script>
+</body>
+</html>

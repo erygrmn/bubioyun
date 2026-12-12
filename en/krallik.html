@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kingdom Management – Oyun Dünyası</title>
+<meta name="description" content="Top-level world: kingdom map, prestige, monuments and your banner.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="dunya" data-w="krallik">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span><a href="dunyam.html" data-orig="Oyun Dünyam">My Game World</a><span class="sep">›</span><a href="koy.html" data-orig="Aşamalar">Stages</a><span class="sep">›</span>Kingdom</div>
+        <h1><span class="hi" id="hIc">🏰</span><span id="hT" data-orig="Krallık Yönetimi">Kingdom Management</span></h1>
+        <p class="lead" id="hL" data-orig="Üst seviye dünya: krallık haritası, prestij, anıtlar ve sancağın.">Top-level world: kingdom map, prestige, monuments and your banner.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🏰</span></div>
+      </section>
+      <nav class="panel acct-nav" id="wNav" aria-label="World menu"></nav>
+      <div id="status"></div>
+      <div class="grid" style="grid-template-columns:1.5fr 1fr">
+        <section class="panel"><div class="panel-head"><h2 id="bT"></h2><a class="more" href="insaat-merkezi.html" data-orig="İnşaat Merkezi ›">Construction Centre ›</a></div><div class="wcards" id="blds"></div></section>
+        <aside>
+          <section class="panel"><div class="panel-head"><h2 data-orig="📈 Gelişim Seviyesi">📈 Development Level</h2></div><div id="dev"></div></section>
+          <section class="panel" style="margin-top:14px"><div class="panel-head"><h2 id="gT" data-orig="🎯 Hedefler">🎯 Goals</h2></div><div id="goals"></div></section>
+        </aside>
+      </div>
+      <div id="extra"></div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/account.js"></script>
+<script src="../assets/js/world.js"></script>
+<script>
+const ST = 3, S = STAGES[ST];
+const TYPES = Object.keys(BLD).filter(t => BLD[t][5] === ST || (ST === 0 && BLD[t][5] === 0));
+function stageState() { return W.stage > ST ? 'done' : W.stage === ST ? 'on' : 'lock'; }
+function goalsBox(target) {
+  const G = goalsOf(target);
+  return G.map(g => `<div class="goal ${g.ok ? 'ok' : ''}"><span>${g.ok ? '✔' : '○'}</span><span style="flex:1">${g.n}</span><div class="prog"><i style="width:${Math.round(g.c / g.t * 100)}%"></i></div><small>${fmt(g.c)}/${fmt(g.t)}</small></div>`).join('');
+}
+function draw() {
+  const ss = stageState();
+  document.getElementById('status').innerHTML = ss === 'lock' ? `<div class="note warn">🔒 <b>${S.n} aşaması henüz kilitli.</b> Şu an ${STAGES[W.stage].ic} ${STAGES[W.stage].n} aşamasındasın. Aşağıdaki hedefler tamamlanınca geçebilirsin. Bu sayfa önizlemedir.</div>`
+    : ss === 'done' ? `<div class="note">✔ ${S.n} aşamasını tamamladın. Bu aşamanın yapılarını yükseltmeye devam edebilirsin.</div>` : `<div class="note">${S.ic} Şu an <b>${S.n}</b> aşamasındasın. Dünyan ${S.size}×${S.size} parsel.</div>`;
+  document.getElementById('bT').textContent = `${S.ic} ${S.n} Yapıları`;
+  document.getElementById('blds').innerHTML = TYPES.map(t => { const d = BLD[t], mine = W.b.filter(b => b.t === t), why = canBuild(t);
+    return `<div class="wcard ${ss === 'lock' ? 'locked' : ''}"><span class="ic">${d[1]}</span><h4>${d[0]}</h4><p>${d[8]}</p>
+      ${mine.length ? mine.map(b => `<a class="list-row" style="padding:5px 8px" href="bina.html?u=${b.u}"><b class="grow">Sv ${b.lv}/${MAXLV}</b>${b.st !== 'ok' ? `<small data-left="${b.end}">${fmtLeft(b.end - Date.now())}</small>` : '<small class="muted">Yönet ›</small>'}</a>`).join('') : '<p class="muted" style="font-weight:700">Henüz yok</p>'}
+      <div class="foot">${!why ? `<a class="btn btn-green btn-sm" href="insaat-merkezi.html?t=${t}">🏗️ ${mine.length ? 'Bir tane daha' : 'İnşa et'}</a>` : `<small class="muted">${why}</small>`}</div></div>`; }).join('');
+  const lv = W.b.filter(b => TYPES.includes(b.t)).reduce((a, b) => a + b.lv, 0), max = TYPES.length * MAXLV, pct = Math.round(lv / max * 100);
+  document.getElementById('dev').innerHTML = `<div style="display:flex;gap:14px;align-items:center"><div class="ring" style="--p:${pct}"><div><b>%${pct}</b><small>gelişim</small></div></div><div class="kv-list" style="flex:1"><div><span>Yapı seviyeleri</span><b>${lv}/${max}</b></div><div><span>Nüfus</span><b>👥 ${pop()}</b></div><div><span>Prestij</span><b>✨ ${fmt(prestige())}</b></div></div></div>`;
+  const target = ss === 'lock' ? ST : Math.min(3, W.stage + 1);
+  document.getElementById('gT').textContent = ss === 'lock' ? `🔓 ${S.n} için şartlar` : W.stage >= 3 ? '👑 Tüm aşamalar tamam' : `🎯 ${STAGES[target].n} için hedefler`;
+  document.getElementById('goals').innerHTML = W.stage >= 3 && ss !== 'lock' ? '<p class="green" style="font-weight:800">En üst aşamadasın.</p>'
+    : goalsBox(target) + (target === W.stage + 1 ? `<button class="btn ${canAdvance() ? 'btn-primary' : 'btn-ghost'} btn-block" id="adv" ${canAdvance() ? '' : 'disabled'}>${STAGES[target].ic} ${STAGES[target].n} aşamasına geç</button>` : '');
+  const adv = document.getElementById('adv'); if (adv) adv.onclick = advanceStage;
+  if (typeof extra === 'function') extra(ss);
+}
+
+function extra(ss) {
+  const K = W.kingdom, lock = ss === 'lock', done = WACH.filter(a => wachState(a).ok);
+  const EMB = ['🦁', '🦅', '🐉', '🐺', '🦄', '⚔️', '🌟', '👑'];
+  document.getElementById('extra').innerHTML = `<div class="grid" style="grid-template-columns:1fr 1.2fr">
+    <section class="panel"><div class="panel-head"><h2>🚩 Sancak</h2>${lock ? '<span class="pill red">Önizleme</span>' : ''}</div>
+      <div id="flag" style="display:flex;align-items:center;gap:14px;margin-bottom:12px"><div style="width:90px;height:110px;clip-path:polygon(0 0,100% 0,100% 80%,50% 100%,0 80%);background:linear-gradient(160deg,${K.c1} 50%,${K.c2} 50%);display:grid;place-items:center;font-size:44px">${K.em}</div><div><b style="font-family:'Baloo 2';font-size:22px">${esc(K.name)}</b><p class="muted" style="font-weight:700">✨ ${fmt(prestige())} prestij · 🏯 ${W.b.filter(b => BLD[b.t][2] === 'Anıt').length}/6 anıt</p></div></div>
+      <form class="form" id="kf"><div class="field full"><label>Krallık adı</label><input class="input" name="name" maxlength="28" value="${esc(K.name)}" ${lock ? 'disabled' : ''}></div>
+        <div class="field"><label>Renk 1</label><input class="input" type="color" name="c1" value="${K.c1}" ${lock ? 'disabled' : ''}></div><div class="field"><label>Renk 2</label><input class="input" type="color" name="c2" value="${K.c2}" ${lock ? 'disabled' : ''}></div>
+        <div class="field full"><label>Arma</label><select class="select" name="em" ${lock ? 'disabled' : ''}>${EMB.map(e => `<option ${e === K.em ? 'selected' : ''}>${e}</option>`).join('')}</select></div>
+        <div class="full"><button class="btn btn-primary" ${lock ? 'disabled' : ''}>💾 Sancağı kaydet</button></div></form>
+      ${lock ? '<p class="muted" style="font-size:12px;font-weight:700;margin-top:8px">Krallık aşamasına geçince kaydedebilirsin.</p>' : ''}</section>
+    <section class="panel"><div class="panel-head"><h2>🏅 Sergilenen Başarılar</h2><span class="more">${K.show.length}/3</span></div>
+      <div class="wcards">${done.map(a => `<button class="wcard ${K.show.includes(a[0]) ? 'on' : ''}" data-a="${a[0]}" ${lock ? 'disabled' : ''} style="text-align:left"><span class="ic">${a[1]}</span><h4>${a[2]}</h4><p>${a[3]}</p></button>`).join('') || '<p class="muted" style="font-weight:700">Henüz tamamlanan dünya başarısı yok.</p>'}</div>
+      <p class="muted" style="font-size:12px;font-weight:700;margin-top:8px">En fazla 3 başarı seçebilirsin. Ziyaretçiler krallığında bunları görür.</p></section></div>`;
+  document.getElementById('kf').onsubmit = e => { e.preventDefault(); const f = e.target, nm = f.name.value.trim();
+    if (nm.length < 3) return toast('✖ Krallık adı en az 3 karakter olmalı');
+    wTx(s => { if (s.stage < 3) throw new Error('Krallık aşaması gerekli'); Object.assign(s.kingdom, {name: nm, c1: f.c1.value, c2: f.c2.value, em: f.em.value}); wlog(s, 'Dekorasyon', 'Krallık sancağı güncellendi'); }, '🚩 Sancak kaydedildi'); };
+  document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => wTx(s => { if (s.stage < 3) throw new Error('Krallık aşaması gerekli'); const a = b.dataset.a;
+    if (s.kingdom.show.includes(a)) s.kingdom.show = s.kingdom.show.filter(x => x !== a); else { if (s.kingdom.show.length >= 3) throw new Error('En fazla 3 başarı sergilenebilir'); s.kingdom.show.push(a); } }));
+}
+wRefresh();
+</script>
+</body>
+</html>

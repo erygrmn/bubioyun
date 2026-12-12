@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dünya Ziyaretleri – Oyun Dünyası</title>
+<meta name="description" content="Arkadaşlarının dünyalarını gez. Ziyaretler salt okunurdur; yalnız izin verilen etkileşimler yapılabilir.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="dunya" data-w="ziyaret">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="dunyam.html">Oyun Dünyam</a><span class="sep">›</span>Dünya Ziyaretleri</div>
+        <h1><span class="hi" id="hIc">👥</span><span id="hT">Dünya Ziyaretleri</span></h1>
+        <p class="lead" id="hL">Arkadaşlarının dünyalarını gez. Ziyaretler salt okunurdur; yalnız izin verilen etkileşimler yapılabilir.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">👥</span></div>
+      </section>
+      <nav class="panel acct-nav" id="wNav" aria-label="Dünya menüsü"></nav>
+      <div class="grid" style="grid-template-columns:1.4fr 1fr">
+        <section class="panel"><div class="panel-head"><h2>🌍 Arkadaş Dünyaları</h2><input class="input" id="q" placeholder="Oyuncu ara..." style="width:170px" aria-label="Oyuncu ara"></div><div id="list"></div></section>
+        <aside>
+          <section class="panel"><div class="panel-head"><h2>🔐 Benim Dünyam Kimlere Açık?</h2></div><div class="seg" id="perm"></div>
+            <div class="set-row" style="margin-top:10px"><div class="grow"><h4>Ziyaretçi defteri</h4><p>Ziyaretçiler not bırakabilsin</p></div><span class="toggle" id="book" role="switch" tabindex="0" aria-label="Ziyaretçi defteri"></span></div></section>
+          <section class="panel" style="margin-top:14px"><div class="panel-head"><h2>📖 Ziyaretçi Defterim</h2></div><div id="gb"></div></section>
+        </aside>
+      </div>
+      <section class="panel" id="visit" hidden></section>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script>
+const BAD = ['salak', 'aptal', 'gerizekalı', 'mal ', 'ezik'];
+const blocked = () => store.get('blocked', []);
+const today = new Date().toDateString();
+let cur = null;
+const access = f => f.perm === 'off' ? 'Bu oyuncu dünyasını ziyarete kapattı' : f.perm === 'friends' && !f.fr ? 'Yalnız arkadaşlarına açık' : '';
+function draw() {
+  const B = blocked(), qq = q.value.trim().toLocaleLowerCase('tr');
+  const L = FWORLDS.filter(f => !B.includes(f.n) && f.n.toLocaleLowerCase('tr').includes(qq));
+  document.getElementById('list').innerHTML = L.map(f => { const no = access(f), liked = W.visit.liked[f.n] === today;
+    return `<div class="list-row"><span style="font-size:30px">${f.av}</span><div class="grow"><h4>${esc(f.n)} ${f.fr ? '<small class="pill blue" style="margin:0">Arkadaş</small>' : ''}</h4><p>${STAGES[f.st].ic} ${STAGES[f.st].n} · ✨ ${fmt(f.pr)} · ❤️ ${f.likes + (liked ? 1 : 0)} · son giriş ${ago(f.seen)}</p></div>
+      ${no ? `<small class="muted" style="max-width:130px;text-align:right">🔒 ${no}</small>` : `<button class="btn btn-primary btn-sm" data-v="${esc(f.n)}">Ziyaret et</button>`}</div>`; }).join('') || '<div class="empty-state"><span class="e">🔍</span>Oyuncu bulunamadı.</div>';
+  if (B.length) document.getElementById('list').insertAdjacentHTML('beforeend', `<p class="muted" style="font-size:12px;font-weight:700;margin-top:6px">🚫 Engellediğin ${B.length} oyuncu listede gösterilmiyor.</p>`);
+  seg(document.getElementById('perm'), W.visit.perm, [['all', 'Herkes'], ['friends', 'Arkadaşlar'], ['off', 'Kapalı']], v => wTx(s => { s.visit.perm = v; }, '🔐 Ziyaret izni kaydedildi'));
+  document.getElementById('book').classList.toggle('on', W.visit.book);
+  const SEED = [['GeceKurtları', 'Liman çok güzel olmuş! ⚓', 2], ['TurboAli', 'Garajdaki yarış arabası 🔥', 5], ['PixelPrenses', 'Çeşmenin yerine bayıldım 😍', 9]];
+  document.getElementById('gb').innerHTML = W.visit.book ? SEED.filter(n => !B.includes(n[0])).map(n => `<div class="list-row"><b>${esc(n[0])}</b><span class="grow" style="font-size:13px">${esc(n[1])}</span><small class="muted">${n[2]} gün önce</small></div>`).join('') : '<p class="muted" style="font-weight:700">Ziyaretçi defterin kapalı.</p>';
+  if (cur) visit(cur);
+}
+function visit(n) {
+  const f = FWORLDS.find(x => x.n === n), el = document.getElementById('visit');
+  if (!f || access(f) || blocked().includes(n)) { el.hidden = true; cur = null; return; }
+  cur = n; el.hidden = false;
+  const liked = W.visit.liked[n] === today, canNote = f.perm === 'all' || f.fr, mine = W.visit.notes.filter(x => x.to === n);
+  el.innerHTML = `<div class="panel-head"><h2>${f.av} ${esc(f.n)} – ${STAGES[f.st].ic} ${STAGES[f.st].n}</h2><button class="btn btn-ghost btn-sm" id="vx">✖ Kapat</button></div>
+    <div class="grid" style="grid-template-columns:1.3fr 1fr"><div>${gridHTML({s: f.s, stage: f.st, ro: true})}<p class="muted" style="font-size:12px;font-weight:700;margin-top:6px">👁️ Salt okunur ziyaret. Bu dünyada hiçbir şeyi değiştiremezsin.</p></div>
+    <div><div class="kv-list"><div><span>Prestij</span><b>✨ ${fmt(f.pr)}</b></div><div><span>Bina</span><b>${f.s.b.length}</b></div><div><span>Dekorasyon</span><b>${f.s.deco.length}</b></div></div>
+      <button class="btn ${liked ? 'btn-ghost' : 'btn-red'} btn-block" style="margin-top:10px" id="like" ${liked ? 'disabled' : ''}>${liked ? '❤️ Bugün beğendin' : '❤️ Dünyayı beğen'}</button>
+      ${canNote ? `<form id="nf" style="margin-top:10px;display:grid;gap:6px"><textarea class="textarea" name="t" maxlength="80" rows="2" placeholder="Ziyaretçi defterine kısa bir not bırak (en fazla 80 karakter)"></textarea><button class="btn btn-primary btn-sm">✍️ Not bırak</button></form>` : '<p class="muted" style="font-size:12px;font-weight:700;margin-top:10px">✍️ Not bırakma yalnız arkadaşlara açık.</p>'}
+      ${mine.length ? `<p style="font-weight:800;margin-top:10px">Bıraktığın notlar</p>${mine.map(x => `<div class="list-row"><span class="grow" style="font-size:13px">${esc(x.t)}</span><small class="muted">${ago(x.at)}</small></div>`).join('')}` : ''}
+      <a class="btn btn-ghost btn-sm btn-block" style="margin-top:10px" href="profil.html?u=${encodeURIComponent(f.n)}">Profilini aç ›</a></div></div>`;
+  document.getElementById('vx').onclick = () => { cur = null; el.hidden = true; };
+  document.getElementById('like').onclick = () => wTx(s => { if (s.visit.liked[n] === today) throw new Error('Bugün zaten beğendin'); s.visit.liked[n] = today; wlog(s, 'Ziyaret', `${n} dünyası beğenildi`); }, '❤️ Beğenildi');
+  const nf = document.getElementById('nf'); if (nf) nf.onsubmit = e => { e.preventDefault(); const t = nf.t.value.trim();
+    if (t.length < 2) return toast('✖ Not çok kısa'); if (BAD.some(w => (t.toLocaleLowerCase('tr') + ' ').includes(w))) return toast('✖ Not topluluk kurallarına uygun değil');
+    wTx(s => { if (s.visit.notes.filter(x => x.to === n && Date.now() - x.at < DAY).length >= 3) throw new Error('Bir dünyaya günde en fazla 3 not bırakılabilir'); s.visit.notes.push({to: n, t, at: Date.now()}); wlog(s, 'Ziyaret', `${n} dünyasına not bırakıldı`); }, '✍️ Not bırakıldı'); };
+  el.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+document.getElementById('list').onclick = e => { const b = e.target.closest('[data-v]'); if (b) visit(b.dataset.v); };
+q.oninput = draw;
+document.getElementById('book').addEventListener('click', () => setTimeout(() => wTx(s => { s.visit.book = document.getElementById('book').classList.contains('on'); }, '📖 Ziyaretçi defteri ayarı kaydedildi')));
+wRefresh();
+</script>
+</body>
+</html>

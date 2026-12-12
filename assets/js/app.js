@@ -181,7 +181,7 @@ const NAV = [
   ['#','✉️','Görevler'],
   ['#','🎖️','Başarılar & Rozetler'],
   ['#','🛒','Mağaza'],
-  ['#','🗺️','Oyun Dünyam','', '<span class="pill purple">Yeni</span>'],
+  ['dunyam.html','🗺️','Oyun Dünyam','dunya', '<span class="pill purple">Yeni</span>'],
   ['#','👁️','Oyun Pasaportu'],
   ['#','🛡️','Ligler'],
   ['#','👥','Arkadaşlar','', '<span class="pill blue">12</span>'],
@@ -212,7 +212,7 @@ const NAV = [
   ['title','ÖZEL MODLAR'],
   ['#','👑','Şehirler Ligi'],
   ['#','🏆','Oyun Olimpiyatları'],
-  ['#','🧩','Oyun Haritası'],
+  ['dunya-haritasi.html','🧩','Oyun Haritası','harita'],
   ['#','🏛️','Oyun Müzesi'],
   ['#','🎯','Görev Zinciri'],
   ['#','🎁','Gizemli Oyun']

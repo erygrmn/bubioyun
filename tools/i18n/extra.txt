@@ -179,3 +179,733 @@ Profil	Profile
 Ayarlar	Settings
 Hesap	Account
 Avatar	Avatar
+" ödülü alındı	" reward claimed
+🗺️ Haritada gör	🗺️ View on map
+%{0} keşfedildi	{0}% explored
+(en üst)	(max)
+({0} boşta)	({0} free)
++ Rafa koy	+ Put on shelf
++ Tesis geliştir	+ Develop facility
++4 tarım parseli	+4 farm plots
+1 gizli bölge	1 hidden region
+10 dekorasyon yerleştir	Place 10 decorations
+10 yükseltme tamamla	Complete 10 upgrades
+12 açık parsel	12 open plots
+12 bina	12 buildings
+22:00–04:00 arası dünyanda 3 işlem yap	Make 3 changes to your world between 22:00 and 04:00
+25 parsel aç	Open 25 plots
+3 parsel açıldı	3 plots opened
+3 üretim binası kur	Build 3 production buildings
+5 binayı seviye 3 veya üstüne çıkar	Raise 5 buildings to level 3 or higher
+5 ev seviyesi topla	Collect 5 house levels
+5 yarış rekoru kır	Set 5 racing records
+50 hasat yap	Harvest 50 times
+500 prestije ulaş	Reach 500 prestige
+6 araç topla	Collect 6 vehicles
+6 bina	6 buildings
+6 bölgenin kilidini aç	Unlock 6 regions
+Mağaza (yakında)	Shop (coming soon)
+Spor oyunlarında başarı kazandıkça kupalar burada görünür.	Trophies appear here as you succeed in sports games.
+Spor oyunları ›	Sports games ›
+🏆 En yüksek seviyede.	🏆 At the highest level.
+✍️ Not bırakma yalnız arkadaşlara açık.	✍️ Only friends can leave notes.
+Krallık aşamasına geçince kaydedebilirsin.	You can save once you reach the Kingdom stage.
+Henüz kazanılmış öğen yok. Oyun oynayıp rekor kırdıkça burası dolar.	You haven't earned any items yet. This fills up as you play and set records.
+Henüz tamamlanan dünya başarısı yok.	No world achievements completed yet.
+Henüz yarış rekorun yok.	You have no racing records yet.
+Henüz yok	None yet
+Kayıt yok.	No records.
+Kupa vitrini boş	Trophy showcase is empty
+Boş	Empty
+Boşta	Free
+Yönet ›	Manage ›
+Arkadaş	Friend
+✔ Alındı	✔ Claimed
+✔ Açık	✔ Open
+✔ Rozet alındı	✔ Badge claimed
+✔ Seçili	✔ Selected
+Önizleme	Preview
+Bu filtrede eşya yok.	No items match this filter.
+??? Gizli Bölge	??? Hidden Region
+Ada Geliştirme	Island Development
+Ada Geliştirme – Oyun Dünyası	Island Development – Oyun Dünyası
+Ada dekorasyonu kaydedildi ({0} eşya)	Island decoration saved ({0} items)
+Adan köye dönüştü: evler, pazar, kütüphane ve liman ile köyünü geliştir.	Your island became a village: develop it with houses, a market, a library and a harbour.
+Adanı geliştirdikçe açılan rozetler. Bina ve bölge olayları başarı motoruna iletilir.	Badges unlocked as you develop your island. Building and region events are sent to the achievement engine.
+Adanı süsle	Decorate your island
+Adanı süsle: sürükle, döndür, kaydet. Çakışma ve sahiplik kaydederken kontrol edilir.	Decorate your island: drag, rotate, save. Overlaps and ownership are checked when you save.
+Alan yapıları kaldırılamaz (içinde koleksiyonun var)	Space buildings can't be removed (your collection is inside)
+Alanlarım	My Spaces
+Alan	Space
+Alınan rozet	Badges claimed
+Alınmayı bekleyen ödül	Rewards to claim
+Anıt	Monument
+Anıtlar kaldırılamaz	Monuments can't be removed
+Arazi Aracı	Off-roader
+Araç kapasitesi	Vehicle capacity
+Araç koleksiyonu	Vehicle collection
+Araç koleksiyonun, garaj kapasitesi ve yarış başarıların.	Your vehicle collection, garage capacity and racing achievements.
+Araç koleksiyonunu saklar ve sergiler.	Stores and displays your vehicle collection.
+Arkadaş dünyaları	Friends' worlds
+Arkadaşlarının dünyalarını gez. Ziyaretler salt okunurdur; yalnız izin verilen etkileşimler yapılabilir.	Tour your friends' worlds. Visits are read-only; only permitted interactions are allowed.
+Aynı anda en fazla {0} inşaat yapılabilir	At most {0} constructions can run at once
+Aynı anda en fazla {0} inşaat. Bitmeyi beklemek istemezsen bina sayfasından 💎 ya da hızlandırıcıyla bitirebilirsin.	At most {0} constructions at once. If you don't want to wait, finish them from the building page with 💎 or a speed-up.
+Aynı anda en fazla ${MAX_BUILDERS} inşaat. Bitmeyi beklemek istemezsen bina sayfasından 💎 ya da hızlandırıcıyla bitirebilirsin.	At most 2 constructions at once. If you don't want to wait, finish them from the building page with 💎 or a speed-up.
+Ayrıntı ve yükselt ›	Details and upgrade ›
+Ayrıntı ›	Details ›
+Aç	Open
+Açılma şartları: {0}. Oyunlara göz atabilirsin, ancak bölge ilerlemesi kilit açılınca sayılır.	Unlock requirements: {0}. You can browse the games, but region progress only counts once it's unlocked.
+Ağaç	Tree
+Aşama	Stage
+Aşamalar	Stages
+Balkabağı	Pumpkin
+Balkabağı Tohumu	Pumpkin Seeds
+Bazı tezgâhlar yalnız gece açılır…	Some stalls only open at night…
+Başarı	Achievement
+Başarılar	Achievements
+Belediye Binası	Town Hall
+Benim Oyun Dünyam	My Game World
+Benim Oyun Dünyam – Oyun Dünyası	My Game World – Oyun Dünyası
+Bina	Building
+Bina Detayı – Oyun Dünyası	Building Details – Oyun Dünyası
+Bina Detayı	Building Details
+Bölge Detayı	Region Details
+Bölge Detayı – Oyun Dünyası	Region Details – Oyun Dünyası
+Bölge	Region
+Bina başka bir yerde değişti. Sayfayı yenile	The building changed elsewhere. Refresh the page
+Bina bulunamadı	Building not found
+Bina en yüksek seviyede	The building is at max level
+Bina kataloğu: maliyet, süre ve kazanç. Coin düşümü ve inşaat kaydı tek işlemde yapılır.	Building catalogue: cost, time and benefit. The coin charge and the construction record happen in one transaction.
+Bina türü	Building type
+Bina şu an meşgul	The building is busy right now
+Binalar burada taşınmaz. Bina sayfasından taşıyabilirsin.	Buildings can't be moved here. Move them from the building page.
+Bir binaya dokun: ayrıntı ve yükseltme. Boş yeşil parsele dokun: yeni yapı. Kesik çizgili parsel: satın alınabilir.	Tap a building: details and upgrade. Tap an empty green plot: new building. Dashed plot: can be bought.
+Bir dünyaya günde en fazla 3 not bırakılabilir	You can leave at most 3 notes per world per day
+Bir gizli bölge keşfet	Discover a hidden region
+Bir tane daha	One more
+Bir yarış oyununda ilk 100'e gir	Reach the top 100 in a racing game
+Biriken üretim	Stored production
+Boş alan	Empty space
+Boş işçi	Idle builder
+Boş parsel yok. Önce yeni parsel aç	No empty plot. Open a new plot first
+Boş raf	Empty shelf
+Bu araç sende yok	You don't own this vehicle
+Bu bina bulunamadı. Kaldırılmış olabilir.	This building wasn't found. It may have been removed.
+Bu bölge kilitli.	This region is locked.
+Bu bölgeye henüz oyun eklenmedi.	No games have been added to this region yet.
+Bu filtrede kayıt yok.	No records match this filter.
+Bu hızlandırıcı envanterinde yok	This speed-up isn't in your inventory
+Bu kupa sende yok	You don't own this trophy
+Bu mobilyadan boşta kalmadı	None of this furniture is free
+Bu oyuncu dünyasını ziyarete kapattı	This player has closed their world to visitors
+Bu parsel sonraki aşamada açılır	This plot opens at the next stage
+Bu parsele yerleştirilecek yapıyı seç:	Choose a building for this plot:
+Bu parseli satın alarak adanı genişlet.	Buy this plot to expand your island.
+Bu temaya sahip değilsin	You don't own this theme
+Bu yapı {0} {1} aşamasında açılır.	This building unlocks at the {0} {1} stage.
+Bu yapıdan yalnız bir tane olabilir	You can only have one of these
+Bu öğeyi kazanmadın	You haven't earned this item
+Bugün zaten beğendin	You already liked it today
+Bulmaca Adaları	Puzzle Islands
+Bölge kilitli	Region locked
+Bölge sayfasına git ›	Go to region page ›
+Bölge ödülü	Region reward
+Bölgeleri keşfet	Explore regions
+Bölgenin oyunları, görevleri ve ödülleri.	The region's games, quests and rewards.
+Bıraktığın notlar	Notes you left
+Canlı skor	Live score
+Coin geliri	Coin income
+Coin geliri +40/sa	Coin income +40/h
+Dekorasyon Merkezi	Decoration Centre
+Dekorasyon Merkezi – Oyun Dünyası	Decoration Centre – Oyun Dünyası
+Dekorasyon eşyan yok.	You have no decoration items.
+Dekoratör	Decorator
+Devam eden	In progress
+Devam eden inşaat yok.	No construction in progress.
+Değirmen	Windmill
+Dünya Başarıları	World Achievements
+Dünya Başarıları – Oyun Dünyası	World Achievements – Oyun Dünyası
+Dünya Gelişim Geçmişi	World Development History
+Dünya Gelişim Geçmişi – Oyun Dünyası	World Development History – Oyun Dünyası
+Dünya Haritası	World Map
+Dünya Haritası – Oyun Dünyası	World Map – Oyun Dünyası
+Dünya Ziyaretleri	World Visits
+Dünya Ziyaretleri – Oyun Dünyası	World Visits – Oyun Dünyası
+Dünya başarısı	World achievement
+Dünya menüsü	World menu
+Dünyam	My World
+Dünyama dön	Back to my world
+Düzenle ›	Edit ›
+Elmas harcanarak hemen bitirilsin mi?	Spend gems to finish it now?
+En fazla 3 başarı sergilenebilir	At most 3 achievements can be displayed
+En fazla 3 başarı seçebilirsin. Ziyaretçiler krallığında bunları görür.	You can pick up to 3 achievements. Visitors see them in your kingdom.
+En iyi başarılarını ölümsüzleştirir.	Immortalises your best achievements.
+En üst aşamadasın.	You're at the top stage.
+En üst seviye	Max level
+Envanter ›	Inventory ›
+Envanterim	My Inventory
+Envanterim – Oyun Dünyası	My Inventory – Oyun Dünyası
+Envanter	Inventory
+Ev inşa edildi	House built
+Ev seviye 3 oldu	House reached level 3
+Eğitim Bahçesi	Education Garden
+Eğitim oyunlarında +%5 XP bonusu (demo).	+5% XP bonus in educational games (demo).
+Eğlence bölgesinden coin geliri.	Coin income from the entertainment district.
+Eğlence ve Spor	Entertainment and Sports
+Eşya	Item
+Eşya ara	Search items
+Eşya ara...	Search items...
+Formula Aracı	Formula Car
+Garaj	Garage
+Garaj inşa edildi	Garage built
+Garaj kapasitesi {0} araca çıktı	Garage capacity increased to {0} vehicles
+Garaj seviye {0}'e geliştirilsin mi? Maliyet: {1}	Upgrade the garage to level {0}? Cost: {1}
+Garaj seviyesi	Garage level
+Garajdaki yarış arabası 🔥	The race car in the garage 🔥
+Garajım	My Garage
+Garajım – Oyun Dünyası	My Garage – Oyun Dünyası
+Gece maçları	Night matches
+Gelişim hedeflerine bak ›	See development goals ›
+Genel Bakış	Overview
+Gizem Avcısı	Mystery Hunter
+Gizli Bölgeler	Hidden Regions
+Gizli Bölgeler – Oyun Dünyası	Hidden Regions – Oyun Dünyası
+Gizli bölge ödülü	Hidden region reward
+Görev henüz tamamlanmadı	Quest not completed yet
+Görev ödülü: 🏍️ Motosiklet	Quest reward: 🏍️ Motorcycle
+Hareket yok.	No activity.
+Haritada görünmeyen, yalnız özel şartlarla açılan alanlar. Şart sağlanmadan içerikleri gösterilmez.	Areas not shown on the map that open only under special conditions. Their contents stay hidden until the condition is met.
+Haritadan bir bina seç.	Select a building on the map.
+Hasada hazır ürün yok	No crops ready to harvest
+Hasat et!	Harvest!
+Hasat geliri +%20	Harvest income +20%
+Havuç	Carrot
+Havuç Tohumu	Carrot Seeds
+Hedef parsel boş ve açık olmalı	The target plot must be empty and open
+Henüz bir	You don't have a
+yapın yok.	building yet.
+Her hasatta +5 coin	+5 coins per harvest
+Her seviye +4 nüfus sağlar.	Each level adds +4 population.
+Her seviye spor kupası şartı ister	Each level requires sports trophies
+Hibrit Çim	Hybrid Turf
+Hız Vadisi	Speed Valley
+Hızlandırma	Speed-up
+Hızlandırıcı	Speed-up
+Hızlandırıcı (1 saat)	Speed-up (1 hour)
+Hızlandırıcı (15 dk)	Speed-up (15 min)
+Hızlandırılacak işlem yok	Nothing to speed up
+Işıklandırma	Floodlights
+Kaldırma	Removal
+Kaldırınca coin maliyetinin %50'si iade edilir.	Removing refunds 50% of the coin cost.
+Kale Surları	Castle Walls
+Kapasite +2.500	Capacity +2,500
+Kart Limanı	Card Harbour
+Katılım	Participation
+Kaydedilmemiş değişiklikler silinsin mi?	Discard unsaved changes?
+Kayıt sürümü	Record version
+Kazanılan	Earned
+Kelime Çölü	Word Desert
+Kesik çizgili bir parsele dokunarak satın al. Boş yeşil parsele dokunarak yapı yerleştir. Koyu parseller bir sonraki aşamada açılır.	Tap a dashed plot to buy it. Tap an empty green plot to place a building. Dark plots open at the next stage.
+Kitaplık	Bookcase
+Krallık	Kingdom
+Krallık Yönetimi	Kingdom Management
+Krallık Yönetimi – Oyun Dünyası	Kingdom Management – Oyun Dünyası
+Krallık adı	Kingdom name
+Krallık aşaması gerekli	Kingdom stage required
+Krallık aşamasına ulaş	Reach the Kingdom stage
+Krallık sancağı güncellendi	Kingdom banner updated
+Krallıkta en fazla 6 anıt olabilir	A kingdom can have at most 6 monuments
+Krallığa git ›	Go to kingdom ›
+Krallığın kalbi. Tek inşa edilebilir.	The heart of the kingdom. Only one can be built.
+Krallığın prestij yapısı.	The kingdom's prestige building.
+Kullanıldı	Used
+Kullanımda	In use
+Kupa rafın, avatarın ve oyun temalı dekorasyonun. Yalnız kazandığın ya da satın aldığın öğeler sergilenir.	Your trophy shelf, avatar and game-themed decor. Only items you earned or bought can be displayed.
+Kupa ve başarılarını sergilediğin oda.	The room where you display trophies and achievements.
+Kuyruk boş.	Queue is empty.
+Köy	Village
+Köy Kurucusu	Village Founder
+Köy Yönetimi	Village Management
+Köy Yönetimi – Oyun Dünyası	Village Management – Oyun Dünyası
+Köy aşaması için ada hedeflerinin tamamlanmış olması gerekir. Köyde evleri yükselterek nüfusu artırırsın; nüfus şehir aşamasının şartlarından biridir.	The village stage requires the island goals to be completed. Upgrade houses to grow the population; population is one of the city stage requirements.
+Köy aşamasına ulaş	Reach the Village stage
+Köylü	Villagers
+Kümes	Chicken Coop
+Kütüphane	Library
+Kütüphane Odası	Library Room
+Kış Bahçesi	Winter Garden
+Liman	Harbour
+Liman inşa edildi	Harbour built
+Liman ve Ticaret	Harbour and Trade
+Liman çok güzel olmuş! ⚓	The harbour looks great! ⚓
+Lunapark	Amusement Park
+Lunapark inşa edildi	Amusement Park built
+Macera Ormanı	Adventure Forest
+Macera Ormanı bölgesinde %60 keşif	Explore 60% of Adventure Forest
+Malikane	Mansion
+Malikane inşa edildi	Mansion built
+Malikane seviyesi yetersiz	Mansion level too low
+Malikane {0}: {1} kaldırıldı	Mansion {0}: {1} removed
+Malikane {0}: {1} yerleştirildi	Mansion {0}: {1} placed
+Malikane: {0} açıldı	Mansion: {0} opened
+Malikanem	My Mansion
+Malikanem – Oyun Dünyası	My Mansion – Oyun Dünyası
+Malikaneyi yükselt ›	Upgrade mansion ›
+Maliyet: {0} · Malikane seviye {1} gerekli (şu an {2})	Cost: {0} · Mansion level {1} required (now {2})
+Maliyet: {0} · Süre: {1} dk	Cost: {0} · Time: {1} min
+Maliyet	Cost
+Mevcut aşamanın şartı olan yapı kaldırılamaz	A building required by the current stage can't be removed
+Minyatür Heykel	Miniature Statue
+Mutluluk: Belediye (+15), Lunapark (+10), Stadyum (+8) ve her dekorasyon (+2) ile artar.	Happiness: increased by the Town Hall (+15), Amusement Park (+10), Stadium (+8) and each decoration (+2).
+Mutluluk	Happiness
+Nüfus	Population
+Nüfus 30	Population 30
+Oda başına en fazla {0} eşya. Malikaneyi yükselterek sınırı artırabilirsin.	At most {0} items per room. Upgrade the mansion to raise the limit.
+Oda yerleşim sınırına ulaştı	The room has reached its placement limit
+Odalarını döşe, yeni alanlar aç. Yalnız sahip olduğun mobilyalar yerleştirilebilir.	Furnish your rooms and open new ones. Only furniture you own can be placed.
+Odalarını döşediğin kişisel yaşam alanı.	Your personal living space to furnish.
+Odun üretimi	Wood production
+Odun	Wood
+Oduncu Kulübesi	Woodcutter's Hut
+Oduncu Kulübesi inşa edildi	Woodcutter's Hut built
+Oduncu Kulübesi ve Taş Ocağı	Woodcutter's Hut and Quarry
+Olay türü	Event type
+Ormanın derinliklerinde bir şey parlıyor…	Something glows deep in the forest…
+Oynadığın	Played
+Oyun Odam	My Game Room
+Oyun Odam – Oyun Dünyası	My Game Room – Oyun Dünyası
+Oyun Odası	Game Room
+Oyun Odası inşa edildi	Game Room built
+Oyun odası teması satın alındı: {0}	Game room theme bought: {0}
+Oyun oynadıkça büyüyen kişisel adan: binalar, kaynaklar ve gelişim hedeflerin.	Your personal island that grows as you play: buildings, resources and development goals.
+Oyun türlerine göre keşfedilebilir bölgeler. Oynadıkça keşif yüzden artar, yeni bölgeler açılır.	Explorable regions by game genre. Your exploration rises as you play and new regions open.
+Oyuncu ara	Search players
+Oyuncu ara...	Search players...
+Paletten bir eşyayı boş yeşil parsele sürükle ya da seçip parsele dokun. Yerleşik bir eşyayı sürükleyerek taşı. Binaların üstüne dekorasyon konamaz.	Drag an item from the palette onto an empty green plot, or select it and tap a plot. Drag a placed item to move it. Decorations can't go on buildings.
+Park Bankı	Park Bench
+Parsel ({0},{1}) açıldı	Plot ({0},{1}) opened
+Parsel açık değil	Plot isn't open
+Parsel dolu	Plot is occupied
+Parsel zaten açık	Plot is already open
+Parsel {0},{1} açık değil	Plot {0},{1} isn't open
+Parsel {0},{1} açılsın mı? Maliyet: {2}	Open plot {0},{1}? Cost: {2}
+Parsel {0},{1} çakışıyor	Plot {0},{1} overlaps
+Parsel {0},{1} üzerinde bina var	Plot {0},{1} has a building on it
+Parsel {0},{1}	Plot {0},{1}
+📍 Parsel {0},{1}	📍 Plot {0},{1}
+Pazar Yeri	Marketplace
+Pazar Yeri inşa edildi	Marketplace built
+Pazar, Kütüphane ve Liman	Marketplace, Library and Harbour
+Platform Dağları	Platform Mountains
+Prestij	Prestige
+Prestij +20	Prestige +20
+Prestij 900	Prestige 900
+Profilini aç ›	Open profile ›
+Raf dolu	Shelf is full
+Raftaki bir öğeye dokunursan kaldırılır. Oda seviyesi arttıkça raf büyür.	Tap an item on the shelf to remove it. The shelf grows as the room level rises.
+Rekorlarım ›	My Records ›
+Roket Araba	Rocket Car
+Saatlik üretim	Hourly production
+Saatte coin geliri sağlar.	Earns coins every hour.
+Saatte odun üretir.	Produces wood every hour.
+Saatte taş üretir.	Produces stone every hour.
+Sahip olduğun eşyalar	Items you own
+Sahip olduğun eşyalar: tür, adet ve kullanım durumu. Her değişiklik işlem kaydına yazılır.	Items you own: type, quantity and usage. Every change is written to the transaction log.
+Saksı Bitkisi	Potted Plant
+Satın al	Buy
+Savaş Kanyonu	Battle Canyon
+Sağdan bir mobilya seç, sonra boş kareye dokun. Yerleşmiş bir eşyaya dokunursan kaldırılır.	Choose furniture on the right, then tap an empty square. Tap a placed item to remove it.
+Sergi alanı dolu. Garajı geliştir	Display area is full. Upgrade the garage
+Sergi kapasitesi	Display capacity
+Sergiden kaldır	Remove from display
+Seviye 10	Level 10
+Seviye 20	Level 20
+Seviye 30	Level 30
+Seviye {0} (şu an {1})	Level {0} (now {1})
+Seviye {0} yükseltmesi	Level {0} upgrade
+Seviye {0} · {1} kazanılmış öğe	Level {0} · {1} items earned
+Seviye, fayda ve yükseltme şartları.	Level, benefits and upgrade requirements.
+Seçili dönemde	In the selected period
+Seçili: {0} {1}. Boş bir kareye dokun.	Selected: {0} {1}. Tap an empty square.
+Seçimi kaldır	Clear selection
+Simülasyon Şehri	Simulation City
+Skor Tabelası	Scoreboard
+Soldaki listeden bir öğe seçerek rafa koy	Pick an item from the list to put it on the shelf
+Sonraki aşama: {0} {1}	Next stage: {0} {1}
+Sonraki parsel	Next plot
+Sonraki seviye	Next level
+Spor Kıyısı	Sports Coast
+Spor kupalarına bağlı gelişen tesis.	A venue that grows with your sports trophies.
+Spor oyunlarındaki başarılarınla büyüyen stadyumun.	Your stadium, growing with your success in sports games.
+Stadyum	Stadium
+Stadyum inşa edildi	Stadium built
+Stadyum ve Malikane seviye 3	Stadium and Mansion at level 3
+Stadyumum	My Stadium
+Stadyumum – Oyun Dünyası	My Stadium – Oyun Dünyası
+Strateji Kalesi	Strategy Fortress
+Süs Kayası	Ornamental Rock
+Sıra #{0}	Rank #{0}
+Tamamlandı · {0}	Completed · {0}
+Tarım parsellerine ek, hasat et, çiftlik yapılarını aç.	Plant your plots, harvest, and open farm buildings.
+Tarım parsellerini açar.	Unlocks farm plots.
+Taş	Stone
+Taş Ocağı	Quarry
+Taş Ocağı inşa edildi	Quarry built
+Taşıma	Move
+Ticaret	Trade
+Ticaret geliri	Trade income
+Ticaret gemileriyle coin geliri.	Coin income from trade ships.
+Tohum	Seed
+Tohum kalmadı	No seeds left
+Toplam bina seviyesi 20	Total building level 20
+Toplam yapı	Total buildings
+Toplanacak üretim yok. Biraz sonra tekrar bak.	Nothing to collect. Check again a bit later.
+Toprak Ağası	Landowner
+Traktör	Tractor
+Tribün	Stands
+Tüm binalar	All buildings
+Tüm olaylar	All events
+Usta Mimar	Master Architect
+Usta ellerin açtığı bir kapı…	A door opened by skilled hands…
+Uzay İstasyonu	Space Station
+VIP Loca	VIP Box
+Vitrin dolu (en fazla 4)	Showcase is full (max 4)
+Yalnız arkadaşlarına açık	Open to friends only
+Yalnız boşta olanlar	Free items only
+Yalnız krallar bulutların üstüne çıkabilir…	Only kings can rise above the clouds…
+Yapı seviyeleri	Building levels
+Yarış Arabası	Race Car
+Yarış başarısı ödülü	Racing achievement reward
+Yarış rekoru	Racing records
+Yatak Odası	Bedroom
+Yaşam	Living
+Yeni bina kur	Build something new
+Yeni parseller aç, boş parsellere yapı yerleştir.	Open new plots and place buildings on empty ones.
+Yeni yapı	New building
+Yerleştir	Place
+Yeterli spor kupası yok	Not enough sports trophies
+Yetersiz kaynak: {0} eksik	Not enough resources: {0} missing
+Yükseltme	Upgrade
+Zaten açık	Already open
+Zaten sahipsin	You already own it
+Zeka Kulesi	Mind Tower
+Ziyaret et	Visit
+Ziyaret	Visit
+Ziyaretler	Visits
+Ziyaretçi defteri	Guestbook
+Ziyaretçi defterin kapalı.	Your guestbook is closed.
+Ziyaretçi defterine kısa bir not bırak (en fazla 80 karakter)	Leave a short note in the guestbook (max 80 characters)
+Ziyaretçiler not bırakabilsin	Let visitors leave notes
+boş	empty
+{0} dekorasyon	{0} decorations
+{0} bina	{0} buildings
+{0} açık parsel	{0} open plots
+{0} gün önce	{0} days ago
+{0} ({1},{2}) → ({3},{4}) taşındı	{0} moved ({1},{2}) → ({3},{4})
+{0} / Krallık	{0} / Kingdom
+{0} Gizli bölge keşfedildi: {1}	{0} Hidden region discovered: {1}
+{0} açılsın mı? Maliyet: {1}	Open {0}? Cost: {1}
+{0} aşaması henüz kilitli.	{0} stage is still locked.
+{0} aşamasında açılır	Unlocks at the {0} stage
+{0} boşta	{0} free
+{0} bölgesinde %25 keşif (şu an %{1})	25% exploration in {0} (now {1}%)
+{0} dünyası beğenildi	Liked {0}'s world
+{0} dünyasına not bırakıldı	Left a note in {0}'s world
+{0} henüz açılmadı.	{0} isn't open yet.
+{0} inşa edildi	{0} built
+inşa ediliyor. Kalan süre:	is under construction. Time left:
+{0} inşa edilsin mi?\nMaliyet: {1}\nSüre: {2} dk	Build {0}?\nCost: {1}\nTime: {2} min
+{0} inşaatı başladı	{0} construction started
+{0} kaldırıldı (%50 iade)	{0} removed (50% refund)
+{0} kaldırılsın mı? Bu işlem geri alınamaz. İade: 🪙 {1}	Remove {0}? This can't be undone. Refund: 🪙 {1}
+{0} oyunlarının bölgesi. Oyunları oynayarak bölgeyi keşfet, görevleri tamamlayıp ödül kazan.	The region of {0} games. Play to explore it, complete quests and earn rewards.
+{0} seviye {1} oldu	{0} reached level {1}
+{0} seviye {1} yükseltmesi başladı	{0} level {1} upgrade started
+{0} seviye {1}'e yükseltilsin mi?\nMaliyet: {2}	Upgrade {0} to level {1}?\nCost: {2}
+{0} teması 🪙 {1} karşılığında satın alınsın mı?	Buy the {0} theme for 🪙 {1}?
+{0} yapı · toplam seviye {1}	{0} buildings · total level {1}
+{0} {1} Yapıları	{0} {1} Buildings
+{0} {1} açıldı	{0} {1} opened
+{0} {1} aşamasına geç	Advance to {0} {1}
+{0} {1} aşamasına geçildi	Advanced to {0} {1}
+{0} {1} aşamasına geçilsin mi? Dünyan {2}×{3} parsele genişler.	Advance to {0} {1}? Your world expands to {2}×{3} plots.
+{0} {1} geliştirildi	{0} {1} upgraded
+{0} {1} rozeti kazanıldı	{0} {1} badge earned
+{0} {1} · ✨ {2} · ❤️ {3} · son giriş {4}	{0} {1} · ✨ {2} · ❤️ {3} · last seen {4}
+{0} İçeri gir	{0} Go inside
+{0} İçeri gir ›	{0} Go inside ›
+{0} 💎 ile bitirildi	{0} finished with 💎
+{0}/{1} boşta	{0}/{1} free
+{0}/{1} bölge açık · toplam keşif %{2}	{0}/{1} regions open · total exploration {2}%
+{0}/{1} eşya · Malikane Sv {2}	{0}/{1} items · Mansion Lv {2}
+{0}/{1} oynandı · %{2}	{0}/{1} played · {2}%
+{0}/{1} parsel açık · {2} boş	{0}/{1} plots open · {2} empty
+{0}/{1} · Ödül: {2}	{0}/{1} · Reward: {2}
+{0}: "{1}" ödülü alındı	{0}: "{1}" reward claimed
+{0}: sahip olduğundan fazla yerleştirilemez	{0}: you can't place more than you own
+Ödül: {0}	Reward: {0}
+Ödül: {0} · {1} {2}	Reward: {0} · {1} {2}
+Çeşme	Fountain
+Çeşmenin yerine bayıldım 😍	Love where you put the fountain 😍
+Çiftlik Ahırı	Farm Barn
+Çiftlik hasadı ({0} parsel)	Farm harvest ({0} plots)
+Çiftlik: {0} açıldı	Farm: {0} opened
+Çiftliğim	My Farm
+Çiftliğim – Oyun Dünyası	My Farm – Oyun Dünyası
+Çiftçi	Farmer
+Çilek	Strawberry
+Çilek Fidesi	Strawberry Seedlings
+Çilek ekimini açar	Unlocks strawberry planting
+Çilek için Sera gerekli	Strawberries need a Greenhouse
+Sera	Greenhouse
+Ambar	Granary
+Buğday	Wheat
+Çiçek Tarhı	Flower Bed
+Fener	Lantern
+Bayrak	Flag
+Koltuk	Armchair
+Yatak	Bed
+Lamba	Lamp
+Tablo	Painting
+Piyano	Piano
+Televizyon	Television
+Kamyon	Truck
+Pikap	Pickup
+Salon	Living Room
+Mutfak	Kitchen
+Ödül zaten alındı	Reward already claimed
+Önce bir mobilya seç	Choose a piece of furniture first
+Ünlü Dünya	Famous World
+Üretim	Production
+Üretim / saat	Production / hour
+Üretim Zinciri	Production Chain
+Üretim toplandı	Production collected
+Üst seviye dünya: krallık haritası, prestij, anıtlar ve sancağın.	Top-level world: kingdom map, prestige, monuments and your banner.
+örnek bir oyuncu dünyası	a sample player world
+İlk Temel	First Foundation
+İlk binanı inşa et	Build your first building
+İncele	View
+İnşa et	Build
+İnşaat	Construction
+İnşaat Merkezi	Construction Centre
+İnşaat Merkezi – Oyun Dünyası	Construction Centre – Oyun Dünyası
+İnşaat Merkezi ›	Construction Centre ›
+İnşaat sürerken kaldırılamaz	Can't be removed during construction
+İnşaat yok. İşçilerin boşta.	No construction. Your builders are idle.
+İnşaat, yükseltme ve kaynak hareketlerinin değişmez kaydı.	An immutable record of construction, upgrades and resource movements.
+İçeri gir	Go inside
+İçeri gir ›	Go inside ›
+İşçiler	Builders
+Şampiyon Heykeli	Champion Statue
+Şart henüz sağlanmadı	Requirement not met yet
+Şart sağlanmadı	Requirement not met
+Şarta git ›	Go to requirement ›
+Şehir	City
+Şehir Planlamacısı	City Planner
+Şehir Yönetimi	City Management
+Şehir Yönetimi – Oyun Dünyası	City Management – Oyun Dünyası
+Şehir aşamasına ulaş	Reach the City stage
+Şehir bölgeleri, tesisler ve gelişim göstergeleri.	City districts, facilities and development indicators.
+Şehir mutluluğunu artırır.	Increases city happiness.
+Merkez	Centre
+Sanayi	Industry
+Şimdi	Now
+Şu an {0} {1} aşamasındasın. Aşağıdaki hedefler tamamlanınca geçebilirsin. Bu sayfa önizlemedir.	You're at the {0} {1} stage. You can advance once the goals below are complete. This page is a preview.
+ℹ️ Nasıl çalışır?	ℹ️ How does it work?
+↔️ Bina taşındı	↔️ Building moved
+↔️ Taşı	↔️ Move
+↔️ Yeni parseli seç	↔️ Choose the new plot
+↶ Vazgeç	↶ Discard
+↻ Döndür (R)	↻ Rotate (R)
+⏩ Hangi inşaatı hızlandıralım?	⏩ Which construction should we speed up?
+⏩ Hızlandırıldı	⏩ Sped up
+⏩ Kullan	⏩ Use
+▶ Oyna	▶ Play
+⚠️ Dünyan başka bir sekmede değişti. Güncel hali yüklendi, işlemi tekrar dene.	⚠️ Your world changed in another tab. The latest version was loaded; try again.
+⚠️ Kaynak yetersiz	⚠️ Not enough resources
+✅ İnşaat tamamlandı	✅ Construction complete
+✍️ Not bırak	✍️ Leave a note
+✍️ Not bırakıldı	✍️ Note left
+✏️ Düzenle	✏️ Edit
+✔ Bölge açık. Oyunlarını oynadıkça keşif yüzdesi artar.	✔ Region open. Exploration rises as you play its games.
+✔ Keşfedildi	✔ Discovered
+✔ {0} aşamasını tamamladın. Bu aşamanın yapılarını yükseltmeye devam edebilirsin.	✔ You completed the {0} stage. You can keep upgrading its buildings.
+✖ Bu eşyadan boşta kalmadı	✖ None of this item is free
+✖ Kaldır	✖ Remove
+✖ Krallık adı en az 3 karakter olmalı	✖ The kingdom name must be at least 3 characters
+✖ Not topluluk kurallarına uygun değil	✖ The note breaks the community guidelines
+✖ Not çok kısa	✖ The note is too short
+✖ Parsel dolu ya da kapalı	✖ The plot is occupied or closed
+✖ Sonraki aşamanın hedefleri henüz tamamlanmadı	✖ The next stage's goals aren't complete yet
+✖ Taşımayı iptal et	✖ Cancel move
+✨ {0} prestij · 🏯 {1}/6 anıt	✨ {0} prestige · 🏯 {1}/6 monuments
+{0} prestij	{0} prestige
+❤️ Beğenildi	❤️ Liked
+❤️ Bugün beğendin	❤️ You liked it today
+❤️ Dünyayı beğen	❤️ Like this world
+⬆️ Seviye {0} yükseltmesi	⬆️ Level {0} upgrade
+⬆️ Yükselt	⬆️ Upgrade
+⬆️ Yükseltme başladı	⬆️ Upgrade started
+⬆️ Yükseltme:	⬆️ Upgrade:
+⬇️ CSV indirildi	⬇️ CSV downloaded
+⬚ Satın alınabilir	⬚ Can be bought
+⬛ Sonraki aşama	⬛ Next stage
+🅿️ Garaja git	🅿️ Go to garage
+🅿️ Sergi Alanı	🅿️ Display Area
+🅿️ Sergile	🅿️ Display
+🅿️ Sergileniyor	🅿️ On display
+🌍 Arkadaş Dünyaları	🌍 Friends' Worlds
+🌍 Herkese açık	🌍 Public
+🌱 Henüz büyüyor. Kalan: {0}	🌱 Still growing. Time left: {0}
+🌱 Çiftlikteki ürünler oyun içi sanal kaynaklardır; gerçek bir ürün, kargo ya da para karşılığı vaat edilmez.	🌱 Farm crops are virtual in-game resources; no real product, delivery or cash value is promised.
+🌳 Yerleştir	🌳 Place
+🎁 Yeni araç garajına eklendi	🎁 New vehicle added to your garage
+🎁 Ödül eklendi: {0}	🎁 Reward added: {0}
+🎁 Ödülü al	🎁 Claim reward
+🎉 {0} aşamasına geçtin!	🎉 You advanced to {0}!
+🎖️ Kazandıkların	🎖️ Your Earnings
+🎨 Oda Teması	🎨 Room Theme
+🎨 Palet	🎨 Palette
+🎨 Tema uygulandı	🎨 Theme applied
+🎮 Bölge Oyunları	🎮 Region Games
+🎮 Bölgede 3 farklı oyun oyna	🎮 Play 3 different games in the region
+🎯 Gelişim Hedefleri	🎯 Development Goals
+🎯 Hedefler	🎯 Goals
+🎯 {0} için hedefler	🎯 Goals for {0}
+🏁 Bölgede bir oyunu bitir	🏁 Finish a game in the region
+🏁 Yarış Başarıların	🏁 Your Racing Achievements
+🏅 Sergilenen Başarılar	🏅 Displayed Achievements
+🏅 {0} rozeti alındı: {1}	🏅 {0} badge claimed: {1}
+🏅 Çiftlik Başarıları	🏅 Farm Achievements
+🏆 Bereket Efsanesi	🏆 Harvest Legend
+🏆 Bölgede bir kişisel rekor kır	🏆 Set a personal record in the region
+🏆 Kupa Rafı ({0}/{1})	🏆 Trophy Shelf ({0}/{1})
+🏆 Spor Kupaların	🏆 Your Sports Trophies
+🏆 {0} kupa gerekli ({1}) · {2}	🏆 {0} trophies needed ({1}) · {2}
+🏗️ {0} inşaatı başladı	🏗️ {0} construction started
+🏗️ Çiftlik Yapıları	🏗️ Farm Buildings
+🏗️ İnşa et	🏗️ Build
+🏗️ İnşaat	🏗️ Construction
+🏗️ İnşaat Merkezine Git	🏗️ Go to Construction Centre
+🏘️ Köy aşamasına geçildi	🏘️ Advanced to the Village stage
+🏙️ Şehir aşamasına geçildi	🏙️ Advanced to the City stage
+🏝️ Adam	🏝️ My Island
+🏟️ Sergile	🏟️ Display
+🏡 Köy Meydanı	🏡 Village Square
+👁️ Görünürlük kaydedildi	👁️ Visibility saved
+👁️ Kimler görebilir?	👁️ Who can see it?
+👁️ Salt okunur ziyaret. Bu dünyada hiçbir şeyi değiştiremezsin.	👁️ Read-only visit. You can't change anything in this world.
+👑 En üst aşamadasın. Krallığını güzelleştirmeye devam et!	👑 You're at the top stage. Keep beautifying your kingdom!
+👑 Tüm aşamalar tamam	👑 All stages complete
+👥 Arkadaşlara açık	👥 Friends only
+👥 {0} kişilik · 🏆 {1} spor kupası · Stadyum Sv {2}	👥 {0} seats · 🏆 {1} sports trophies · Stadium Lv {2}
+👷 Kuyruk	👷 Queue
+👷 {0}/{1} işçi çalışıyor	👷 {0}/{1} builders working
+👷 İnşaat Kuyruğu	👷 Construction Queue
+💎 {0} ile bitir	💎 Finish with {0}
+💾 Dekorasyon kaydedildi	💾 Decoration saved
+💾 Sancağı kaydet	💾 Save banner
+📈 Gelişim Seviyesi	📈 Development Level
+📊 Şehir Göstergeleri	📊 City Indicators
+📋 Tüm Bölgeler	📋 All Regions
+📌 Takipte	📌 Tracking
+📍 Seçili parsel:	📍 Selected plot:
+📍 Takip et	📍 Track
+📖 Ziyaretçi Defterim	📖 My Guestbook
+📖 Ziyaretçi defteri ayarı kaydedildi	📖 Guestbook setting saved
+📜 Bu Yapının Geçmişi	📜 This Building's History
+📜 Bölge Görevleri	📜 Region Quests
+📜 Son Envanter Hareketleri	📜 Recent Inventory Activity
+🔎 Seçili Bina	🔎 Selected Building
+🔏 Dünya olayları değişmez geçmişe yazılır: kayıtlar düzenlenemez ya da silinemez. Hatalı bir işlem ters kayıtla düzeltilir.	🔏 World events are written to an immutable history: records can't be edited or deleted. A wrong action is corrected with a reversing entry.
+🔐 Benim Dünyam Kimlere Açık?	🔐 Who Can Visit My World?
+🔐 Ziyaret izni kaydedildi	🔐 Visit permission saved
+🔒 Açılma şartları	🔒 Unlock requirements
+🔒 Bu parsel {0} {1} aşamasında açılır.	🔒 This plot opens at the {0} {1} stage.
+🔒 Yalnız ben	🔒 Only me
+🔒 Şart sağlanmadı	🔒 Requirement not met
+🔓 Bölgeyi aç	🔓 Unlock region
+🔓 Odayı aç	🔓 Open room
+🔓 Yeni oda açıldı	🔓 New room opened
+🔓 {0} için şartlar	🔓 Requirements for {0}
+🔧 Garaj geliştirildi	🔧 Garage upgraded
+🔧 Garajı geliştir {0}	🔧 Upgrade garage {0}
+🔨 Kur	🔨 Build
+🔮 Gizli bölgelerin adı ve ödülü, şartı sağlayana kadar gizli kalır. İpuçlarını takip et!	🔮 Hidden regions' names and rewards stay secret until you meet the condition. Follow the hints!
+🔮 {0} keşfedildi!	🔮 {0} discovered!
+🕹️ {0} Oyun Odası	🕹️ {0}'s Game Room
+🗑️ Bina kaldırıldı	🗑️ Building removed
+🗑️ Kaldır	🗑️ Remove
+🗑️ Kaldır (Del)	🗑️ Remove (Del)
+🗺️ Bölgeler	🗺️ Regions
+🗺️ Konum	🗺️ Location
+🗺️ Yerleşim Izgarası	🗺️ Placement Grid
+🗺️ Şehir Bölgeleri	🗺️ City Districts
+🚩 Sancak	🚩 Banner
+🚩 Sancak kaydedildi	🚩 Banner saved
+Renk 1	Colour 1
+Renk 2	Colour 2
+Arma	Emblem
+🚫 Engellediğin {0} oyuncu listede gösterilmiyor.	🚫 {0} players you blocked are hidden from the list.
+🛋️ Yerleştir	🛋️ Place
+🛒 Mağazada satılır	🛒 Sold in the shop
+🛒 Tema satın alındı	🛒 Theme bought
+🟡 Seçili · 🔵 Açık · ⚫ Kilitli. Açılma şartları (seviye ve önceki bölge keşfi) sunucuda değerlendirilir.	🟡 Selected · 🔵 Open · ⚫ Locked. Unlock requirements (level and previous-region exploration) are checked on the server.
+🟢 Hazır	🟢 Ready
+🟩 Açık	🟩 Open
+🟩 Parseli Aç	🟩 Open Plot
+🟩 Parseller	🟩 Plots
+🟩 Yeni parsel açıldı	🟩 New plot opened
+🟩 {0} boş parsel · {1}	🟩 {0} empty plots · {1}
+🟫 Tarım Parselleri ({0})	🟫 Farm Plots ({0})
+🥇 Hasat Kralı	🥇 Harvest King
+🥈 Usta Çiftçi	🥈 Master Farmer
+🥉 Acemi Çiftçi	🥉 Novice Farmer
+🧭 Bölgenin %60'ını keşfet	🧭 Explore 60% of the region
+🧭 Dünyanda Gezin	🧭 Explore Your World
+🧭 Komşu Bölgeler	🧭 Neighbouring Regions
+🧺 Hasat edildi	🧺 Harvested
+🧺 Hazır olanları hasat et	🧺 Harvest ready crops
+🧺 Toplandı: {0}	🧺 Collected: {0}
+🧺 Üretimi Topla	🧺 Collect Production
+🪑 Mobilyaların	🪑 Your Furniture
+🪙 {0} Satın al	🪙 {0} Buy
+{0} katılım madalyası	{0} participation medal
+{0} rekoru	{0} record
+{0} tamamlandı	{0} completed
+Durum	Status
+Konum	Location
+Fayda	Benefit
+Süre	Time
+Sahip: {0}	Owned: {0}
+Dekorasyon	Decoration
+Mobilya	Furniture
+Araç	Vehicle
+Ekilecek:	To plant:
+Ek	Plant
+Tamamlanan	Completed
+tamam	done
+gelişim	development
+keşif	explored
+Kalan: {0}	Time left: {0}
+Sv {0}	Lv {0}
+Sv {0}/{1}	Lv {0}/{1}
+Coin	Coin
+Elmas	Gems
+Kilitli	Locked
+Açık	Open
+Tümü	All
+Arkadaşlar	Friends
+Yalnız ben	Only me
+Kapalı	Closed
+Seçili Bina	Selected Building
+Kalan süre:	Time left:
+yerleştirildi	placed
+Yeni oda	New room
+Kıvırcık	Curly
+aşamasındasın. Dünyan {0}×{1} parsel.	stage. Your world is {0}×{1} plots.
+{0} Şu an	{0} You are at the
+{0} Krallığı	{0}'s Kingdom
+{0} kayıt	{0} records
+{0} · {1}×{2}	{0} · {1}×{2}
+kilitli	locked

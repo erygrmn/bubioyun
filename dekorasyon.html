@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dekorasyon Merkezi – Oyun Dünyası</title>
+<meta name="description" content="Adanı süsle: sürükle, döndür, kaydet. Çakışma ve sahiplik kaydederken kontrol edilir.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="dunya" data-w="dekor">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="dunyam.html">Oyun Dünyam</a><span class="sep">›</span>Dekorasyon Merkezi</div>
+        <h1><span class="hi" id="hIc">🌷</span><span id="hT">Dekorasyon Merkezi</span></h1>
+        <p class="lead" id="hL">Adanı süsle: sürükle, döndür, kaydet. Çakışma ve sahiplik kaydederken kontrol edilir.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🌷</span></div>
+      </section>
+      <nav class="panel acct-nav" id="wNav" aria-label="Dünya menüsü"></nav>
+      <div class="grid" style="grid-template-columns:1.5fr 1fr">
+        <section class="panel"><div class="panel-head"><h2>🗺️ Yerleşim Izgarası</h2><span class="more" id="st"></span></div><div id="map"></div>
+          <div class="toolbar" style="margin-top:10px"><button class="btn btn-ghost btn-sm" id="rot" disabled>↻ Döndür (R)</button><button class="btn btn-ghost btn-sm" id="del" disabled>🗑️ Kaldır (Del)</button>
+            <div class="end"><button class="btn btn-ghost btn-sm" id="undo">↶ Vazgeç</button><button class="btn btn-primary btn-sm" id="save">💾 Kaydet</button></div></div>
+          <p class="muted" style="font-size:12.5px;font-weight:700;margin-top:8px">Paletten bir eşyayı boş yeşil parsele sürükle ya da seçip parsele dokun. Yerleşik bir eşyayı sürükleyerek taşı. Binaların üstüne dekorasyon konamaz.</p></section>
+        <aside class="panel"><div class="panel-head"><h2>🎨 Palet</h2><a class="more" href="envanterim.html?t=Dekorasyon">Envanter ›</a></div><div id="pal"></div></aside>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script>
+let draft = JSON.parse(JSON.stringify(W.deco)), pk = null, sel = null, dirty = false, nid = 1;
+const left = i => (W.inv[i] || 0) - draft.filter(d => d.i === i).length;
+const DECO = Object.keys(ITEMS).filter(i => ITEMS[i][2] === 'Dekorasyon');
+function free(x, y) { return isOpen(x, y) && !W.b.some(b => b.x === x && b.y === y) && !draft.some(d => d.x === x && d.y === y); }
+function mark(v) { dirty = v; document.getElementById('st').innerHTML = v ? '<span class="gold">● Kaydedilmemiş değişiklik</span>' : `${draft.length} dekorasyon`; }
+function draw() {
+  document.getElementById('map').innerHTML = gridHTML({s: Object.assign({}, W, {deco: draft})});
+  document.querySelectorAll('#map .cell.d').forEach(c => { c.draggable = true; if (c.dataset.d === sel) c.classList.add('sel'); });
+  if (pk) document.querySelectorAll('#map .cell.open:not(.b):not(.d)').forEach(c => c.classList.add('hl'));
+  document.getElementById('pal').innerHTML = DECO.filter(i => W.inv[i]).map(i => `<button class="list-row" style="width:100%;${pk === i ? 'border-color:var(--cyan)' : ''}" data-i="${i}" draggable="${left(i) > 0}" ${left(i) > 0 ? '' : 'disabled style="width:100%;opacity:.5"'}><span style="font-size:26px">${iIc(i)}</span><b class="grow" style="text-align:left">${iName(i)}</b><small class="muted">${left(i)} boşta</small></button>`).join('')
+    || '<div class="empty-state"><span class="e">🌱</span>Dekorasyon eşyan yok.</div>';
+  document.getElementById('rot').disabled = document.getElementById('del').disabled = !sel;
+  mark(dirty);
+}
+function place(i, x, y) { if (left(i) <= 0) return toast('✖ Bu eşyadan boşta kalmadı'); if (!free(x, y)) return toast('✖ Parsel dolu ya da kapalı'); draft.push({u: 'n' + nid++ + Date.now(), i, x, y, r: 0}); mark(true); draw(); }
+function moveD(u, x, y) { const d = draft.find(q => q.u === u); if (!d || (d.x === x && d.y === y)) return; if (!free(x, y)) return toast('✖ Parsel dolu ya da kapalı'); d.x = x; d.y = y; mark(true); draw(); }
+const map = document.getElementById('map'), pal = document.getElementById('pal');
+pal.onclick = e => { const b = e.target.closest('[data-i]'); if (!b || b.disabled) return; pk = pk === b.dataset.i ? null : b.dataset.i; sel = null; draw(); };
+pal.ondragstart = e => { const b = e.target.closest('[data-i]'); if (b) e.dataTransfer.setData('text/plain', 'new:' + b.dataset.i); };
+map.ondragstart = e => { const c = e.target.closest('.cell.d'); if (c) e.dataTransfer.setData('text/plain', 'mv:' + c.dataset.d); };
+map.ondragover = e => { if (e.target.closest('.cell')) e.preventDefault(); };
+map.ondrop = e => { e.preventDefault(); const c = e.target.closest('.cell'); if (!c) return; const [k, v] = e.dataTransfer.getData('text/plain').split(':'); k === 'new' ? place(v, +c.dataset.x, +c.dataset.y) : moveD(v, +c.dataset.x, +c.dataset.y); };
+map.onclick = e => { const c = e.target.closest('.cell'); if (!c) return;
+  if (c.dataset.d) { sel = sel === c.dataset.d ? null : c.dataset.d; pk = null; draw(); return; }
+  if (pk) return place(pk, +c.dataset.x, +c.dataset.y);
+  if (sel) return moveD(sel, +c.dataset.x, +c.dataset.y);
+  if (c.dataset.u) toast('Binalar burada taşınmaz. Bina sayfasından taşıyabilirsin.'); };
+const rot = () => { const d = draft.find(q => q.u === sel); if (d) { d.r = (d.r + 90) % 360; mark(true); draw(); } };
+const del = () => { draft = draft.filter(q => q.u !== sel); sel = null; mark(true); draw(); };
+document.getElementById('rot').onclick = rot; document.getElementById('del').onclick = del;
+addEventListener('keydown', e => { if (!sel || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return; if (e.key === 'r' || e.key === 'R') rot(); if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); del(); } if (e.key === 'Escape') { sel = null; draw(); } });
+document.getElementById('undo').onclick = () => { if (dirty && !confirm('Kaydedilmemiş değişiklikler silinsin mi?')) return; draft = JSON.parse(JSON.stringify(W.deco)); sel = pk = null; mark(false); draw(); };
+document.getElementById('save').onclick = () => wTx(s => {
+  const seen = new Set();
+  draft.forEach(d => { const k = d.x + ',' + d.y;
+    if (!s.open.includes(k)) throw new Error(`Parsel ${d.x + 1},${d.y + 1} açık değil`);
+    if (s.b.some(b => b.x === d.x && b.y === d.y)) throw new Error(`Parsel ${d.x + 1},${d.y + 1} üzerinde bina var`);
+    if (seen.has(k)) throw new Error(`Parsel ${d.x + 1},${d.y + 1} çakışıyor`); seen.add(k); });
+  DECO.forEach(i => { if (draft.filter(d => d.i === i).length > (s.inv[i] || 0)) throw new Error(`${iName(i)}: sahip olduğundan fazla yerleştirilemez`); });
+  s.deco = draft.map((d, j) => Object.assign({}, d, {u: 'd' + (j + 1)})); wlog(s, 'Dekorasyon', `Ada dekorasyonu kaydedildi (${draft.length} eşya)`);
+}, '💾 Dekorasyon kaydedildi') && (draft = JSON.parse(JSON.stringify(W.deco)), sel = null, mark(false), draw());
+addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+wRefresh();
+</script>
+</body>
+</html>

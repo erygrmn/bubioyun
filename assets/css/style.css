@@ -558,3 +558,45 @@ h1,h2,h3,h4,.display{font-family:'Baloo 2','Nunito',sans-serif;line-height:1.15}
 
 /* Dil seçici */
 .lang-sw{font-weight:800;font-size:13px;letter-spacing:.5px;text-decoration:none}
+
+/* ---- Kişisel oyun dünyası (046–065) ---- */
+.wres{display:flex;gap:6px;flex-wrap:wrap}
+.wres span{padding:5px 10px;border-radius:10px;background:rgba(10,8,40,.5);border:1px solid var(--line2);font-weight:700;font-size:13px;white-space:nowrap}
+.wgrid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:6px;padding:12px;border-radius:16px;background:radial-gradient(circle at 50% 40%,#1f8a6a 0,#145a54 55%,#0d2f5a 100%);box-shadow:inset 0 0 40px rgba(0,0,0,.45),0 0 0 3px rgba(34,227,255,.15)}
+.wgrid .cell{aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative;font-weight:800;color:#fff;min-width:0;border:1px solid transparent;padding:0;transition:border-color .15s,transform .15s}
+.wgrid .cell.open{background:rgba(120,230,140,.26);border-color:rgba(160,255,180,.35)}
+.wgrid .cell.buy{background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.35)}
+.wgrid .cell.lock{background:rgba(5,10,40,.5)}
+.wgrid .cell .ic{font-size:clamp(16px,3.2vw,32px);line-height:1}
+.wgrid .cell small{font-size:10px;opacity:.9;white-space:nowrap}
+.wgrid .cell.busy{animation:wpulse 1.6s ease-in-out infinite}
+.wgrid .cell.sel{outline:3px solid var(--cyan);outline-offset:1px}
+.wgrid .cell.hl{outline:2px dashed var(--gold);outline-offset:1px}
+.wgrid .cell .upb{position:absolute;top:2px;right:3px;font-style:normal;font-size:11px}
+.wgrid:not(.ro) .cell.open:hover,.wgrid:not(.ro) .cell.buy:hover{border-color:var(--cyan);transform:translateY(-1px)}
+.wgrid.ro .cell{cursor:default}
+@keyframes wpulse{50%{box-shadow:0 0 0 3px rgba(255,194,26,.55)}}
+.wcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.wcard{padding:12px;border-radius:14px;border:1px solid var(--line2);background:var(--panel-bg);display:flex;flex-direction:column;gap:6px;min-width:0}
+.wcard .ic{font-size:34px;line-height:1}
+.wcard h4{font-size:15.5px}
+.wcard p{font-size:12.5px;color:var(--muted);font-weight:600}
+.wcard .foot{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.wcard.locked{opacity:.6}
+.wcard.on{border-color:var(--cyan);box-shadow:0 0 12px rgba(34,227,255,.35)}
+.goal{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.04);margin-bottom:6px;font-weight:700;font-size:13.5px}
+.goal .prog{flex:1;max-width:120px}
+.goal.ok{color:var(--green)}
+.wmap{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 30% 60%,#1f8a6a 0,transparent 40%),radial-gradient(ellipse at 70% 35%,#3b6e8a 0,transparent 45%),linear-gradient(160deg,#0d2f5a,#123f6e 50%,#0b2448)}
+.wmap svg{position:absolute;inset:0;width:100%;height:100%}
+.wmap .reg{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:800;font-size:11.5px;color:#fff;text-shadow:0 1px 3px #000;max-width:110px;text-align:center}
+.wmap .reg .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:rgba(10,8,40,.7);border:2px solid var(--cyan);box-shadow:0 0 14px rgba(34,227,255,.5)}
+.wmap .reg.lk .ic{border-color:rgba(255,255,255,.3);box-shadow:none;filter:grayscale(1);opacity:.75}
+.wmap .reg.on .ic{border-color:var(--gold);box-shadow:0 0 18px rgba(255,194,26,.7)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.slot{aspect-ratio:1;border-radius:12px;border:1px dashed var(--line2);background:rgba(10,8,40,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:800;text-align:center;padding:4px;color:#fff}
+.slot .ic{font-size:30px;line-height:1}
+.slot.full{border-style:solid;border-color:var(--gold);background:rgba(255,194,26,.08)}
+.slot.sel{outline:3px solid var(--cyan)}
+.silh{filter:brightness(0) blur(1px);opacity:.6}
+@media(max-width:600px){.wgrid{gap:4px;padding:8px}.wgrid .cell small{font-size:8.5px}.wmap .reg .ic{width:38px;height:38px;font-size:19px}.wmap .reg span{display:none}}
