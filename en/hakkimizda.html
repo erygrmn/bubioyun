@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us – Oyun Dünyası</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+.about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-top:14px}
+.about-grid .panel p{line-height:1.7;margin-bottom:10px;color:#e6e3ff}
+.vals{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.member{text-align:center;padding:18px 12px}
+.member .av{width:80px;height:80px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font-size:44px;background:var(--grad);box-shadow:0 0 18px rgba(197,77,255,.5)}
+.member small{color:var(--muted);font-weight:700}
+@media(max-width:1100px){.about-grid{grid-template-columns:1fr}.vals,.team{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.vals,.team{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="hakkimizda">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero tall">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span>About Us</div>
+        <h1><span class="hi">🌍</span>About Us</h1>
+        <p class="lead" data-orig="Oyun Dünyası; herkesin ücretsiz, güvenli ve eğlenceli HTML5 oyunlara tek tıkla ulaşabildiği bir oyun evrenidir.">Oyun Dünyası is a gaming universe where everyone can reach free, safe and fun HTML5 games in one click.</p>
+        
+        <div class="hero-art"><span class="e" style="left:8%;top:40px;font-size:100px">🎮</span><span class="e" style="right:40px;top:20px;font-size:110px">🌍</span><span class="e" style="left:45%;top:110px;font-size:50px">⭐</span></div>
+      </section>
+      <div class="strip" style="--n:4;margin-top:14px">
+        <div><span class="ic">🎮</span><div><b data-orig="5.800+">5,800+</b><small data-orig="HTML5 Oyun">HTML5 Game</small></div></div>
+        <div><span class="ic">👥</span><div><b data-orig="2,4 Milyon">2.4 Million</b><small data-orig="Kayıtlı Oyuncu">Registered Players</small></div></div>
+        <div><span class="ic">🏆</span><div><b>320+</b><small data-orig="Aylık Turnuva">Monthly Tournament</small></div></div>
+        <div><span class="ic">💻</span><div><b data-orig="1.150">1,150</b><small data-orig="Geliştirici Ortağı">Developer Partner</small></div></div>
+      </div>
+
+      <div class="about-grid">
+        <section class="panel">
+          <div class="panel-head"><h2 data-orig="📖 Hikayemiz">📖 Our Story</h2></div>
+          <p>Oyun Dünyası was founded in 2021 by a small team of gaming enthusiasts with a single idea: <b>Playing games shouldn't require downloads, installation or expensive hardware.</b></p>
+          <p data-orig="Bugün telefondan bilgisayara her cihazda çalışan binlerce HTML5 oyunu, turnuvaları, ligleri ve arkadaşlarınla birlikte oynayabileceğin çok oyunculu modları tek bir çatı altında sunuyoruz.">Today we offer thousands of HTML5 games that run on every device from phone to computer, along with tournaments, leagues and multiplayer modes you can play with friends, all under one roof.</p>
+          <p data-orig="Bağımsız geliştiricilerle birlikte büyüyen kataloğumuzdaki her oyun, editör ekibimiz tarafından güvenlik, performans ve yaşa uygunluk açısından incelenir.">Every game in our catalogue, which grows together with independent developers, is reviewed by our editorial team for safety, performance and age suitability.</p>
+        </section>
+        <section class="panel glow">
+          <div class="panel-head"><h2 data-orig="🎯 Misyonumuz">🎯 Our Mission</h2></div>
+          <p>To offer players of all ages a <b>free, safe and fair</b> gaming experience; and to give developers a big stage where they can be rewarded for their work.</p>
+          <div class="panel-head" style="margin-top:10px"><h2 data-orig="🔭 Vizyonumuz">🔭 Our Vision</h2></div>
+          <p data-orig="Türkiye'nin ve bölgenin en sevilen tarayıcı oyun platformu olmak.">To be the most loved browser game platform in Türkiye and the region.</p>
+        </section>
+      </div>
+
+      <div class="vals">
+        <div class="icon-card"><span class="ic">🛡️</span><h3 data-orig="Güvenlik">Security</h3><p data-orig="Her oyun yayından önce incelenir; çocuklar için ebeveyn kontrolleri sunulur.">Every game is reviewed before release; parental controls are offered for children.</p></div>
+        <div class="icon-card"><span class="ic">⚖️</span><h3 data-orig="Adil Oyun">Fair Play</h3><p data-orig="Hile karşıtı sistemlerle turnuvalarda herkes eşit şartlarda yarışır.">Anti-cheat systems ensure everyone competes on equal terms in tournaments.</p></div>
+        <div class="icon-card"><span class="ic">🤝</span><h3 data-orig="Topluluk">Community</h3><p data-orig="Oyuncularımızın geri bildirimleri yol haritamızı belirler.">Our players' feedback shapes our roadmap.</p></div>
+        <div class="icon-card"><span class="ic">⚡</span><h3 data-orig="Erişilebilirlik">Accessibility</h3><p data-orig="İndirme yok, kurulum yok. Tarayıcını aç ve oyna.">No downloads, no installation. Open your browser and play.</p></div>
+      </div>
+
+      <section class="panel" style="margin-top:14px">
+        <div class="panel-head"><h2 data-orig="🗓️ Yolculuğumuz">🗓️ Our Journey</h2></div>
+        <div class="timeline">
+          <div class="tl-item"><b data-orig="2021 – Kuruluş">2021 – Founded</b><small data-orig="İlk 50 oyunla yayına çıktık.">We launched with our first 50 games.</small></div>
+          <div class="tl-item"><b data-orig="2022 – Turnuvalar">2022 – Tournaments</b><small data-orig="Haftalık turnuvalar ve liderlik tabloları geldi.">Weekly tournaments and leaderboards arrived.</small></div>
+          <div class="tl-item"><b data-orig="2023 – Geliştirici Programı">2023 – Developer Programme</b><small data-orig="Bağımsız geliştiricilere açıldık, katalog 1.000 oyunu aştı.">We opened up to independent developers and the catalogue passed 1,000 games.</small></div>
+          <div class="tl-item"><b data-orig="2024 – Çok Oyunculu Modlar">2024 – Multiplayer Modes</b><small data-orig="Gerçek zamanlı odalar ve iki kişilik oyunlar eklendi.">Real-time rooms and two-player games were added.</small></div>
+          <div class="tl-item"><b data-orig="2026 – 2,4 Milyon Oyuncu">2026 – 2.4 Million Players</b><small data-orig="Sezon 8 ve Oyun Olimpiyatları başladı.">Season 8 and the Game Olympics have started.</small></div>
+        </div>
+      </section>
+
+      <section class="panel" style="margin-top:14px">
+        <div class="panel-head"><h2 data-orig="👥 Ekibimiz">👥 Our Team</h2></div>
+        <div class="team">
+          <div class="member"><div class="av">👨‍💼</div><b>Kerem Aydın</b><br><small data-orig="Kurucu &amp; CEO">Founder &amp; CEO</small></div>
+          <div class="member"><div class="av">👩‍💻</div><b>Selin Yıldız</b><br><small data-orig="Teknoloji Direktörü">Chief Technology Officer</small></div>
+          <div class="member"><div class="av">👩</div><b>Elif Kaya</b><br><small data-orig="Baş Editör">Editor-in-Chief</small></div>
+          <div class="member"><div class="av">🧔</div><b>Murat Demir</b><br><small data-orig="Topluluk Yöneticisi">Community Manager</small></div>
+        </div>
+      </section>
+
+      <div class="cta-banner" style="margin-top:14px">
+        <div><h2 data-orig="Bize katılmak ister misin?">Would you like to join us?</h2><p data-orig="Oyununu yayınla ya da ekibimizle iletişime geç.">Publish your game or get in touch with our team.</p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-orange" href="gelistirici-sozlesmesi.html" data-orig="💻 Geliştirici Ol">💻 Become a Developer</a><a class="btn btn-outline" href="iletisim.html" data-orig="✉️ İletişim">✉️ Contact</a></div>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+
+
+</body>
+</html>

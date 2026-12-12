@@ -120,10 +120,10 @@ const HIDDEN = new Set(JSON.parse(localStorage.getItem('notInterested') || '[]')
 const saveHidden = () => localStorage.setItem('notInterested', JSON.stringify([...HIDDEN]));
 // Kayıtlı tür tercihlerini geri yükle
 const PREF = JSON.parse(localStorage.getItem('prefGenres') || 'null');
-if (PREF) document.querySelectorAll('#favGenres .chip').forEach(c => c.classList.toggle('on', PREF.includes(c.textContent.split(' ').slice(1).join(' '))));
+if (PREF) document.querySelectorAll('#favGenres .chip').forEach(c => c.classList.toggle('on', PREF.includes(T0(c).split(' ').slice(1).join(' '))));
 const reason = (g, fav) => fav.includes(g.g) ? `Sevdiğin tür: ${g.g}` : g.editor ? 'Editör seçimi' : g.r >= 4.8 ? 'Benzer oyuncular çok beğendi' : 'Popüler ve yüksek puanlı';
 function draw() {
-  const fav = [...document.querySelectorAll('#favGenres .chip.on')].map(c => c.textContent.split(' ').slice(1).join(' '));
+  const fav = [...document.querySelectorAll('#favGenres .chip.on')].map(c => T0(c).split(' ').slice(1).join(' '));
   localStorage.setItem('prefGenres', JSON.stringify(fav));
   let list = GAMES.filter(g => !HIDDEN.has(g.id) && (!fav.length || fav.includes(g.g))).sort((a, b) => b.r * b.v - a.r * a.v);
   // Her türden dengeli dağılım

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Account Settings – Oyun Dünyası</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>@media(max-width:900px){.page>.grid{grid-template-columns:1fr!important}}</style>
+</head>
+<body data-page="ayarlar" data-acct="hesap">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span><a href="panel.html" data-orig="Hesabım">My Account</a><span class="sep">›</span>Account Settings</div>
+        <h1><span class="hi">⚙️</span>Account Settings</h1>
+        <p class="lead" data-orig="Dil, saat dilimi, iletişim ve hesap tercihlerin.">Your language, time zone, contact and account preferences.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">⚙️</span></div>
+      </section>
+      <nav class="panel acct-nav" id="acctNav" aria-label="Account menu"></nav>
+      <div class="grid" style="grid-template-columns:1.5fr 1fr">
+        <section class="panel">
+          <div class="panel-head"><h2 data-orig="🌐 Bölge ve Dil">🌐 Region and Language</h2></div>
+          <div class="set-row"><div class="grow"><h4 data-orig="Arayüz dili">Interface language</h4><p data-orig="Menüler ve oyun açıklamaları">Menus and game descriptions</p></div><select class="select" id="lang"><option value="tr">Türkçe</option><option value="en">English</option></select></div>
+          <div class="set-row"><div class="grow"><h4 data-orig="Saat dilimi">Time zone</h4><p id="tzNow"></p></div><select class="select" id="tz"><option>Europe/Istanbul</option><option>Europe/Berlin</option><option>Europe/London</option><option>Asia/Baku</option><option>America/New_York</option></select></div>
+          <div class="set-row"><div class="grow"><h4 data-orig="Tarih biçimi">Date format</h4></div><div class="seg" id="df"></div></div>
+          <div class="panel-head" style="margin-top:14px"><h2 data-orig="✉️ İletişim">✉️ Contact</h2></div>
+          <div class="set-row"><div class="grow"><h4 data-orig="E-posta adresi">E-mail address</h4><p id="em"></p></div><a class="btn btn-ghost btn-sm" href="profil-duzenle.html" data-orig="Değiştir">Change</a></div>
+          <div class="set-row"><div class="grow"><h4 data-orig="Pazarlama e-postaları">Marketing e-mails</h4><p data-orig="Kampanya ve yeni oyun duyuruları (isteğe bağlı izin)">Campaign and new game announcements (optional consent)</p></div><span class="toggle" id="mkt" role="switch" tabindex="0" aria-label="Marketing e-mails"></span></div>
+          <div class="set-row"><div class="grow"><h4 data-orig="Haftalık oyun özeti">Weekly game summary</h4><p data-orig="Oynama süren ve kazandığın ödüller">Your play time and the rewards you earned</p></div><span class="toggle" id="wk" role="switch" tabindex="0" aria-label="Weekly summary"></span></div>
+          <div class="panel-head" style="margin-top:14px"><h2 data-orig="🎮 Oyun Tercihleri">🎮 Game Preferences</h2></div>
+          <div class="set-row"><div class="grow"><h4 data-orig="Otomatik bulut kaydı">Automatic cloud save</h4><p data-orig="Duraklatınca ve çıkarken ilerlemeni kaydet">Save your progress when pausing and exiting</p></div><span class="toggle on" id="autosave" role="switch" tabindex="0" aria-label="Autosave"></span></div>
+          <div class="set-row"><div class="grow"><h4 data-orig="Varsayılan ses seviyesi">Default volume</h4></div><input type="range" id="vol" min="0" max="100" style="width:180px" aria-label="Volume"></div>
+          <div class="set-row"><div class="grow"><h4 data-orig="Azaltılmış hareket">Reduced motion</h4><p data-orig="Animasyonları ve parlamaları azalt">Reduce animations and glow effects</p></div><span class="toggle" id="rm" role="switch" tabindex="0" aria-label="Reduced motion"></span></div>
+          <div style="margin-top:12px;display:flex;gap:8px;align-items:center"><button class="btn btn-primary" id="save" data-orig="💾 Kaydet">💾 Save</button><span id="st" class="muted" style="font-weight:700"></span></div>
+        </section>
+        <aside>
+          <section class="panel"><div class="panel-head"><h2 data-orig="👤 Hesap Bilgileri">👤 Account Details</h2></div><div class="kv-list" id="info"></div></section>
+          <section class="panel" style="margin-top:14px"><div class="panel-head"><h2 data-orig="🧰 Hesap İşlemleri">🧰 Account Actions</h2></div>
+            <div style="display:grid;gap:8px">
+              <a class="btn btn-ghost" href="guvenlik-ayarlari.html" data-orig="🔒 Şifre ve güvenlik">🔒 Password and security</a>
+              <a class="btn btn-ghost" href="gizlilik-ayarlari.html" data-orig="👁️ Gizlilik ayarları">👁️ Privacy settings</a>
+              <button class="btn btn-ghost" id="export" data-orig="📦 Verilerimi indir (JSON)">📦 Download my data (JSON)</button>
+              <button class="btn btn-ghost" id="logout" data-orig="🚪 Çıkış yap">🚪 Sign out</button>
+              <a class="btn btn-red" href="hesap-silme.html" data-orig="🗑️ Hesabı silme talebi">🗑️ Account deletion request</a>
+            </div></section>
+        </aside>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/account.js"></script>
+<script>
+// Bölümlü seçici: <div class="seg" data-k="..."> düğmeleri
+function seg(el, val, opts, onChange) {
+  el.innerHTML = opts.map(([v, t]) => `<button type="button" data-v="${v}" class="${v === val ? 'on' : ''}" aria-pressed="${v === val}">${t}</button>`).join('');
+  el.onclick = e => { const b = e.target.closest('button'); if (!b) return; el.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); onChange(b.dataset.v); };
+}
+
+const A = Object.assign({df: 'dmy', mkt: false, wk: true, autosave: true, vol: 70, rm: false}, store.get('acctPrefs', {}));
+lang.value = PROFILE.lang; tz.value = PROFILE.tz;
+let df = A.df; seg(document.getElementById('df'), df, [['dmy','31.12.2026'],['long','31 Aralık 2026'],['iso','2026-12-31']], v => { df = v; dirty(); });
+['mkt','wk','autosave','rm'].forEach(k => document.getElementById(k).classList.toggle('on', A[k]));
+vol.value = A.vol;
+document.getElementById('em').textContent = PROFILE.email + (PROFILE.emailVerified ? ' · ✔ Doğrulandı' : ' · ⚠️ Doğrulanmadı');
+const tick = () => document.getElementById('tzNow').textContent = 'Şu an: ' + new Date().toLocaleTimeString('tr-TR', {timeZone: tz.value, hour: '2-digit', minute: '2-digit'});
+tick();
+document.getElementById('info').innerHTML = [['Kullanıcı adı', esc(PROFILE.name)], ['Üyelik', fmtD(PROFILE.joined)], ['Hesap türü', 'Standart'], ['Hesap No', 'OD-' + (100000 + PROFILE.name.length * 7919 % 900000)], ['Durum', '🟢 Aktif']].map(r => `<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
+const dirty = () => document.getElementById('st').textContent = '● Kaydedilmemiş değişiklik';
+document.querySelector('.page').addEventListener('change', dirty);
+document.querySelector('.page').addEventListener('click', e => { if (e.target.closest('.toggle')) dirty(); });
+tz.onchange = () => { tick(); dirty(); };
+document.getElementById('save').onclick = () => {
+  saveProfile({lang: lang.value, tz: tz.value});
+  store.set('acctPrefs', {df, vol: +vol.value, ...Object.fromEntries(['mkt','wk','autosave','rm'].map(k => [k, document.getElementById(k).classList.contains('on')]))});
+  document.getElementById('st').textContent = '✔ Kaydedildi'; toast('✅ Hesap ayarları kaydedildi');
+  if (lang.value !== SITE_LANG) setTimeout(() => location.href = langUrl(lang.value), 600);
+};
+document.getElementById('export').onclick = () => {
+  const data = {profil: PROFILE, tercihler: store.get('acctPrefs', {}), favoriler: JSON.parse(localStorage.getItem('favs') || '[]'), xpDefteri: LEDGER, oturumlar: SESSIONS, kayitlar: allSaves(), olusturma: new Date().toISOString(), not: 'Demo dışa aktarma. Gerçek sistemde veri talebi KVKK kapsamında 30 gün içinde e-postayla iletilir.'};
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'})); a.download = 'oyun-dunyasi-verilerim.json'; a.click(); URL.revokeObjectURL(a.href); toast('📦 Veri dosyan indirildi');
+};
+document.getElementById('logout').onclick = () => { if (!confirm('Çıkış yapılsın mı?')) return; localStorage.removeItem('session'); sessionStorage.removeItem('session'); location.href = 'giris.html'; };
+</script>
+</body>
+</html>

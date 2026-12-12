@@ -162,7 +162,7 @@ document.getElementById('upList').onclick = e => {
   const r = e.target.closest('.remind'), h = e.target.closest('.heart'), b = e.target.closest('.beta'), t = e.target.closest('.t');
   if (r) { const on = !REM.has(r.dataset.n); on ? REM.add(r.dataset.n) : REM.delete(r.dataset.n); saveSet('reminders', REM); draw(); toast(on ? 'Yayın gününde seni haberdar edeceğiz. Tarih değişirse de bildiririz.' : 'Hatırlatıcı kaldırıldı'); }
   if (b) { if (BETA.has(b.dataset.n)) return toast('Bu oyun için beta başvurun zaten alındı'); openBeta(b.dataset.n); }
-  if (t) openTrailer(UP.find(u => u.n === t.closest('.up-row').querySelector('h4').textContent));
+  if (t) openTrailer(UP.find(u => u.n === T0(t.closest('.up-row').querySelector('h4'))));
   if (h) { h.classList.toggle('on'); h.textContent = h.classList.contains('on') ? '♥' : '♡'; }
 };
 document.getElementById('days').addEventListener('select', e => { hlDay = +e.detail.dataset.d; draw(); document.querySelector('.up-row.hl')?.scrollIntoView({behavior:'smooth', block:'center'}); });

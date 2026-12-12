@@ -1,0 +1,254 @@
+2640	👍 Popular
+2641	👑 Achievement Badges (10/15)
+2642	👑 Editor Rating
+2643	👑 Top Teams (Clans)
+2644	👑 Editor's Pick of the Week
+2645	👑 Crown + Golden Cup cover
+2646	👑 New Record!
+2647	👤 Account
+2648	👤 Account Details
+2649	👥 Friend activity
+2650	👥 My friends list
+2651	👥 Friend Request
+2652	👥 Invite Your Friend!
+2653	👥 Pending friend request
+2654	👥 Our Team
+2655	👥 Times Played
+2656	👥 Player Results (
+2657	👥 Players (
+2658	👥 Team Games (128)
+2659	👥 My Team: Oyun Klanı
+2660	👥 Multiplayer
+2661	👥 Multiplayer
+2662	👥 Features
+2663	👨‍👩‍👧 You are under 13
+2664	💎 100 Gems
+2665	💎 Gems
+2666	💡 For a faster solution
+2667	💡 Games Similar to Your Favourites
+2668	💡 How to Earn XP
+2669	💡 Suggestions & Feedback
+2670	💡 Tips
+2671	💬 Player Reviews (
+2672	💬 Chat
+2673	💬 Reply
+2674	💬 Messages
+2675	💬 Comments (
+2676	💬 Read reviews ›
+2677	💬 Featured Reviews
+2678	💳 Payment & Premium
+2679	💻 Active Sessions
+2680	💻 Become a Developer
+2681	💻 Windows · Chrome
+2682	💻 macOS · Firefox
+2683	💾 Save Avatar
+2684	💾 Save
+2685	💾 Saved game found
+2686	💾 Game saved
+2687	💾 Last save:
+2688	💾 Last save: {0} · 🎯 Level {1} · {2} {3} · v{4}
+2689	💾 Save My Preferences
+2690	📄 Version 2.1
+2691	📅 This Month
+2692	📅 This Week
+2693	📅 Added This Week (12)
+2694	📅 This Year
+2695	📅 Period
+2696	📅 Daily Quests
+2697	📅 Popular This Week
+2698	📅 Entry
+2699	📅 Planned Maintenance
+2700	📅 Last updated: 1 December 2026
+2701	📅 Release / Update
+2702	📅 Release Calendar
+2703	📅 {0} December 2026
+2704	📈 Usage This Week
+2705	📈 Performance
+2706	📈 Trending Games
+2707	📈 Difficulty
+2708	📊 Comparison
+2709	📊 Category Statistics
+2710	📊 Your Game Progress
+2711	📊 Rating Breakdown
+2712	📊 Rating Comparison
+2713	📊 Your Game Report
+2714	📊 Level Table
+2715	📊 Your Rank
+2716	📊 Summary
+2717	📊 My Statistics
+2718	📋 Details
+2719	📋 My Support Tickets
+2720	📋 Go to My Requests
+2721	📌 Pinned ·
+2722	📌 Pinned · {0}
+2723	📍 Address
+2724	📎 Choose a file or drag and drop (PNG, JPG – max. 5 MB)
+2725	📖 Our Story
+2726	📚 Number of Levels
+2727	📚 Editor's Collections
+2728	📚 Educational
+2729	📚 Browse Topics
+2730	📚 Related Posts
+2731	📜 Recent Security Events
+2732	📝 Suggest a Game
+2733	📝 Contact Form
+2734	📡 Connection lost
+2735	📣 Other Announcements
+2736	📤 Share Result
+2737	📦 20 MB
+2738	📦 Your data file was downloaded
+2739	📦 Download my data
+2740	📦 Download my data (JSON)
+2741	📨 Send Link
+2742	📨 Send
+2743	📨 Send Reset Link
+2744	📨 Submit Request
+2745	📨 Send Reply
+2746	📨 New code sent
+2747	📬 Newsletter
+2748	📰 Campaigns and news
+2749	📱 Android · Oyun Dünyası
+2750	📱 Device
+2751	📱 Devices
+2752	📱 Mobile friendly
+2753	📲 Set Up 2FA
+2754	📲 Push notifications
+2755	📲 iPad · Safari
+2756	📲 Two-Step Verification (2FA)
+2757	📶 Leaderboard
+2758	📶 Difficulty Level
+2759	📶 Offline Play
+2760	📶 Online (106)
+2761	🔀 Choose Another Game
+2762	🔀 Random Game Modes
+2763	🔀 Pick a Random Game
+2764	🔄 Updated:
+2765	🔄 Updated: {0}
+2766	🔄 Updated
+2767	🔄 Refresh
+2768	🔊 Notification sound
+2769	🔍 Search
+2770	🔍 Can find in search
+2771	🔍 Show in search
+2772	🔍 Filter (
+2773	🔍 Search games...
+2774	🔍 Search posts...
+2775	🔐 Changes require the PIN
+2776	🔐 Saves are tied to your account. Before loading, ownership, game version compatibility and data integrity (checksum) are checked. A deleted save cannot be recovered.
+2777	🔐 Save with PIN
+2778	🔑 Got a room code?
+2779	🔑 Change Password
+2780	🔑 Password changed
+2781	🔑 Update Password
+2782	🔒 This profile is private. Only friends can see the details.
+2783	🔒 Security notifications (sign-in from a new device, password change) cannot be turned off. You don't get notifications from players you blocked.
+2784	🔒 Security alerts
+2785	🔒 A locked cosmetic is selected. Buy or unlock it first.
+2786	🔒 Locked part selected:
+2787	🔒 Locked parts are bought in the store or unlocked by level. You can try them in the preview but can't save them.
+2788	🔒 Mastery
+2789	🔒 Who can see your statistics
+2790	🔒 Password and security
+2791	🔓 Sign-in from a new device
+2792	🔔 Get Notified
+2793	🔔 Notifications
+2794	🔔 Turn On Notifications
+2795	🔗 Link
+2796	🔗 Copy Link
+2797	🔗 Create Invite Link
+2798	🔗 Share
+2799	🔗 Share Profile
+2800	🔞 Age Limit
+2801	🔞 Age filter
+2802	🔥 Most Voted Requests
+2803	🔥 Explore, Play, Have Fun
+2804	🔥 Popular Searches
+2805	🔥 Popular Articles
+2806	🔥 Popular Games
+2807	🔥 Popular Two-Player Games
+2808	🔥 Featured Multiplayer Games
+2809	🔭 Our Vision
+2810	🔴 Urgent
+2811	🕐 10 Minutes (
+2812	🕐 5 Minutes (
+2813	🕐 {0}–{1} · ⏱ {2} min · Level {3} · {4}
+2814	🕒 Newest
+2815	🕘 Comparison History
+2816	🕘 Games Similar to What You Played Recently
+2817	🕘 Your Recent Random Games
+2818	🕘 Working Hours
+2819	🕸️ Skill Map
+2820	🕹️ Game Modes
+2821	🕹️ My game history
+2822	🕹️ Recently Played
+2823	🖥️ Same Device (108)
+2824	🖥️ Device
+2825	🖥️ Device Compatibility
+2826	🖥️ Desktop
+2827	🖥️ Services
+2828	🖥️ 📱 On all devices
+2829	🖨️ Print
+2830	🖼️ Cover and Frame
+2831	🖼️ Cover: Green Valley
+2832	🗂️ Past Incidents
+2833	🗑️ Account deletion request
+2834	🗑️ Send My Account Deletion Request
+2835	🗑️ Delete my account
+2836	🗑️ Save deleted
+2837	🗓️ This Month
+2838	🗓️ Our Journey
+2839	🗺️ My Game World
+2840	😕 No questions match your search.
+2841	🚀 Create My Account
+2842	🚀 Shortcuts
+2843	🚀 Games Coming Soon
+2844	🚀 Upcoming Games
+2845	🚀 Coming Soon (12)
+2846	🚀 Sign Up
+2847	🚗 Garage
+2848	🚩 Level
+2849	🚪 All other sessions signed out
+2850	🚪 Sign out all other sessions
+2851	🚪 Signed out
+2852	🚪 Sign Out
+2853	🚪 Sign out
+2854	🚫 Blocked Players
+2855	🛒 Pending purchase request
+2856	🛒 Purchases
+2857	🛟 Help Centre
+2858	🛡️ Editor's Choice
+2859	🛡️ Security
+2860	🛡️ HTML5
+2861	🛡️ Usernames and descriptions pass automatic content moderation. Text containing insults, personal information or ads is not accepted.
+2862	🛡️ My League Progress
+2863	🛡️ Team Results (
+2864	🛡️ Teams (
+2865	🟠 High
+2866	🟢 Active
+2867	🟢 Normal
+2868	🟢 All systems operational.
+2869	🟢 Online status
+2870	🤝 Co-op (64)
+2871	🧑 Profile details
+2872	🧑‍🤝‍🧑 Online Friends
+2873	🧠 Original mechanics
+2874	🧩 Puzzle
+2875	🧩 Category Breakdown
+2876	🧪 Apply
+2877	🧪 Beta (5)
+2878	🧪 Try before reporting
+2879	🧬 Game Profile Comparison
+2880	🧭 Genres You Might Like to Explore
+2881	🧭 Sense of discovery
+2882	🧭 Go to Dashboard
+2883	🧭 Adventure
+2884	🧭 What's on the Platform?
+2885	🧰 Account Actions
+2886	🧹 Clear read
+2887	🧾 Backup codes
+2888	🧾 Regenerate backup codes
+2889	🪖 Helmet accessory
+2890	🪙 500 Coins
+2891	🪙 Coins
+2892	🪙 Coins Collected
+2893	🪜 Career Steps

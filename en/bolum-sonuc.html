@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Level Complete – Oyun Dünyası</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+.wrap{max-width:920px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:14px}
+.celebrate{position:relative;text-align:center;padding:16px 20px 22px;overflow:hidden;min-height:260px;border-radius:16px;border:1px solid var(--line2);
+  background:radial-gradient(500px 220px at 50% 30%,rgba(255,138,26,.4),transparent 70%),linear-gradient(180deg,#3a1290,#7a1f6a 60%,#2a1050)}
+.celebrate .crumb{justify-content:flex-start}
+.stars3{display:flex;justify-content:center;align-items:flex-end;gap:10px;margin-top:4px}
+.stars3 span{font-size:64px;filter:drop-shadow(0 0 14px rgba(255,194,26,.9));transform:scale(0);animation:pop .5s forwards}
+.stars3 span:nth-child(2){font-size:86px;animation-delay:.25s}
+.stars3 span:nth-child(3){animation-delay:.5s}
+.stars3 span.off{filter:grayscale(1) brightness(.5)}
+@keyframes pop{70%{transform:scale(1.2)}100%{transform:scale(1)}}
+.banner{display:inline-block;margin-top:6px;padding:10px 40px;border-radius:40px;border:3px solid #ffb23a;background:linear-gradient(180deg,#8b1fd8,#5a0fa0);box-shadow:0 0 30px rgba(255,138,26,.7);font-family:'Baloo 2';font-size:42px;font-weight:800;font-style:italic;line-height:1.1}
+.sub{display:inline-block;margin-top:10px;padding:6px 22px;border-radius:20px;background:rgba(10,8,40,.8);font-weight:800;font-size:18px}
+.flag{position:absolute;top:50px;font-size:80px}
+.confetti{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(320px) rotate(540deg)}}
+.score-card{display:grid;grid-template-columns:1.2fr 1fr;padding:0;overflow:hidden;border:2px solid #ff8a1a;box-shadow:0 0 26px rgba(255,138,26,.45)}
+.score-card>div{padding:18px 22px}
+.score-card>div+div{border-left:1px solid var(--line2)}
+.score{display:flex;align-items:center;gap:16px}
+.score .cup{font-size:76px}
+.score b{display:block;font-family:'Baloo 2';font-size:58px;line-height:1;background:linear-gradient(180deg,#fff,#ffd84a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.newrec{display:inline-block;background:linear-gradient(90deg,#ffb23a,#ff7a12);padding:2px 10px;border-radius:8px;font-size:13px;font-weight:800;margin-left:10px}
+.kv{display:flex;align-items:center;gap:10px;padding:7px 0;font-weight:700;font-size:15px}
+.kv b{margin-left:auto;font-family:'Baloo 2';font-size:20px}
+.rewards{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.rw{text-align:center;padding:12px 6px;border-radius:12px;border:1px solid var(--line2);background:rgba(10,8,40,.5)}
+.rw .ic{font-size:40px;display:block}
+.rw b{font-family:'Baloo 2';font-size:20px;display:block;line-height:1.1}
+.rw small{font-weight:700;color:#ddd}
+.rank-big{display:flex;align-items:center;gap:16px}
+.rank-big .place{font-family:'Baloo 2';font-size:64px;font-weight:800;line-height:1;text-align:center;color:var(--gold);text-shadow:0 0 18px rgba(255,194,26,.6)}
+.rank-big .place small{display:block;font-size:22px;color:#fff}
+.lb{flex:1}
+.lb div{display:flex;align-items:center;gap:10px;padding:5px 10px;border-radius:8px;font-weight:800;font-size:13.5px}
+.lb div.me{background:linear-gradient(90deg,#ff8a1a,#ff5a1a)}
+.lb div span:last-child{margin-left:auto}
+.tline{display:flex;align-items:center;gap:8px;padding:5px 0;font-weight:700;font-size:13.5px}
+.tline .grow{flex:1}
+.ok{color:var(--green)}
+.actions{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body data-page="kategoriler">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+      <div class="wrap">
+
+        <section class="celebrate" id="celebrate">
+          <div class="crumb"><a href="index.html">🏠</a><span class="sep">›</span><a id="crumbGame" class="gName" href="oyun-detay.html"></a><span class="sep">›</span>Level Result</div>
+          <span class="flag" style="left:40px">🏁</span><span class="flag" style="right:40px;transform:scaleX(-1)">🏁</span>
+          <div class="stars3" id="stars"><span>⭐</span><span>⭐</span><span>⭐</span></div>
+          <div class="banner" data-orig="Bölüm Tamamlandı!">Level Complete!</div><br>
+          <div class="sub" id="lvlName" data-orig="Bölüm 9 – Liman Pisti">Level 9 – Harbour Track</div>
+        </section>
+
+        <section class="panel score-card">
+          <div class="score">
+            <span class="cup">🏆</span>
+            <div><span style="font-size:22px;font-weight:800" data-orig="Skorun">Your score</span><span class="newrec" data-orig="👑 Yeni Rekor!">👑 New Record!</span>
+              <b id="scoreVal" data-orig="452.780">452,780</b>
+              <div style="font-weight:700">Previous Record: 431,250 <span class="green" id="diff" data-orig="▲ +21.530">▲ +21,530</span></div></div>
+          </div>
+          <div>
+            <div class="kv">⏱ Level Time<b id="time" data-orig="02:14.365">02:14,365</b></div>
+            <div class="kv">🌀 Average Speed<b data-orig="188 km/s">188 km/h</b></div>
+            <div class="kv">🪙 Coins Collected<b data-orig="1.240">1,240</b></div>
+            <div class="kv">⭐ Flawless Drive<b id="perfect" class="green">✔</b></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><h3 data-orig="🎁 Kazanılan Ödüller">🎁 Rewards Earned</h3></div>
+          <div class="rewards">
+            <div class="rw"><span class="ic">💠</span><b data-orig="+2.500">+2,500</b><small data-orig="Deneyim Puanı">Experience Points</small></div>
+            <div class="rw" style="border-color:#ffb23a"><span class="ic">🪙</span><b data-orig="+1.240">+1,240</b><small data-orig="Coin">Coins</small></div>
+            <div class="rw"><span class="ic">💎</span><b>+50</b><small data-orig="Elmas">Gems</small></div>
+            <div class="rw"><span class="ic">🔧</span><b data-orig="Araç Parçası">Vehicle Part</b><small>(Motor)</small></div>
+            <div class="rw"><span class="ic">🎖️</span><b data-orig="Bölüm 9">Level 9</b><small data-orig="Rozeti">Badge</small></div>
+          </div>
+        </section>
+
+        <div class="grid cols-2">
+          <section class="panel"><div class="panel-head" style="margin-bottom:6px"><h3 data-orig="🏁 Bölüm İlerlemesi">🏁 Level Progress</h3></div>
+            <div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px"><span data-orig="9 / 20 Bölüm Tamamlandı">9 / 20 Levels Completed</span><b data-orig="%45">45%</b></div><div class="bar purple lg"><i style="width:45%"></i></div></section>
+          <section class="panel"><div class="panel-head" style="margin-bottom:6px"><h3>🏆 Category Progress <small class="muted" data-orig="(Yarış Oyunları)">(Racing Games)</small></h3></div>
+            <div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px"><span data-orig="20 / 60 Yıldız">20 / 60 Stars</span><b data-orig="%33">33%</b></div><div class="bar gold lg"><i style="width:33%"></i></div></section>
+        </div>
+
+        <div class="grid" style="grid-template-columns:1.15fr 1fr">
+          <section class="panel">
+            <div class="panel-head" style="margin-bottom:6px"><h3 data-orig="📊 Sıralaman">📊 Your Rank</h3></div>
+            <div class="rank-big"><div class="place" id="place">3.<small data-orig="Sıra">Rank</small></div><div class="lb" id="lb"></div></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head" style="margin-bottom:6px"><h3 data-orig="🎯 Görev Durumu">🎯 Quest Status</h3></div>
+            <div class="tline"><span class="ok">✔</span><span class="grow" data-orig="Bölümü tamamla">Complete the level</span>1/1 <span class="ok">✔</span></div>
+            <div class="tline"><span class="ok">✔</span><span class="grow" data-orig="En az 2 yıldız al">Get at least 2 stars</span>2/2 <span class="ok">✔</span></div>
+            <div class="tline"><span>☐</span><span class="grow" data-orig="Süreyi 02:10 altına indir">Get the time under 02:10</span>0/1</div>
+            <div class="tline" style="margin-top:6px;padding:8px 12px;border-radius:10px;border:1px solid var(--line2)"><b class="grow gold" data-orig="Görev Ödülü:">Quest Reward:</b><span class="tag">+500 XP</span><span class="tag">🪙 +250</span></div>
+          </section>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-primary btn-lg" id="againBtn" href="oyun-oyna.html" data-orig="↻ Tekrar Oyna">↻ Play Again</a>
+          <button class="btn btn-outline btn-lg" id="shareBtn" data-orig="📤 Sonucu Paylaş">📤 Share Result</button>
+          <a class="btn btn-orange btn-lg" id="nextBtn" href="bolum-secimi.html" style="padding-left:60px;padding-right:60px" data-orig="Sonraki Bölüm ›">Next Level ›</a>
+          <a class="btn btn-primary btn-lg" id="levelsBtn" href="bolum-secimi.html" data-orig="Bölümler">Levels</a>
+        </div>
+
+      </div>
+    </div>
+    <footer id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script>
+const g = byId(qs('id') || 1);
+document.querySelectorAll('.gName').forEach(e => e.textContent = g.n);
+document.getElementById('crumbGame').href = `oyun-detay.html?id=${g.id}`;
+document.getElementById('againBtn').href = `oyun-oyna.html?id=${g.id}`;
+document.getElementById('nextBtn').href = document.getElementById('levelsBtn').href = `bolum-secimi.html?id=${g.id}`;
+
+// Oyun ekranından gelen sonuç varsa onu kullan
+const race = JSON.parse(sessionStorage.getItem('lastRace') || 'null');
+let pos = 3;
+if (race && race.id === g.id) {
+  pos = race.pos;
+  const ms = race.time, f = n => String(n).padStart(2, '0');
+  document.getElementById('time').textContent = `${f(Math.floor(ms / 60000))}:${f(Math.floor(ms / 1000) % 60)}.${String(Math.floor(ms % 1000)).padStart(3, '0')}`;
+  const score = Math.max(100000, 520000 - pos * 18000 - race.hits * 9000);
+  document.getElementById('scoreVal').textContent = fmt(score);
+  const d = score - 431250;
+  document.getElementById('diff').textContent = (d >= 0 ? '▲ +' : '▼ ') + fmt(d);
+  document.getElementById('diff').className = d >= 0 ? 'green' : '';
+  if (d < 0) document.querySelector('.newrec').remove();
+  if (race.hits) { const p = document.getElementById('perfect'); p.textContent = '✖'; p.className = ''; }
+  const starCount = pos <= 3 ? 3 : pos <= 5 ? 2 : 1;
+  [...document.getElementById('stars').children].forEach((s, i) => s.classList.toggle('off', i >= starCount));
+  // Ödül tekil işlenir: aynı sonuç sayfası yenilenirse ikinci kez verilmez
+  const key = 'awarded_' + g.id + '_' + race.time;
+  if (sessionStorage.getItem(key)) setTimeout(() => toast('Bu yarışın ödülleri zaten hesabına işlendi'), 600);
+  else sessionStorage.setItem(key, '1');
+}
+
+/* Sonuç paylaşma: cihaz paylaşım menüsü varsa onu, yoksa panoya kopyalama */
+document.getElementById('shareBtn').onclick = async () => {
+  const stars = [...document.getElementById('stars').children].filter(x => !x.classList.contains('off')).length;
+  const text = `🏁 ${g.n} yarışında ${pos}. oldum! ${'⭐'.repeat(stars)} · Skor ${document.getElementById('scoreVal').textContent} · Süre ${document.getElementById('time').textContent}. Sen de dene:`;
+  const url = location.href.replace(/bolum-sonuc\.html.*/, `oyun-detay.html?id=${g.id}`);
+  try {
+    if (navigator.share) await navigator.share({title:'Oyun Dünyası', text, url});
+    else { await navigator.clipboard.writeText(text + ' ' + url); toast('Sonuç panoya kopyalandı, istediğin yere yapıştırabilirsin'); }
+  } catch (e) { if (e.name !== 'AbortError') toast('Paylaşılamadı: ' + e.message); }
+};
+document.getElementById('place').innerHTML = `${pos}.<small>Sıra</small>`;
+const names = ['TurboTR','RaceMaster','SpeedX','DriftQueen','NightWolf'];
+const rows = names.slice(0, 4); rows.splice(pos - 1, 0, 'ShadowTR');
+document.getElementById('lb').innerHTML = rows.slice(0, 5).map((n, i) =>
+  `<div class="${n === 'ShadowTR' ? 'me' : ''}"><span>${i + 1}</span><span class="avatar sm">${n === 'ShadowTR' ? '🧑' : '👤'}</span>${n}<span>${fmt(468950 - i * 7500)}</span></div>`).join('');
+
+// Konfeti
+const c = document.getElementById('celebrate');
+const colors = ['#ffd84a','#ff4fd8','#22e3ff','#27e07a','#ff8a1a'];
+for (let i = 0; i < 40; i++) {
+  const s = document.createElement('i'); s.className = 'confetti';
+  s.style.left = Math.random() * 100 + '%'; s.style.background = colors[i % 5];
+  s.style.animationDuration = 2 + Math.random() * 3 + 's'; s.style.animationDelay = -Math.random() * 4 + 's';
+  c.appendChild(s);
+}
+</script>
+</body>
+</html>

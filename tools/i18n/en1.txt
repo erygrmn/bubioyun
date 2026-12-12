@@ -1,0 +1,330 @@
+330	Vehicle
+331	Vehicle Part
+332	The vehicle variety and level design are excellent. The night race especially is legendary! 🔥
+333	The tool also recommends the game that best suits your play habits. Try it now from the "Game Comparison" link in the menu.
+334	Background
+335	Friend
+336	Friends
+337	With Friends
+338	Enjoy two-player games with your friends!
+339	Play with your friends
+340	Friend request sent
+341	Ready for a fun rivalry with your friend on the same device or online?
+342	Invite your friend and play on the same screen.
+343	I don't play anymore
+344	You can now compare games side by side by difficulty, length and rating.
+345	=
+346	Never share your password or card details.
+347	Fire
+348	Fire and Water
+349	AtlasTR
+350	AtlasTR challenged you to a duel
+351	Avatar Creator
+352	Avatar Creator – Oyun Dünyası
+353	Avatars, themes, badges, costumes and more!
+354	Europe
+355	Month
+356	Settings
+357	Settings apply on all pages, including profile, search, leaderboards and chat, as soon as they are saved. For accounts under 13, the profile defaults to “Friends”.
+358	Monthly
+359	50 gems free every month
+360	Monthly Tournament
+361	Same Device (2 Players)
+362	Play on the Same Device
+363	Play quickly side by side on the same screen!
+364	Detail
+365	Your rate of spotting details and avoiding mistakes
+366	Short on time? Jump in for 5–10 minutes, have fun and turn your break into a treat!
+367	Reduced motion
+368	Azerbaijan
+369	On
+370	The open map and hidden areas reward replaying.
+371	Marketing activities with explicit consent
+372	Description
+373	The description cannot contain links, e-mail addresses or inappropriate language.
+374	Description, badges, showcase
+375	Games that won't open, freeze or don't save
+376	August
+377	Serious violation (cheating, threats, etc.)
+378	Mouth
+379	Enter the code below manually:
+380	START
+381	CPM
+382	Maintenance
+383	Maintenance notice
+384	Follow maintenance, update and event announcements.
+385	Balloon Pop
+386	Basketball Games
+387	Basketball Star
+388	Press
+389	Sometimes
+390	Invalid link
+391	Link removed
+392	Remove the link? All limits will be disabled.
+393	Link copied
+394	Link sent again
+395	Connection restored
+396	Link already used
+397	Link has expired
+398	Remove link
+399	Addictive
+400	We opened up to independent developers and the catalogue passed 1,000 games.
+401	Every game in our catalogue, which grows together with independent developers, is reviewed by our editorial team for safety, performance and age suitability.
+402	Editor-in-Chief
+403	Success rate
+404	Achievements & Badges
+405	Achievement unlocked
+406	Achievement ·
+407	Achievements
+408	Harassing, threatening or insulting other users
+409	I moved to another platform
+410	Start reminders, results
+411	Main changes: new rules for usernames, a faster reporting process and clearer sanctions for repeated violations.
+412	Skill Analysis
+413	Skill Analysis – Oyun Dünyası
+414	Skill Games
+415	You can cancel the deletion request by signing in during the waiting period
+416	No waiting
+417	Prefer not to say
+418	Remember me
+419	Link to a similar game (if any)
+420	Players like you loved it
+421	Berlin, DE
+422	Beta Application
+423	You must accept the beta terms
+424	I accept that the beta version may contain bugs and that I will not share its content.
+425	Beta testers try the game before release and give feedback. Places are limited.
+426	We're so glad you liked it! Your suggestion has been passed to the product team.
+427	Report
+428	Notification deleted
+429	Notification
+430	Thanks for your report!
+431	Notifications turned on
+432	My Notifications
+433	My Notifications – Oyun Dünyası
+434	Your notifications
+435	Running information security processes
+436	It is not a scientific aptitude or intelligence test.
+437	Explore unknown planets and complete missions!
+438	Thousands of HTML5 games, tournaments, quests, leagues and a huge gaming universe with your friends are waiting for you!
+439	Play with a friend
+440	Invite a friend and play online!
+441	Complete a puzzle
+442	Create your free account in a minute
+443	Once
+444	Each person may open only one account.
+445	Found a bug in a game? Report it and we'll fix it together with the developers.
+446	I'm looking forward to the next post.
+447	Finish in the top 3 in a racing game
+448	A single crash can cut your speed by more than half. Prefer safe lanes over risky overtaking in traffic.
+449	20+ fun categories and thousands of HTML5 games are waiting for you!
+450	Play Together
+451	Games you finished, stars you earned and your finish dates. Show off the best in your museum.
+452	Contact us
+453	Would you like to join us?
+454	Blog
+455	Blog Post – Oyun Dünyası
+456	Blog – Oyun Dünyası
+457	Block Building World
+458	Releasing This Month
+459	This Week
+460	These Terms of Use
+461	If an account is registered to this address, a reset link will arrive within a few minutes. Check your spam folder too.
+462	No games found in this subgenre.
+463	Complete the previous regions to unlock this region
+464	This level is locked. Complete the previous level first!
+465	This device
+466	No requests with this status.
+467	No games in this period
+468	No games in this period.
+469	No XP activity for this filter.
+470	No open rooms for this filter. You can create your own room.
+471	No sessions for this filter.
+472	No games for this filter.
+473	No games match these filters.
+474	12 new games added this week
+475	12 new HTML5 games were added to our catalogue this week. Highlights: Korsan Hazinesi, Blok İnşa Dünyası, Köprü Ustası and Okçu Efsanesi.
+476	games this week
+477	This save belongs to an old game version. It will be converted to the new version when loaded. Continue?
+478	These terms are governed by the laws of the Republic of Türkiye. Consumer Arbitration Committees and the courts of Istanbul have jurisdiction over disputes.
+479	These terms may be updated from time to time. Important changes are announced at least 15 days in advance via announcements and e-mail. Continuing to use the platform after an update means you accept the changes.
+480	By violating these terms or the
+481	This username is taken.
+482	This text is a sample template. It should be reviewed by a legal adviser for your company before publication.
+483	What do you think about this game?
+484	Your beta application for this game has already been received
+485	There is different progress for this game on two devices. Which one would you like to continue with? The save you don't choose is kept as a backup for 30 days.
+486	You blocked this player. You can't see their profile or messages.
+487	We won't recommend this game again
+488	No games in this rating range.
+489	Games won't open after this time
+490	No other games in this selection
+491	No games in this selection.
+492	You recently explored all games in this selection, so history was ignored
+493	This agreement
+494	This agreement is made between
+495	During this time, online games, tournaments and the store may be temporarily unavailable. Your saved game progress will not be affected.
+496	This reset link was not recognised. Make sure you copied the full link or request a new one.
+497	This ticket is closed. If the problem continues,
+498	The rewards for this race have already been added to your account
+499	Games above this age limit are hidden
+500	Today
+501	Today we offer thousands of HTML5 games that run on every device from phone to computer, along with tournaments, leagues and multiplayer modes you can play with friends, all under one roof.
+502	Today's Most Popular
+503	Puzzle
+504	Two different saves were found for Bulmaca Adası. Choose which one to keep.
+505	Puzzle Queen
+506	Puzzle Marathon
+507	Puzzle Games
+508	Puzzle Lover
+509	Puzzle Master
+510	Puzzle games are not only fun, they also support mental skills.
+511	5 brain benefits of puzzle games
+512	Puzzle Championship
+513	Puzzle, Brain, Maths and Memory games!
+514	Cloud Saves
+515	Your Cloud Saves
+516	Cloud save
+517	No saves in the cloud.
+518	From now on, notifications
+519	No notifications here.
+520	Wheat
+521	Region
+522	Complete 50% of the region
+523	Level
+524	Level 9
+525	Level 9 – Harbour Track
+526	Choose Level ›
+527	Level Select
+528	Level Select – Oyun Dünyası
+529	Level Result
+530	Level Complete – Oyun Dünyası
+531	Level Complete!
+532	Level-based · 3-star system
+533	You prefer level-based progression.
+534	Level complete
+535	Level {0} · {1} · {2}
+536	Levels
+537	Your level completion times and race placings
+538	Play Level ›
+539	Complete the level
+540	You subscribed to the newsletter 🎉
+541	Cyan
+542	Can Y.
+543	Live
+544	Live Support
+545	Couldn't find your answer?
+546	Chrome · Windows · Istanbul
+547	Chrome · Windows · Istanbul. If this wasn't you, change your password.
+548	Device
+549	Coins
+550	Coins & Gems
+551	For tournaments with a coin entry fee, the fee is deducted when you join
+552	Virtual items such as coins and gems cannot be exchanged for real money. For details see
+553	Coin and gem spending
+554	Coin and gem prizes cannot be converted to cash or transferred
+555	Coins and gems cannot be converted to cash, sold or transferred to other users.
+556	Can coins and gems be exchanged for money?
+557	How coins and gems are earned and used, and the rules that apply to them.
+558	Coins 🪙:
+559	SUPPORT & INFO
+560	More Recommendations ›
+561	More levels, a more colourful adventure!
+562	Show more
+563	Faster, tougher tracks! Back with new levels.
+564	For better results, try different keywords or browse our category pages!
+565	We'll work to do better. Your suggestion has been passed to the product team.
+566	Minutes
+567	The invitation is valid for 24 hours.
+568	Invite link copied!
+569	Mountain Curves
+570	Detective Case
+571	Detective Games
+572	Demo export. In the real system, data requests are sent by e-mail within 30 days under the KVKK.
+573	Demo: any 6-digit code is accepted.
+574	Demo: no real e-mail is sent.
+575	Demo: no real e-mail is sent. Your code:
+576	Experience Points
+577	Rate your experience
+578	Balanced matchmaking
+579	An exciting seaside race full of tough curves and long straights!
+580	Remembering and matching patterns trains short-term memory.
+581	Support
+582	Support Ticket
+583	Support Ticket Details – Oyun Dünyası
+584	Create Support Ticket
+585	Create Support Ticket – Oyun Dünyası
+586	My Support Tickets
+587	My Support Tickets – Oyun Dünyası
+588	Our support team is with you 24/7.
+589	Support tickets, feedback
+590	Answering support tickets
+591	View Details ›
+592	Deutsch
+593	In progress
+594	Tick the required (*) boxes to continue.
+595	Read More ›
+596	Rating
+597	Rate It
+598	Change
+599	Because they are digital content, under Article 15 of the Distance Contracts Regulation there is no right of withdrawal for virtual currency that has been credited to the account and started to be used. Incorrect or duplicate charges are refunded after review.
+600	Language
+601	Your language, time zone, contact and account preferences.
+602	Language, theme, sound settings
+603	Dinosaur Island
+604	Discord
+605	Laptop
+606	Other
+607	Other sessions signed out
+608	Other players are here to have fun just like you. Be respectful whether you win or lose.
+609	Let other players find you by your username
+610	Sign out of sessions on all other devices
+611	All other sessions signed out
+612	Signing out of all other sessions
+613	Min
+614	Hide full rooms
+615	Freeze
+616	Freezing / stuttering
+617	Immediate permanent closure
+618	Verify
+619	Verify and continue
+620	In your authenticator app
+621	Authenticator app
+622	No account to verify
+623	Date of birth
+624	Select your date of birth.
+625	Year of birth
+626	Drift Master
+627	Pause
+628	Paused
+629	Save your progress when pausing and exiting
+630	Status
+631	Status updated
+632	Status
+633	See status ›
+634	Announcement
+635	Announcement – Oyun Dünyası
+636	Announcements
+637	Announcements – Oyun Dünyası
+638	Read announcement ›
+639	DÜNYASI
+640	Duel
+641	Opponents worldwide
+642	It's fixed, thanks a lot!
+643	Fix
+644	Correction (reversal)
+645	Fixes
+646	Edit
+647	Think, plan, win!
+648	E-mail
+649	E-mail Verification – Oyun Dünyası
+650	E-mail address
+651	Your e-mail address
+652	Your e-mail address has been updated
+653	Changing your e-mail address
+654	E-mail changes are confirmed with your password; a confirmation code is sent to the new address.
+655	E-mail or username
+656	Enter your e-mail or username.
+657	Create your account in 30 seconds with e-mail or a social account.
+658	Open the link in the e-mail ›
+659	Enter the 6-digit code we sent to your e-mail to activate your account.

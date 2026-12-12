@@ -117,8 +117,8 @@ function pool() {
   return list;
 }
 function basePool() {
-  if (mode === 'cat') { const k = document.querySelector('#catOpts .chip.on').textContent.split(' ').slice(1).join(' '); return GAMES.filter(g => g.g === k); }
-  if (mode === 'diff') { const d = document.querySelector('#diffOpts .chip.on').textContent; return GAMES.filter(g => g.d === d); }
+  if (mode === 'cat') { const k = T0(document.querySelector('#catOpts .chip.on')).split(' ').slice(1).join(' '); return GAMES.filter(g => g.g === k); }
+  if (mode === 'diff') { const d = T0(document.querySelector('#diffOpts .chip.on')); return GAMES.filter(g => g.d === d); }
   if (mode === 'new') return GAMES.filter(g => g.isNew);
   return GAMES;
 }

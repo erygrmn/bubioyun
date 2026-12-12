@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Unfinished Games – Oyun Dünyası</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>.cont-row{display:flex;align-items:center;gap:14px;padding:10px;border-radius:14px;border:1px solid var(--line2);background:rgba(10,8,40,.45);margin-bottom:10px}
+.cont-row .grow{flex:1;min-width:0}.cont-row h4{font-size:18px}.cont-row p{color:var(--muted);font-weight:700;font-size:13px}
+.cont-row .acts{display:flex;flex-direction:column;gap:6px}
+.copt{text-align:center;display:flex;flex-direction:column;gap:4px;cursor:pointer;position:relative}.copt:hover{border-color:var(--cyan)}
+.copt em{position:absolute;top:6px;right:8px;font-style:normal;font-size:11px;font-weight:800;color:var(--green)}
+@media(max-width:600px){.cont-row{flex-wrap:wrap}.cont-row .acts{flex-direction:row;width:100%}.cont-row .acts>*{flex:1}}</style>
+</head>
+<body data-page="yarim" data-acct="yarim">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span><a href="panel.html" data-orig="Hesabım">My Account</a><span class="sep">›</span>My Unfinished Games</div>
+        <h1><span class="hi">⏯️</span>Your Unfinished Games</h1>
+        <p class="lead" data-orig="Son kaydın, bölümün ve ilerlemen. Kaldığın yerden devam et.">Your last save, level and progress. Continue where you left off.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">⏯️</span></div>
+      </section>
+      <nav class="panel acct-nav" id="acctNav" aria-label="Account menu"></nav>
+      <section class="panel"><div id="list"></div></section>
+      <div class="modal" id="conf" role="dialog" aria-modal="true" aria-labelledby="cT"><div class="panel glow box">
+        <button class="x" data-close aria-label="Close">✕</button><h3 id="cT" data-orig="⚠️ Kayıt çakışması">⚠️ Save conflict</h3>
+        <p class="muted" style="font-weight:600;margin:6px 0 12px" data-orig="Bu oyun için iki cihazda farklı ilerleme var. Hangisiyle devam etmek istersin? Seçmediğin kayıt 30 gün yedekte tutulur.">There is different progress for this game on two devices. Which one would you like to continue with? The save you don't choose is kept as a backup for 30 days.</p>
+        <div class="grid" style="grid-template-columns:1fr 1fr" id="cOpts"></div></div></div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/account.js"></script>
+<script>
+function rows() {
+  const S = allSaves(), seen = new Set();
+  return S.filter(s => { const k = s.g; if (seen.has(k)) return false; seen.add(k); return true; });
+}
+function draw() {
+  const L = rows();
+  document.getElementById('list').innerHTML = L.length ? L.map(s => { const g = byId(s.g);
+    return `<div class="cont-row"><div class="thumb-sm" style="background:${genre(g).bg};width:120px;height:72px;font-size:38px">${g.e}</div>
+      <div class="grow"><h4>${g.n} ${s.conflict ? '<span class="tag" style="background:var(--red);border-color:var(--red);font-size:11px">Çakışma</span>' : ''}</h4>
+        <p>💾 Son kayıt: ${ago(s.at)} · 🎯 Bölüm ${s.lvl} · ${({'Masaüstü':'🖥️','Telefon':'📱','Tablet':'📲','Bu cihaz':'💻'})[s.dev] || ''} ${s.dev} · v${s.ver}</p>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:6px;max-width:380px"><div class="prog" style="flex:1"><i style="width:${s.pct}%"></i></div><b style="font-size:13px">%${s.pct}</b></div></div>
+      <div class="acts"><button class="btn btn-orange" data-play="${g.id}" data-c="${s.conflict ? 1 : ''}">▶ Devam Et</button><a class="btn btn-ghost btn-sm" href="oyun-kayitlarim.html">☁️ Kayıtlar</a></div></div>`; }).join('')
+    : '<div class="empty-state"><span class="e">🎉</span>Yarım kalan oyunun yok. Her şeyi bitirmişsin!<br><a class="btn btn-primary btn-sm" style="margin-top:10px" href="rastgele.html">🎲 Yeni bir oyun bul</a></div>';
+}
+const conf = document.getElementById('conf');
+document.getElementById('list').addEventListener('click', e => {
+  const b = e.target.closest('[data-play]'); if (!b) return;
+  if (!b.dataset.c) return location.href = `oyun-oyna.html?id=${b.dataset.play}`;
+  const s = allSaves().find(x => x.g === +b.dataset.play && x.conflict);
+  document.getElementById('cOpts').innerHTML = [[s.dev, s.at, s.pct, 'a'], [s.conflict.dev, s.conflict.at, s.conflict.pct, 'b']].map(o => `<button class="panel copt" data-k="${o[3]}" data-g="${s.g}"><b>${o[0]}</b><small>${fmtDT(o[1])}</small><span class="gold">%${o[2]} ilerleme</span>${o[1] === Math.max(s.at, s.conflict.at) ? '<em>En yeni</em>' : ''}</button>`).join('');
+  conf.classList.add('show');
+});
+conf.addEventListener('click', e => {
+  if (e.target === conf || e.target.closest('[data-close]')) return conf.classList.remove('show');
+  const o = e.target.closest('.copt'); if (!o) return;
+  toast('Seçilen kayıt yükleniyor…'); setTimeout(() => location.href = `oyun-oyna.html?id=${o.dataset.g}`, 700);
+});
+addEventListener('keydown', e => { if (e.key === 'Escape') conf.classList.remove('show'); });
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Categories – Oyun Dünyası</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+.cat-card{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/10;border:1px solid var(--line2);display:flex;flex-direction:column;justify-content:flex-end;padding:10px 12px;transition:transform .15s,box-shadow .15s}
+.cat-card:hover{transform:translateY(-4px);box-shadow:0 10px 26px rgba(139,61,255,.45);border-color:#c54dff}
+.cat-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(10,8,40,.92))}
+.cat-card .ce{position:absolute;top:8%;left:50%;transform:translateX(-50%);font-size:60px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5));transition:transform .2s}
+.cat-card:hover .ce{transform:translateX(-50%) scale(1.12)}
+.cat-card h4{position:relative;z-index:1;font-size:18px}
+.cat-card small{position:relative;z-index:1;font-weight:700;font-size:13px}
+.cat-card .subs{position:relative;z-index:1;display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.cat-card .sub{padding:1px 8px;border-radius:10px;font-size:11px;font-weight:800;background:rgba(10,8,40,.65);border:1px solid rgba(255,255,255,.25)}
+.cat-card .sub:hover{background:var(--grad)}
+.cat-card .mast{position:absolute;z-index:2;top:8px;left:8px;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:800;background:linear-gradient(90deg,#ffb23a,#ff7a12)}
+.cat-card .mast.lock{background:rgba(10,8,40,.75);color:#d8d4ff}
+.cat-card .go{position:absolute;z-index:1;right:10px;bottom:12px;width:30px;height:30px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;font-weight:900}
+.wide-row{display:grid;grid-template-columns:1fr 1.65fr;gap:14px}
+.mp-card{display:flex;align-items:center;gap:18px;padding:18px 22px;background:linear-gradient(135deg,#1f3a9a,#1a1660)}
+.mp-card .big{font-size:56px}
+.mp-card h3{font-size:22px}
+.coll{position:relative;border-radius:14px;overflow:hidden;min-height:140px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid var(--line2)}
+.coll::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(10,8,40,.9))}
+.coll .ce{position:absolute;top:8px;right:14px;font-size:58px}
+.coll h4,.coll p{position:relative;z-index:1}
+.coll h4{font-size:19px}
+.coll p{font-size:12.5px;font-weight:600;color:#e6e3ff}
+.carousel{display:flex;align-items:center;gap:10px}
+.carousel .track{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+</style>
+</head>
+<body data-page="kategoriler">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero tall">
+        <h1><span class="grad" style="color:#fff;-webkit-text-fill-color:#fff" data-orig="Oyun Kategorileri">Game Categories</span></h1>
+        <p class="lead" data-orig="Birbirinden eğlenceli 20+ kategori, binlerce HTML5 oyun seni bekliyor!">20+ fun categories and thousands of HTML5 games are waiting for you!</p>
+        <div class="hero-art">
+          <span class="e" style="left:0;top:20px;font-size:110px">🏰</span>
+          <span class="e" style="left:38%;top:70px;font-size:70px">🧑‍🚀</span>
+          <span class="e" style="right:0;top:24px;font-size:86px">🎮</span>
+          <span class="e" style="left:30%;top:10px;font-size:40px">🎈</span>
+        </div>
+      </section>
+      <div class="strip" style="--n:5">
+        <div><span class="ic">🕹️</span><div><b>20+</b><small data-orig="Kategori">Category</small></div></div>
+        <div><span class="ic">📚</span><div><b data-orig="5.800+">5,800+</b><small data-orig="Oyun">Game</small></div></div>
+        <div><span class="ic">👥</span><div><b data-orig="2,4 M+">2.4 M+</b><small data-orig="Oyuncu">Player</small></div></div>
+        <div><span class="ic">🏆</span><div><b>320+</b><small data-orig="Turnuva">Tournament</small></div></div>
+        <div><span class="ic">🛡️</span><div><b>48</b><small data-orig="Lig">League</small></div></div>
+      </div>
+
+      <div class="grid cols-5" id="catGrid"></div>
+
+      <div class="wide-row">
+        <a href="cok-oyunculu.html" class="panel mp-card"><span class="big">👥</span><div><h3 data-orig="Çok Oyunculu (Multiplayer)">Multiplayer</h3><small class="muted" data-orig="🎮 325 Oyun">🎮 325 Games</small></div></a>
+        <div class="panel cta-banner" style="background:linear-gradient(110deg,#3a1290,#6a1fd8)">
+          <span class="big">🎮</span>
+          <div class="grow"><h3 style="font-style:normal;font-size:20px" data-orig="Tüm Kategorileri Keşfet!">Explore All Categories!</h3><p class="muted" data-orig="Yeni oyunlar, popüler içerikler ve kategoriye özel turnuvalar burada!">New games, popular content and category tournaments are here!</p></div>
+          <a href="oyunlar.html" class="btn btn-orange" data-orig="Tüm Oyunları Gör ›">See All Games ›</a>
+        </div>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head"><h2 class="plain" data-orig="🏆 Öne Çıkan Kategori Koleksiyonları">🏆 Featured Category Collections</h2></div>
+        <div class="carousel">
+          <button class="arrow-btn" id="prev">‹</button>
+          <div class="track" id="collTrack"></div>
+          <button class="arrow-btn" id="next">›</button>
+        </div>
+        <div class="dots" id="collDots" data-group style="margin-top:12px"><i class="on"></i><i></i><i></i></div>
+      </section>
+
+    </div>
+    <footer id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script>
+const CATS = [
+  ['Yarış Oyunları','🏎️',482,'Yarış'],['Motosiklet Oyunları','🏍️',376,'Yarış'],['Strateji Oyunları','🏰',521,'Strateji'],['Macera Oyunları','🧒',418,'Macera'],['Bulmaca Oyunları','🧩',394,'Bulmaca'],
+  ['Zeka Oyunları','🧠',367,'Zeka'],['Matematik Oyunları','➗',198,'Eğitim'],['Kelime Oyunları','🔤',325,'Kelime'],['Futbol Oyunları','⚽',312,'Spor'],['Basketbol Oyunları','🏀',176,'Spor'],
+  ['Simülasyon Oyunları','🚚',508,'Simülasyon'],['Çiftlik Oyunları','🐄',289,'Simülasyon'],['İşletme Yönetimi','🏪',246,'Simülasyon'],['Şehir Kurma','🏙️',302,'Simülasyon'],['Kule Savunma','🗼',221,'Strateji'],
+  ['Hayatta Kalma','🏕️',214,'Macera'],['Platform Oyunları','🦘',440,'Platform'],['Beceri Oyunları','🎯',398,'Beceri'],['Kart Oyunları','🃏',156,'Kart'],['Masa Oyunları','🎲',183,'Strateji'],
+  ['Hafıza Oyunları','🧩',147,'Zeka'],['Eğitim Oyunları','🎓',265,'Eğitim'],['Dedektiflik Oyunları','🔍',119,'Macera'],['Kaçış Oyunları','🚪',142,'Bulmaca'],['İki Kişilik Oyunlar','👫',287,'Kart']
+];
+document.getElementById('catGrid').innerHTML = CATS.map(([n, e, c, g], i) => {
+  const href = i === 24 ? 'iki-kisilik.html' : `kategori.html?k=${encodeURIComponent(g)}&ad=${encodeURIComponent(n)}`;
+  const subs = i === 24 ? [] : (SUBS[g] || []).slice(0, 3);
+  const m = MASTERY[g];
+  const mast = !SESSION ? '<span class="mast lock" title="Uzmanlık üyelere özeldir">🔒 Uzmanlık</span>'
+    : m ? `<span class="mast" title="Kategori uzmanlığın">🏅 Sv.${m[0]} ${m[1]}</span>` : '<span class="mast">🌱 Yeni başla</span>';
+  return `<a href="${href}" class="cat-card" style="background:${GENRE[g].bg}">${i === 24 ? '' : mast}<span class="ce">${e}</span><h4>${n}</h4><small>🎮 ${c} Oyun</small>
+    ${subs.length ? `<div class="subs">${subs.map(x => `<span class="sub" data-href="kategori.html?k=${encodeURIComponent(g)}&ad=${encodeURIComponent(n)}&alt=${encodeURIComponent(x)}">${x}</span>`).join('')}</div>` : ''}<span class="go">›</span></a>`;
+}).join('');
+
+// Alt tür etiketine tıklayınca o alt türle kategori detayına git
+document.getElementById('catGrid').addEventListener('click', e => { const sb = e.target.closest('.sub'); if (sb) { e.preventDefault(); location.href = sb.dataset.href; } });
+
+const COLLS = [
+  ['Hız Tutkunları','Yarış, Moto ve Beceri oyunlarının en iyileri!','🏎️','Yarış'],
+  ['Zeka Geliştirenler','Bulmaca, Zeka, Matematik ve Hafıza oyunları!','🧩','Bulmaca'],
+  ['Yönet ve İnşa Et','Şehir kur, işlet, geliştir ve büyüt!','🏙️','Simülasyon'],
+  ['Birlikte Oyna','İki kişilik ve çok oyunculu eğlence!','🎮','Zeka'],
+  ['Macera Ruhu','Keşfet, topla, tamamla!','🗺️','Macera'],
+  ['Spor Arenası','Futbol, basketbol ve daha fazlası','⚽','Spor']
+];
+let start = 0;
+function drawColl() {
+  const items = [0,1,2,3].map(i => COLLS[(start + i) % COLLS.length]);
+  document.getElementById('collTrack').innerHTML = items.map(([t, p, e, g]) =>
+    `<a href="oyunlar.html" class="coll" style="background:${GENRE[g].bg}"><span class="ce">${e}</span><h4>${t}</h4><p>${p}</p></a>`).join('');
+  [...document.getElementById('collDots').children].forEach((d, i) => d.classList.toggle('on', i === Math.floor(start / 2) % 3));
+}
+document.getElementById('prev').onclick = () => { start = (start - 2 + COLLS.length) % COLLS.length; drawColl(); };
+document.getElementById('next').onclick = () => { start = (start + 2) % COLLS.length; drawColl(); };
+document.getElementById('collDots').addEventListener('select', e => { start = [...e.currentTarget.children].indexOf(e.detail) * 2; drawColl(); });
+drawColl();
+</script>
+</body>
+</html>

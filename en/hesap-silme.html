@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Account Deletion and Data Requests – Oyun Dünyası</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+
+</head>
+<body data-page="legal">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span><a href="kullanim-kosullari.html" data-orig="Yasal Metinler">Legal Documents</a><span class="sep">›</span>Account Deletion and Data Requests</div>
+        <h1><span class="hi">🗑️</span>Account Deletion and Data Requests</h1>
+        <p class="lead" data-orig="Hesabını silebilir, verilerinin bir kopyasını isteyebilir veya düzeltme talep edebilirsin.">You can delete your account, request a copy of your data or ask for a correction.</p>
+        <div class="meta-line"><span data-orig="📅 Son güncelleme: 1 Aralık 2026">📅 Last updated: 1 December 2026</span><span data-orig="⏱ Yürürlük: 1 Aralık 2026">⏱ Effective: 1 December 2026</span><span data-orig="📄 Sürüm 2.1">📄 Version 2.1</span></div>
+        <div class="hero-art"><span class="e" style="right:40px;top:30px;font-size:96px">🗑️</span></div>
+      </section>
+      <div class="doc-layout">
+        <nav class="panel toc" id="toc" data-legal></nav>
+        <article class="panel doc">
+<h2 data-orig="1. Talep Türleri">1. Request Types</h2><table><tr><th data-orig="Talep">Request</th><th data-orig="Ne olur?">What happens?</th><th data-orig="Süre">Time</th></tr><tr><td data-orig="📦 Verilerimi indir">📦 Download my data</td><td data-orig="Tüm hesap ve oyun verilerin JSON dosyası olarak e-postana gönderilir">All your account and game data is sent to your e-mail as a JSON file</td><td data-orig="7 gün">7 days</td></tr><tr><td data-orig="✏️ Verilerimi düzelt">✏️ Correct my data</td><td data-orig="Hatalı kişisel bilgilerin düzeltilir">Your incorrect personal details are corrected</td><td data-orig="7 gün">7 days</td></tr><tr><td data-orig="⏸️ Hesabımı dondur">⏸️ Freeze my account</td><td data-orig="Hesabın gizlenir, istediğinde geri açabilirsin">Your account is hidden; you can reopen it whenever you want</td><td data-orig="Anında">Instant</td></tr><tr><td data-orig="🗑️ Hesabımı sil">🗑️ Delete my account</td><td data-orig="Hesap ve tüm veriler kalıcı olarak silinir">The account and all data are permanently deleted</td><td data-orig="30 gün">30 days</td></tr></table><h2 data-orig="2. Silmeden Önce Bilmen Gerekenler">2. What to Know Before Deleting</h2><div class="note red"><b data-orig="Hesap silme geri alınamaz.">Account deletion cannot be undone.</b> When the 30-day waiting period ends, your game progress, badges, coin and gem balances, purchased virtual items and friends list are permanently deleted.</div><ul><li data-orig="Aktif Premium aboneliğin varsa önce iptal etmelisin">If you have an active Premium subscription, cancel it first</li><li data-orig="Bekleme süresi içinde giriş yaparak silme talebini iptal edebilirsin">You can cancel the deletion request by signing in during the waiting period</li><li data-orig="Yasal saklama yükümlülüğü olan fatura kayıtları ilgili süre boyunca saklanır">Invoice records with legal retention obligations are kept for the required period</li></ul><h2 data-orig="3. Talep Formu">3. Request Form</h2><form id="dform" class="form" novalidate>
+   <div class="field full"><label>Request Type <span class="req">*</span></label><div class="opt-cards">
+     <label><input type="radio" name="type" value="Verilerimi indir" required><span class="ic">📦</span>Download my data</label>
+     <label><input type="radio" name="type" value="Verilerimi düzelt"><span class="ic">✏️</span>Fix</label>
+     <label><input type="radio" name="type" value="Hesabımı dondur"><span class="ic">⏸️</span>Freeze</label>
+     <label><input type="radio" name="type" value="Hesabımı sil"><span class="ic">🗑️</span>Delete my account</label></div></div>
+   <div class="field"><label>Username <span class="req">*</span></label><input class="input" name="user" required></div>
+   <div class="field"><label>Registered E-mail <span class="req">*</span></label><input class="input" type="email" name="email" required></div>
+   <div class="field full" id="whyBox" style="display:none"><label data-orig="Neden ayrılıyorsun? (isteğe bağlı)">Why are you leaving? (optional)</label><select class="select" name="why"><option data-orig="Belirtmek istemiyorum" value="Belirtmek istemiyorum">Prefer not to say</option><option data-orig="Artık oynamıyorum" value="Artık oynamıyorum">I don't play anymore</option><option data-orig="Gizlilik endişesi" value="Gizlilik endişesi">Privacy concern</option><option data-orig="Çok fazla reklam" value="Çok fazla reklam">Too many ads</option><option data-orig="Başka platforma geçtim" value="Başka platforma geçtim">I moved to another platform</option></select></div>
+   <div class="field full"><label data-orig="Açıklama">Description</label><textarea class="textarea" name="msg" style="min-height:80px"></textarea></div>
+   <label class="check full" id="confirmBox" style="display:none"><input type="checkbox" id="confirmDel"> I understand that my account and all my data will be permanently deleted after 30 days and that this cannot be undone.</label>
+   <div class="full"><button class="btn btn-primary" id="dsubmit" data-orig="📨 Talebi Gönder">📨 Submit Request</button></div>
+ </form>
+ <div class="success" id="dsuccess"><div class="big">📬</div><h3 style="font-size:24px" data-orig="Talebin alındı">Your request was received</h3><p id="dmsg" style="color:var(--muted);font-weight:700"></p></div><h2 data-orig="4. Kimlik Doğrulama">4. Authentication</h2><p data-orig="Güvenliğin için talebin, kayıtlı e-posta adresine gönderilen onay bağlantısına tıklanmasıyla işleme alınır. Onaylanmayan talepler 7 gün sonra iptal olur.">For your security, your request is processed once you click the confirmation link sent to your registered e-mail address. Unconfirmed requests are cancelled after 7 days.</p><h2 data-orig="5. Veli Talepleri">5. Parental Requests</h2><p data-orig="18 yaş altındaki çocuğunun hesabıyla ilgili talepler için kvkk@oyundunyasi.com adresine velayet belgesiyle başvurabilirsin.">For requests about the account of your child under 18, you can apply to kvkk@oyundunyasi.com with proof of guardianship.</p>
+          <div class="doc-actions">
+            <button class="btn btn-outline btn-sm" onclick="print()" data-orig="🖨️ Yazdır">🖨️ Print</button>
+            <a class="btn btn-ghost btn-sm" href="iletisim.html" data-orig="✉️ Sorunuz mu var? Bize yazın">✉️ Have a question? Write to us</a>
+            <a class="btn btn-ghost btn-sm" href="#top" onclick="scrollTo({top:0,behavior:'smooth'});return false" data-orig="⬆ Başa dön">⬆ Back to top</a>
+          </div>
+        </article>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+
+
+<script>
+const df = document.getElementById('dform'), cb = document.getElementById('confirmDel');
+df.addEventListener('change', () => {
+  const del = df.querySelector('[name=type]:checked')?.value === 'Hesabımı sil';
+  document.getElementById('whyBox').style.display = document.getElementById('confirmBox').style.display = del ? '' : 'none';
+  cb.required = del;
+  const b = document.getElementById('dsubmit'); b.className = 'btn ' + (del ? 'btn-red' : 'btn-primary'); b.textContent = del ? '🗑️ Hesabımı Silme Talebi Gönder' : '📨 Talebi Gönder';
+});
+handleForm(df, fd => {
+  df.style.display = 'none';
+  document.getElementById('dmsg').innerHTML = `<b style="color:#fff">${fd.get('type')}</b> talebin için <b style="color:#fff">${fd.get('email')}</b> adresine onay bağlantısı gönderdik. Talebin, bağlantıya tıkladığında işleme alınacak.`;
+  document.getElementById('dsuccess').classList.add('show');
+});
+</script>
+</body>
+</html>

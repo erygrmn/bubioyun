@@ -69,7 +69,7 @@ function draw() {
 }
 document.getElementById('tabs').addEventListener('select', e => { c = e.detail.dataset.c; draw(); });
 q.addEventListener('input', draw);
-document.querySelectorAll('.chip').forEach(ch => ch.onclick = () => { q.value = ch.textContent.slice(1); draw(); });
+document.querySelectorAll('.chip').forEach(ch => ch.onclick = () => { q.value = T0(ch).slice(1); draw(); });
 document.getElementById('nl').onsubmit = e => { e.preventDefault(); e.target.reset(); toast('Bültene abone oldun 🎉'); };
 draw();
 </script>

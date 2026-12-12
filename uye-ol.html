@@ -204,5 +204,7 @@ f.onsubmit = e => { e.preventDefault(); err.classList.remove('show');
 };
 document.querySelectorAll('.socials button').forEach(b => b.onclick = () => toast(b.dataset.p + ' ile kayıt yakında aktif olacak'));
 </script>
+<a id="langSw" class="notranslate" hreflang="en" href="en/uye-ol.html" style="position:fixed;top:14px;right:14px;z-index:50;padding:6px 12px;border-radius:999px;background:rgba(20,10,50,.75);border:1px solid rgba(255,255,255,.18);color:#fff;font-weight:800;font-size:13px;text-decoration:none">🌐 EN</a>
+<script>(function(){var en=document.documentElement.lang==='en',a=document.getElementById('langSw');a.href=(en?'../':'en/')+(location.pathname.split('/').pop()||'index.html')+location.search;a.hreflang=en?'tr':'en';a.textContent='🌐 '+(en?'TR':'EN');})();</script>
 </body>
 </html>

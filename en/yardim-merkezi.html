@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Help Centre – Oyun Dünyası</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+.help-row{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-top:14px}
+.pop a{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:1px solid var(--line);font-weight:700;font-size:14px}
+.pop a:hover{color:var(--cyan)}
+.contact-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+@media(max-width:1100px){.help-row{grid-template-columns:1fr}.contact-opts{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="yardim">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero tall">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span>Help Centre</div>
+        <h1><span class="hi">🛟</span>Help <span class="grad" data-orig="Merkezi">Centre</span></h1>
+        <p class="lead" data-orig="Merhaba! Sana nasıl yardımcı olabiliriz?">Hi! How can we help you?</p>
+        <form class="big-search2" action="sss.html"><input name="q" placeholder="Describe your problem in a few words..."><button class="btn btn-primary" data-orig="🔍 Ara">🔍 Search</button></form>
+        <div class="hero-art"><span class="e" style="right:60px;top:24px;font-size:110px">🛟</span><span class="e" style="right:230px;top:70px;font-size:60px">🤖</span></div>
+      </section>
+      <section class="panel" style="margin-top:14px">
+        <div class="panel-head"><h2 data-orig="📚 Konulara Göz At">📚 Browse Topics</h2></div>
+        <div class="grid cols-4"><a class="icon-card" href="sss.html?q=hesap"><span class="ic">👤</span><h3 data-orig="Hesap &amp; Giriş">Account &amp; Sign-in</h3><p data-orig="Kayıt, şifre, profil ayarları">Registration, password, profile settings</p><span class="count" data-orig="12 makale ›">12 articles ›</span></a><a class="icon-card" href="oyun-hata-bildirimi.html"><span class="ic">🎮</span><h3 data-orig="Oyun Sorunları">Game Issues</h3><p data-orig="Açılmayan, donan, kaydetmeyen oyunlar">Games that won't open, freeze or don't save</p><span class="count" data-orig="18 makale ›">18 articles ›</span></a><a class="icon-card" href="premium-kosullari.html"><span class="ic">💳</span><h3 data-orig="Ödeme &amp; Premium">Payment &amp; Premium</h3><p data-orig="Abonelik, iade, fatura">Subscriptions, refunds, invoices</p><span class="count" data-orig="9 makale ›">9 articles ›</span></a><a class="icon-card" href="turnuva-kurallari.html"><span class="ic">🏆</span><h3 data-orig="Turnuva &amp; Ödüller">Tournaments &amp; Prizes</h3><p data-orig="Katılım, sonuçlar, ödüller">Entries, results, prizes</p><span class="count" data-orig="11 makale ›">11 articles ›</span></a><a class="icon-card" href="sanal-para-kosullari.html"><span class="ic">🪙</span><h3 data-orig="Coin &amp; Elmas">Coins &amp; Gems</h3><p data-orig="Kazanma, harcama, kayıp bakiye">Earning, spending, lost balance</p><span class="count" data-orig="7 makale ›">7 articles ›</span></a><a class="icon-card" href="gizlilik-politikasi.html"><span class="ic">🛡️</span><h3 data-orig="Güvenlik &amp; Gizlilik">Security &amp; Privacy</h3><p data-orig="Veriler, ebeveyn kontrolü">Data, parental controls</p><span class="count" data-orig="8 makale ›">8 articles ›</span></a><a class="icon-card" href="topluluk-kurallari.html"><span class="ic">🤝</span><h3 data-orig="Topluluk">Community</h3><p data-orig="Sohbet, bildirme, yaptırımlar">Chat, reporting, sanctions</p><span class="count" data-orig="6 makale ›">6 articles ›</span></a><a class="icon-card" href="gelistirici-sozlesmesi.html"><span class="ic">💻</span><h3 data-orig="Geliştiriciler">Developers</h3><p data-orig="Oyun yükleme, gelir paylaşımı">Game uploads, revenue sharing</p><span class="count" data-orig="10 makale ›">10 articles ›</span></a></div>
+      </section>
+
+      <div class="help-row">
+        <section class="panel pop">
+          <div class="panel-head"><h2 data-orig="🔥 Popüler Makaleler">🔥 Popular Articles</h2><a class="more" href="sss.html" data-orig="Tümü ›">All ›</a></div>
+          <a href="sss.html?q=şifre">I forgot my password, how do I reset it? <span>›</span></a>
+          <a href="sss.html?q=açılmıyor">Game won't open or stays on a black screen <span>›</span></a>
+          <a href="sss.html?q=ödül">My tournament prize wasn't added to my account <span>›</span></a>
+          <a href="sss.html?q=premium">How do I cancel my Premium membership? <span>›</span></a>
+          <a href="sss.html?q=ilerleme">My game progress was lost <span>›</span></a>
+          <a href="sss.html?q=çocuğum">How do I turn on parental controls? <span>›</span></a>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2 data-orig="⚡ Hızlı İşlemler">⚡ Quick Actions</h2></div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <a class="btn btn-primary btn-block" href="destek-talebi.html" data-orig="🎫 Destek Talebi Oluştur">🎫 Create Support Ticket</a>
+            <a class="btn btn-outline btn-block" href="destek-taleplerim.html" data-orig="📋 Destek Taleplerim">📋 My Support Tickets</a>
+            <a class="btn btn-outline btn-block" href="oyun-hata-bildirimi.html" data-orig="🐞 Oyun Hatası Bildir">🐞 Report a Game Bug</a>
+            <a class="btn btn-outline btn-block" href="yeni-oyun-talebi.html" data-orig="🎮 Yeni Oyun İste">🎮 Request a New Game</a>
+            <a class="btn btn-outline btn-block" href="geri-bildirim.html" data-orig="💡 Öneri &amp; Geri Bildirim">💡 Suggestions &amp; Feedback</a>
+          </div>
+          <div class="note" style="margin-top:12px">🟢 All systems operational. <a href="sistem-durumu.html" style="color:var(--cyan)" data-orig="Durumu gör ›">See status ›</a></div>
+        </section>
+      </div>
+
+      <div class="contact-opts">
+        <div class="icon-card"><span class="ic">💬</span><h3 data-orig="Canlı Destek">Live Support</h3><p data-orig="Her gün 09:00 – 23:00 arası ortalama 3 dakikada yanıt.">Average reply in 3 minutes, every day 09:00 – 23:00.</p><button class="btn btn-green btn-sm" onclick="toast('Canlı destek bağlantısı kuruluyor...')" data-orig="Sohbet Başlat">Start Chat</button></div>
+        <div class="icon-card"><span class="ic">✉️</span><h3 data-orig="E-posta">E-mail</h3><p data-orig="destek@oyundunyasi.com – 24 saat içinde yanıt.">destek@oyundunyasi.com – reply within 24 hours.</p><a class="btn btn-outline btn-sm" href="iletisim.html" data-orig="Yaz">Summer</a></div>
+        <div class="icon-card"><span class="ic">📣</span><h3 data-orig="Duyurular">Announcements</h3><p data-orig="Bakım, güncelleme ve etkinlik duyurularını takip et.">Follow maintenance, update and event announcements.</p><a class="btn btn-outline btn-sm" href="duyurular.html" data-orig="Duyurular">Announcements</a></div>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+
+
+</body>
+</html>

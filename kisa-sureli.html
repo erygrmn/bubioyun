@@ -76,7 +76,7 @@ const genres = ['Tümü','Yarış','Aksiyon','Bulmaca','Strateji','Spor','Macera
 document.getElementById('genreChips').innerHTML = genres.map((g, i) => `<span class="chip ${i ? '' : 'on'}">${i ? GENRE[g].ic + ' ' : '⏱ '}${g}</span>`).join('');
 let tab = 'all';
 function draw() {
-  const gsel = document.querySelector('#genreChips .chip.on').textContent.split(' ').slice(1).join(' ');
+  const gsel = T0(document.querySelector('#genreChips .chip.on')).split(' ').slice(1).join(' ');
   const s = document.getElementById('sortSel').value;
   const sorter = s === 'rate' ? (a, b) => b.r - a.r : s === 'new' ? (a, b) => b.id - a.id : (a, b) => b.v - a.v;
   const base = GAMES.filter(g => gsel === 'Tümü' || g.g === gsel).sort(sorter);

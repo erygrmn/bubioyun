@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skill Analysis – Oyun Dünyası</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>@media(max-width:900px){.page>.grid{grid-template-columns:1fr!important}}.legend{display:flex;gap:14px;justify-content:center;font-weight:800;font-size:13px;margin-top:4px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}.skill{margin-bottom:14px}.skill .top{display:flex;justify-content:space-between;margin-bottom:5px}.skill small{display:block;color:var(--muted);font-weight:600;font-size:12px;margin-top:4px}</style>
+</head>
+<body data-page="" data-acct="beceri">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span><a href="panel.html" data-orig="Hesabım">My Account</a><span class="sep">›</span>Skill Analysis</div>
+        <h1><span class="hi">🧠</span>Skill Analysis</h1>
+        <p class="lead" data-orig="Refleks, hafıza, dikkat, hız ve strateji puanların. Oyun ölçümlerinden hesaplanır.">Your reflex, memory, attention, speed and strategy scores. Calculated from game measurements.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🧠</span></div>
+      </section>
+      <nav class="panel acct-nav" id="acctNav" aria-label="Account menu"></nav>
+      <div class="note">ℹ️ These scores are found by comparing in-game measurements (reaction time, error rate, completion time) with other players and normalising them to a 0–100 range. <b data-orig="Bilimsel bir yetenek veya zekâ testi değildir.">It is not a scientific aptitude or intelligence test.</b></div>
+      <div class="grid" style="grid-template-columns:1fr 1.3fr">
+        <section class="panel"><div class="panel-head"><h2 data-orig="🕸️ Beceri Haritası">🕸️ Skill Map</h2></div><div id="rad"></div>
+          <label class="check" style="justify-content:center;margin-top:6px"><input type="checkbox" id="avg" checked> Show the all-player average</label></section>
+        <section class="panel"><div class="panel-head"><h2 data-orig="📋 Ayrıntılar">📋 Details</h2></div><div id="sk"></div></section>
+      </div>
+      <section class="panel"><div class="panel-head"><h2 data-orig="🎯 Gelişim İçin Önerilen Oyunlar">🎯 Recommended Games to Improve</h2><span class="more" id="weak"></span></div><div class="grid cols-5" id="recs"></div></section>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/account.js"></script>
+<script>
+const AVG = [55, 58, 60, 54, 57];
+const T = {Refleks:'Hızlı tepki gerektiren anlarda ortalama tepki süren', Hafıza:'Eşleştirme ve sıra hatırlama oyunlarındaki doğruluğun', Dikkat:'Ayrıntı yakalama ve hata yapmama oranın', 'Hız':'Bölümleri bitirme süren ve yarış derecelerin', Strateji:'Planlama gerektiren oyunlarda kazanma oranın'};
+function draw() {
+  const v = SKILLS.map(s => s[2]), lb = SKILLS.map(s => s[1] + ' ' + s[0]);
+  let svg = radar(v, lb, '#22e3ff', 300);
+  if (document.getElementById('avg').checked) { const a = radar(AVG, lb, '#ff4fd8', 300); svg = svg.replace('</svg>', a.match(/<polygon points="[^"]+" fill="#ff4fd844"[^>]+>/)[0].replace('fill="#ff4fd844"', 'fill="none" stroke-dasharray="5 4"') + '</svg>'); }
+  document.getElementById('rad').innerHTML = svg + `<div class="legend"><span><i style="background:#22e3ff"></i>Sen</span>${document.getElementById('avg').checked ? '<span><i style="background:#ff4fd8"></i>Ortalama</span>' : ''}</div>`;
+}
+document.getElementById('avg').onchange = draw; draw();
+document.getElementById('sk').innerHTML = SKILLS.map((s, i) => { const diff = s[2] - AVG[i]; return `<div class="skill"><div class="top"><b>${s[1]} ${s[0]}</b><span style="color:${s[3]};font-weight:900">${s[2]}/100</span></div>
+  <div class="prog"><i style="width:${s[2]}%;background:${s[3]}"></i></div><small>${T[s[0]]} · ortalamanın ${diff >= 0 ? `<b class="green">${diff} puan üstünde</b>` : `<b style="color:var(--red)">${-diff} puan altında</b>`} · ${8 + i * 3} oyundan ölçüldü</small></div>`; }).join('');
+const weakest = [...SKILLS].sort((a, b) => a[2] - b[2])[0];
+document.getElementById('weak').textContent = 'En çok gelişebileceğin alan: ' + weakest[1] + ' ' + weakest[0];
+renderCards('#recs', GAMES.filter(g => g.g === weakest[4] || g.g === 'Zeka').slice(0, 5), {badge: weakest[1] + ' ' + weakest[0], badgeCls: 'purple'});
+</script>
+</body>
+</html>

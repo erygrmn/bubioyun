@@ -1,0 +1,330 @@
+2310	Şehir Yarışı 3D was the most played and highest rated game of the season.
+2311	You finished 1st 10 times in Şehir Yarışı 3D.
+2312	Build, run, develop and grow a city!
+2313	League of Cities
+2314	Fiendish
+2315	Violence, obscenity and illegal content may not be shared
+2316	Password
+2317	Password must be at least 6 characters
+2318	The password must be at least 6 characters.
+2319	The password must be at least 8 characters and contain letters and numbers.
+2320	Password strength:
+2321	The password must not contain your username.
+2322	Your password, two-step verification, devices and active sessions.
+2323	Passwords don't match
+2324	Passwords don't match.
+2325	Forgot Password
+2326	Forgot Password – Oyun Dünyası
+2327	Forgot password
+2328	I forgot my password, how do I reset it?
+2329	I forgot my password, what should I do?
+2330	Your account stays safe even if your password is stolen. At sign-in, a code from the authenticator app on your phone (Google Authenticator, Microsoft Authenticator, etc.) is required.
+2331	Your password was updated
+2332	Don't share your password with anyone; Oyun Dünyası staff will never ask for it
+2333	Did you forget
+2334	Forgot your password?
+2335	Hide password
+2336	Show password
+2337	Complaint
+2338	Including the game you're playing now
+2339	Online now
+2340	Now:
+2341	February
+2342	now
+2343	– Beta Application
+2344	– Level Select
+2345	– Trailer
+2346	– Play
+2347	– Oyun Dünyası
+2348	– Oyun Dünyası Blog
+2349	– Player Profile
+2350	– each can be used once if you can't access your phone. Store them somewhere safe; these codes won't be shown again.
+2351	— Unknown
+2352	.
+2353	and
+2354	. I have read and accept it.
+2355	. I have read it.
+2356	and
+2357	“The best for playing with friends. Team mode is legendary!”
+2358	“The puzzles are both challenging and relaxing, I love them.”
+2359	“The controls are so smooth and the graphics are amazing. I played for hours!”
+2360	” total for
+2361	‹ Back to sign in
+2362	‹ All Announcements
+2363	‹ All Posts
+2364	‹ Previous
+2365	ℹ️ These scores are found by comparing in-game measurements (reaction time, error rate, completion time) with other players and normalising them to a 0–100 range.
+2366	ℹ️ How It Works
+2367	ℹ️ Game Info
+2368	ℹ️ Request Info
+2369	← → Steer / ↑ Accelerate / ↓ Brake
+2370	Change lanes with ← →, ↑ accelerate, ↓ brake.
+2371	Change lanes with ← →, ↑ accelerate, ↓ brake. Don't hit other vehicles!
+2372	↶ Undo
+2373	↺ Reset Filters
+2374	↺ Discard
+2375	↻ Resend link
+2376	↻ Resend code
+2377	↻ Play Again
+2378	↻ Play Again (beat your record)
+2379	↻ Try Again
+2380	↻ Replay
+2381	⌛ The code has expired. Request a new code.
+2382	⏯️ Continue Where You Left Off
+2383	⏱ 10-Minute Games (
+2384	⏱ 5 - 20 min
+2385	⏱ 5-Minute Games (
+2386	⏱ Level Time
+2387	⏱ Daily Play Time (min)
+2388	⏱ Daily playtime
+2389	⏱ Quick Games
+2390	⏱ Time left:
+2391	⏱ Average Play Time
+2392	⏱ Time:
+2393	⏱ Total time
+2394	⏱ All (
+2395	⏱ Response Times
+2396	⏱ Effective: 1 December 2026
+2397	⏳ Verifying
+2398	⏳ The code expires in {0}:{1}
+2399	⏳ Checking…
+2400	⏳ Searching for an opponent...
+2401	⏳ Searching for an opponent... 0s
+2402	⏳ Searching for an opponent... {0}s
+2403	⏳ {0} XP left
+2404	⏳ Request sent
+2405	⏸️ Freeze my account
+2406	▦ Themes to Try with Your Friend
+2407	▦ Category Results (
+2408	▦ Categories (
+2409	▦ Games (
+2410	▦ All
+2411	▦ All (24)
+2412	▦ All (5,800+)
+2413	▶ Continue
+2414	▶ Sign In
+2415	▶ Play Now
+2416	▶ Quick Match and Play
+2417	▶ Continue Where You Left Off
+2418	▶ Join
+2419	▶ Back to Game
+2420	▶ Start Race
+2421	◎ Explore the Map
+2422	● Active
+2423	● Unsaved change
+2424	● There are unsaved changes
+2425	● Unapplied change
+2426	◔ Difficulty Level
+2427	◷ Play Time
+2428	☁️ Cloud storage
+2429	☁️ Continue Where You Left Off
+2430	☁️ Save
+2431	☁️ Saves
+2432	★ 4.5 and below
+2433	☆ Newest
+2434	☆ Most Liked
+2435	☰ Choose Level
+2436	♜ Strategy
+2437	♡ Favourite
+2438	♥ In Favourites
+2439	♥ My Favourites
+2440	♾️ Including New Games
+2441	⚔️ Action
+2442	⚔️ Looking for a duel opponent…
+2443	⚔️ Competitive (156)
+2444	⚔️ Team game
+2445	⚙️ Notification Preferences
+2446	⚙️ Controls
+2447	⚠️ 2FA turned off
+2448	⚠️ Sign-in from an unusual location
+2449	⚠️ Caps Lock is on
+2450	⚠️ Save conflict
+2451	⚠️ Report
+2452	⚡ This Week
+2453	⚡ Quick Match
+2454	⚡ Quick Actions
+2455	⚡ Recent XP Activity
+2456	⚡ One-Click Surprise Game
+2457	⚽ Sports
+2458	⛛ Filter
+2459	⛛ Filter Games
+2460	⛳ For everyone
+2461	✅ 2FA turned on
+2462	✅ Avatar saved
+2463	✅ Your application was received. If you're selected, a beta invitation will arrive by e-mail.
+2464	✅ Apply Changes
+2465	✅ Verify
+2466	✅ Signed in successfully
+2467	✅ Account settings saved
+2468	✅ Profile appearance updated
+2469	✅ Profile saved
+2470	✅ What You Asked, What We Did
+2471	✅ My Problem Is Solved
+2472	✅ Limits saved and applied to the child account
+2473	✅ Completed
+2474	✅ Two-step verification
+2475	✅ Two-step verification turned on
+2476	✅ Update My Password
+2477	✅ Your password was updated. A security notice was sent to your e-mail address.
+2478	✉️ E-mail digests
+2479	✉️ Who can message you
+2480	✉️ Have a question? Write to us
+2481	✉️ Contact
+2482	✏️ Editor's Note
+2483	✏️ Edit Profile
+2484	✏️ Selected:
+2485	✏️ Selected: {0}
+2486	✏️ Correct my data
+2487	✔ On
+2488	✔ Linked child account · limits active
+2489	✔ Notifications On
+2490	✔ This level
+2491	✔ You completed this level with {0}. If you replay, only a better result is saved; rewards are given once.
+2492	✔ Privacy setting saved
+2493	✔ Up to date
+2494	✔ Saved
+2495	✔ Save verified, opening game
+2496	✔ Your saved avatar
+2497	✔ Available
+2498	✔ Mark all as read
+2499	✔ Now Released
+2500	✕ Not interested
+2501	✖ Must be 3–16 characters; spaces and special characters are not allowed.
+2502	✖ This username is taken. Suggestions:
+2503	✖ Off
+2504	✨ All
+2505	❌ Incorrect PIN
+2506	❓ Dispute this entry
+2507	❓ Still having problems?
+2508	❓ Check the FAQ first
+2509	❝ These games were specially selected by our editorial team based on playability, graphics quality, hours of fun and user feedback. ❞
+2510	❤️ Favourite genre
+2511	➕ Create Room
+2512	⬆ Back to top
+2513	⬆ Load
+2514	⬇️ Download CSV
+2515	⭐ Rate Support
+2516	⭐ Editor's Choice
+2517	⭐ Editor's Pick
+2518	⭐ Most Liked
+2519	⭐ Overall Rating
+2520	⭐ Quality
+2521	⭐ Flawless Drive
+2522	⭐ My Game Rating Summary
+2523	⭐ Rating Ranking
+2524	⭐ Recommended Games for You
+2525	⭐ XP and Level
+2526	⭐ Pre-registration Open (5)
+2527	⭐ Featured ·
+2528	⭐ Featured · {0}
+2529	⭐ Featured Two-Player Games
+2530	⭐ Suggested Comparisons
+2531	⭐ Progress
+2532	⭕ Fire frame
+2533	⭕ Avatar Frame
+2534	＋ New Ticket
+2535	🌀 Average Speed
+2536	🌄 Cover
+2537	🌍 All Regions
+2538	🌐 Region and Language
+2539	🌐 Social Media
+2540	🌙 Bedtime
+2541	🌟 Immortal badge
+2542	🌱 New start
+2543	🌾 Farm production
+2544	🎁 Region Rewards
+2545	🎁 Quick Quests
+2546	🎁 Rewards Earned
+2547	🎁 Next Reward
+2548	🎁 Rewards
+2549	🎂 Age Group
+2550	🎉 Account created
+2551	🎚️ Limits
+2552	🎨 Avatar part
+2553	🎨 Edit Avatar
+2554	🎨 Create Your Avatar
+2555	🎨 Theme Colour
+2556	🎫 Create Support Ticket
+2557	🎫 Game Passport
+2558	🎬 Choose file (max. 20 MB)
+2559	🎮 325 Games
+2560	🎮 Active Game Rooms
+2561	🎮 Similar Games
+2562	🎮 Editor's 6 Featured Games
+2563	🎮 Most Played
+2564	🎮 Games from Different Genres
+2565	🎮 Choose Games to Compare
+2566	🎮 Categories
+2567	🎮 How Do You Want to Play?
+2568	🎮 Games played
+2569	🎮 Game Mode
+2570	🎮 Game Results (
+2571	🎮 Game Preferences
+2572	🎮 Games
+2573	🎮 Games (
+2574	🎮 Compare Games
+2575	🎮 Discover Games
+2576	🎮 Your Game Profile · Genres You Play Most
+2577	🎮 All (214)
+2578	🎮 All (412)
+2579	🎮 Request a New Game
+2580	🎮 Multiplayer
+2581	🎯 Smooth controls
+2582	🎯 This Month's Special Theme
+2583	🎯 Today's Quests
+2584	🎯 Recommended Games to Improve
+2585	🎯 Quest Status
+2586	🎯 Comparison Summary
+2587	🎯 Our Mission
+2588	🎯 Recommendations for You
+2589	🎲 Random
+2590	🎲 Surprise Game Picked!
+2591	🎲 Find a new game
+2592	🏁 Region Progress:
+2593	🏁 Level Progress
+2594	🏁 Category Quests
+2595	🏁 Competition
+2596	🏁 Result Breakdown
+2597	🏁 Racing
+2598	🏁 Race Over!
+2599	🏁 I finished {1} in {0}! {2} · Score {3} · Time {4}. Try it too:
+2600	🏁 {0} · {1} levels · version {2}
+2601	🏅 Bug Hunter Badge
+2602	🏅 Category Mastery
+2603	🏅 Badges
+2604	🏅 Recently Earned Badges
+2605	🏅 Rewards
+2606	🏆 Active Tournaments
+2607	🏆 Achievements (10/15)
+2608	🏆 Achievement / Ranking
+2609	🏆 Your Special Quest This Week
+2610	🏆 Leaders of This Game
+2611	🏆 Weekly Leaderboard
+2612	🏆 Category Progress
+2613	🏆 Random Game Challenge
+2614	🏆 Tournament Results (
+2615	🏆 Tournament and league
+2616	🏆 Tournaments
+2617	🏆 Tournaments & Events
+2618	🏆 Tournaments (
+2619	🏆 All Time
+2620	🏆 All-Time Favourites
+2621	🏆 Showcase Records
+2622	🏆 Records in the Showcase
+2623	🏆 Top 3 Games
+2624	🏆 Featured Category Collections
+2625	🏆 Featured Tournament
+2626	🏛️ Added to your museum
+2627	🏝️ Island level
+2628	🏠 Home
+2629	🏠 Building
+2630	🏷️ Tags
+2631	🐞 Report a Game Bug
+2632	👀 How Others See You
+2633	👁️ Another profile example
+2634	👁️ Privacy settings
+2635	👁️ Visibility
+2636	👁️ Preview
+2637	👋 You're not signed in,
+2638	👋 You're not signed in yet, so general recommendations are shown.
+2639	👍 Helpful

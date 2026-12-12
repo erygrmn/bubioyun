@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Status – Oyun Dünyası</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+.big-status{display:flex;align-items:center;gap:16px;padding:18px 22px;margin-top:14px;border-color:rgba(39,224,122,.6);box-shadow:0 0 24px rgba(39,224,122,.25)}
+.big-status .ic{font-size:46px}
+.big-status h2{font-size:24px}
+.big-status small{color:var(--muted);font-weight:700}
+.st-row{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-top:14px;align-items:start}
+.uptime-legend{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);font-weight:700}
+@media(max-width:1100px){.st-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="durum">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero ">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span>System Status</div>
+        <h1><span class="hi">🟢</span>System <span class="grad" data-orig="Durumu">Status</span></h1>
+        <p class="lead" data-orig="Oyun Dünyası servislerinin anlık durumu ve son 90 günlük çalışma süresi.">Live status of Oyun Dünyası services and uptime for the last 90 days.</p>
+        
+        <div class="hero-art"><span class="e" style="right:70px;top:30px;font-size:100px">📡</span></div>
+      </section>
+      <section class="panel big-status">
+        <span class="ic">✅</span>
+        <div style="flex:1"><h2 data-orig="Tüm sistemler çalışıyor">All systems operational</h2><small>Last check: <span id="last"></span> · refreshes every 60 seconds</small></div>
+        <button class="btn btn-outline btn-sm" id="refresh" data-orig="🔄 Yenile">🔄 Refresh</button>
+      </section>
+      <div class="st-row">
+        <section class="panel">
+          <div class="panel-head"><h2 data-orig="🖥️ Servisler">🖥️ Services</h2><span class="tag" data-orig="90 günlük çalışma süresi">90-day uptime</span></div>
+          <div id="svcs"></div>
+        </section>
+        <aside style="display:flex;flex-direction:column;gap:14px">
+          <section class="panel">
+            <div class="panel-head"><h2 data-orig="📅 Planlı Bakım">📅 Planned Maintenance</h2></div>
+            <div class="note warn"><b data-orig="14 Aralık 2026, 03:00 – 04:00">14 December 2026, 03:00 – 04:00</b><br>Server infrastructure update. Online games and the store may be briefly unavailable.</div>
+            <a class="btn btn-outline btn-sm" href="duyuru-detay.html?id=3" data-orig="Duyuruyu oku ›">Read announcement ›</a>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h2 data-orig="📈 Performans">📈 Performance</h2></div>
+            <div class="list-row"><span data-orig="Ortalama yanıt süresi">Average response time</span><b style="margin-left:auto" id="ms">84 ms</b></div>
+            <div class="list-row"><span data-orig="Çevrimiçi oyuncu">Players online</span><b style="margin-left:auto" id="online" data-orig="48.215">48,215</b></div>
+            <div class="list-row"><span data-orig="Aktif oda">Active room</span><b style="margin-left:auto" data-orig="3.902">3,902</b></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h2 data-orig="🔔 Bildirim Al">🔔 Get Notified</h2></div>
+            <form id="sub" style="display:flex;gap:6px"><input class="input" type="email" required placeholder="Your e-mail address"><button class="btn btn-primary btn-sm" data-orig="Abone Ol">Subscribe</button></form>
+          </section>
+        </aside>
+      </div>
+      <section class="panel" style="margin-top:14px">
+        <div class="panel-head"><h2 data-orig="🗂️ Geçmiş Olaylar">🗂️ Past Incidents</h2></div>
+        <div class="timeline">
+          <div class="tl-item"><b>Delay in tournament results <span class="status done" data-orig="Çözüldü">Resolved</span></b><small data-orig="2 Aralık 2026 · 42 dakika · Sonuç hesaplama kuyruğunda yoğunluk yaşandı.">2 December 2026 · 42 minutes · The result calculation queue was congested.</small></div>
+          <div class="tl-item"><b>Sign-in error on mobile <span class="status done" data-orig="Çözüldü">Resolved</span></b><small data-orig="18 Kasım 2026 · 18 dakika · Bazı Android cihazlarda oturum açılamadı.">18 November 2026 · 18 minutes · Sign-in failed on some Android devices.</small></div>
+          <div class="tl-item"><b>Multiplayer server outage <span class="status done" data-orig="Çözüldü">Resolved</span></b><small data-orig="3 Kasım 2026 · 1 saat 05 dakika · Avrupa bölgesi oda sunucularında kesinti.">3 November 2026 · 1 hour 05 minutes · Outage on European room servers.</small></div>
+        </div>
+      </section>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+
+<script>
+const SVC = [['🌐','Web Sitesi',99.99],['🎮','Oyun Sunucuları',99.95],['🌍','Çok Oyunculu Odalar',99.82],['🏆','Turnuvalar & Sıralama',99.90],['👤','Giriş & Hesaplar',99.97],['🛒','Mağaza & Ödemeler',100],['💬','Sohbet',99.88],['🖼️','İçerik Dağıtımı (CDN)',100]];
+const bad = {2:[31,62],3:[71],4:[22],6:[48]};
+document.getElementById('svcs').innerHTML = SVC.map(([i, n, u], k) => `<div class="svc"><div class="top"><span>${i}</span>${n}<span class="status done">Çalışıyor</span></div>
+  <div class="uptime">${Array.from({length: 90}, (_, d) => `<i class="${(bad[k] || []).includes(d) ? (d % 2 ? 'd' : 'p') : ''}" title="${90 - d} gün önce"></i>`).join('')}</div>
+  <div class="uptime-legend"><span>90 gün önce</span><span>%${u.toFixed(2).replace('.', ',')} çalışma süresi</span><span>Bugün</span></div></div>`).join('');
+function tick() {
+  document.getElementById('last').textContent = new Date().toLocaleTimeString('tr-TR');
+  document.getElementById('ms').textContent = (70 + Math.round(Math.random() * 30)) + ' ms';
+  document.getElementById('online').textContent = fmt(47000 + Math.round(Math.random() * 3000));
+}
+tick(); setInterval(tick, 60000);
+document.getElementById('refresh').onclick = () => { tick(); toast('Durum güncellendi'); };
+document.getElementById('sub').onsubmit = e => { e.preventDefault(); e.target.reset(); toast('Kesinti bildirimlerine abone oldun'); };
+</script>
+</body>
+</html>

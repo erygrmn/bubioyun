@@ -1,0 +1,330 @@
+0	! Your account is now active and your 500 🪙 welcome gift has been added.
+1	13% off
+2	25% off
+3	50% more XP
+4	{0}% uptime
+5	. I consent to my personal data being processed to respond to my request.
+6	, for your cookie preferences see
+7	may be suspended temporarily or permanently, with or without prior warning. Unused virtual items are not refunded on permanent closure.
+8	.
+9	.
+10	and
+11	(26 Games)
+12	(28 Games)
+13	(34 Games)
+14	(37 Games)
+15	(42 Games)
+16	(Motor)
+17	(Team)
+18	(Racing Games)
+19	(max. 3)
+20	(optional)
+21	({0} ratings)
+22	(Multiplayer)
+23	(“Oyun Dünyası”) and the natural or legal person uploading games via the Developer Panel (“Developer”).
+24	(“Oyun Dünyası”) and the persons and organisations (“Advertiser”) placing ads on the Oyun Dünyası platform.
+25	(“Oyun Dünyası”, “we”) and users who visit or register on the platform (“User”, “you”).
+26	(“Oyun Dünyası”, “we”), we care about your privacy. This policy explains which data is processed when you use the platform.
+27	(“Oyun Dünyası”, “we”) within the scope described below.
+28	).
+29	=
+30	**Season rewards:** The top 100 players get an exclusive badge; the top 10 get Premium membership and gem rewards.
+31	=
+32	+12 Games
+33	so recommendations are personalised to your play history.
+34	=
+35	=
+36	0 – 5 minutes
+37	1 / 7 Days
+38	1 day ago
+39	in 1 week
+40	1 week ago
+41	1 year
+42	Region 1
+43	1. Open a developer account
+44	1. General
+45	1. Scope
+46	1. Eligibility
+47	1. I opened the game 2. I moved to level 3 3. The screen stayed black
+48	1. Learn the track
+49	1. Premium Benefits
+50	1. Be Respectful
+51	1. Request Types
+52	1. Definitions
+53	1. Parties
+54	1. Parties and Scope
+55	1. Data Controller
+56	Digit 1
+57	1st violation
+58	Finished 1st
+59	1. What Is a Cookie?
+60	1,000 Coins
+61	10 December 2026
+62	10 Levels
+63	Complete 10 levels
+64	Valid for 10 minutes
+65	Over 10 min
+66	10 articles ›
+67	10 – 30 minutes
+68	10. Contact
+69	100 puzzles
+70	11 articles ›
+71	12 / 20 waves
+72	A short maintenance will take place on 12 December 03:00–04:00.
+73	12 November 2026
+74	12 articles ›
+75	12 hours ago
+76	We do not knowingly collect data from children under 13. For users aged 13–18, parental consent and
+77	13 – 17 years
+78	Planned maintenance will be carried out on our server infrastructure on Sunday, 14 December 2026 between 03:00 and 04:00.
+79	14 December 2026, 03:00 – 04:00
+80	14 hours ago
+81	15 November 2026
+82	Play puzzles for 15 minutes
+83	18 November 2026 · 18 minutes · Sign-in failed on some Android devices.
+84	18 articles ›
+85	18 hours ago
+86	For requests about the account of your child under 18, you can apply to kvkk@oyundunyasi.com with proof of guardianship.
+87	188 km/h
+88	2 December 2026
+89	2 December 2026 10:12
+90	2 December 2026 11:40
+91	2 December 2026 12:02
+92	2 December 2026 · 42 minutes · The result calculation queue was congested.
+93	2 days left
+94	2 days ago
+95	2 hours
+96	2.4 Million
+97	Region 2
+98	2. Brake early, accelerate early
+99	2. Keep Yourself Safe
+100	2. Cookies We Use
+101	2. Nature
+102	2. Game Submission
+103	2. Package your game
+104	2. Plans and Prices
+105	2. Ad Formats
+106	2. What to Know Before Deleting
+107	2. Data We Collect
+108	2. Tournament Types
+109	Digit 2
+110	2nd violation
+111	2. Membership
+112	2. Personal Data Processed
+113	20 / 60 Stars
+114	20 November 2026
+115	20 categories
+116	20 hours ago
+117	20/25 Members
+118	2021 – Founded
+119	2022 – Tournaments
+120	2023 – Developer Programme
+121	2024 – Multiplayer Modes
+122	2026 – 2.4 Million Players
+123	21 November 2026
+124	21 November 2026 09:30
+125	21 November 2026 13:15
+126	22 hours ago
+127	Free earned virtual currency in accounts with no sign-in for 24 months may be deleted. You are notified by e-mail before purchased balances are deleted.
+128	24 hours
+129	24-hour chat ban
+130	27 November 2026
+131	28 November 2026
+132	Finish under 2:30.000
+133	Finish under 2:50.000
+134	2FA disabled
+135	Turn off 2FA
+136	3 December 2026
+137	3 Months
+138	3 November 2026 · 1 hour 05 minutes · Outage on European room servers.
+139	Play 3 different games
+140	3 days left
+141	in 3 days
+142	3 days ago
+143	3 hours ago
+144	Finish 3 laps in the top 3
+145	3 – 6 years
+146	3. Play Fair
+147	Region 3
+148	3. Use of the Service
+149	3. Save nitro for the straights
+150	3. Automatic Renewal
+151	3. Scoring and Ties
+152	3. Purchases
+153	3. Request Form
+154	3. How We Use Data
+155	3. Upload and test
+156	Digit 3
+157	3rd violation
+158	Finished 3rd
+159	3. Your Cookie Preferences
+160	3. Review and Publication
+161	3. Content Rules
+162	3. Processing Purposes
+163	30-Day Streak
+164	Valid for 30 minutes
+165	30 days
+166	When the 30-day waiting period ends, your game progress, badges, coin and gem balances, purchased virtual items and friends list are permanently deleted.
+167	30+ minutes
+168	31 December 2026
+169	32 / 100 levels
+170	36 h 14 min
+171	Finish under 3:10.000
+172	3–16 characters; letters, numbers, _ and . allowed.
+173	3–16 characters; letters, numbers, _ and . allowed. Can be changed once every 30 days.
+174	4 / 10 quests
+175	IN 4 STEPS
+176	4 December 2026
+177	4 vehicles
+178	4 hours ago
+179	4. Transfer
+180	Region 4
+181	4. Authentication
+182	4. Licence
+183	4. Approval Process
+184	4. Sharing
+185	4. Virtual Currency and Purchases
+186	4. Appropriate Content
+187	Digit 4
+188	4. Avoid collisions
+189	4. Managing Cookies in Your Browser
+190	4. Prizes
+191	4. Refunds
+192	4. Submit for review
+193	4. Cancellation
+194	=
+195	449.90 TL / year
+196	482 Games
+197	49.90 TL / month
+198	5 min or less
+199	5 days left
+200	in 5 days
+201	5 days ago
+202	5 hours ago
+203	5 – 10 minutes
+204	5. Reporting
+205	Region 5
+206	5. Right of Withdrawal and Refunds
+207	5. Fair Play and Monitoring
+208	5. Intellectual Property
+209	5. Revenue Sharing
+210	5. Validity
+211	5. Collection Method and Legal Basis
+212	5. Parental Requests
+213	Digit 5
+214	5. Children's Privacy
+215	5. Payment
+216	5. Third-Party Cookies
+217	Discover 5,800+ HTML5 games, filter them and play instantly!
+218	Choose from 5,800+ games by category, length or difficulty.
+219	50 coins
+220	500 🪙 welcome bonus
+221	Your 500 🪙 welcome gift has been added to your account. Play your first game to earn 10 XP.
+222	Special games you can play in 5–10 minutes!
+223	5–7. Repeat, analyse, be patient
+224	6 December 2026
+225	6-digit verification code
+226	6-digit code
+227	Enter the 6-digit code
+228	Enter the full 6-digit code.
+229	6 articles ›
+230	6 hours ago
+231	6. Support and Updates
+232	6. Changes
+233	6. Account Suspension
+234	6. Your Rights under Article 11 of the KVKK
+235	6. Abuse
+236	6. Retention Period
+237	6. Liability
+238	6. Sanctions
+239	Digit 6
+240	6. Contact
+241	6. Cancellation and Changes
+242	=
+243	Under Turkish Personal Data Protection Law No. 6698 (“KVKK”), your personal data is processed, as data controller, by
+244	As data controller under Turkish Personal Data Protection Law No. 6698, we hereby inform you.
+245	7 days
+246	Active for 7 days
+247	7-day account suspension
+248	7 articles ›
+249	7 – 12 years
+250	7. Application
+251	7. Termination
+252	7. Security
+253	7. Limitation of Liability
+254	Day 7 streak! 150 🪙 is waiting for you.
+255	7. Contact
+256	7. Objection
+257	=
+258	8 / 20 Levels · 24 / 60 Stars
+259	8 December 2026
+260	8 December 2026 14:20
+261	8 December 2026 16:05
+262	8 November 2026
+263	8 articles ›
+264	8 hours
+265	8 hours ago
+266	8. Changes
+267	8. Your Rights
+268	9 / 20 Levels Completed
+269	9 December 2026
+270	9 articles ›
+271	9. Governing Law
+272	9. Contact
+273	90 days
+274	90 days ago
+275	90-day uptime
+276	=
+277	=
+278	=
+279	</> From Developers (8)
+280	</> In Development (7)
+281	Subscribe
+282	Subscriptions, refunds, invoices
+283	Urgent
+284	Full Name
+285	Island Survival
+286	Island Adventure
+287	Fair Play
+288	Adrenaline-packed racing games!
+289	Address: Teknopark, Floor 3 No: 12, Istanbul · E-mail: kvkk@oyundunyasi.com
+290	Answers to your questions are here. If you can't find what you're looking for, write to us!
+291	Action
+292	Action Arena 5v5
+293	Action Games
+294	You love action and competition.
+295	Action and strategy. Clan: GeceKurtları 🐺
+296	Active Players
+297	If you have an active Premium subscription, cancel it first
+298	Active room
+299	Smooth Gameplay
+300	Alcohol, tobacco and adult content
+301	Germany
+302	Subgenre: All
+303	Gold
+304	Golden Cup
+305	Purpose
+306	=
+307	Home
+308	Home page
+309	Analytics
+310	Our analytics and advertising partners may place their own cookies. These cookies are only used if you turn on the related preference.
+311	Analytics Cookies
+312	Reduce animations and glow effects
+313	Ankara, TR
+314	Instant
+315	Find an opponent instantly
+316	Apple
+317	Search
+318	Car
+319	Car Racing
+320	Couldn't find what you were looking for?
+321	December
+322	December 2026
+323	December 2026 · 1,180 suggestions
+324	December 2026 · 3,240 suggestions
+325	December 2026.
+326	Search Results
+327	Search Results – Oyun Dünyası
+328	Show in search
+329	Interface language

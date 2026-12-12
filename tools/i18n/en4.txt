@@ -1,0 +1,330 @@
+1320	Game Bug
+1321	Game Bug Report
+1322	Game Bug Report – Oyun Dünyası
+1323	Game Bug
+1324	Game Comparison
+1325	The Game Comparison tool is live! You can select 4 games at once and compare them by difficulty, average play time, number of levels and editor rating.
+1326	Game Comparison – Oyun Dünyası
+1327	Game Categories
+1328	Game Categories – Oyun Dünyası
+1329	My Game Saves
+1330	My Game Saves – Oyun Dünyası
+1331	Game Museum
+1332	Game Olympics
+1333	Game Olympics Season 8 has officially started! Every game you play during the season adds to your own ranking as well as your city's and team's total score.
+1334	Game Passport
+1335	Game Issues
+1336	Game Servers
+1337	Your Play Style
+1338	By Play Style
+1339	Game Type: All
+1340	Upload Game
+1341	Based on your play habits,
+1342	Game won't open
+1343	Game won't open or stays on a black screen
+1344	The game won't open, what should I do?
+1345	Game finished
+1346	Game not found.
+1347	your game world
+1348	Into the game world
+1349	Write your game idea...
+1350	Game history visible to friends only
+1351	Your game history
+1352	My game progress was lost
+1353	Is my game progress saved?
+1354	Saving and syncing your game progress
+1355	In-game ad revenue
+1356	You can add one by clicking the ♡ icon on game cards.
+1357	Game comparison tool
+1358	My game save was deleted
+1359	Playing games shouldn't require downloads, installation or expensive hardware.
+1360	Earned by playing games, completing quests and daily logins. Spent in the store on costumes, themes and power-ups.
+1361	Select a game...
+1362	Create a safe environment for your child with playtime limits, content filters and chat settings.
+1363	Playtime, content filter and a safe gaming experience.
+1364	Agree on playtime together
+1365	Game data
+1366	Game loading screen
+1367	Game uploads, revenue sharing
+1368	The game must not contain malicious code, unauthorised data collection or redirects to external payments
+1369	Pre-game video
+1370	Game Progress
+1371	Games)
+1372	The game must be the Developer's own work or all necessary licences must be held
+1373	OyunAvcıları
+1374	Group by game
+1375	Player
+1376	Player Support
+1377	Player Career
+1378	Player Career – Oyun Dünyası
+1379	Player Profile
+1380	Player Profile – Oyun Dünyası
+1381	Number of Players
+1382	Player not found.
+1383	The top-rated games according to player reviews, the ones that won everyone's hearts!
+1384	At the player's request, for coins
+1385	Player Statistics
+1386	Player: All
+1387	YourPlayerName
+1388	Our players' feedback shapes our roadmap.
+1389	The games players play and like most, at the top of the charts!
+1390	Use the "Report" button on the player's profile or create a support ticket.
+1391	Games
+1392	Games must be in HTML5 format, in a single ZIP file of at most 50 MB
+1393	Discover Games
+1394	Are the games really free?
+1395	Games are labelled by age group. With the content filter you can show only games for the appropriate age group.
+1396	Games can support children's development, but with the right settings and parental guidance.
+1397	Games
+1398	Copying, reproducing or distributing games without permission
+1399	Compare games by difficulty, length, rating and many other criteria and pick the one that suits you best!
+1400	My Games
+1401	Save game
+1402	Explain how the game is played and why it excites you.
+1403	The terms between us and developers who publish their games on Oyun Dünyası.
+1404	Choose Your Game
+1405	Publish your game or get in touch with our team.
+1406	Prepare your game's index.html file and all its assets in a single ZIP file. Maximum size is 50 MB.
+1407	PC · Tablet · Mobile
+1408	The PIN must be 4 digits
+1409	Plan
+1410	Park Road
+1411	Parkour Run 3D
+1412	View Your Passport ›
+1413	Couldn't share:
+1414	Marketing
+1415	Marketing e-mails
+1416	Marketing Cookies
+1417	Marketing:
+1418	Performance
+1419	Thursday
+1420	PixelKing
+1421	PixelQueen
+1422	PixelQueen liked your profile
+1423	Your win rate in games that need planning
+1424	Planned maintenance: 14 December 03:00 – 04:00
+1425	Platform
+1426	Platform Hero
+1427	Platform Games
+1428	Be careful with strangers who invite you off the platform (to other apps)
+1429	Because the platform serves users of all ages, the following ads are not accepted:
+1430	Discover the newest and most exciting games just added to the platform!
+1431	Tell us the game you want to see on the platform. Requests with the most votes get priority!
+1432	All rights to designs, logos, software and content on the platform belong to Oyun Dünyası or the relevant developers. For content submitted by users (comments, etc.), Oyun Dünyası is deemed to be granted a non-exclusive licence to use it within the platform.
+1433	You may use the platform only for personal, non-commercial purposes. The following are strictly forbidden:
+1434	Attempting to disrupt the security or operation of the platform
+1435	Platinum League
+1436	Police Chase
+1437	Popular
+1438	Popular Game
+1439	Popular Games
+1440	Popular Games – Oyun Dünyası
+1441	Popular and highly rated
+1442	Popularity
+1443	Position
+1444	Play-time pool of Premium players
+1445	Premium Membership
+1446	Premium Membership Terms
+1447	Premium Membership Terms – Oyun Dünyası
+1448	Premium payment charged twice
+1449	I was charged twice on my card for Premium membership.
+1450	What does Premium membership offer?
+1451	Unless cancelled, Premium membership renews automatically for the same period at the end of each term. A reminder is sent by e-mail 3 days before renewal.
+1452	How do I cancel my Premium membership?
+1453	Scope, pricing, renewal and cancellation terms of Premium membership.
+1454	Go Premium
+1455	Problem solving
+1456	Professional League
+1457	Profile
+1458	You can cancel any time from Profile > Subscription. Your perks continue until the end of the current period.
+1459	You can cancel any time from Profile > Subscription. After cancelling, your perks continue until the end of the paid period.
+1460	Edit Profile
+1461	Edit Profile – Oyun Dünyası
+1462	Profile link copied
+1463	Profile Customisation
+1464	Profile Customisation – Oyun Dünyası
+1465	View Profile
+1466	Open my profile ›
+1467	Enable the Developer Panel from your profile and accept the Developer Agreement.
+1468	Choose, field by field, who can see each part of your profile.
+1469	Collect Points
+1470	Rating: All
+1471	Scores update every hour
+1472	RaceMaster
+1473	Don't bother searching for opponents, start playing now!
+1474	Opponent found: {0} · {1}. The match is starting…
+1475	Rally Legend
+1476	Random Game
+1477	Random Game – Oyun Dünyası
+1478	A 1v1 ranked match against a random opponent!
+1479	Your reflex, memory, attention, speed and strategy scores. Calculated from game measurements.
+1480	Guides, tips, developer stories and news from the platform.
+1481	Compete
+1482	Competitive & Loves Exploring
+1483	Advertising & Partnerships
+1484	Turn off your ad blocker
+1485	The Advertiser is responsible for ad content being lawful and not infringing the rights of third parties.
+1486	For advertising offers: reklam@oyundunyasi.com
+1487	Ad-free gaming experience
+1488	Ad-free games, 2× daily coins, exclusive badges and early-access games.
+1489	Advertiser Agreement
+1490	Advertiser Agreement – Oyun Dünyası
+1491	Set a record
+1492	You'll be able to choose here when you set a record.
+1493	Records are usually the result of dozens of attempts. After each attempt, think about where you lost time and focus on small improvements.
+1494	My Records
+1495	Colour Blast
+1496	Colour Blast 2
+1497	Match colours, make combos, break records!
+1498	Exercise your brain with colourful puzzles!
+1499	Robo Factory
+1500	Robot Workshop
+1501	Badge
+1502	Badges, league, title and selected records. Visible fields depend on the player's privacy settings.
+1503	LEVEL
+1504	Go to FAQ
+1505	Hour
+1506	Time zone
+1507	Fixed fee
+1508	HTML5 only
+1509	Coastal Roads
+1510	Tuesday
+1511	How Should We Surprise You?
+1512	Games for You
+1513	Games for You – Oyun Dünyası
+1514	Pick for You
+1515	Recommendations for You
+1516	Let us pick a surprise game just for you!
+1517	Virtual Currency Terms
+1518	Virtual Currency Terms – Oyun Dünyası
+1519	Virtual currency is not real money, does not create ownership rights and is a limited licence of use valid only within Oyun Dünyası.
+1520	Virtual item:
+1521	Industrial Zone
+1522	Yellow
+1523	Chess Master
+1524	Purchases require parental consent for users under 18
+1525	Purchased virtual currency is credited to the account instantly
+1526	War
+1527	Battle Arena
+1528	Battle Tower
+1529	Per page:
+1530	In-page placements
+1531	Refresh the page (Ctrl + F5)
+1532	Hair
+1533	Hair Colour
+1534	Choose hair, face, colour and accessories. Free and owned parts can be used right away.
+1535	Click the profile icon at the top right, choose "Sign Up" and complete registration with your e-mail address or a social account.
+1536	Selin Yıldız
+1537	You
+1538	You Decide!
+1539	Rate it too!
+1540	Sound
+1541	Volume
+1542	Sound issue
+1543	In Genres You Love
+1544	Favourite genre:
+1545	Favourite genre: {0}
+1546	Level 24
+1547	You reached level 24
+1548	Level 27
+1549	Level 31
+1550	Level 42
+1551	Total XP required for level n = 40 × n²
+1552	{1} XP left for level {0}
+1553	Levelled / Stage-based
+1554	Your level, balance, quests and unfinished games at a glance.
+1555	Your level, title and the next threshold. Level is calculated only from verified XP.
+1556	The season will last 4 weeks. Each week a different category will be featured and points earned in that category count double.
+1557	Season 7 champions announced
+1558	Season 7 ended with record participation. A total of 2.1 million matches were played across 48 leagues.
+1559	Season 8 and the Game Olympics have started.
+1560	Season 8 ›
+1561	Season 8: The Game Olympics have started!
+1562	Season Ranking: #8
+1563	All season
+1564	Game of the season
+1565	Select...
+1566	Loading selected save…
+1567	ShadowTR
+1568	Requesting deletion or destruction
+1569	Simulation
+1570	Simulation Games
+1571	System
+1572	System Status
+1573	System Status – Oyun Dünyası
+1574	System, reward, tournament and friend notifications. Mark as read or change your preferences.
+1575	Required for the site to work; cannot be turned off.
+1576	Measures anonymously how you use the site.
+1577	Your score
+1578	Sec
+1579	Start Chat
+1580	Chat and purchases are off until your parent allows them.
+1581	We renewed our rules for a safer experience in chat and comment areas.
+1582	You can turn chat off completely or limit it to quick messages only.
+1583	Chat, reporting, sanctions
+1584	Check the chat
+1585	Don't bring back my last 10 discoveries
+1586	Last 30 days
+1587	Last 7 days
+1588	One last
+1589	Last updated: 3 days ago
+1590	Your last save, level and progress. Continue where you left off.
+1591	Last check:
+1592	Recently played games
+1593	Next Level ›
+1594	Next title:
+1595	Next ›
+1596	Endless Run
+1597	Result copied to the clipboard; paste it anywhere
+1598	Result: All
+1599	Your prize is credited to your account within 48 hours at the latest after results are verified.
+1600	Objections to results within 72 hours of the tournament ending
+1601	See Results ›
+1602	Search questions... (e.g. password, premium, tournament)
+1603	We're here for your questions, suggestions, partnership or press requests.
+1604	Questions
+1605	Most questions are answered on the Frequently Asked Questions page.
+1606	For your questions
+1607	No problem. We'll send a single-use link to your e-mail so you can set a new password.
+1608	Describe the steps where you had the problem, with date and time, in as much detail as possible.
+1609	Select the name of the game with the problem
+1610	Describe your problem in a few words...
+1611	Tell us about your problem and our support team will get back to you as soon as possible.
+1612	Spam, ads and repeated messages are forbidden
+1613	SpeedQueen
+1614	Sponsored tournament
+1615	Sports
+1616	Sports Arena
+1617	Sports Games
+1618	Stadium Loop
+1619	Strategy
+1620	Strategy Games
+1621	Strategy Masters
+1622	A short outage may occur due to a server infrastructure update.
+1623	Server infrastructure update. Online games and the store may be briefly unavailable.
+1624	Server balance
+1625	Time
+1626	Time record
+1627	Time, success rate, categories
+1628	Length: All
+1629	Always Updated
+1630	In timed games the shortest time counts as a record; in scored games, the highest score.
+1631	Get the time under 02:10
+1632	Version
+1633	Reset links are valid for 30 minutes. Request a new link.
+1634	FAQs, guides and creating a support ticket.
+1635	Frequently Asked
+1636	Frequently Asked Questions
+1637	Frequently Asked Questions – Oyun Dünyası
+1638	Limit:
+1639	Limit: {0} min/day · limit reached on {1} days
+1640	Limits are enforced on the server; the child account cannot change the settings. For details see
+1641	Rank
+1642	Sort: Name
+1643	Sort: Date added
+1644	Sort: Best rank
+1645	Sort: Newest
+1646	Sort: Most Relevant
+1647	Sort: Game name
+1648	Sort: Number of Players
+1649	Sort: Popular

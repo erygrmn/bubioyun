@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Random Game – Oyun Dünyası</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+.big-btn-wrap{text-align:center}
+.big-btn-wrap .btn{box-shadow:0 0 40px rgba(255,138,26,.7),0 0 0 6px rgba(255,138,26,.15)}
+.pick{position:relative;display:grid;grid-template-columns:1.15fr 1fr;gap:22px;align-items:center;padding:18px 22px;border:2px solid #c54dff;box-shadow:0 0 36px rgba(197,77,255,.5)}
+.pick .ribbon{position:absolute;top:8px;left:24px;z-index:2;background:linear-gradient(90deg,#ffd84a,#ff9a1a);color:#2a1050;font-family:'Baloo 2';font-weight:800;font-size:20px;padding:4px 18px;border-radius:10px;transform:rotate(-4deg)}
+.pick .shot{border-radius:14px;aspect-ratio:16/9;display:grid;place-items:center;font-size:140px;border:2px solid var(--line2)}
+.pick.spin .shot span{animation:spin .12s linear infinite}
+@keyframes spin{50%{transform:scale(.8) rotate(10deg)}}
+.pick h2{font-size:36px;font-style:italic}
+.pick .tags{display:flex;gap:8px;margin:8px 0}
+.pick .score{font-size:22px;font-weight:800;margin-bottom:6px}
+.pick p{font-size:15px;font-weight:600;color:#e6e3ff;margin-bottom:14px}
+.pick .fav{position:static;width:40px;height:40px;font-size:18px;float:right}
+.modes .mode{text-align:center;padding:16px 10px;border-radius:14px;border:1px solid var(--line2);background:rgba(10,8,40,.5);cursor:pointer;transition:all .15s}
+.modes .mode .ic{font-size:40px}
+.modes .mode h4{font-size:18px}
+.modes .mode p{font-size:12.5px;color:var(--muted);font-weight:600}
+.modes .mode.on{background:linear-gradient(180deg,#7a2fd8,#3a1290);border-color:#ffd84a;box-shadow:0 0 20px rgba(255,194,26,.45)}
+.mode-opts{display:none;justify-content:center;margin-top:12px}
+.mode-opts.show{display:flex}
+.challenge{position:relative;overflow:hidden}
+.challenge .gift{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:90px}
+.rnd-extra{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding:10px 12px;border-radius:12px;border:1px solid var(--line2);background:rgba(10,8,40,.45)}
+.rnd-extra .lbl{font-weight:800}
+</style>
+</head>
+<body data-page="rastgele">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span>Random Game</div>
+        <h1><span class="hi">🎲</span>Random Game</h1>
+        <p class="lead">Can't decide? 🎲<br>Let us pick a surprise game just for you!</p>
+        <div class="hero-art"><span class="e" style="left:10%;top:20px;font-size:130px">❓</span><span class="e" style="left:40%;top:90px;font-size:60px">🎁</span><span class="e" style="right:10px;top:20px;font-size:90px">🎮</span></div>
+      </section>
+      <div class="ctabs auto" style="justify-content:space-between">
+        <span class="chip" data-orig="⚡ Tek Tıkla Sürpriz Oyun">⚡ One-Click Surprise Game</span><span class="chip" data-orig="🎮 Farklı Türlerden Oyunlar">🎮 Games from Different Genres</span><span class="chip" data-orig="♾️ Yeni Oyunlar da Dahil">♾️ Including New Games</span><span class="chip" data-orig="🔥 Keşfet, Oyna, Eğlen">🔥 Explore, Play, Have Fun</span>
+      </div>
+
+      <div class="big-btn-wrap"><button class="btn btn-orange btn-xl" id="rollBtn" data-orig="🔀 Rastgele Oyun Seç">🔀 Pick a Random Game</button></div>
+
+      <section class="panel pick" id="pick">
+        <span class="ribbon" data-orig="🎲 Sürpriz Oyun Seçildi!">🎲 Surprise Game Picked!</span>
+        <div class="shot" id="pShot"><span id="pEmoji"></span></div>
+        <div>
+          <span class="fav" role="button" aria-label="Favourite">♡</span>
+          <h2 id="pName"></h2>
+          <div class="tags" id="pTags"></div>
+          <div class="score"><span class="star">★</span> <span id="pRate"></span> <small class="muted" id="pVotes"></small></div>
+          <p id="pDesc"></p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <a class="btn btn-green btn-lg" id="pPlay" href="#" data-orig="▶ Hemen Oyna">▶ Play Now</a>
+            <button class="btn btn-outline btn-lg" id="againBtn" data-orig="🔀 Başka Bir Oyun Seç">🔀 Choose Another Game</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2 class="plain" data-orig="🔀 Rastgele Oyun Modları">🔀 Random Game Modes</h2><span class="more" data-orig="Sana Nasıl Sürpriz Yapalım?">How Should We Surprise You?</span></div>
+        <div class="grid cols-4 modes" id="modes" data-group>
+          <div class="mode on" data-m="all"><div class="ic">🎲</div><h4 data-orig="Tamamen Rastgele">Completely Random</h4><p data-orig="Tüm oyunlar arasından sürpriz seç">Pick a surprise from all games</p></div>
+          <div class="mode" data-m="cat"><div class="ic">🎮</div><h4 data-orig="Kategoriye Göre">By Category</h4><p data-orig="İstediğin türde rastgele oyun">A random game in the genre you want</p></div>
+          <div class="mode" data-m="diff"><div class="ic">📶</div><h4 data-orig="Zorluk Seviyesine Göre">By Difficulty</h4><p data-orig="Kolay, Orta veya Zor seviyede sürpriz">A surprise at Easy, Medium or Hard level</p></div>
+          <div class="mode" data-m="new"><div class="ic">⭐</div><h4 data-orig="Yeni Oyunlardan">From New Games</h4><p data-orig="Yeni eklenen oyunlar arasından seç">Pick from newly added games</p></div>
+        </div>
+        <div class="mode-opts chips" id="catOpts" data-single></div>
+        <div class="mode-opts chips" id="diffOpts" data-single><span class="chip on" data-orig="Kolay">Easy</span><span class="chip" data-orig="Orta">Medium</span><span class="chip" data-orig="Zor">Hard</span></div>
+        <div class="rnd-extra">
+          <span class="lbl" data-orig="⏱ Süre:">⏱ Time:</span>
+          <div class="chips" id="timeOpts" data-single><span class="chip on" data-t="0-999" data-orig="Farketmez">Doesn't matter</span><span class="chip" data-t="0-5" data-orig="5 dk ve altı">5 min or less</span><span class="chip" data-t="6-10">5–10 dk</span><span class="chip" data-t="11-999" data-orig="10 dk üstü">Over 10 min</span></div>
+          <label class="check" style="margin-left:auto"><input type="checkbox" id="noRepeat" checked> Don't bring back my last 10 discoveries</label>
+        </div>
+      </section>
+
+      <div class="grid" style="grid-template-columns:1fr 1fr">
+        <section class="panel">
+          <div class="panel-head"><h2 class="plain" data-orig="🕘 Son Rastgele Oyunların">🕘 Your Recent Random Games</h2></div>
+          <div class="grid cols-3" id="recent"></div>
+        </section>
+        <section class="panel purple challenge">
+          <div class="panel-head"><h2 class="plain" data-orig="🏆 Rastgele Oyun Mücadelesi">🏆 Random Game Challenge</h2></div>
+          <p style="font-size:16px;font-weight:700;max-width:60%" data-orig="Her gün 1 rastgele oyun oyna, özel ödüller kazan!">Play 1 random game every day and win special rewards!</p>
+          <div style="max-width:60%;margin-top:16px"><div style="text-align:right;font-weight:800" id="chText" data-orig="1 / 7 Gün">1 / 7 Days</div><div class="bar lg"><i id="chBar" style="width:14%"></i></div></div>
+          <span class="gift">🎁</span>
+        </section>
+      </div>
+
+    </div>
+    <footer id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script>
+const DESC = g => `${g.n} ile ${g.g.toLowerCase()} dünyasına dal! Farklı bölümler, zorlu görevler ve ödüllerle dolu eğlenceli bir deneyim seni bekliyor.`;
+let mode = 'all', current = null;
+const recent = JSON.parse(localStorage.getItem('randomRecent') || '[35,4,19]');
+const rndHist = JSON.parse(localStorage.getItem('randomHistory') || '[]');   // keşif geçmişi (son 10)
+
+document.getElementById('catOpts').innerHTML = Object.keys(GENRE).map((k, i) => `<span class="chip ${i === 0 ? 'on' : ''}">${GENRE[k].ic} ${k}</span>`).join('');
+
+function pool() {
+  const [t0, t1] = document.querySelector('#timeOpts .chip.on').dataset.t.split('-').map(Number);
+  let list = basePool().filter(g => g.t >= t0 && g.t <= t1);
+  if (document.getElementById('noRepeat').checked) { const fresh = list.filter(g => !rndHist.includes(g.id)); if (fresh.length) list = fresh; else toast('Bu seçimdeki tüm oyunları yakın zamanda keşfettin, geçmiş yok sayıldı'); }
+  return list;
+}
+function basePool() {
+  if (mode === 'cat') { const k = T0(document.querySelector('#catOpts .chip.on')).split(' ').slice(1).join(' '); return GAMES.filter(g => g.g === k); }
+  if (mode === 'diff') { const d = T0(document.querySelector('#diffOpts .chip.on')); return GAMES.filter(g => g.d === d); }
+  if (mode === 'new') return GAMES.filter(g => g.isNew);
+  return GAMES;
+}
+function show(g) {
+  current = g;
+  const s = document.getElementById('pShot'); s.style.background = genre(g).bg;
+  document.getElementById('pEmoji').textContent = g.e;
+  document.getElementById('pName').textContent = g.n;
+  document.getElementById('pTags').innerHTML = [g.g, g.d, g.mp ? 'Çok Oyunculu' : 'Tek Oyunculu', g.t + ' dk'].map(t => `<span class="tag">${t}</span>`).join('');
+  document.getElementById('pRate').textContent = rating(g.r);
+  document.getElementById('pVotes').textContent = `(${fmt(g.v)} değerlendirme)`;
+  document.getElementById('pDesc').textContent = DESC(g);
+  document.getElementById('pPlay').href = `oyun-oyna.html?id=${g.id}`;
+}
+function roll() {
+  const list = pool().filter(g => !current || g.id !== current.id);
+  if (!list.length) return toast('Bu seçimde başka oyun yok');
+  const pick = document.getElementById('pick'); pick.classList.add('spin');
+  let n = 0;
+  const iv = setInterval(() => {
+    show(list[Math.floor(Math.random() * list.length)]);
+    if (++n > 12) {
+      clearInterval(iv); pick.classList.remove('spin');
+      recent.unshift(current.id); recent.splice(3);
+      localStorage.setItem('randomRecent', JSON.stringify(recent)); drawRecent();
+      rndHist.unshift(current.id); rndHist.splice(10); localStorage.setItem('randomHistory', JSON.stringify(rndHist));
+      pick.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+  }, 70);
+}
+function drawRecent() { renderCards('#recent', recent.map(byId), {tag:false, fav:false}); }
+
+document.getElementById('rollBtn').onclick = roll;
+document.getElementById('againBtn').onclick = roll;
+document.getElementById('modes').addEventListener('select', e => {
+  mode = e.detail.dataset.m;
+  document.getElementById('catOpts').classList.toggle('show', mode === 'cat');
+  document.getElementById('diffOpts').classList.toggle('show', mode === 'diff');
+});
+show(byId(1)); drawRecent();
+</script>
+</body>
+</html>

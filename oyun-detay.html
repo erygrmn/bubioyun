@@ -221,7 +221,7 @@ document.getElementById('gTime').textContent = `${Math.max(2, g.t - 3)} - ${g.t 
 document.getElementById('gPlays').textContent = g.p;
 document.getElementById('gMode').textContent = g.mp ? 'Tek / Çok oyunculu' : g.two ? 'Tek / İki kişilik' : 'Tek oyunculu';
 document.getElementById('gDesc').textContent = `${g.n}, ${g.g.toLowerCase()} türünün en sevilen oyunlarından biri. Farklı bölümler, zorlu görevler ve ödüllerle dolu bu maceraya hazır mısın?`;
-[...document.getElementById('gDiff').children].forEach(s => s.classList.toggle('on', s.textContent === g.d));
+[...document.getElementById('gDiff').children].forEach(s => s.classList.toggle('on', T0(s) === g.d));
 const crumb = document.getElementById('crumbCat');
 crumb.textContent = g.g + ' Oyunları'; crumb.href = `kategori.html?k=${encodeURIComponent(g.g)}`;
 document.getElementById('playBtn').href = `oyun-oyna.html?id=${g.id}`;

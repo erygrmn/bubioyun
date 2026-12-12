@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Most Liked – Oyun Dünyası</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:16px;align-items:end;padding:10px 30px 0}
+.pod{text-align:center}
+.pod .card{border-radius:16px;overflow:hidden;border:2px solid var(--line2);background:var(--panel-bg);transition:transform .15s;display:block}
+.pod .card:hover{transform:translateY(-4px)}
+.pod .t{aspect-ratio:16/10;display:grid;place-items:center;font-size:70px;position:relative}
+.pod .medal{position:absolute;top:8px;left:50%;transform:translateX(-50%);font-size:40px}
+.pod .info{padding:10px}
+.pod h3{font-size:20px}
+.pod .big{font-family:'Baloo 2';font-size:30px;color:var(--gold);line-height:1}
+.pod .step{margin-top:10px;border-radius:12px 12px 0 0;font-family:'Baloo 2';font-size:40px;font-weight:800;display:grid;place-items:center}
+.pod.p1 .card{border-color:#ffd84a;box-shadow:0 0 26px rgba(255,194,26,.45)}
+.pod.p1 .step{height:90px;background:linear-gradient(180deg,#ffd84a,#e09a00)}
+.pod.p2 .step{height:60px;background:linear-gradient(180deg,#eef1ff,#8a94b8);color:#223}
+.pod.p3 .step{height:44px;background:linear-gradient(180deg,#ffb06a,#c0581a)}
+.like{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--green)}
+.like .bar{flex:1;height:6px}
+.review{padding:10px 0;border-bottom:1px solid var(--line)}
+.review:last-child{border:none}
+.review .who{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px}
+.review p{font-size:13px;color:#e6e3ff;margin-top:4px}
+.review .on{color:var(--cyan);font-size:12px;font-weight:700}
+.rbar{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;margin:6px 0}
+.rbar .bar{flex:1}
+</style>
+</head>
+<body data-page="begenilen">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span>Most Liked</div>
+        <h1><span class="hi">💖</span>Most Liked</h1>
+        <p class="lead" data-orig="Oyuncu değerlendirmelerine göre en yüksek puanı alan, gönüllere taht kuran oyunlar!">The top-rated games according to player reviews, the ones that won everyone's hearts!</p>
+        <div class="hero-art"><span class="e" style="right:150px;top:20px;font-size:110px">⭐</span><span class="e" style="right:20px;top:50px;font-size:90px">👍</span><span class="e" style="right:110px;top:110px;font-size:50px">💖</span></div>
+      </section>
+      <div class="strip">
+        <div><span class="ic">⭐</span><div><b data-orig="4,7">4.7</b><small data-orig="Ortalama Puan">Average Rating</small></div></div>
+        <div><span class="ic">💬</span><div><b data-orig="1,8 M+">1.8 M+</b><small data-orig="Değerlendirme">Rating</small></div></div>
+        <div><span class="ic">👍</span><div><b data-orig="%94">94%</b><small data-orig="Olumlu Oy Oranı">Positive Vote Rate</small></div></div>
+        <div><span class="ic">🏅</span><div><b data-orig="Topluluk Seçimi">Community Pick</b><small data-orig="Puanlar her saat güncellenir">Scores update every hour</small></div></div>
+      </div>
+
+      <div class="ctabs" id="tabs">
+        <button class="ctab on" data-m="1" data-orig="🏆 Tüm Zamanlar">🏆 All Time</button>
+        <button class="ctab" data-m="2" data-orig="📅 Bu Yıl">📅 This Year</button>
+        <button class="ctab" data-m="3" data-orig="🗓️ Bu Ay">🗓️ This Month</button>
+        <button class="ctab" data-m="4" data-orig="⚡ Bu Hafta">⚡ This Week</button>
+      </div>
+
+      <section class="panel glow">
+        <div class="panel-head"><h2 data-orig="🏆 Zirvedeki 3 Oyun">🏆 Top 3 Games</h2></div>
+        <div class="podium" id="podium"></div>
+      </section>
+
+      <div class="split">
+        <section class="panel">
+          <div class="panel-head"><h2 data-orig="⭐ Puan Sıralaması">⭐ Rating Ranking</h2>
+            <select class="sel" id="fRange" style="margin-left:auto"><option value="" data-orig="Puan: Tümü">Rating: All</option><option value="4.8-5" data-orig="★ 4,8 – 5,0">★ 4.8 – 5.0</option><option value="4.6-4.79" data-orig="★ 4,6 – 4,7">★ 4.6 – 4.7</option><option value="0-4.59" data-orig="★ 4,5 ve altı">★ 4.5 and below</option></select>
+            <select class="sel" id="fGenre"><option value="" data-orig="Tür: Tümü">Genre: All</option></select>
+          </div>
+          <p id="minNote" class="note" style="margin:10px 0"></p>
+            <div class="grid cols-4" id="grid"></div>
+        </section>
+        <aside class="stack">
+          <section class="panel">
+            <div class="panel-head"><h3 data-orig="📊 Puan Dağılımı">📊 Rating Breakdown</h3></div>
+            <div class="rbar">5 ★<div class="bar"><i style="width:71%"></i></div>71%</div>
+            <div class="rbar">4 ★<div class="bar"><i style="width:19%"></i></div>19%</div>
+            <div class="rbar">3 ★<div class="bar gold"><i style="width:6%"></i></div>6%</div>
+            <div class="rbar">2 ★<div class="bar gold"><i style="width:3%"></i></div>3%</div>
+            <div class="rbar">1 ★<div class="bar gold"><i style="width:1%"></i></div>1%</div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h3 data-orig="💬 Öne Çıkan Yorumlar">💬 Featured Reviews</h3></div>
+            <div class="review"><div class="who"><span class="avatar sm">👦</span>GameMaster <span class="star">★★★★★</span></div><p data-orig="“Kontroller çok akıcı, grafikler muhteşem. Saatlerce oynadım!”">“The controls are so smooth and the graphics are amazing. I played for hours!”</p><span class="on" data-orig="Şehir Yarışı 3D">City Race 3D</span></div>
+            <div class="review"><div class="who"><span class="avatar sm">👧</span>PixelQueen <span class="star">★★★★★</span></div><p data-orig="“Bulmacalar hem zorlayıcı hem rahatlatıcı, bayıldım.”">“The puzzles are both challenging and relaxing, I love them.”</p><span class="on" data-orig="Renk Patlaması">Colour Blast</span></div>
+            <div class="review"><div class="who"><span class="avatar sm">🧑‍🦱</span>Legend34 <span class="star">★★★★★</span></div><p data-orig="“Arkadaşlarla oynamak için en iyisi. Takım modu efsane!”">“The best for playing with friends. Team mode is legendary!”</p><span class="on" data-orig="Takım Savaşı 5v5">Team Battle 5v5</span></div>
+          </section>
+          <section class="panel purple" style="text-align:center">
+            <div style="font-size:44px">✍️</div>
+            <h3 data-orig="Sen de puan ver!">Rate it too!</h3>
+            <p style="font-size:13px;margin:4px 0 10px" data-orig="Oynadığın oyunları değerlendir, her yorumda +20 XP kazan.">Rate the games you play and earn +20 XP for each review.</p>
+            <a href="oyun-detay.html#comments" class="btn btn-orange btn-sm" data-orig="Değerlendirme Yap">Rate It</a>
+          </section>
+        </aside>
+      </div>
+
+    </div>
+    <footer id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script>
+const fg = document.getElementById('fGenre');
+fg.innerHTML += Object.keys(GENRE).map(k => `<option>${k}</option>`).join('');
+let mode = 1;
+const MIN_VOTES = 3000;   // Asgari örneklem: daha az oy alan oyunlar sıralamaya girmez
+function sorted() {
+  // Zaman aralığı değiştikçe hafif farklı sıralama üret
+  return GAMES.filter(g => g.v >= MIN_VOTES).sort((a, b) => (b.r * 1000 + (b.v * mode) % 997) - (a.r * 1000 + (a.v * mode) % 997));
+}
+function draw() {
+  const all = sorted();
+  const top = all.slice(0, 3), order = [top[1], top[0], top[2]], cls = ['p2','p1','p3'], medal = ['🥈','🥇','🥉'], no = [2,1,3];
+  document.getElementById('podium').innerHTML = order.map((g, i) => `
+    <div class="pod ${cls[i]}">
+      <a class="card" href="oyun-detay.html?id=${g.id}">
+        <div class="t" style="background:${genre(g).bg}"><span class="medal">${medal[i]}</span>${g.e}</div>
+        <div class="info"><h3>${g.n}</h3><div class="big">★ ${rating(g.r)}</div><small class="muted">${fmt(g.v)} oy · %${g.like} beğeni</small></div>
+      </a>
+      <div class="step">${no[i]}</div>
+    </div>`).join('');
+  const [r0, r1] = (document.getElementById('fRange').value || '0-5').split('-').map(Number);
+  const filtered = fg.value || document.getElementById('fRange').value;
+  const rest = (filtered ? all : all.slice(3)).filter(g => (!fg.value || g.g === fg.value) && g.r >= r0 && g.r <= r1).slice(0, 16);
+  renderCards('#grid', rest, (g, i) => ({rank: filtered ? i + 1 : i + 4,
+    extra:`<div class="like" title="Beğeni oranı">👍<div class="bar"><i style="width:${g.like}%"></i></div>%${g.like}</div><div class="gmeta" style="margin-top:2px"><span>🗳 ${fmt(g.v)} oy</span><span style="color:var(--cyan)">💬 Yorumları incele ›</span></div>`}));
+  if (!rest.length) document.getElementById('grid').innerHTML = '<div class="empty" style="grid-column:1/-1;text-align:center;padding:24px">Bu puan aralığında oyun yok.</div>';
+  document.getElementById('minNote').textContent = `Yalnız en az ${fmt(MIN_VOTES)} oy alan oyunlar sıralanır. ${GAMES.length - GAMES.filter(g => g.v >= MIN_VOTES).length} oyun yetersiz oy nedeniyle listede değil.`;
+}
+fg.onchange = document.getElementById('fRange').onchange = draw;
+document.getElementById('tabs').addEventListener('select', e => { mode = +e.detail.dataset.m; draw(); });
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,330 @@
+990	KVKK Privacy Notice
+991	KVKK Privacy Notice – Oyun Dünyası
+992	For your rights under the KVKK
+993	Pick up where you left off, join tournaments and race your friends.
+994	Castle Defence 3
+995	Quality Games
+996	Games you saved with a heart. Filter by category, play or remove from the list.
+997	Unless agreed otherwise, campaign fees are paid in advance before the campaign starts. Reports can be followed live from the Advertiser Panel.
+998	Campaign and new game announcements (optional consent)
+999	I'd like to receive campaign and new game announcements by e-mail.
+1000	Truck Race
+1001	Canal Road
+1002	Claiming compensation if you suffer damage due to unlawful processing
+1003	Choose a cover, theme colour and avatar frame. Only cosmetics you own can be applied.
+1004	Off
+1005	Capacity
+1006	Close
+1007	Closed
+1008	Snow Track Race
+1009	Dark / light theme
+1010	Can't decide? 🎲
+1011	Career ›
+1012	Card Duel
+1013	Card Collection Game
+1014	Card Games
+1015	November
+1016	November 2026 · 2,050 suggestions
+1017	November 2026 · 960 suggestions
+1018	Category
+1019	Category Mastery
+1020	Category Mastery – Oyun Dünyası
+1021	Category XP
+1022	Category not found.
+1023	Category – Oyun Dünyası
+1024	Category: All
+1025	Categories
+1026	Explore Categories
+1027	By Category
+1028	Join
+1029	Entries, results, prizes
+1030	No progress to save
+1031	Your registration is confirmed. Get ready!
+1032	Source
+1033	Save
+1034	Record No.
+1035	Registration open
+1036	Edit registration details
+1037	Can I play without registering?
+1038	You are responsible for the information you give during registration being accurate and up to date.
+1039	Save slots, game version, time and device. Load or delete a save.
+1040	Save time
+1041	Save conflict
+1042	Registration, password, profile settings
+1043	Registration:
+1044	Registered E-mail
+1045	Registered Players
+1046	We restored your progress from your cloud backup. When you reopen the game you can continue from level 32.
+1047	Enter your registered e-mail address and we'll send you a password reset link.
+1048	Saved Progress
+1049	Win, collect points
+1050	The source of every XP you earned. Records cannot be changed; incorrect rewards are corrected with a reversal entry.
+1051	Earning, spending, lost balance
+1052	XP Earned
+1053	Don't Miss
+1054	Escape
+1055	Escape Room
+1056	Escape Games
+1057	Explorer
+1058	Cat Ears
+1059	Word Hunt
+1060	Word Games
+1061	A format for all ages that builds vocabulary.
+1062	Upload your own HTML5 game, publish it and bring it to players!
+1063	Beat your own record twice
+1064	Beat your own record
+1065	Build your own farm: produce, grow and expand.
+1066	Kerem Aydın
+1067	You subscribed to outage notifications
+1068	Sharpshooter
+1069	Discovered
+1070	Explore & Play
+1071	Explore, collect, complete!
+1072	Exploration
+1073	ID:
+1074	Verify your identity
+1075	Personal Record
+1076	Personal Records
+1077	Personal Records – Oyun Dünyası
+1078	Your Personal Records
+1079	The personal world module (046–065) is coming soon.
+1080	Personal record
+1081	How is my personal data protected?
+1082	We explain how we collect, use and protect your personal data.
+1083	Your personal data may be transferred, in line with KVKK Articles 8 and 9, to authorised public bodies under legal obligations and to the hosting, payment and communication providers we use. For transfers abroad, the safeguards required by law are provided.
+1084	Learning whether your personal data is processed
+1085	Personalised ads and campaigns
+1086	Join Clans
+1087	Incorrect code.
+1088	Incorrect code. {0} attempts left.
+1089	Codes copied
+1090	Resend code (
+1091	Resend code ({0} s)
+1092	The code has expired. Request a new code.
+1093	Easy
+1094	A surprise at Easy, Medium or Hard level
+1095	View Collection ›
+1096	The combo system is quick to learn but takes time to master.
+1097	Dashboard
+1098	Dashboard – Oyun Dünyası
+1099	Controls don't work
+1100	Subject
+1101	Subject Title
+1102	Subject Category
+1103	Location
+1104	Copy
+1105	Pirate Treasure
+1106	Korsan Hazinesi, Blok İnşa Dünyası and more on the New Games page.
+1107	Running
+1108	The terms apply to all services, including the website, mobile-friendly interface, games, tournaments, chat and store.
+1109	Headphones
+1110	Tower Defence
+1111	Tower Defence 2
+1112	Tower Lap
+1113	State the device and browser you use
+1114	Username
+1115	Username
+1116	The username must be 3–16 characters; spaces and special characters are not allowed.
+1117	The username contains inappropriate language.
+1118	Usernames, avatars and messages must be suitable for all ages
+1119	Update your username, description, language and profile details.
+1120	Username, e-mail, year of birth
+1121	Can I change my username?
+1122	Changing your username
+1123	Terms of Use
+1124	Terms of Use – Oyun Dünyası
+1125	Gambling, betting and games of chance
+1126	When you see behaviour that breaks the rules, use the button on the player's profile:
+1127	Founder & CEO
+1128	Flawless (3 stars)
+1129	Flawless Lap
+1130	Explorer
+1131	Bridge Crossing
+1132	Bridge Master
+1133	Bad
+1134	Red Track
+1135	Short
+1136	A Short Break, Big Fun!
+1137	Fun in No Time
+1138	Short Games
+1139	Short Games – Oyun Dünyası
+1140	Short games page
+1141	Earn XP, badges and tokens with short games!
+1142	Curly
+1143	Red
+1144	What's in the winter season update?
+1145	Legend34
+1146	Leaderboard Ranking
+1147	Leaderboard
+1148	League
+1149	You moved up a league!
+1150	Harbour Track
+1151	MB used ·
+1152	Adventure
+1153	Adventure Games
+1154	Adventurous Spirit
+1155	For Adventure Lovers
+1156	Logic
+1157	Board Games
+1158	Desktop
+1159	Maths Adventure
+1160	Maths Games
+1161	May
+1162	Fixing match results in advance is forbidden
+1163	Store
+1164	Store & Payments
+1165	Menus and game descriptions
+1166	Hi ShadowTR, thanks for your report. Tournament results are being verified. Prizes will be added to your account within 48 hours.
+1167	Hi! How can we help you?
+1168	City Centre Lap
+1169	Centre
+1170	The message cannot be empty
+1171	Your message
+1172	Your Message
+1173	Your message has been sent!
+1174	Metro Line
+1175	Current password
+1176	Your current password
+1177	Enter your current password
+1178	Mini Golf
+1179	Mini Golf Pro
+1180	Mini War
+1181	Continue as guest ›
+1182	Mobile
+1183	Mobile interface refresh
+1184	Page load times on mobile devices dropped by 35% on average. The menu, search and game cards were redesigned for small screens.
+1185	Mobile experience improved
+1186	Not on mobile
+1187	Smooth driving physics and a fair difficulty curve, even on mobile.
+1188	Sign-in error on mobile
+1189	Can I play on mobile?
+1190	Ideal for breaks
+1191	On your break
+1192	Moto Race Pro
+1193	Motor Racing
+1194	Motorcycle Games
+1195	Motorcycle Race
+1196	Multiplayer Tournament
+1197	Murat D.
+1198	Murat Demir
+1199	Kitchen Rush
+1200	The duplicate payment was refunded. Depending on your bank, it may take 3-7 business days to appear on your card.
+1201	At most 6 games can be displayed in the museum
+1202	Displayed in museum
+1203	Removed from museum
+1204	Customer action:
+1205	How
+1206	How can I create an account?
+1207	How It Works
+1208	How It Works – Oyun Dünyası
+1209	What happens?
+1210	How often does it happen?
+1211	Why Short Games?
+1212	Why are you leaving? (optional)
+1213	Why do you want this game?
+1214	Why do you want to test it? (optional)
+1215	Neon Boulevard
+1216	Neon Night
+1217	Neon Blue
+1218	What do you love, and what would you like us to change?
+1219	NightWolf
+1220	NightWolf sent a friend request
+1221	Ninja Run
+1222	Nitro Master
+1223	Use nitro 5 times
+1224	Using nitro in a corner usually makes you skid. Long straights are the best places for nitro.
+1225	Aim
+1226	Shooter
+1227	Normal
+1228	Note
+1229	GAMES
+1230	Room 117
+1231	Room 21
+1232	Room 382
+1233	Room 54
+1234	Room name
+1235	Room found, loading game
+1236	Room code
+1237	The room code must be 6 letters/digits
+1238	Room created. Room code: {0}. Share it with your friends.
+1239	Join rooms and race real opponents.
+1240	Join Room
+1241	Create Room
+1242	Off-Road Adventure
+1243	Offroad Race
+1244	Read notifications cleared
+1245	Unread
+1246	Archer Legend
+1247	Event: All
+1248	Positive Vote Rate
+1249	Create
+1250	Track all the support tickets you created and their status here.
+1251	Created
+1252	Confirmation code
+1253	The confirmation code must be 6 digits
+1254	For every confirmed bug report
+1255	With my consent
+1256	Online Chess Tournament
+1257	Forest Adventure
+1258	I was on level 32 in Orman Macerası; when I logged in today it started from level 1.
+1259	Medium
+1260	Middle East
+1261	You have 12 friends in common.
+1262	Average Play Time: ~10 Minutes ›
+1263	Average Play Time: ~5 Minutes ›
+1264	Average Rating
+1265	My Average Score
+1266	Average response time
+1267	Medieval War
+1268	Bus Simulator
+1269	Automatic
+1270	Automatic (Cloud)
+1271	Automatic cloud save
+1272	Autosave
+1273	Session / 1 year
+1274	Session verification failed:
+1275	Signed out
+1276	Session, security, cart
+1277	Sign out
+1278	Play and Win
+1279	Play – Oyun Dünyası
+1280	Based on What You Play
+1281	You earn XP as you play and level up. Each level unlocks new badges and rewards.
+1282	Every session you played: date, duration, result and XP earned.
+1283	Rate the games you play and earn +20 XP for each review.
+1284	A complete record of all games you played, finished and discovered.
+1285	Games we picked for you based on your play habits, likes and interests!
+1286	Your play time and the rewards you earned
+1287	Play time
+1288	Play time, completed levels, category breakdown and success rate.
+1289	Games Played
+1290	Games played
+1291	Plays
+1292	Game
+1293	Game Name or Idea
+1294	Game Details – Oyun Dünyası
+1295	My Game World
+1296	Oyun Dünyası
+1297	Oyun Dünyası reached 2.4 million players
+1298	Oyun Dünyası Teknoloji A.Ş.
+1299	Oyun Dünyası is now home to more than 2.4 million registered players. Thanks to everyone who has been with us on this journey.
+1300	Oyun Dünyası is now faster and easier to use on phones.
+1301	Special games hand-picked by the Oyun Dünyası editorial team that you shouldn't miss!
+1302	The rules we all follow to keep Oyun Dünyası safe and fun for everyone.
+1303	Live status of Oyun Dünyası services and uptime for the last 90 days.
+1304	Oyun Dünyası – HTML5 Game Platform
+1305	Discover new games coming to Oyun Dünyası, follow the release calendar and be the first to play!
+1306	Playing, earning points and collecting rewards on Oyun Dünyası is easy. Learn how now!
+1307	Terms and content rules for brands advertising on Oyun Dünyası.
+1308	By using Oyun Dünyası you are deemed to accept the terms below. Please read them carefully.
+1309	Oyun Dünyası was founded in 2021 by a small team of gaming enthusiasts with a single idea:
+1310	Oyun Dünyası was designed so independent developers can publish their HTML5 games easily.
+1311	Oyun Dünyası reviews submitted games for security, performance and content, and may reject games it finds unsuitable, giving reasons. Review takes 3 business days on average.
+1312	Oyun Dünyası is a gaming universe where everyone can reach free, safe and fun HTML5 games in one click.
+1313	Welcome to Oyun Dünyası!
+1314	You must be at least 5 years old to register on Oyun Dünyası.
+1315	Add Game (Max. 4 games)
+1316	Game Developer Panel
+1317	My Game History
+1318	My Game History – Oyun Dünyası
+1319	Game Map

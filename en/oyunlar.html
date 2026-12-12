@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Games – Oyun Dünyası</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+.catalog{display:grid;grid-template-columns:230px minmax(0,1fr);gap:14px;align-items:start}
+.filters{padding:0;overflow:hidden;position:sticky;top:10px}
+.filters .fhead{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line)}
+.filters .fhead h3{font-size:19px}
+.filters .reset{font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px;background:rgba(139,61,255,.35)}
+.fgroup{padding:10px 14px;border-bottom:1px solid var(--line)}
+.fgroup h4{font-size:15px;display:flex;justify-content:space-between;cursor:pointer;margin-bottom:6px}
+.fgroup.closed .fbody{display:none}
+.fgroup.closed h4 span{transform:rotate(180deg)}
+.fopt{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:3px 0;cursor:pointer}
+.fopt input{accent-color:#a04dff;width:15px;height:15px}
+.fopt em{margin-left:auto;font-style:normal;color:var(--muted);font-size:12px}
+.fopt .lv{margin-left:auto;width:56px;height:6px;border-radius:6px}
+.more-link{font-size:12px;color:var(--cyan);font-weight:700;display:block;text-align:center;margin-top:4px}
+.filters .apply{margin:12px 14px 14px;width:calc(100% - 28px)}
+.results-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.results-head .end{margin-left:auto;display:flex;gap:10px;align-items:center}
+.grid.list{grid-template-columns:1fr}
+.grid.list .gcard{flex-direction:row}
+.grid.list .gthumb{width:180px;aspect-ratio:auto;flex-shrink:0}
+.empty{grid-column:1/-1;text-align:center;padding:40px;color:var(--muted);font-weight:700}
+.hero-art .e.big{font-size:110px}
+</style>
+</head>
+<body data-page="oyunlar">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero" style="min-height:130px">
+        <h1><span class="hi">🎮</span>All Games</h1>
+        <p class="lead" data-orig="5.800+ HTML5 oyunu keşfet, filtrele ve hemen oyna!">Discover 5,800+ HTML5 games, filter them and play instantly!</p>
+        <div class="hero-art">
+          <span class="e" style="left:10%;top:6px;font-size:90px">🏰</span>
+          <span class="e" style="left:48%;top:20px;font-size:60px">🕹️</span>
+          <span class="e" style="right:0;top:6px;font-size:96px">🧑‍🚀</span>
+        </div>
+      </section>
+
+      <div class="ctabs" id="quickTabs">
+        <button class="ctab on" data-q="all" data-orig="▦ Tümü (5.800+)">▦ All (5,800+)</button>
+        <button class="ctab" data-q="pop" data-orig="👍 Popüler">👍 Popular</button>
+        <button class="ctab" data-q="new" data-orig="🕒 En Yeni">🕒 Newest</button>
+        <button class="ctab" data-q="top" data-orig="☆ En Çok Beğenilen">☆ Most Liked</button>
+        <button class="ctab" data-q="editor" data-orig="🛡️ Editörün Seçimi">🛡️ Editor's Choice</button>
+        <button class="ctab" data-q="fast" data-orig="⏱ Hızlı Oyunlar">⏱ Quick Games</button>
+        <button class="ctab" data-q="mp" data-orig="👥 Çok Oyunculu">👥 Multiplayer</button>
+      </div>
+
+      <div class="catalog">
+        <!-- Filtre paneli -->
+        <aside class="panel filters">
+          <div class="fhead"><h3 data-orig="⛛ Oyunları Filtrele">⛛ Filter Games</h3><button class="reset" id="resetBtn" data-orig="Tümünü Sıfırla">Reset All</button></div>
+
+          <div class="fgroup"><h4>Category <span>⌃</span></h4>
+            <div class="fbody" id="catList"></div>
+          </div>
+          <div class="fgroup"><h4>◔ Difficulty Level <span>⌃</span></h4>
+            <div class="fbody">
+              <label class="fopt"><input type="checkbox" name="d" value="" checked> All</label>
+              <label class="fopt"><input type="checkbox" name="d" value="Kolay"> Easy <i class="lv" style="background:linear-gradient(90deg,#27e07a 60%,#444 0)"></i></label>
+              <label class="fopt"><input type="checkbox" name="d" value="Orta"> Medium <i class="lv" style="background:linear-gradient(90deg,#ffd84a 60%,#444 0)"></i></label>
+              <label class="fopt"><input type="checkbox" name="d" value="Zor"> Hard <i class="lv" style="background:linear-gradient(90deg,#ff8a3d 70%,#444 0)"></i></label>
+              <label class="fopt"><input type="checkbox" name="d" value="Uzman"> Expert <i class="lv" style="background:linear-gradient(90deg,#c54dff 80%,#444 0)"></i></label>
+            </div>
+          </div>
+          <div class="fgroup"><h4>◷ Play Time <span>⌃</span></h4>
+            <div class="fbody">
+              <label class="fopt"><input type="radio" name="t" value="0-999" checked> All</label>
+              <label class="fopt"><input type="radio" name="t" value="0-5"> 0 – 5 minutes</label>
+              <label class="fopt"><input type="radio" name="t" value="5-10"> 5 – 10 minutes</label>
+              <label class="fopt"><input type="radio" name="t" value="10-30"> 10 – 30 minutes</label>
+              <label class="fopt"><input type="radio" name="t" value="30-999"> 30+ minutes</label>
+            </div>
+          </div>
+          <div class="fgroup"><h4>🎂 Age Group <span>⌃</span></h4>
+            <div class="fbody">
+              <label class="fopt"><input type="radio" name="a" value="" checked> All</label>
+              <label class="fopt"><input type="radio" name="a" value="3"> 3 – 6 years</label>
+              <label class="fopt"><input type="radio" name="a" value="7"> 7 – 12 years</label>
+              <label class="fopt"><input type="radio" name="a" value="13"> 13 – 17 years</label>
+              <label class="fopt"><input type="radio" name="a" value="18"> 18+</label>
+            </div>
+          </div>
+          <div class="fgroup"><h4>📱 Device <span>⌃</span></h4>
+            <div class="fbody">
+              <label class="fopt"><input type="radio" name="dev" value="" checked> All</label>
+              <label class="fopt"><input type="radio" name="dev" value="mobile"> 📱 Mobile friendly</label>
+              <label class="fopt"><input type="radio" name="dev" value="desktop"> 🖥️ Desktop</label>
+            </div>
+          </div>
+          <div class="fgroup"><h4>👥 Features <span>⌃</span></h4>
+            <div class="fbody">
+              <label class="fopt"><input type="checkbox" name="f" value="fav"> ♥ My Favourites</label>
+              <label class="fopt"><input type="checkbox" name="f" value="two"> Two-Player Games</label>
+              <label class="fopt"><input type="checkbox" name="f" value="mp"> Multiplayer</label>
+              <label class="fopt"><input type="checkbox" name="f" value="levels"> Levelled / Stage-based</label>
+              <label class="fopt"><input type="checkbox" name="f" value="save"> Saved Progress</label>
+              <label class="fopt"><input type="checkbox" name="f" value="ach"> Achievements</label>
+              <label class="fopt"><input type="checkbox" name="f" value="lb"> Leaderboard</label>
+            </div>
+          </div>
+          <button class="btn btn-primary apply" id="applyBtn">🔍 Filter (<span id="applyCount">0</span> Games)</button>
+        </aside>
+
+        <!-- Sonuçlar -->
+        <section class="panel">
+          <div class="results-head">
+            <b><span id="resultCount">0</span> games found</b>
+            <div class="end">
+              <select class="sel" id="sortSel">
+                <option value="pop" data-orig="Sıralama: Popüler">Sort: Popular</option>
+                <option value="rate" data-orig="Sıralama: Puan">Sort: Rating</option>
+                <option value="new" data-orig="Sıralama: En Yeni">Sort: Newest</option>
+                <option value="az" data-orig="Sıralama: A-Z">Sort: A-Z</option>
+              </select>
+              <div class="view-toggle" id="viewToggle"><button class="on" data-v="grid">▦</button><button data-v="list">☰</button></div>
+            </div>
+          </div>
+          <div class="grid cols-5" id="gameGrid"></div>
+          <div class="pagination" style="margin-top:16px">
+            <a href="#" data-orig="‹ Önceki">‹ Previous</a><a href="#" class="on">1</a><a href="#">2</a><a href="#">3</a><a href="#">4</a><a href="#">5</a><span>…</span><a href="#">116</a><a href="#" data-orig="Sonraki ›">Next ›</a>
+            <div class="per">Per page: <select class="sel"><option>50</option><option>25</option><option>100</option></select></div>
+          </div>
+        </section>
+      </div>
+
+    </div>
+    <footer id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script>
+// Kategori listesi
+const cats = Object.keys(GENRE);
+document.getElementById('catList').innerHTML =
+  `<label class="fopt"><input type="checkbox" name="c" value="" checked> Tümü</label>` +
+  cats.map(c => `<label class="fopt"><input type="checkbox" name="c" value="${c}"> ${c} <em>(${GAMES.filter(g => g.g === c).length * 37})</em></label>`).join('');
+
+document.querySelectorAll('.fgroup h4').forEach(h => h.onclick = () => h.parentElement.classList.toggle('closed'));
+
+let quick = 'all';
+const BADGES = {pop:['Popüler',''], new:['Yeni','purple'], editor:['Editör Seçimi','gold']};
+
+function apply() {
+  const val = n => [...document.querySelectorAll(`input[name=${n}]:checked`)].map(i => i.value);
+  const c = val('c').filter(Boolean), d = val('d').filter(Boolean), f = val('f');
+  const [tMin, tMax] = (document.querySelector('input[name=t]:checked').value).split('-').map(Number);
+  const age = +(document.querySelector('input[name=a]:checked').value || 99);
+  const dev = document.querySelector('input[name=dev]:checked').value;
+  let list = GAMES.filter(g =>
+    (!c.length || c.includes(g.g)) && (!d.length || d.includes(g.d)) &&
+    g.t >= tMin && g.t <= tMax && g.age <= age && (!dev || g[dev]) &&
+    f.every(k => k === 'fav' ? FAVS.has(g.id) : g[k]));
+  if (quick === 'new') list = list.filter(g => g.isNew);
+  if (quick === 'editor') list = list.filter(g => g.editor);
+  if (quick === 'fast') list = list.filter(g => g.t <= 10);
+  if (quick === 'mp') list = list.filter(g => g.mp);
+  const s = document.getElementById('sortSel').value;
+  if (s === 'rate' || quick === 'top') list.sort((a, b) => b.r - a.r);
+  if (s === 'pop' && quick !== 'top') list.sort((a, b) => b.v - a.v);
+  if (s === 'new') list.sort((a, b) => b.id - a.id);
+  if (s === 'az') list.sort((a, b) => a.n.localeCompare(b.n, 'tr'));
+
+  renderCards('#gameGrid', list.slice(0, 25), (g, i) => {
+    const b = g.isNew ? BADGES.new : g.editor ? BADGES.editor : i < 2 ? BADGES.pop : [g.g, 'purple'];
+    return {badge:b[0], badgeCls:b[1], tag:false};
+  });
+  if (!list.length) document.getElementById('gameGrid').innerHTML = '<div class="empty">Bu filtrelere uygun oyun bulunamadı.<br><button class="btn btn-primary btn-sm" style="margin-top:10px" onclick="document.getElementById(\'resetBtn\').click()">↺ Filtreleri Sıfırla</button></div>';
+  document.getElementById('resultCount').textContent = fmt(list.length);
+  document.getElementById('applyCount').textContent = fmt(list.length);
+}
+
+// "Tümü" kutusu ile diğerlerini birbirini dışlayacak şekilde yönet
+document.querySelectorAll('input[name=c], input[name=d]').forEach(inp => inp.addEventListener('change', () => {
+  const group = document.querySelectorAll(`input[name=${inp.name}]`);
+  if (inp.value === '' && inp.checked) group.forEach(i => { if (i !== inp) i.checked = false; });
+  else if (inp.value !== '') group[0].checked = ![...group].some(i => i.value && i.checked);
+  apply();
+}));
+document.querySelectorAll('input[name=t], input[name=f], input[name=a], input[name=dev]').forEach(i => i.addEventListener('change', apply));
+document.getElementById('sortSel').onchange = apply;
+document.getElementById('applyBtn').onclick = apply;
+document.getElementById('resetBtn').onclick = () => { document.querySelectorAll('.filters input').forEach(i => i.checked = i.value === '' || i.value === '0-999'); apply(); toast('Filtreler sıfırlandı'); };
+document.getElementById('quickTabs').addEventListener('select', e => { quick = e.detail.dataset.q; apply(); });
+document.getElementById('viewToggle').addEventListener('select', e => document.getElementById('gameGrid').classList.toggle('list', e.detail.dataset.v === 'list'));
+apply();
+</script>
+</body>
+</html>

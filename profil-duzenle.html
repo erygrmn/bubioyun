@@ -30,7 +30,7 @@
               <small class="muted" id="nameHint" style="font-weight:700">3–16 karakter; harf, rakam, _ ve . kullanılabilir. 30 günde bir değiştirilebilir.</small></div>
             <div class="field"><label for="title">Unvan</label><select class="select" id="title" name="ptitle"></select></div>
             <div class="field full"><label for="bio">Hakkımda <small class="muted" id="bioCnt"></small></label><textarea class="textarea" id="bio" name="bio" maxlength="160" style="min-height:80px"></textarea></div>
-            <div class="field"><label for="lang">Dil</label><select class="select" id="lang" name="plang"><option value="tr">Türkçe</option><option value="en">English</option><option value="de">Deutsch</option><option value="ar">العربية</option></select></div>
+            <div class="field"><label for="lang">Dil</label><select class="select" id="lang" name="plang"><option value="tr">Türkçe</option><option value="en">English</option></select></div>
             <div class="field"><label for="country">Ülke</label><select class="select" id="country" name="country"><option>Türkiye</option><option>Almanya</option><option>Azerbaycan</option><option>Hollanda</option><option>Diğer</option></select></div>
             <div class="field"><label>E-posta</label><div style="display:flex;gap:6px"><input class="input" id="email" disabled><button type="button" class="btn btn-ghost btn-sm" id="chEmail">Değiştir</button></div>
               <small class="muted" style="font-weight:700">E-posta değişikliği şifre ile doğrulanır; yeni adrese onay kodu gider.</small></div>
@@ -86,7 +86,7 @@ f.onsubmit = e => {
   const nameChanged = f.uname.value.trim() !== PROFILE.name;
   const doSave = () => { saveProfile({name: f.uname.value.trim(), title: f.ptitle.value, bio: f.bio.value.trim(), lang: f.plang.value, country: f.country.value});
     if (nameChanged && SESSION) { SESSION.name = PROFILE.name; (localStorage.getItem('session') ? localStorage : sessionStorage).setItem('session', JSON.stringify(SESSION)); }
-    toast('✅ Profil kaydedildi'); upd(); };
+    toast('✅ Profil kaydedildi'); upd(); if (f.plang.value !== SITE_LANG) setTimeout(() => location.href = langUrl(f.plang.value), 600); };
   nameChanged ? reauth('Kullanıcı adını değiştirmek', doSave) : doSave();
 };
 document.getElementById('reset').onclick = fill;

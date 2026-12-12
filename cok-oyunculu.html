@@ -136,7 +136,7 @@ const MP = [...GAMES.filter(g => g.mp), ...GAMES.filter(g => g.two && !g.mp)];
 const SUB = {Aksiyon:'(Multiplayer)', Yarış:'(Multiplayer)', Spor:'(Çok Oyunculu)', Macera:'(Multiplayer)', Strateji:'(Takım)'};
 let type = 'all';
 function draw() {
-  const gsel = document.querySelector('#genreChips .chip.on').textContent.split(' ').slice(1).join(' ');
+  const gsel = T0(document.querySelector('#genreChips .chip.on')).split(' ').slice(1).join(' ');
   let list = MP.filter(g => gsel === 'Tümü' || g.g === gsel);
   if (type === 'team') list = list.filter(g => g.g === 'Aksiyon' || g.g === 'Spor' || g.g === 'Strateji');
   if (type === 'pvp') list = list.filter(g => g.d !== 'Kolay');

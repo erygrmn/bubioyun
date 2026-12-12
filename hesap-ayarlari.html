@@ -26,7 +26,7 @@
       <div class="grid" style="grid-template-columns:1.5fr 1fr">
         <section class="panel">
           <div class="panel-head"><h2>🌐 Bölge ve Dil</h2></div>
-          <div class="set-row"><div class="grow"><h4>Arayüz dili</h4><p>Menüler ve oyun açıklamaları</p></div><select class="select" id="lang"><option value="tr">Türkçe</option><option value="en">English</option><option value="de">Deutsch</option><option value="ar">العربية</option></select></div>
+          <div class="set-row"><div class="grow"><h4>Arayüz dili</h4><p>Menüler ve oyun açıklamaları</p></div><select class="select" id="lang"><option value="tr">Türkçe</option><option value="en">English</option></select></div>
           <div class="set-row"><div class="grow"><h4>Saat dilimi</h4><p id="tzNow"></p></div><select class="select" id="tz"><option>Europe/Istanbul</option><option>Europe/Berlin</option><option>Europe/London</option><option>Asia/Baku</option><option>America/New_York</option></select></div>
           <div class="set-row"><div class="grow"><h4>Tarih biçimi</h4></div><div class="seg" id="df"></div></div>
           <div class="panel-head" style="margin-top:14px"><h2>✉️ İletişim</h2></div>
@@ -81,6 +81,7 @@ document.getElementById('save').onclick = () => {
   saveProfile({lang: lang.value, tz: tz.value});
   store.set('acctPrefs', {df, vol: +vol.value, ...Object.fromEntries(['mkt','wk','autosave','rm'].map(k => [k, document.getElementById(k).classList.contains('on')]))});
   document.getElementById('st').textContent = '✔ Kaydedildi'; toast('✅ Hesap ayarları kaydedildi');
+  if (lang.value !== SITE_LANG) setTimeout(() => location.href = langUrl(lang.value), 600);
 };
 document.getElementById('export').onclick = () => {
   const data = {profil: PROFILE, tercihler: store.get('acctPrefs', {}), favoriler: JSON.parse(localStorage.getItem('favs') || '[]'), xpDefteri: LEDGER, oturumlar: SESSIONS, kayitlar: allSaves(), olusturma: new Date().toISOString(), not: 'Demo dışa aktarma. Gerçek sistemde veri talebi KVKK kapsamında 30 gün içinde e-postayla iletilir.'};

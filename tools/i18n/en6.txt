@@ -1,0 +1,330 @@
+1980	Brain
+1981	Brain Boosters
+1982	Brain Cube
+1983	Brain Games
+1984	IQ Test
+1985	Brain Games Collection
+1986	Zeynep A.
+1987	Visit statistics, performance measurement
+1988	Zombie Survive
+1989	Zombie Survival
+1990	Zombie Escape
+1991	How long can you last in a zombie invasion?
+1992	Hard
+1993	Hard Track
+1994	Bullying and persistent harassment are forbidden
+1995	Exploration and journeys on tough courses!
+1996	By Difficulty
+1997	Difficulty: All
+1998	Required
+1999	Essential Cookies
+2000	Essential cookies cannot be turned off
+2001	Jumping
+2002	we sent a 6-digit code to this address.
+2003	sent to this address
+2004	will be sent to this address. A security notice was also sent to your old address.
+2005	if an account is registered to this address, a password reset link will arrive within a few minutes. The link is
+2006	we sent a confirmation link to this address. Your request will be processed when you click the link.
+2007	steps left!
+2008	just now
+2009	open
+2010	basin@oyundunyasi.com
+2011	likes
+2012	if you're looking for a game
+2013	a gaming experience; and to give developers a big stage where they can be rewarded for their work.
+2014	this week
+2015	today
+2016	button or
+2017	level · version
+2018	attempts left.
+2019	support ticket
+2020	destek@oyundunyasi.com
+2021	destek@oyundunyasi.com – reply within 24 hours.
+2022	ratings
+2023	ratings)
+2024	min · Level
+2025	min ago
+2026	min/day ·
+2027	or write to kvkk@oyundunyasi.com from your registered e-mail. Applications are concluded free of charge within 30 days at the latest.
+2028	yesterday
+2029	world! A fun experience full of different levels, tough quests and rewards awaits you.
+2030	e-mail address
+2031	parental control panel
+2032	be blocked? They won't be able to message you and you won't see their profile.
+2033	gelistirici@oyundunyasi.com
+2034	reversed
+2035	=
+2036	valid and single-use. Check your spam folder too.
+2037	shown. Changes are stored only in this browser.
+2038	days
+2039	days the limit was reached
+2040	days ago
+2041	days unchanged
+2042	account linked
+2043	set a new password for this account
+2044	a 6-digit confirmation code was sent to this account. The code is valid for 15 minutes.
+2045	=
+2046	=
+2047	speed
+2048	sign-in will be available soon
+2049	you can appeal with
+2050	sign-up will be available soon
+2051	you completed it. If you replay, only a better result is saved; rewards are given once.
+2052	for
+2053	for #
+2054	you need to enter your password again.
+2055	=
+2056	will become invalid
+2057	left
+2058	join!
+2059	saves
+2060	earn. Get the Bug Hunter badge after 10 confirmed reports!
+2061	explore!
+2062	km/h
+2063	username, year of birth
+2064	documents.
+2065	notice.
+2066	save will be permanently deleted. This cannot be undone. Are you sure?
+2067	connecting to room…
+2068	you joined the room!
+2069	signed in as
+2070	create one. Reports are kept confidential.
+2071	example@mail.com
+2072	votes are ranked.
+2073	the basic virtual currency earned by playing, completing quests or purchasing
+2074	games found
+2075	games are not listed due to too few votes.
+2076	players online!
+2077	players!
+2078	measured from games
+2079	go to games ›
+2080	you're joining the game...
+2081	below score
+2082	above score
+2083	reklam@oyundunyasi.com
+2084	refreshes within hours
+2085	hours ago
+2086	digital products bought with virtual currency, such as costumes, themes and power-ups
+2087	purchase history, support tickets
+2088	you can request it from the page.
+2089	use the page or write to destek@oyundunyasi.com.
+2090	is the best choice for you!
+2091	is the best game for you!
+2092	results found.
+2093	is offered. To request deletion of the data of a child you are the parent of
+2094	following
+2095	for your request
+2096	preferences, cookie data (subject to consent)
+2097	the rare virtual currency given in tournament and season rewards or purchased
+2098	all
+2099	is one of the most loved games in its genre. Ready for this adventure full of different levels, tough quests and rewards?
+2100	Forgot it?
+2101	or continue with
+2102	or sign up with
+2103	reply@example.com
+2104	race
+2105	in the race
+2106	create a new ticket
+2107	{0} Achievements · {1} Rankings
+2108	{0} MB / {1} MB used · {2} saves
+2109	If you're looking for a {0} game
+2110	Dive into the {1} world with {0}! A fun experience full of different levels, tough quests and rewards awaits you.
+2111	for {0}
+2112	Save #{1} for {0} will be permanently deleted. This cannot be undone. Are you sure?
+2113	Connecting to room {0}…
+2114	You joined room {0}!
+2115	{0} votes · {1}% likes
+2116	You hid {0}.
+2117	Below {0} points
+2118	Above {0} points
+2119	Go to {0} {1} games ›
+2120	{0} · Level {1}
+2121	{0} · {1} average · measured from {2} games
+2122	{0} · last {1} days
+2123	{0} · Prize {1}
+2124	{0} members · {1}
+2125	{0} is one of the most loved {1} games. Ready for this adventure full of different levels, tough quests and rewards?
+2126	Finish under {0}:{1}.000
+2127	· 1 suspicious
+2128	· Level
+2129	· Participants: 2,864
+2130	· Time
+2131	· at least 8 characters; upper/lower case letters and numbers recommended
+2132	· refreshes every 60 seconds
+2133	· of average
+2134	· Prize
+2135	· ⚠️ Not verified
+2136	· ✔ Verified
+2137	· 🎯 Level
+2138	· 📱 Mobile
+2139	Work?
+2140	Operational
+2141	Wed
+2142	Bazaar Bend
+2143	Rookie
+2144	Cookie Policy
+2145	Cookie Policy – Oyun Dünyası
+2146	Your cookie preferences were saved
+2147	Cookies are small text files that the website you visit stores in your browser. They are used to keep you signed in, remember your preferences and improve the site.
+2148	For questions about cookies you can write to kvkk@oyundunyasi.com.
+2149	Online (2 Players)
+2150	Play Online
+2151	Players online
+2152	Online – Puzzle Master
+2153	Online – Mini Golf
+2154	Online – Battle Tower
+2155	Online – Race Arena
+2156	Farm
+2157	Farm World 2
+2158	My Farm Life
+2159	Farm Co-op Mode
+2160	Farm Games
+2161	Link a child account
+2162	A safe gaming experience for children: A parent's guide
+2163	Content that directly urges children to make purchases
+2164	Is it safe for my child?
+2165	Age filter, daily time limit, chat and purchase permissions for your child's account.
+2166	Enter your child's username. A confirmation code is sent to the child's account to verify the link; once the code is entered you can manage the limits.
+2167	Multi-level
+2168	Multiplayer
+2169	Multiplayer
+2170	Multiplayer Rooms
+2171	Multiplayer Games
+2172	Multiplayer Games – Oyun Dünyası
+2173	Lots of fun, but level 15 is a bit hard. I still loved it.
+2174	A really useful post, thanks!
+2175	Too many attempts. Please try again in 1 hour.
+2176	Too many incorrect attempts. For your security the code was cancelled; request a new code.
+2177	Too many incorrect attempts. Request a new code.
+2178	Too many ads
+2179	Very strong
+2180	Very bad
+2181	Multiplayer
+2182	Multiplayer server outage
+2183	Very weak
+2184	Desert Stage
+2185	Resolved
+2186	Resolved / Closed
+2187	Sign out?
+2188	PICKS
+2189	PREVIEW
+2190	SPECIAL MODES
+2191	Payment
+2192	Payment & Premium
+2193	Payment details
+2194	Payment provider
+2195	Payments are made monthly, on the 15th of the following month once the 500 TL threshold is reached.
+2196	Prize
+2197	Prize:
+2198	Win rewards
+2199	Prizes are credited to the account within 48 hours after results are verified
+2200	Rewarded ad
+2201	When will I get my prize?
+2202	Measurement
+2203	Immortal
+2204	Pre-registration Open
+2205	Sign up first; the verification code is sent to your e-mail during registration.
+2206	Previous Record: 431,250
+2207	Compare with previous period
+2208	Difference from previous level
+2209	Priority
+2210	Suggestion
+2211	Why We Recommend:
+2212	Suggestions and
+2213	Suggestions and Feedback
+2214	Suggestions and Feedback – Oyun Dünyası
+2215	Play at least 3 of the recommended games and win special rewards!
+2216	Your suggestion was passed to the editorial team, thanks!
+2217	E.g. Evening Lap
+2218	E.g.: My tournament prize wasn't added to my account
+2219	E.g.: A tower defence game set in space
+2220	Examples
+2221	Special Vehicle
+2222	Exclusive Premium badge and profile frame
+2223	Exclusive avatars and themes
+2224	Private room (join by code only)
+2225	Exclusive badges and titles
+2226	Exclusive tournament access
+2227	Customise
+2228	Carefully Selected
+2229	Fee
+2230	Price changes are announced at least 30 days in advance and do not affect the current period.
+2231	Sign Up Free
+2232	Open a free account: save your progress, earn XP, join tournaments.
+2233	Sign up free
+2234	Join for free
+2235	Country
+2236	Sign Up
+2237	Sign Up – Oyun Dünyası
+2238	You must be at least 13 to sign up. Users aged 13–18 can sign up with parental consent.
+2239	Membership
+2240	Forming and performing the membership and service agreement
+2241	uptime
+2242	a sample player profile
+2243	free, safe and fair
+2244	members ·
+2245	Violation
+2246	Two-Player
+2247	Two-Player Games
+2248	Two-Player Games – Oyun Dünyası
+2249	Turning off two-step verification
+2250	Setting up two-step verification
+2251	Two-player
+2252	Two-player and multiplayer fun!
+2253	Progress
+2254	Your progress statistics
+2255	Progress isn't saved
+2256	Progress, scores, badges, play time
+2257	Your progress on every device
+2258	Your progress was saved. You can continue where you left off once you're back online.
+2259	Your progress was saved automatically. Click to continue.
+2260	Contact
+2261	Communication records
+2262	Contact – Oyun Dünyası
+2263	Contact:
+2264	Matching Your Interests
+2265	Shows campaigns based on your interests.
+2266	Related Game
+2267	We launched with our first 50 games.
+2268	Publish your first HTML5 game on Oyun Dünyası
+2269	First Race
+2270	Complete the first region and win special rewards!
+2271	First game
+2272	Play your first game now and grab the 100-coin welcome gift!
+2273	A full refund is given within 14 days of the first purchase if Premium perks have not been used. Duplicate or incorrect charges are always refunded.
+2274	Do I need to download anything?
+2275	No downloads, no installation. Open your browser and play.
+2276	Building
+2277	Tip:
+2278	Istanbul, TR
+2279	Istanbul, Türkiye
+2280	Statistics
+2281	Statistics hidden
+2282	My Statistics
+2283	My Statistics – Oyun Dünyası
+2284	A random game in the genre you want
+2285	Your Wishlist
+2286	Wishlist
+2287	Requests, invites, likes
+2288	Consistent
+2289	Good
+2290	Offering personalised recommendations and marketing messages with your consent
+2291	Cost per view (CPV)
+2292	Content Delivery (CDN)
+2293	Content Team
+2294	Partnerships & Advertising
+2295	Partner With Us
+2296	Transaction security:
+2297	Transaction record (card details are kept by the payment provider)
+2298	Objecting to a result against you arising from analysis of the processed data exclusively by automated systems
+2299	Learning the purpose of processing and whether data is used in line with it
+2300	Requesting information if it has been processed
+2301	Business
+2302	Business Management
+2303	Champion
+2304	Championship
+2305	Hat
+2306	City
+2307	City Building
+2308	City Track
+2309	City Race 3D

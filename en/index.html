@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oyun Dünyası – HTML5 Game Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+/* Ana sayfaya özel stiller (ortak stiller: assets/css/style.css) */
+/* ---------- Panels ---------- */
+.panel{
+  background:linear-gradient(180deg,rgba(28,24,88,.9),rgba(20,17,66,.9));
+  border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;
+  box-shadow:0 0 0 1px rgba(255,255,255,.02) inset;
+}
+.panel-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.panel-head h2{font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px}
+.panel-head .more{margin-left:auto;font-size:11.5px;color:#cfcaff;font-weight:700;white-space:nowrap}
+.panel-head .more:hover{color:#fff}
+
+.content{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:12px}
+.col{display:flex;flex-direction:column;gap:12px;min-width:0}
+
+/* ---------- Hero ---------- */
+.home-hero{padding:0;overflow:hidden;border-color:var(--line2)}
+.hero-top{
+  position:relative;min-height:240px;padding:22px 22px 18px;
+  background:
+    radial-gradient(circle at 70% 50%,rgba(34,227,255,.2),transparent 40%),
+    linear-gradient(110deg,#140f45 0%,#22125e 45%,#2c1675 100%);
+}
+.home-hero h1{font-size:40px;line-height:1;font-weight:800;font-style:italic;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+.home-hero h1 span{background:linear-gradient(90deg,#ff6ad5,#c54dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.home-hero p{max-width:240px;color:#ddd9ff;font-size:12.5px;line-height:1.45;margin:14px 0 18px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.home-art{position:absolute;right:90px;top:12px;width:300px;height:220px;pointer-events:none}
+.island{
+  position:absolute;inset:40px 10px 20px 10px;border-radius:50% 50% 45% 45%/55% 55% 45% 45%;
+  background:radial-gradient(circle at 40% 35%,#56d36b,#2c9a45 45%,#1e6b3a 70%,#5a3a2a 71%,#3b2518);
+  box-shadow:0 20px 40px rgba(0,0,0,.5),0 0 60px rgba(34,227,255,.25);
+  transform:perspective(400px) rotateX(35deg);
+}
+.home-art .e{position:absolute;font-size:34px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+.ring{
+  position:absolute;right:20px;top:16px;width:74px;height:74px;border-radius:50%;
+  background:conic-gradient(var(--cyan) 0 68%,rgba(255,255,255,.12) 68% 100%);
+  display:grid;place-items:center;box-shadow:0 0 18px rgba(34,227,255,.4);
+}
+.ring::before{content:"";position:absolute;inset:6px;border-radius:50%;background:#1a1258}
+.ring div{position:relative;text-align:center;line-height:1}
+.ring b{font-family:'Baloo 2';font-size:20px}
+.ring small{display:block;font-size:9px;color:var(--muted);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:rgba(10,8,40,.4)}
+.stat{display:flex;align-items:center;gap:10px;padding:12px 16px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:none}
+.stat .ic{font-size:26px}
+.stat b{display:block;font-family:'Baloo 2';font-size:19px;line-height:1}
+.stat small{color:var(--muted);font-weight:700;font-size:12px}
+
+/* ---------- Thumbnails ---------- */
+.thumb{
+  position:relative;border-radius:10px;overflow:hidden;display:grid;place-items:center;
+  font-size:40px;aspect-ratio:4/3;
+}
+.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.7))}
+.g1{background:linear-gradient(135deg,#3fa9ff,#1a5fd8)}
+.g2{background:linear-gradient(135deg,#ff5fa2,#9b3dff)}
+.g3{background:linear-gradient(135deg,#6ad45a,#2f8f3a)}
+.g4{background:linear-gradient(135deg,#ffb04a,#c0582a)}
+.g5{background:linear-gradient(135deg,#7a4a24,#3a2010)}
+.g6{background:linear-gradient(135deg,#5fe0ff,#1f8a5a)}
+.g7{background:linear-gradient(135deg,#2a2a7a,#0b0b30)}
+.g8{background:linear-gradient(135deg,#2f6b3a,#14301a)}
+.g9{background:linear-gradient(135deg,#ff3df0,#6b1fd8)}
+.g10{background:linear-gradient(135deg,#ff9a3d,#2a7ac0)}
+.g11{background:linear-gradient(135deg,#2fd0ff,#1a8f5a)}
+.g12{background:linear-gradient(135deg,#ff6a3d,#c01f4a)}
+
+/* ---------- Continue ---------- */
+.continue{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cont-card{display:flex;gap:10px;align-items:center;padding:8px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.cont-card .thumb{width:76px;flex-shrink:0;font-size:32px}
+.cont-card .thumb::after{display:none}
+.cont-card h4{font-size:13px;display:flex;justify-content:space-between;gap:6px}
+.cont-card small{color:var(--muted);font-size:11px;font-weight:700}
+.cont-card .row{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:11px;font-weight:800}
+.cont-card .row .bar{flex:1}
+.cont-info{flex:1;min-width:0}
+
+/* ---------- Tabs ---------- */
+.tabs{display:flex;gap:6px;margin-left:24px}
+.tab{padding:4px 14px;border-radius:20px;font-size:12px;font-weight:700;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#ddd}
+.tab.on{background:linear-gradient(90deg,#8b3dff,#c54dff);border-color:transparent;color:#fff}
+
+/* ---------- Game grid ---------- */
+.games{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.game{border-radius:12px;overflow:hidden;background:rgba(255,255,255,.04);border:1px solid var(--line);transition:transform .15s,box-shadow .15s;cursor:pointer}
+.game:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(139,61,255,.4)}
+.game .thumb{border-radius:0;aspect-ratio:1/1;font-size:46px}
+.game .meta{padding:6px 8px 8px}
+.game h4{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.game .sub{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#ddd;margin-top:2px}
+.star{color:var(--gold)}
+.game.mini .thumb{aspect-ratio:4/3;font-size:40px}
+.game.mini h4{position:absolute}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.games.three{grid-template-columns:repeat(3,1fr)}
+.tag-new{background:var(--pink);font-size:9px;font-weight:800;padding:2px 6px;border-radius:5px}
+
+/* ---------- Categories ---------- */
+.cats{display:grid;grid-template-columns:repeat(10,1fr);gap:8px}
+.cat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 4px;border-radius:10px;font-size:11.5px;font-weight:800;aspect-ratio:1/1;transition:transform .15s;text-align:center;line-height:1.1}
+.cat:hover{transform:translateY(-3px)}
+.cat .ic{font-size:24px}
+.c1{background:linear-gradient(180deg,#d8345f,#8a1a3a)}
+.c2{background:linear-gradient(180deg,#3b8bff,#1a3fa8)}
+.c3{background:linear-gradient(180deg,#b44dff,#6a1fb8)}
+.c4{background:linear-gradient(180deg,#e28a2a,#8a4a12)}
+.c5{background:linear-gradient(180deg,#2fbf5a,#147a32)}
+.c6{background:linear-gradient(180deg,#3a7aff,#1a3a9a)}
+.c7{background:linear-gradient(180deg,#c04dff,#6a1fb8)}
+.c8{background:linear-gradient(180deg,#1fc0b0,#0f6a6a)}
+.c9{background:linear-gradient(180deg,#9a4dff,#5a1fb8)}
+.c10{background:linear-gradient(180deg,#2a8aff,#1a4ab8)}
+
+/* ---------- Right column ---------- */
+aside.col .panel-head h2{font-size:15.5px;white-space:nowrap}
+.team-row{flex-wrap:nowrap;white-space:nowrap}
+.timer{margin-left:auto;font-size:11px;color:var(--muted);font-weight:700;white-space:nowrap}
+.task{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin-bottom:6px}
+.task .ic{font-size:22px;width:28px;text-align:center}
+.task .body{flex:1;min-width:0}
+.task .body p{font-size:12px;font-weight:700;margin-bottom:6px}
+.task .prog{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800}
+.task .prog .bar{flex:1}
+.xp{background:linear-gradient(90deg,#8b3dff,#c54dff);font-size:11px;font-weight:800;padding:5px 8px;border-radius:8px;white-space:nowrap}
+.check{width:26px;height:26px;border-radius:50%;background:var(--green);display:grid;place-items:center;font-weight:900;box-shadow:0 0 10px rgba(39,224,122,.7)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:8px;background:rgba(0,0,0,.25);border-radius:10px;padding:4px}
+.seg button{padding:6px;border-radius:8px;font-size:12px;font-weight:700;color:#ddd}
+.seg button.on{background:linear-gradient(90deg,#8b3dff,#c54dff);color:#fff}
+
+.lb-row{display:flex;align-items:center;gap:10px;padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.05);font-weight:800;font-size:13px}
+.lb-row:last-child{border:none}
+.rank{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900}
+.r1{background:radial-gradient(#ffd84a,#e09a00);box-shadow:0 0 10px rgba(255,194,26,.7)}
+.r2{background:radial-gradient(#e0e6ff,#8a94b8)}
+.r3{background:radial-gradient(#ffa04a,#b0501a)}
+.lb-row .nm{flex:1}
+
+.friend{display:flex;align-items:center;gap:10px;padding:6px 0}
+.friend .info{flex:1;min-width:0;font-size:12.5px;font-weight:800}
+.friend .info small{display:block;font-size:10.5px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.friend .info small i{color:var(--green);font-style:normal}
+.join{border:1px solid rgba(255,255,255,.3);border-radius:7px;padding:3px 9px;font-size:11px;font-weight:800}
+.join:hover{background:rgba(255,255,255,.1)}
+
+.team{display:flex;align-items:center;gap:12px}
+.shield{font-size:44px;filter:drop-shadow(0 0 10px rgba(139,61,255,.8))}
+.team-info{flex:1}
+.team-info .members{font-size:11px;color:var(--muted);font-weight:700;margin:6px 0 8px}
+.team-info .members i{color:var(--cyan);font-style:normal}
+.team-row{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;font-weight:700}
+
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.badge .b{font-size:34px;filter:drop-shadow(0 0 6px rgba(255,194,26,.5))}
+.badge b{display:block;font-size:11px}
+.badge small{font-size:9.5px;color:var(--muted);font-weight:700}
+
+/* ---------- Bottom row ---------- */
+.row4{display:grid;grid-template-columns:1fr 0.75fr 0.85fr 1.05fr;gap:12px;margin-top:12px}
+.tour{display:flex;align-items:center;gap:10px;padding:6px 0}
+.tour .thumb{width:50px;font-size:24px;aspect-ratio:1/1}
+.tour .thumb::after{display:none}
+.tour .info{flex:1;font-size:12px;font-weight:800}
+.tour .info small{display:block;color:var(--gold);font-size:11.5px}
+.tour .left{font-size:11px;font-weight:700;color:#ddd}
+.league{text-align:center}
+.league .emblem{font-size:64px;filter:drop-shadow(0 0 14px rgba(34,227,255,.6));margin:2px 0}
+.league h3{font-size:18px;line-height:1}
+.league small{color:var(--muted);font-weight:700;font-size:11.5px}
+.league .bar{margin:8px 6px 4px;height:8px}
+.league .lp{font-size:11.5px;font-weight:800}
+.passport{background:linear-gradient(160deg,#6a1fd8,#3b1290);border-color:rgba(200,120,255,.5)}
+.passport p{font-size:11.5px;color:#eae4ff;line-height:1.4}
+.passport ul{list-style:none;margin-top:8px;font-size:10.5px;font-weight:700;color:#efeaff}
+.passport li{margin:2px 0}
+.passport li::before{content:"✓ ";color:#fff}
+.passport .pp-wrap{display:flex;gap:6px;align-items:flex-end}
+.passport .pp{font-size:50px;transform:rotate(-8deg);filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
+.rating{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+.rating .score{text-align:center;padding:10px 14px;border-radius:10px;background:rgba(0,0,0,.25);border:1px solid var(--line)}
+.rating .score b{display:block;font-family:'Baloo 2';font-size:30px;line-height:1}
+.rating .score small{font-size:10px;color:var(--muted);font-weight:700}
+.rbar{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;margin:3px 0}
+.rbar .bar{flex:1;height:7px}
+.rbar .bar i{background:var(--green)}
+
+.links{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+.link-card{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:var(--radius);border:1px solid var(--line2);background:linear-gradient(180deg,rgba(28,24,88,.9),rgba(20,17,66,.9));transition:transform .15s}
+.link-card:hover{transform:translateY(-2px)}
+.link-card .ic{font-size:34px}
+.link-card .t{flex:1}
+.link-card h4{font-size:14px}
+.link-card p{font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.35}
+.link-card .arr{font-size:18px;color:#ddd}
+.link-card.green{border-color:rgba(39,224,122,.5);background:linear-gradient(180deg,#0f3a3a,#0c2a30)}
+
+.panel-head h2{font-style:normal}
+.row4,.links{margin-top:0}
+.game,.cont-card,[data-href]{cursor:pointer}
+.cont-card:hover{border-color:#c54dff}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1280px){
+  .games{grid-template-columns:repeat(4,1fr)}
+  .cats{grid-template-columns:repeat(5,1fr)}
+  .row4{grid-template-columns:1fr 1fr}
+  .links{grid-template-columns:1fr 1fr}
+  .home-art{right:100px;width:240px;opacity:.7}
+}
+@media (max-width:1024px){
+  .content{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:800px){
+  .app{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .continue,.two{grid-template-columns:1fr}
+  .games{grid-template-columns:repeat(3,1fr)}
+  .row4,.links{grid-template-columns:1fr}
+  .user-info,.top-btn span{display:none}
+  .home-art{display:none}
+  footer{flex-direction:column;gap:12px}
+}
+@media (max-width:600px){
+  .home-hero h1{font-size:32px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat{border-bottom:1px solid var(--line)}
+  .panel-head{flex-wrap:wrap}
+  .tabs{order:3;width:100%;margin:6px 0 0;overflow-x:auto;scrollbar-width:none}
+  .tab{flex-shrink:0}
+  .games,.games.three{grid-template-columns:repeat(2,1fr)}
+  .cats{grid-template-columns:repeat(4,1fr)}
+  .badges{grid-template-columns:repeat(2,1fr)}
+  .rating{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body data-page="home">
+<div class="app">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+
+    <!-- Topbar -->
+    <header class="topbar" id="topbar"></header>
+
+    <div class="page">
+
+    <div class="content">
+      <!-- ===== CENTER ===== -->
+      <div class="col">
+
+        <!-- Hero -->
+        <section class="panel home-hero">
+          <div class="hero-top">
+            <h1>Explore<br><span>your game world!</span></h1>
+            <p data-orig="Binlerce HTML5 oyun, turnuvalar, görevler, ligler ve arkadaşlarınla birlikte dev bir oyun evreni seni bekliyor!">Thousands of HTML5 games, tournaments, quests, leagues and a huge gaming universe with your friends are waiting for you!</p>
+            <div class="hero-actions">
+              <a href="rastgele.html" class="btn btn-primary" data-orig="▶ Hemen Oyna">▶ Play Now</a>
+              <a href="kategoriler.html" class="btn btn-ghost" data-orig="◎ Haritayı Keşfet">◎ Explore the Map</a>
+            </div>
+            <div class="home-art" aria-hidden="true">
+              <div class="island"></div>
+              <span class="e" style="left:118px;top:30px;font-size:46px">🏰</span>
+              <span class="e" style="left:60px;top:0">🎈</span>
+              <span class="e" style="left:210px;top:90px">🌋</span>
+              <span class="e" style="left:40px;top:110px">🌲</span>
+              <span class="e" style="left:120px;top:140px">💧</span>
+              <span class="e" style="left:200px;top:150px;font-size:26px">🔒</span>
+              <span class="e" style="left:80px;top:165px">🏔️</span>
+            </div>
+            <div class="ring"><div><b data-orig="%68">68%</b><small data-orig="Keşfedildi">Discovered</small></div></div>
+          </div>
+          <div class="stats">
+            <div class="stat"><span class="ic">🎮</span><div><b>5,800+</b><small data-orig="Oyun">Game</small></div></div>
+            <div class="stat"><span class="ic">👥</span><div><b data-orig="2,4 M+">2.4 M+</b><small data-orig="Oyuncu">Player</small></div></div>
+            <div class="stat"><span class="ic">🏆</span><div><b>320+</b><small data-orig="Turnuva">Tournament</small></div></div>
+            <div class="stat"><span class="ic">🛡️</span><div><b>48</b><small data-orig="Lig">League</small></div></div>
+            <div class="stat"><span class="ic">⭐</span><div><b>120+</b><small data-orig="Kategori">Category</small></div></div>
+          </div>
+        </section>
+
+        <!-- Continue -->
+        <section class="panel">
+          <div class="panel-head">
+            <h2 data-orig="☁️ Kaldığın Yerden Devam Et">☁️ Continue Where You Left Off</h2>
+            <a href="oyunlar.html" class="more" data-orig="Tüm Devam Eden Oyunlar ›">All Games in Progress ›</a>
+          </div>
+          <div class="continue">
+            <div class="cont-card" data-href="oyun-oyna.html?id=10">
+              <div class="thumb g3">🧒</div>
+              <div class="cont-info">
+                <h4>Forest Adventure <span>☁</span></h4>
+                <small data-orig="32 / 100 bölüm">32 / 100 levels</small>
+                <div class="row"><div class="bar"><i style="width:32%"></i></div>32%</div>
+              </div>
+            </div>
+            <div class="cont-card" data-href="oyun-oyna.html?id=11">
+              <div class="thumb g1">🏙️</div>
+              <div class="cont-info">
+                <h4>City Building <span>☁</span></h4>
+                <small data-orig="4 / 10 görev">4 / 10 quests</small>
+                <div class="row"><div class="bar"><i style="width:40%"></i></div>40%</div>
+              </div>
+            </div>
+            <div class="cont-card" data-href="oyun-oyna.html?id=21">
+              <div class="thumb g4">🏯</div>
+              <div class="cont-info">
+                <h4>Tower Defence <span>☁</span></h4>
+                <small data-orig="12 / 20 dalga">12 / 20 waves</small>
+                <div class="row"><div class="bar"><i style="width:60%"></i></div>60%</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Popular -->
+        <section class="panel">
+          <div class="panel-head">
+            <h2 data-orig="🔥 Popüler Oyunlar">🔥 Popular Games</h2>
+            <div class="tabs" id="popTabs">
+              <button class="tab on" data-f="all" data-orig="Tümü">All</button>
+              <button class="tab" data-f="aksiyon" data-orig="Aksiyon">Action</button>
+              <button class="tab" data-f="yaris" data-orig="Yarış">Racing</button>
+              <button class="tab" data-f="bulmaca" data-orig="Bulmaca">Puzzle</button>
+              <button class="tab" data-f="macera" data-orig="Macera">Adventure</button>
+            </div>
+            <a href="populer.html" class="more" data-orig="Tümünü Gör ›">See All ›</a>
+          </div>
+          <div class="games" id="popGames">
+            <a class="game" href="oyun-detay.html?id=1" data-c="yaris"><div class="thumb g1">🏎️</div><div class="meta"><h4 data-orig="Yarış Arenası">Race Arena</h4><div class="sub"><span><span class="star">★</span> 4.8</span><span data-orig="👤 1,2M">👤 1.2M</span></div></div></a>
+            <a class="game" href="oyun-detay.html?id=3" data-c="bulmaca"><div class="thumb g2">🧩</div><div class="meta"><h4 data-orig="Bulmaca Ustası">Puzzle Master</h4><div class="sub"><span><span class="star">★</span> 4.7</span><span data-orig="👤 980B">👤 980K</span></div></div></a>
+            <a class="game" href="oyun-detay.html?id=6" data-c="macera"><div class="thumb g3">🚜</div><div class="meta"><h4 data-orig="Çiftlik Hayatım">My Farm Life</h4><div class="sub"><span><span class="star">★</span> 4.6</span><span data-orig="👤 890B">👤 890K</span></div></div></a>
+            <a class="game" href="oyun-detay.html?id=7" data-c="aksiyon"><div class="thumb g4">🏰</div><div class="meta"><h4 data-orig="Savaş Kulesi">Battle Tower</h4><div class="sub"><span><span class="star">★</span> 4.7</span><span data-orig="👤 760B">👤 760K</span></div></div></a>
+            <a class="game" href="oyun-detay.html?id=8" data-c="bulmaca"><div class="thumb g5">🚪</div><div class="meta"><h4 data-orig="Kaçış Odası">Escape Room</h4><div class="sub"><span><span class="star">★</span> 4.6</span><span data-orig="👤 620B">👤 620K</span></div></div></a>
+            <a class="game" href="oyun-detay.html?id=9" data-c="aksiyon"><div class="thumb g6">⚽</div><div class="meta"><h4 data-orig="Futbol Ligi">Football League</h4><div class="sub"><span><span class="star">★</span> 4.8</span><span data-orig="👤 1,1M">👤 1.1M</span></div></div></a>
+          </div>
+        </section>
+
+        <!-- New + For you -->
+        <div class="two">
+          <section class="panel">
+            <div class="panel-head">
+              <h2><span class="tag-new" data-orig="Yeni">New</span> New Games</h2>
+              <a href="yeni.html" class="more" data-orig="Tümünü Gör ›">See All ›</a>
+            </div>
+            <div class="games three">
+              <a class="game" href="oyun-detay.html?id=14"><div class="thumb g7">🚀</div><div class="meta"><h4 data-orig="Uzay Kaşifi">Space Explorer</h4><div class="sub"><span><span class="star">★</span> 4.6</span></div></div></a>
+              <a class="game" href="oyun-detay.html?id=19"><div class="thumb g8">🧟</div><div class="meta"><h4 data-orig="Zombi Hayatta Kal">Zombie Survive</h4><div class="sub"><span><span class="star">★</span> 4.5</span></div></div></a>
+              <a class="game" href="oyun-detay.html?id=18"><div class="thumb g9">➕</div><div class="meta"><h4 data-orig="Matematik Macerası">Maths Adventure</h4><div class="sub"><span><span class="star">★</span> 4.7</span></div></div></a>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-head">
+              <h2 data-orig="🎯 Sana Özel Öneriler">🎯 Recommendations for You</h2>
+              <a href="sana-ozel.html" class="more" data-orig="Daha Fazla Öneri ›">More Recommendations ›</a>
+            </div>
+            <div class="games three">
+              <a class="game" href="oyun-detay.html?id=43"><div class="thumb g10">🤖</div><div class="meta"><h4 data-orig="Robot Atölyesi">Robot Workshop</h4><div class="sub"><span><span class="star">★</span> 4.8</span></div></div></a>
+              <a class="game" href="oyun-detay.html?id=4"><div class="thumb g11">🏝️</div><div class="meta"><h4 data-orig="Ada Macerası">Island Adventure</h4><div class="sub"><span><span class="star">★</span> 4.7</span></div></div></a>
+              <a class="game" href="oyun-detay.html?id=22"><div class="thumb g12">🔤</div><div class="meta"><h4 data-orig="Kelime Avı">Word Hunt</h4><div class="sub"><span><span class="star">★</span> 4.6</span></div></div></a>
+            </div>
+          </section>
+        </div>
+
+        <!-- Categories -->
+        <section class="panel">
+          <div class="panel-head">
+            <h2 data-orig="🎮 Kategoriler">🎮 Categories</h2>
+            <a href="kategoriler.html" class="more" data-orig="Tüm Kategoriler ›">All Categories ›</a>
+          </div>
+          <div class="cats">
+            <a href="kategori.html?k=Yar%C4%B1%C5%9F" class="cat c1"><span class="ic">🏁</span>Racing</a>
+            <a href="kategori.html?k=Strateji" class="cat c2"><span class="ic">♜</span>Strategy</a>
+            <a href="kategori.html?k=Bulmaca" class="cat c3"><span class="ic">🧩</span>Puzzle</a>
+            <a href="kategori.html?k=Macera" class="cat c4"><span class="ic">🧭</span>Adventure</a>
+            <a href="kategori.html?k=Sim%C3%BClasyon" class="cat c5"><span class="ic">🏠</span>Simulation</a>
+            <a href="kategori.html?k=Spor" class="cat c6"><span class="ic">⚽</span>Sports</a>
+            <a href="kategori.html?k=Zeka" class="cat c7"><span class="ic">🧠</span>Brain</a>
+            <a href="kategori.html?k=E%C4%9Fitim" class="cat c8"><span class="ic">📖</span>Education</a>
+            <a href="iki-kisilik.html" class="cat c9"><span class="ic">👫</span>Two-Player</a>
+            <a href="cok-oyunculu.html" class="cat c10"><span class="ic">👥</span>Multiplayer</a>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===== RIGHT ===== -->
+      <aside class="col">
+        <!-- Daily tasks -->
+        <section class="panel">
+          <div class="panel-head">
+            <h2 data-orig="📅 Günlük Görevler">📅 Daily Quests</h2>
+            <span class="timer">⏱ Time left: <span id="countdown">08:24:17</span></span>
+          </div>
+          <div class="task"><span class="ic">🎮</span><div class="body"><p data-orig="3 farklı oyun oyna">Play 3 different games</p><div class="prog"><div class="bar"><i style="width:66%"></i></div>2/3</div></div><span class="xp">+50 XP</span></div>
+          <div class="task"><span class="ic">🏆</span><div class="body"><p data-orig="10 bölüm tamamla">Complete 10 levels</p><div class="prog"><div class="bar"><i style="width:70%"></i></div>7/10</div></div><span class="xp">+100 XP</span></div>
+          <div class="task"><span class="ic">🎯</span><div class="body"><p data-orig="Kendi rekorunu kır">Beat your own record</p><div class="prog"><div class="bar"><i style="width:0%"></i></div>0/1</div></div><span class="xp">+75 XP</span></div>
+          <div class="task"><span class="ic">🧩</span><div class="body"><p data-orig="Bir bulmaca tamamla">Complete a puzzle</p><div class="prog"><div class="bar"><i style="width:100%"></i></div>1/1</div></div><span class="check">✓</span></div>
+          <div class="seg" id="taskSeg">
+            <button class="on" data-orig="Günlük">Daily</button><button data-orig="Haftalık">Weekly</button><button data-orig="Aylık">Monthly</button>
+          </div>
+        </section>
+
+        <!-- Weekly leaderboard -->
+        <section class="panel">
+          <div class="panel-head">
+            <h2 data-orig="🏆 Haftalık Liderlik">🏆 Weekly Leaderboard</h2>
+            <a href="#" class="more" data-orig="Tüm Liste ›">Full List ›</a>
+          </div>
+          <div class="lb-row"><span class="rank r1">1</span><span class="avatar sm">🧑</span><span class="nm">ShadowTR</span>24,850 XP</div>
+          <div class="lb-row"><span class="rank r2">2</span><span class="avatar sm">🧔</span><span class="nm">GameMaster</span>22,100 XP</div>
+          <div class="lb-row"><span class="rank r3">3</span><span class="avatar sm">👦</span><span class="nm">PixelKing</span>19,800 XP</div>
+          <div class="lb-row"><span class="rank">4</span><span class="avatar sm">🧑‍🦱</span><span class="nm">Legend34</span>17,650 XP</div>
+          <div class="lb-row"><span class="rank">5</span><span class="avatar sm">🧑‍🦰</span><span class="nm">NightWolf</span>15,400 XP</div>
+        </section>
+
+        <!-- Online friends -->
+        <section class="panel">
+          <div class="panel-head">
+            <h2>🧑‍🤝‍🧑 Online Friends <small style="color:var(--muted);font-size:13px">(12)</small></h2>
+            <a href="#" class="more" data-orig="Tümünü Gör ›">See All ›</a>
+          </div>
+          <div class="friend"><span class="avatar sm">🧔</span><div class="info">GameMaster<small><i>●</i> Online – Race Arena</small></div><button class="join" data-orig="▶ Katıl">▶ Join</button></div>
+          <div class="friend"><span class="avatar sm">👩</span><div class="info">PixelQueen<small><i>●</i> Online – Puzzle Master</small></div><button class="join" data-orig="▶ Katıl">▶ Join</button></div>
+          <div class="friend"><span class="avatar sm">🧑‍🦱</span><div class="info">Legend34<small><i>●</i> Online – Battle Tower</small></div><button class="join" data-orig="▶ Katıl">▶ Join</button></div>
+          <div class="friend"><span class="avatar sm">👨</span><div class="info">AtlasTR<small><i>●</i> Online – Mini Golf</small></div><button class="join" data-orig="▶ Katıl">▶ Join</button></div>
+        </section>
+
+        <!-- Team -->
+        <section class="panel">
+          <div class="panel-head">
+            <h2 data-orig="👥 Takımım: Oyun Klanı">👥 My Team: Oyun Klanı</h2>
+            <a href="#" class="more">›</a>
+          </div>
+          <div class="team">
+            <span class="shield">🛡️</span>
+            <div class="team-info">
+              <div class="members"><i>●</i> 20/25 Members</div>
+              <div class="team-row">Season Ranking: #8 <a href="#" class="btn btn-ghost btn-sm" data-orig="Takım Paneli ›">Team Panel ›</a></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Badges -->
+        <section class="panel">
+          <div class="panel-head">
+            <h2 data-orig="🏅 Son Kazanılan Rozetler">🏅 Recently Earned Badges</h2>
+            <a href="#" class="more" data-orig="Tüm Rozetler ›">All Badges ›</a>
+          </div>
+          <div class="badges">
+            <div class="badge"><div class="b">⭐</div><b data-orig="İstikrarlı">Consistent</b><small data-orig="7 gün aktif">Active for 7 days</small></div>
+            <div class="badge"><div class="b">🧊</div><b data-orig="Zeka Küpü">Brain Cube</b><small data-orig="100 bulmaca">100 puzzles</small></div>
+            <div class="badge"><div class="b">⏱️</div><b data-orig="Hız Ustası">Speed Master</b><small data-orig="Süre rekoru">Time record</small></div>
+            <div class="badge"><div class="b">💠</div><b data-orig="Kaşif">Explorer</b><small data-orig="20 kategori">20 categories</small></div>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <!-- Bottom row -->
+    <div class="row4">
+      <section class="panel">
+        <div class="panel-head">
+          <h2 data-orig="🏆 Aktif Turnuvalar">🏆 Active Tournaments</h2>
+          <a href="cok-oyunculu.html" class="more" data-orig="Tüm Turnuvalar ›">All Tournaments ›</a>
+        </div>
+        <div class="tour" data-href="kategori.html?k=Yar%C4%B1%C5%9F"><div class="thumb g1">🏎️</div><div class="info">Weekly Racing Tournament<small data-orig="🏆 12.500">🏆 12,500</small></div><span class="left" data-orig="3 gün kaldı">3 days left</span></div>
+        <div class="tour" data-href="kategori.html?k=Bulmaca"><div class="thumb g2">🧩</div><div class="info">Puzzle Championship<small data-orig="🏆 10.000">🏆 10,000</small></div><span class="left" data-orig="2 gün kaldı">2 days left</span></div>
+        <div class="tour" data-href="cok-oyunculu.html"><div class="thumb g4">⚔️</div><div class="info">Team Battle Cup<small data-orig="🏆 50.000">🏆 50,000</small></div><span class="left" data-orig="5 gün kaldı">5 days left</span></div>
+      </section>
+
+      <section class="panel league">
+        <div class="panel-head">
+          <h2 data-orig="🛡️ Lig İlerlemem">🛡️ My League Progress</h2>
+          <a href="#" class="more" data-orig="Sezon 8 ›">Season 8 ›</a>
+        </div>
+        <div class="emblem">🛡️</div>
+        <h3 data-orig="Platin Lig">Platinum League</h3>
+        <small data-orig="Sıralamam: #342">My Rank: #342</small>
+        <div class="bar"><i style="width:86%"></i></div>
+        <div class="lp">3.450 / 4.000 LP</div>
+      </section>
+
+      <section class="panel passport">
+        <div class="panel-head">
+          <h2 data-orig="🎫 Oyun Pasaportu">🎫 Game Passport</h2>
+        </div>
+        <div class="pp-wrap">
+          <div>
+            <p data-orig="Oynadığın, tamamladığın ve keşfettiğin tüm oyunların kapsamlı kaydı.">A complete record of all games you played, finished and discovered.</p>
+            <ul>
+              <li data-orig="Oyun geçmişin">Your game history</li>
+              <li data-orig="Tamamlanan oyunlar">Completed games</li>
+              <li data-orig="İlerleme istatistiklerin">Your progress statistics</li>
+              <li data-orig="Özel rozetler ve unvanlar">Exclusive badges and titles</li>
+            </ul>
+          </div>
+          <span class="pp">📕</span>
+        </div>
+        <a href="#" class="btn btn-primary btn-block btn-sm" data-orig="Pasaportunu Gör ›">View Your Passport ›</a>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2 data-orig="⭐ Oyun Değerlendirme Özetim">⭐ My Game Rating Summary</h2>
+        </div>
+        <p style="font-size:12px;font-weight:700;margin-bottom:8px" data-orig="Verdiğim değerlendirme: 482">Ratings given: 482</p>
+        <div class="rating">
+          <div class="score"><span class="star" style="font-size:22px">★</span><b data-orig="4,7">4.7</b><small data-orig="Ortalama Puanım">My Average Score</small></div>
+          <div>
+            <div class="rbar"><span class="star">★</span>5<div class="bar"><i style="width:72%"></i></div>72%</div>
+            <div class="rbar"><span class="star">★</span>4<div class="bar"><i style="width:18%"></i></div>18%</div>
+            <div class="rbar"><span class="star">★</span>3<div class="bar"><i style="width:7%;background:var(--gold)"></i></div>7%</div>
+            <div class="rbar"><span class="star">★</span>2<div class="bar"><i style="width:2%;background:#ff8a3d"></i></div>2%</div>
+            <div class="rbar"><span class="star">★</span>1<div class="bar"><i style="width:1%;background:var(--red)"></i></div>1%</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Quick links -->
+    <div class="links">
+      <a href="#" class="link-card"><span class="ic">🏪</span><div class="t"><h4 data-orig="Mağaza">Store</h4><p data-orig="Avatar, tema, rozet, kostüm ve daha fazlası!">Avatars, themes, badges, costumes and more!</p></div><span class="arr">→</span></a>
+      <a href="#" class="link-card"><span class="ic" style="color:var(--cyan);font-family:monospace;font-weight:900">&lt;/&gt;</span><div class="t"><h4 data-orig="Geliştirici Paneli">Developer Panel</h4><p data-orig="Kendi HTML5 oyununu yükle, yayınla ve oyuncularla buluştur!">Upload your own HTML5 game, publish it and bring it to players!</p></div><span class="arr">→</span></a>
+      <a href="#" class="link-card"><span class="ic">🎧</span><div class="t"><h4 data-orig="Yardım &amp; Destek">Help &amp; Support</h4><p data-orig="Sık sorulan sorular, rehberler ve destek talebi oluştur.">FAQs, guides and creating a support ticket.</p></div><span class="arr">→</span></a>
+      <a href="#" class="link-card green"><span class="ic">🛡️</span><div class="t"><h4 data-orig="Ebeveyn Kontrolü">Parental Controls</h4><p data-orig="Oyun süresi, içerik filtresi ve güvenli oyun deneyimi.">Playtime, content filter and a safe gaming experience.</p></div><span class="arr">→</span></a>
+    </div>
+    </div>
+    <footer id="footer"></footer>
+  </main>
+</div>
+
+<script src="../assets/js/app.js"></script>
+<script>
+// Popüler oyunlar filtre sekmeleri
+document.querySelectorAll('#popTabs .tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#popTabs .tab').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    const f = btn.dataset.f;
+    document.querySelectorAll('#popGames .game').forEach(g => {
+      g.style.display = (f === 'all' || g.dataset.c === f) ? '' : 'none';
+    });
+  });
+});
+
+// Görev sekmeleri
+document.querySelectorAll('#taskSeg button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#taskSeg button').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+
+// Günlük görev geri sayımı (gece yarısına kadar)
+function tick() {
+  const now = new Date();
+  const end = new Date(now); end.setHours(24, 0, 0, 0);
+  let s = Math.floor((end - now) / 1000);
+  const h = String(Math.floor(s / 3600)).padStart(2, '0');
+  const m = String(Math.floor(s % 3600 / 60)).padStart(2, '0');
+  const sec = String(s % 60).padStart(2, '0');
+  document.getElementById('countdown').textContent = `${h}:${m}:${sec}`;
+}
+tick(); setInterval(tick, 1000);
+
+// Tıklanabilir kartlar
+document.querySelectorAll('[data-href]').forEach(el => el.addEventListener('click', () => location.href = el.dataset.href));
+// Arkadaş oyununa katıl
+const FRIEND_GAME = {'Yarış Arenası':1,'Bulmaca Ustası':3,'Savaş Kulesi':7,'Mini Golf':34};
+document.querySelectorAll('.friend').forEach(f => f.querySelector('.join').addEventListener('click', () => {
+  const g = f.querySelector('small').textContent.split('– ')[1].trim();
+  toast(f.querySelector('.info').firstChild.textContent.trim() + ' ile ' + g + ' oyununa katılıyorsun...');
+  setTimeout(() => location.href = 'oyun-oyna.html?id=' + (FRIEND_GAME[g] || 1), 900);
+}));
+</script>
+</body>
+</html>

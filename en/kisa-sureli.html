@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Short Games – Oyun Dünyası</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+.clock{position:absolute;left:45%;top:10px;width:150px;height:150px;border-radius:50%;display:grid;place-content:center;text-align:center;
+  background:radial-gradient(circle,#5a1fc8,#2a1070);border:6px solid #ffb23a;box-shadow:0 0 30px rgba(255,138,26,.7);font-family:'Baloo 2';line-height:1}
+.clock b{font-size:40px}
+.clock span{font-size:26px;font-weight:800}
+.section-head .more{font-size:14px}
+.sec.hide{display:none}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.why .panel{display:flex;align-items:center;gap:14px;min-height:150px}
+.why .ic{font-size:70px;flex-shrink:0}
+.why h3{font-size:24px;font-style:italic;line-height:1.05}
+.why p{font-weight:600;font-size:14px;margin-top:4px}
+</style>
+</head>
+<body data-page="kisa">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span>Short Games</div>
+        <h1><span class="hi">⚡</span>Short Games</h1>
+        <p class="lead" data-orig="Az zamanın mı var? 5–10 dakikada hop oyna, eğlen, molanı keyfe dönüştür!">Short on time? Jump in for 5–10 minutes, have fun and turn your break into a treat!</p>
+        <div class="clock"><b>5–10</b><span data-orig="Dakika">Minutes</span></div>
+        <div class="hero-art"><span class="e" style="right:10px;top:20px;font-size:110px">🧑‍🎮</span><span class="e" style="right:0;bottom:10px;font-size:50px">☕</span></div>
+      </section>
+      <div class="strip">
+        <div><span class="ic">⚡</span><div><b data-orig="Kısa Sürede Eğlence">Fun in No Time</b></div></div>
+        <div><span class="ic">🎯</span><div><b data-orig="Hızlı Başla,">Quick Start,</b><small data-orig="Hemen Oyna">Play Now</small></div></div>
+        <div><span class="ic">🏆</span><div><b data-orig="Puan Topla">Collect Points</b><small data-orig="Sıralamada Yüksel">Climb the Rankings</small></div></div>
+        <div><span class="ic">🔥</span><div><b data-orig="Molanda">On your break</b><small data-orig="Hızlı Oyun Keyfi">Quick Gaming Fun</small></div></div>
+      </div>
+
+      <div style="display:flex;gap:10px;align-items:center">
+        <div class="ctabs auto" id="timeTabs" style="flex:1">
+          <button class="ctab on" data-t="all" style="min-width:180px">⏱ All (<span id="cAll">0</span>)</button>
+          <button class="ctab" data-t="5" style="min-width:180px">🕐 5 Minutes (<span id="c5">0</span>)</button>
+          <button class="ctab" data-t="10" style="min-width:180px">🕐 10 Minutes (<span id="c10">0</span>)</button>
+        </div>
+        <select class="sel" id="sortSel"><option value="pop" data-orig="Sırala: Popüler">Sort: Popular</option><option value="rate" data-orig="Sırala: Puan">Sort: Rating</option><option value="new" data-orig="Sırala: Yeni">Sort: New</option></select>
+      </div>
+      <div class="chips" id="genreChips" data-single></div>
+
+      <section class="panel sec" id="sec5">
+        <div class="panel-head"><h2 class="plain">⏱ 5-Minute Games (<span id="h5">0</span>)</h2><span class="more" data-orig="Ortalama Oyun Süresi: ~5 Dakika ›">Average Play Time: ~5 Minutes ›</span></div>
+        <div class="grid cols-5" id="grid5"></div>
+      </section>
+      <section class="panel sec" id="sec10">
+        <div class="panel-head"><h2 class="plain">⏱ 10-Minute Games (<span id="h10">0</span>)</h2><span class="more" data-orig="Ortalama Oyun Süresi: ~10 Dakika ›">Average Play Time: ~10 Minutes ›</span></div>
+        <div class="grid cols-5" id="grid10"></div>
+      </section>
+
+      <div class="why">
+        <section class="panel purple"><span class="ic">☕</span><div><h3 data-orig="Kısa Bir Mola, Büyük Eğlence!">A Short Break, Big Fun!</h3><p data-orig="5–10 dakikada oynayabileceğin özel oyunlar burada!">Special games you can play in 5–10 minutes!</p></div></section>
+        <section class="panel"><span class="ic">⏰</span><div><h3 data-orig="Neden Kısa Süreli Oyunlar?">Why Short Games?</h3><ul class="check-list" style="font-size:13px;margin-top:6px"><li data-orig="Hızlı ve pratik">Quick and handy</li><li data-orig="Her yerden oynanabilir">Play from anywhere</li><li data-orig="Mola zamanına ideal">Ideal for breaks</li></ul></div></section>
+        <section class="panel purple"><span class="ic">🎯</span><div><h3 data-orig="Hızlı Görevler, Hızlı Ödüller!">Quick Quests, Quick Rewards!</h3><p data-orig="Kısa süreli oyunlarla XP, rozet ve jeton kazan!">Earn XP, badges and tokens with short games!</p></div></section>
+      </div>
+
+    </div>
+    <footer id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script>
+const genres = ['Tümü','Yarış','Aksiyon','Bulmaca','Strateji','Spor','Macera','Simülasyon'];
+document.getElementById('genreChips').innerHTML = genres.map((g, i) => `<span class="chip ${i ? '' : 'on'}">${i ? GENRE[g].ic + ' ' : '⏱ '}${g}</span>`).join('');
+let tab = 'all';
+function draw() {
+  const gsel = T0(document.querySelector('#genreChips .chip.on')).split(' ').slice(1).join(' ');
+  const s = document.getElementById('sortSel').value;
+  const sorter = s === 'rate' ? (a, b) => b.r - a.r : s === 'new' ? (a, b) => b.id - a.id : (a, b) => b.v - a.v;
+  const base = GAMES.filter(g => gsel === 'Tümü' || g.g === gsel).sort(sorter);
+  const five = base.filter(g => g.t <= 5), ten = base.filter(g => g.t > 5 && g.t <= 10);
+  renderCards('#grid5', five.slice(0, 5), {time:'5 dk', playCls:'green'});
+  renderCards('#grid10', ten.slice(0, 5), {time:'10 dk', playCls:'green'});
+  document.getElementById('h5').textContent = five.length * 26;
+  document.getElementById('h10').textContent = ten.length * 12;
+  document.getElementById('c5').textContent = five.length * 26;
+  document.getElementById('c10').textContent = ten.length * 12;
+  document.getElementById('cAll').textContent = five.length * 26 + ten.length * 12;
+  document.getElementById('sec5').classList.toggle('hide', tab === '10' || !five.length);
+  document.getElementById('sec10').classList.toggle('hide', tab === '5' || !ten.length);
+}
+document.getElementById('timeTabs').addEventListener('select', e => { tab = e.detail.dataset.t; draw(); });
+document.getElementById('genreChips').addEventListener('select', draw);
+document.getElementById('sortSel').onchange = draw;
+draw();
+</script>
+</body>
+</html>

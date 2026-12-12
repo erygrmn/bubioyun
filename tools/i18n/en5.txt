@@ -1,0 +1,330 @@
+1650	Sort: Rating
+1651	Sort: New
+1652	Ranking
+1653	Sort: A-Z
+1654	Sort: Newest
+1655	Sort: Most Played
+1656	Sort: Popular
+1657	Sort: Rating
+1658	Sort: Last Updated
+1659	Sort: Release Date
+1660	Climb the Rankings
+1661	My Rank: #342
+1662	Tablet
+1663	Unfollowed
+1664	Team
+1665	Build a Team
+1666	Team Player
+1667	Team Panel ›
+1668	Team Battle Cup
+1669	Team Battle 5v5
+1670	Team not found.
+1671	Team up, complete the mission
+1672	Team roles are well balanced; every match needs a different strategy.
+1673	Team ranking
+1674	Teams & Clans
+1675	Build your team, set your strategy and race to victory in the arena!
+1676	Build your team, race to victory!
+1677	Request
+1678	Your request was received
+1679	Your request was received!
+1680	Your request is open for voting. Invite your friends to vote!
+1681	Request
+1682	Request Details
+1683	Request No.
+1684	Request Type
+1685	Your request number:
+1686	Tracking requests and complaints
+1687	Ticket marked as resolved
+1688	My Requests
+1689	Full screen
+1690	Completely Random
+1691	My Completed Games
+1692	My Completed Games – Oyun Dünyası
+1693	Your Completed Games
+1694	Completed Levels
+1695	Completed levels
+1696	Completed game
+1697	Completed games
+1698	Completed
+1699	Per completion
+1700	Tank Battle 2P
+1701	Either party may terminate the agreement with 30 days' notice. In case of serious breach, Oyun Dünyası may remove the game immediately.
+1702	Browser
+1703	Browser and app notifications
+1704	Update your browser
+1705	Update your browser, clear the cache and turn off your ad blocker for this site. If the problem continues, use the Game Bug Report form.
+1706	You can delete or block cookies from your browser's settings menu. If essential cookies are blocked, some features such as signing in may not work.
+1707	Date
+1708	Date format
+1709	Design
+1710	Crown
+1711	Single / Multiplayer
+1712	Single / Two-player
+1713	Single Player
+1714	Single player
+1715	Single-use link
+1716	Single-match knockout
+1717	Single player
+1718	Played with one button, ideal for playing with family.
+1719	Boat Race
+1720	Technical Support
+1721	If a tournament is cancelled due to technical problems, entry fees are refunded. Oyun Dünyası reserves the right to change tournament rules provided it announces them.
+1722	Technical data
+1723	Chief Technology Officer
+1724	Teknopark, Floor 3 No: 12
+1725	Resend (
+1726	Resend ({0} s)
+1727	Welcome back,
+1728	Phone
+1729	Remembers theme, language and sound settings.
+1730	Clear
+1731	Preference
+1732	Preference saved
+1733	Preference Cookies
+1734	Thanks
+1735	Thank you!
+1736	Thank you! 💜
+1737	TikTok
+1738	Total
+1739	Complete 10 games in total
+1740	Total Plays
+1741	Total Time
+1742	Total Requests
+1743	Total XP
+1744	Total Stars
+1745	Total score
+1746	Total stars
+1747	{0} XP total · for level {1}
+1748	Community
+1749	Community Team
+1750	Community Guidelines
+1751	Community Guidelines – Oyun Dünyası
+1752	Community Pick
+1753	Community Manager
+1754	Community guidelines updated
+1755	Create a community
+1756	Our community keeps growing. Thank you!
+1757	We updated our Community Guidelines to keep our community safe and enjoyable for everyone.
+1758	Lap
+1759	Lap {0}/{1} · Time {2} · {3}
+1760	Turbo Race 2D
+1761	TurboKlan
+1762	TurboKlan topped the table with 18,420 XP, followed by OyunAvcıları and ZaferEkibi.
+1763	TurboKlan on top for the second time in a row! Here are the most talked-about moments of the season.
+1764	TurboTR
+1765	TurboYarış
+1766	Tournament
+1767	Tournaments & Prizes
+1768	Tournament Start:
+1769	Tournament Winner
+1770	Tournament Rules
+1771	Tournament Rules – Oyun Dünyası
+1772	Tournament Rules ›
+1773	Tournament not found.
+1774	A rare currency given for tournament placings and season rewards. Unlocks special content.
+1775	Press the "Join" button on the tournament card. Some tournaments require a coin entry fee.
+1776	Don't forget to check the Tournament Rules page. Have fun!
+1777	Tournament page
+1778	Delay in tournament results
+1779	Tournaments and leagues
+1780	Running tournaments and rankings
+1781	Tournament prize
+1782	My tournament prize wasn't added to my account
+1783	Tournaments
+1784	Tournaments & Rankings
+1785	Join Tournaments
+1786	Join tournaments, climb the league and compete with your friends.
+1787	Rules for tournament entry, scoring, prizes and fair play.
+1788	Only members with a verified e-mail address can join tournaments
+1789	Tournament
+1790	Join Tournament ›
+1791	How do I join a tournament?
+1792	All Games in Progress ›
+1793	All Categories ›
+1794	See All Categories ›
+1795	Explore All Categories!
+1796	Full Clan Ranking ›
+1797	Full List ›
+1798	See All Game Results ›
+1799	See All Player Results ›
+1800	All Games
+1801	All Games – Oyun Dünyası
+1802	See All Games ›
+1803	All Badges ›
+1804	All FAQs ›
+1805	Full Ranking
+1806	All Tournaments ›
+1807	All Time
+1808	All your account and game data is sent to your e-mail as a JSON file
+1809	Compete in all categories and earn points for your country and team. Season rewards await you.
+1810	All sessions are signed out
+1811	All sessions signed out
+1812	Show the all-player average
+1813	Pick a surprise from all games
+1814	All popular games
+1815	All ad creatives are reviewed within 2 business days before going live. Oyun Dünyası may reject ads it finds unsuitable, giving reasons.
+1816	All systems operational
+1817	All tournament scores pass through an automatic cheat detection system. Suspicious scores are reviewed; prizes are held during review.
+1818	All time
+1819	All
+1820	All read
+1821	All ›
+1822	See All ›
+1823	Reset All
+1824	Tunnel Run
+1825	Genre
+1826	Genre: All
+1827	Türkiye
+1828	To be the most loved browser game platform in Türkiye and the region.
+1829	Türkçe
+1830	Click genres to update recommendations.
+1831	Reach us
+1832	Title
+1833	Master
+1834	Warning
+1835	Enter the 6-digit code shown by the app.
+1836	Play together even when you're far apart
+1837	Space Explorer
+1838	Space Tower Defence
+1839	Space and Exploration Games
+1840	Ready for an adventure in the depths of space?
+1841	Expert
+1842	Masteries
+1843	Default volume
+1844	Cancel
+1845	Parent's e-mail address
+1846	To your parent's e-mail address (
+1847	Enter your parent's e-mail address (it must be different from yours).
+1848	Ratings given: 482
+1849	the Data Request form
+1850	Data Type
+1851	Data is encrypted with TLS in transit, access is restricted by authorisation and regular security tests are carried out.
+1852	Data is kept as long as your account is active. When the account is deleted, data is deleted or anonymised within 30 days; records with legal retention obligations are kept for the required period.
+1853	Data, parental controls
+1854	Download my data
+1855	Your data is stored encrypted under the KVKK and the Privacy Policy and is not sold to third parties.
+1856	Your data is not sold. It is shared only with the hosting, payment and analytics providers we work with to deliver the service, under confidentiality agreements, and with authorised bodies when legally required.
+1857	Your data is collected electronically through the website, forms and cookies. Legal grounds: performance of a contract (Art. 5/2-c), legal obligation (Art. 5/2-ç), legitimate interest (Art. 5/2-f) and, where necessary, explicit consent (Art. 5/1).
+1858	Cut seconds off your time with cornering, nitro timing and track memorisation tactics.
+1859	Brake before entering corners and use nitro on the exit. Save nitro for the straights!
+1860	Slow down before corners and accelerate from the middle of the corner. Exit speed matters more than entry speed.
+1861	At most 3 records can be added to the showcase
+1862	Website
+1863	XP History
+1864	XP History – Oyun Dünyası
+1865	XP left
+1866	XP and levels
+1867	XP is awarded only for game sessions verified on the server. Cheated or interrupted sessions don't count.
+1868	NEW
+1869	Stranger
+1870	Upcoming Game
+1871	Upcoming Games
+1872	Upcoming Games – Oyun Dünyası
+1873	Coming Soon
+1874	Only me
+1875	Only at least
+1876	Only games with at least {0} votes are ranked. {1} games are not listed due to too few votes.
+1877	Only valid game sessions count; bot traffic is excluded.
+1878	Museum only
+1879	Play side by side on the same screen
+1880	Wrong address?
+1881	Misleading, exaggerated or frightening content
+1882	Awaiting Reply
+1883	Your reply was sent
+1884	Write your reply...
+1885	Sanction
+1886	You can appeal sanctions with a support ticket within 14 days.
+1887	Help
+1888	Help & Support
+1889	Help Centre
+1890	Help Centre – Oyun Dünyası
+1891	Left unfinished
+1892	My Unfinished Games
+1893	My Unfinished Games – Oyun Dünyası
+1894	Your Unfinished Games
+1895	Unfinished
+1896	You have no unfinished games.
+1897	You have no unfinished games. You've finished everything!
+1898	Starts tomorrow
+1899	Racing
+1900	Race Arena
+1901	Racing Games
+1902	7 secrets to breaking records in racing games
+1903	You play racing games often.
+1904	Race and Rise
+1905	Racing and puzzle fan. See you in the weekly tournaments! 🏁
+1906	The best Racing, Moto and Skill games!
+1907	Yarış2
+1908	YarışAvcıları
+1909	YarışKralı
+1910	YarışUstası
+1911	Racer - Level 4
+1912	YarışçıKız
+1913	Sharing illegal, obscene or hateful content
+1914	Legal Documents
+1915	Invoice records with legal retention obligations are kept for the required period
+1916	We'll let you know on release day. We'll also tell you if the date changes.
+1917	Release:
+1918	Release: {0} December 2026.
+1919	Summer
+1920	Post
+1921	Post not found.
+1922	Due to our age policy, only the support team can change this.
+1923	For age-restricted tournaments, the year of birth is used
+1924	Age-appropriate content
+1925	Required to show age-appropriate games; not visible on your profile.
+1926	Regenerating backup codes
+1927	New
+1928	Find Your New Favourite
+1929	New Game
+1930	New Game Request
+1931	New Game Request – Oyun Dünyası
+1932	New Games
+1933	New Games – Oyun Dünyası
+1934	From New Games
+1935	Request a new link
+1936	New blog post
+1937	Sign-in from a new device
+1938	New e-mail address:
+1939	Pick from newly added games
+1940	New towers, stronger enemies and epic defence battles!
+1941	Can I suggest a new game?
+1942	Get notified as soon as new games go live.
+1943	New games, events
+1944	New games, popular content and category tournaments are here!
+1945	Early access to new games
+1946	An exclusive "Explorer" badge goes to the first players of new games!
+1947	Be the first to play new games!
+1948	New badge: Speed Demon
+1949	New title: Expert. Reward: 300 🪙
+1950	Start a new race
+1951	New posts and games in your inbox every week.
+1952	New feature: Game Comparison
+1953	I'd like to join the Beta Players group that tests new features
+1954	Set a New Password
+1955	New password
+1956	New password (again)
+1957	The new password can't be the same as the old one
+1958	The new password isn't strong enough
+1959	Restart
+1960	Green
+1961	Green Valley
+1962	Write a Review
+1963	Your review was added, thanks!
+1964	Write your review...
+1965	YouTube
+1966	Knowing the third parties to whom data is transferred in Türkiye or abroad
+1967	Manage and Build
+1968	After uploading, your game opens in a secure test environment. You can check mobile and desktop compatibility here.
+1969	High
+1970	High Playability
+1971	High Performance
+1972	High player rating and careful design.
+1973	Face
+1974	Year
+1975	Yearly
+1976	ZaferEkibi
+1977	You're already signed in
+1978	Already have an account?
+1979	Weak

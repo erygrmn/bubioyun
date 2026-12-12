@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Category – Oyun Dünyası</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+.top-split{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px}
+.top-split .hero{min-height:210px}
+.hero p.lead{font-size:14px;max-width:300px}
+.side-stats{display:flex;flex-direction:column;gap:10px}
+.mini-stats{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+.mini-stats div{padding:4px 2px}
+.mini-stats .ic{font-size:22px}
+.mini-stats b{display:block;font-family:'Baloo 2';font-size:18px;line-height:1}
+.mini-stats small{font-size:10.5px;color:var(--muted);font-weight:700}
+.expert{display:flex;align-items:center;gap:12px}
+.expert .shield{font-size:46px}
+.expert .grow{flex:1}
+.task{display:flex;align-items:center;gap:10px;padding:6px 0}
+.task .grow{flex:1;font-size:13px;font-weight:700}
+.task .bar{margin-top:5px}
+.task .xp{background:var(--grad);font-size:12px;font-weight:800;padding:5px 10px;border-radius:8px}
+.tour{display:flex;align-items:center;gap:16px;background:linear-gradient(110deg,#3a1290,#7a1fd8)}
+.tour .cup{font-size:76px;filter:drop-shadow(0 0 16px rgba(255,194,26,.7))}
+.tour .grow{flex:1}
+.tour h3{font-size:22px}
+</style>
+</head>
+<body data-page="kategoriler">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <div class="top-split">
+        <section class="hero">
+          <div class="crumb"><a href="kategoriler.html" data-orig="Kategoriler">Categories</a><span class="sep">›</span><span id="crumbName" data-orig="Yarış Oyunları">Racing Games</span></div>
+          <h1><span class="hi" id="heroIcon">🏁</span><span id="heroTitle" data-orig="Yarış Oyunları">Racing Games</span></h1>
+          <p class="lead" id="heroText" data-orig="Hız, rekabet ve adrenalin dolu en iyi oyunlar burada! Hemen bir oyun seç ve zirveye oyna.">The best games full of speed, competition and adrenaline are here! Pick a game and play your way to the top.</p>
+          <div class="hero-art"><span class="e" id="heroArt" style="right:20px;top:30px;font-size:130px">🏎️</span><span class="e" style="left:0;top:90px;font-size:70px">🏍️</span></div>
+        </section>
+        <div class="side-stats">
+          <section class="panel">
+            <div class="panel-head" style="margin-bottom:8px"><h3 data-orig="📊 Kategori İstatistikleri">📊 Category Statistics</h3></div>
+            <div class="mini-stats">
+              <div><div class="ic">🎮</div><b id="statCount">482</b><small data-orig="Oyun">Game</small></div>
+              <div><div class="ic">👥</div><b data-orig="1,2 M+">1.2 M+</b><small data-orig="Oynanma">Plays</small></div>
+              <div><div class="ic">⭐</div><b data-orig="4,8">4.8</b><small data-orig="Ortalama Puan">Average Rating</small></div>
+              <div><div class="ic">❤️</div><b>186 B+</b><small data-orig="Favori">Favourite</small></div>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-head" style="margin-bottom:8px"><h3 data-orig="🏅 Kategori Uzmanlığı">🏅 Category Mastery</h3></div>
+            <div class="expert">
+              <span class="shield">🛡️</span>
+              <div class="grow"><b data-orig="Yarışçı - Seviye 4">Racer - Level 4</b><div class="bar gold" style="margin:6px 0"><i style="width:68%"></i></div><small class="muted" data-orig="2.750 / 4.000 XP">2,750 / 4,000 XP</small></div>
+              <div class="ring" style="--p:68;width:70px;height:70px"><div><b style="font-size:17px" data-orig="%68">68%</b><small data-orig="Tamamlandı">Completed</small></div></div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="ctabs">
+        <button class="ctab on">▦ Games (<span id="tabCount">482</span>)</button>
+        <button class="ctab" data-orig="👍 Popüler">👍 Popular</button>
+        <button class="ctab" data-orig="☆ En Yeni">☆ Newest</button>
+        <button class="ctab" data-orig="☆ En Çok Beğenilen">☆ Most Liked</button>
+        <button class="ctab" data-orig="🛡️ Editörün Seçimi">🛡️ Editor's Choice</button>
+        <button class="ctab" data-orig="🏆 Turnuvalar">🏆 Tournaments</button>
+        <button class="ctab" data-orig="📶 Liderlik">📶 Leaderboard</button>
+      </div>
+
+      <div class="toolbar">
+        <span class="lbl" data-orig="⛛ Filtrele">⛛ Filter</span>
+        <select class="sel" id="subSel"><option value="" data-orig="Alt Tür: Tümü">Subgenre: All</option></select>
+        <select class="sel" id="diffSel"><option value="" data-orig="Zorluk: Tümü">Difficulty: All</option><option data-orig="Kolay" value="Kolay">Easy</option><option data-orig="Orta" value="Orta">Medium</option><option data-orig="Zor" value="Zor">Hard</option></select>
+        <select class="sel" id="timeSel"><option value="" data-orig="Süre: Tümü">Length: All</option><option value="0-5">0-5 dk</option><option value="6-10">6-10 dk</option><option value="11-999">10+ dk</option></select>
+        <select class="sel" id="plSel"><option value="" data-orig="Oyuncu: Tümü">Player: All</option><option value="single" data-orig="Tek Oyunculu">Single Player</option><option value="mp" data-orig="Çok Oyunculu">Multiplayer</option></select>
+        <div class="end">
+          <select class="sel" id="sortSel"><option value="pop" data-orig="Sıralama: Popüler">Sort: Popular</option><option value="rate" data-orig="Sıralama: Puan">Sort: Rating</option><option value="new" data-orig="Sıralama: En Yeni">Sort: Newest</option></select>
+          <div class="view-toggle"><button class="on">▦</button><button>☰</button></div>
+        </div>
+      </div>
+
+      <div class="grid cols-5" id="grid"></div>
+
+      <div class="grid cols-2">
+        <section class="panel">
+          <div class="panel-head" style="margin-bottom:6px"><h3 data-orig="🏁 Kategori Görevleri">🏁 Category Quests</h3></div>
+          <div class="task"><span>🎮</span><div class="grow">Play 3 different games<div class="bar"><i style="width:66%"></i></div></div><b>2/3</b><span class="xp">+50 XP</span></div>
+          <div class="task"><span>🏆</span><div class="grow">Complete 10 games in total<div class="bar"><i style="width:70%"></i></div></div><b>7/10</b><span class="xp">+100 XP</span></div>
+          <div class="task"><span>🎯</span><div class="grow">Beat your own record twice<div class="bar"><i style="width:50%"></i></div></div><b>1/2</b><span class="xp">+75 XP</span></div>
+        </section>
+        <section class="panel tour">
+          <span class="cup">🏆</span>
+          <div class="grow">
+            <small class="muted" data-orig="🏆 Öne Çıkan Turnuva">🏆 Featured Tournament</small>
+            <h3>Weekly <span id="tourName" data-orig="Yarış">Racing</span> Tournament</h3>
+            <p style="font-weight:700;margin:4px 0 10px">Prize: <span class="gold" data-orig="🪙 12.500">🪙 12,500</span> · Participants: 2,864</p>
+            <div class="countdown" data-seconds="304457"><div><b data-u="d"></b><small data-orig="Gün">Day</small></div><div><b data-u="h"></b><small data-orig="Saat">Hour</small></div><div><b data-u="m"></b><small data-orig="Dk">Min</small></div><div><b data-u="s"></b><small data-orig="Sn">Sec</small></div></div>
+          </div>
+          <button class="btn btn-orange" onclick="toast('Turnuvaya kaydoldun!')" data-orig="Turnuvaya Katıl ›">Join Tournament ›</button>
+        </section>
+      </div>
+
+      <div class="pagination">
+        <a href="#" data-orig="‹ Önceki">‹ Previous</a><a href="#" class="on">1</a><a href="#">2</a><a href="#">3</a><a href="#">4</a><a href="#">5</a><span>…</span><a href="#">33</a><a href="#" data-orig="Sonraki ›">Next ›</a>
+        <div class="per">Per page: <select class="sel"><option>15</option><option>30</option></select></div>
+      </div>
+
+    </div>
+    <footer id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script>
+const k = qs('k') && GENRE[qs('k')] ? qs('k') : 'Yarış';
+const ad = qs('ad') || k + ' Oyunları';
+document.title = ad + ' – Oyun Dünyası';
+['crumbName','heroTitle'].forEach(id => document.getElementById(id).textContent = ad);
+document.getElementById('heroIcon').textContent = GENRE[k].ic;
+document.getElementById('tourName').textContent = k;
+document.querySelector('.hero').style.background = GENRE[k].bg.replace('135deg', '110deg');
+
+const subSel = document.getElementById('subSel');
+subSel.innerHTML += (SUBS[k] || []).map(x => `<option>${x}</option>`).join('');
+if (qs('alt')) subSel.value = qs('alt');
+function draw() {
+  const d = document.getElementById('diffSel').value, sub = subSel.value, pl = document.getElementById('plSel').value;
+  const [t0, t1] = (document.getElementById('timeSel').value || '0-999').split('-').map(Number);
+  const filtered = !!(d || sub || pl || document.getElementById('timeSel').value);
+  let list = GAMES.filter(g => g.g === k && (!d || g.d === d) && (!sub || g.sub === sub) && g.t >= t0 && g.t <= t1 &&
+    (!pl || (pl === 'mp' ? g.mp : !g.mp)));
+  // Filtre yokken liste kısaysa benzer oyunlarla tamamla
+  if (!filtered && list.length < 10) list = list.concat(GAMES.filter(g => g.g !== k)).slice(0, 20);
+  if (!list.length) { document.getElementById('grid').innerHTML = '<div class="empty" style="grid-column:1/-1;text-align:center;padding:30px">Bu alt türde oyun bulunamadı.</div>'; document.getElementById('tabCount').textContent = 0; return; }
+  const s = document.getElementById('sortSel').value;
+  list.sort(s === 'rate' ? (a, b) => b.r - a.r : s === 'new' ? (a, b) => b.id - a.id : (a, b) => b.v - a.v);
+  list = list.slice(0, 20);
+  document.getElementById('heroArt').textContent = list[0].e;
+  document.getElementById('statCount').textContent = document.getElementById('tabCount').textContent = list.length * 24;
+  renderCards('#grid', list, (g, i) => ({
+    badge: i === 0 ? 'Popüler' : g.mp ? 'Turnuva' : g.isNew ? 'Yeni' : '',
+    badgeCls: i === 0 ? '' : 'purple', tag:false
+  }));
+}
+['diffSel','subSel','timeSel','plSel'].forEach(id => document.getElementById(id).onchange = draw);
+document.getElementById('sortSel').onchange = draw;
+draw();
+</script>
+</body>
+</html>

@@ -114,6 +114,11 @@ const SUBS = {
 GAMES.forEach(g => { const l = SUBS[g.g] || ['Genel']; g.sub = l[g.id % l.length]; });
 /* Kategori uzmanlığı (üyeye özel; demo değerleri) */
 const MASTERY = {'Yarış':[4,'Usta',72],'Bulmaca':[3,'Uzman',55],'Macera':[3,'Uzman',41],'Strateji':[2,'Deneyimli',63],'Spor':[2,'Deneyimli',30],'Aksiyon':[1,'Çaylak',80]};
+// Görünen metin çevrilmiş olabilir; mantık için özgün (Türkçe) metni oku
+const T0 = el => el ? (el.dataset && el.dataset.orig != null ? el.dataset.orig : el.textContent) : '';
+// Site dili: Türkçe kökte, İngilizce /en/ klasöründe. langUrl aynı sayfanın diğer dildeki adresini verir.
+const SITE_LANG = document.documentElement.lang === 'en' ? 'en' : 'tr';
+const langUrl = l => (l === SITE_LANG ? '' : l === 'en' ? 'en/' : '../') + (location.pathname.split('/').pop() || 'index.html') + location.search + location.hash;
 const SESSION = JSON.parse(localStorage.getItem('session') || sessionStorage.getItem('session') || 'null');
 const FAVS = new Set(JSON.parse(localStorage.getItem('favs') || '[]'));
 
@@ -239,6 +244,7 @@ function buildShell() {
     top.innerHTML = `
       <form class="search" action="arama.html" role="search">🔍<input type="search" name="q" placeholder="Oyun, kategori veya oyuncu ara..." value="${page === 'arama' ? (qs('q') || '') : ''}"></form>
       <a href="#" class="top-btn">🎮 <span>Oyun Yükle</span></a>
+      <a class="icon-btn lang-sw notranslate" href="${langUrl(SITE_LANG === 'en' ? 'tr' : 'en')}" hreflang="${SITE_LANG === 'en' ? 'tr' : 'en'}" title="${SITE_LANG === 'en' ? 'Türkçe' : 'English'}">${SITE_LANG === 'en' ? 'TR' : 'EN'}</a>
       <button class="icon-btn gift" aria-label="Hediyeler">🎁</button>
       <a class="icon-btn" href="bildirimler.html" aria-label="Bildirimler">🔔${unread ? `<span class="dot">${unread}</span>` : ''}</a>
       <button class="icon-btn" aria-label="Mesajlar">✉️</button>

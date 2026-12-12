@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Support Tickets – Oyun Dünyası</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+
+</head>
+<body data-page="talepler">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero ">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span><a href="yardim-merkezi.html" data-orig="Yardım Merkezi">Help Centre</a><span class="sep">›</span>My Support Tickets</div>
+        <h1><span class="hi">📋</span>My Support <span class="grad">Tickets</span></h1>
+        <p class="lead" data-orig="Oluşturduğun tüm destek taleplerini ve durumlarını buradan takip et.">Track all the support tickets you created and their status here.</p>
+        
+        <div class="hero-art"><span class="e" style="right:70px;top:30px;font-size:100px">📋</span></div>
+      </section>
+      <div class="strip" style="--n:4;margin-top:14px" id="stats"></div>
+      <section class="panel" style="margin-top:14px">
+        <div class="panel-head" style="gap:10px">
+          <div class="ctabs" id="tabs" style="margin:0">
+            <button class="ctab on" data-s="all" data-orig="Tümü">All</button><button class="ctab" data-s="open" data-orig="Açık">On</button><button class="ctab" data-s="wait" data-orig="Yanıt Bekleniyor">Awaiting Reply</button><button class="ctab" data-s="done" data-orig="Çözüldü">Resolved</button><button class="ctab" data-s="closed" data-orig="Kapatıldı">Closed</button>
+          </div>
+          <a class="btn btn-primary btn-sm" href="destek-talebi.html" style="margin-left:auto" data-orig="＋ Yeni Talep">＋ New Ticket</a>
+        </div>
+        <table class="table"><thead><tr><th data-orig="Talep No">Request No.</th><th data-orig="Konu">Subject</th><th data-orig="Kategori">Category</th><th data-orig="Öncelik">Priority</th><th data-orig="Tarih">Date</th><th data-orig="Durum">Status</th></tr></thead><tbody id="rows"></tbody></table>
+        <p id="empty" style="display:none;text-align:center;padding:20px;color:var(--muted);font-weight:700" data-orig="Bu durumda talep yok.">No requests with this status.</p>
+      </section>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/content.js"></script>
+<script>
+const T = allTickets(); let st = 'all';
+const c = s => T.filter(t => t.status === s).length;
+document.getElementById('stats').innerHTML = `
+  <div><span class="ic">🎫</span><div><b>${T.length}</b><small>Toplam Talep</small></div></div>
+  <div><span class="ic">🔵</span><div><b>${c('open')}</b><small>Açık</small></div></div>
+  <div><span class="ic">⏳</span><div><b>${c('wait')}</b><small>Yanıt Bekleniyor</small></div></div>
+  <div><span class="ic">✅</span><div><b>${c('done') + c('closed')}</b><small>Çözüldü / Kapandı</small></div></div>`;
+function draw() {
+  const L = T.filter(t => st === 'all' || t.status === st);
+  document.getElementById('rows').innerHTML = L.map(t => `<tr class="link" onclick="location='destek-talebi-detay.html?id=${t.id}'">
+    <td><b>#${t.id}</b></td><td>${t.subject}</td><td>${t.cat}</td><td>${t.prio}</td><td>${t.date}</td><td><span class="status ${t.status}">${TICKET_STATUS[t.status]}</span></td></tr>`).join('');
+  document.getElementById('empty').style.display = L.length ? 'none' : '';
+}
+document.getElementById('tabs').addEventListener('select', e => { st = e.detail.dataset.s; draw(); });
+draw();
+</script>
+</body>
+</html>

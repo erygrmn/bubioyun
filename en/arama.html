@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Search Results – Oyun Dünyası</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+.big-search{display:flex;align-items:center;gap:0;max-width:620px;margin-top:14px;position:relative;z-index:1}
+.big-search .box{flex:1;display:flex;align-items:center;gap:12px;padding:12px 18px;border-radius:14px 0 0 14px;background:rgba(10,8,40,.85);border:2px solid #c54dff;border-right:none}
+.big-search input{flex:1;background:none;border:none;outline:none;color:#fff;font-size:20px;font-weight:700}
+.big-search .clear{font-size:18px}
+.big-search .btn{border-radius:0 14px 14px 0;padding:14px 34px;font-size:20px}
+.player{text-align:center;padding:14px 10px;border-radius:14px;border:1px solid var(--line2);background:var(--panel-bg);position:relative}
+.player .avatar{margin:0 auto 6px;width:76px;height:76px;font-size:40px}
+.player .online{position:absolute;top:10px;right:12px;width:14px;height:14px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+.player h4{font-size:18px}
+.player .lv{font-size:12.5px;font-weight:800;display:flex;justify-content:center;gap:10px;margin:2px 0 8px}
+.catres{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/10;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:10px;border:1px solid var(--line2)}
+.catres::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(10,8,40,.9))}
+.catres .ce{position:absolute;top:10%;font-size:54px}
+.catres h4,.catres small{position:relative;z-index:1}
+.catres h4{font-size:19px}
+.catres small{font-weight:700}
+.catres:first-child{border:2px solid #ffb23a}
+.section{display:none}
+.section.show{display:block}
+mark{background:rgba(255,194,26,.35);color:#fff;border-radius:3px}
+.empty{grid-column:1/-1;text-align:center;padding:24px;color:var(--muted);font-weight:700}
+.sugg{display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;list-style:none;margin:0;padding:6px;border-radius:12px;background:#16134a;border:1px solid #c54dff;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.sugg.show{display:block}
+.hero:has(.sugg.show){overflow:visible;z-index:20}
+.hero:has(.sugg.show) .hero-art{display:none}
+.sugg li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer;font-weight:700;color:#fff}
+.sugg li small{margin-left:auto;color:var(--muted);font-size:11px}
+.sugg li:hover,.sugg li.on{background:rgba(139,61,255,.3)}
+</style>
+</head>
+<body data-page="arama">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero" style="min-height:200px">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span>Search Results</div>
+        <h1><span class="hi">🔍</span>Search Results</h1>
+        <p class="lead">“<span id="qText"></span>” total for <b class="gold" id="total">0</b> results found.</p>
+        <form class="big-search" id="sForm">
+          <div class="box" style="position:relative">🔍<input id="sInput" name="q" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="sugg" aria-expanded="false"><button type="button" class="clear" id="clearBtn">✕</button>
+            <ul class="sugg" id="sugg" role="listbox"></ul></div>
+          <button class="btn btn-orange" type="submit" data-orig="Ara">Search</button>
+        </form>
+        <div class="hero-art"><span class="e" style="left:10%;top:30px;font-size:90px">🔎</span><span class="e" style="right:10px;top:60px;font-size:120px">🏎️</span><span class="e" style="right:40px;top:0;font-size:60px">🏁</span></div>
+      </section>
+
+      <div class="ctabs" id="tabs">
+        <button class="ctab on" data-s="games">🎮 Games (<span id="cGames">0</span>)</button>
+        <button class="ctab" data-s="players">👥 Players (<span id="cPlayers">0</span>)</button>
+        <button class="ctab" data-s="cats">▦ Categories (<span id="cCats">0</span>)</button>
+        <button class="ctab" data-s="teams">🛡️ Teams (<span id="cTeams">0</span>)</button>
+        <button class="ctab" data-s="tours">🏆 Tournaments (<span id="cTours">0</span>)</button>
+      </div>
+
+      <div class="toolbar">
+        <select class="sel" id="sortSel"><option value="rel" data-orig="Sırala: En İlgili">Sort: Most Relevant</option><option value="rate" data-orig="Sırala: Puan">Sort: Rating</option><option value="pop" data-orig="Sırala: Popüler">Sort: Popular</option></select>
+        <select class="sel" id="fGenre"><option value="" data-orig="Tür: Tümü">Genre: All</option></select>
+        <select class="sel" id="fDiff"><option value="" data-orig="Zorluk: Tümü">Difficulty: All</option><option data-orig="Kolay" value="Kolay">Easy</option><option data-orig="Orta" value="Orta">Medium</option><option data-orig="Zor" value="Zor">Hard</option></select>
+        <select class="sel" id="fMode"><option value="" data-orig="Oyun Türü: Tümü">Game Type: All</option><option value="single" data-orig="Tek Oyunculu">Single Player</option><option value="mp" data-orig="Çok Oyunculu">Multiplayer</option></select>
+        <div class="end" style="font-weight:800"><span class="toggle on"></span> HTML5 only</div>
+      </div>
+
+      <section class="panel section show" id="games">
+        <div class="panel-head"><h2 class="plain">🎮 Game Results (<span class="cG">0</span>)</h2><a href="oyunlar.html" class="more" data-orig="Tüm Oyun Sonuçlarını Gör ›">See All Game Results ›</a></div>
+        <div class="grid cols-5" id="gameRes"></div>
+      </section>
+      <section class="panel section show" id="players">
+        <div class="panel-head"><h2 class="plain">👥 Player Results (<span class="cP">0</span>)</h2><a href="#" class="more" data-orig="Tüm Oyuncu Sonuçlarını Gör ›">See All Player Results ›</a></div>
+        <div class="grid cols-5" id="playerRes"></div>
+      </section>
+      <section class="panel section show" id="cats">
+        <div class="panel-head"><h2 class="plain">▦ Category Results (<span class="cC">0</span>)</h2><a href="kategoriler.html" class="more" data-orig="Tüm Kategorileri Gör ›">See All Categories ›</a></div>
+        <div class="grid cols-5" id="catRes"></div>
+      </section>
+
+      <section class="panel section show" id="teams">
+        <div class="panel-head"><h2 class="plain">🛡️ Team Results (<span class="cT">0</span>)</h2></div>
+        <div class="grid cols-4" id="teamRes"></div>
+      </section>
+      <section class="panel section show" id="tours">
+        <div class="panel-head"><h2 class="plain">🏆 Tournament Results (<span class="cTo">0</span>)</h2><a href="turnuva-kurallari.html" class="more" data-orig="Turnuva Kuralları ›">Tournament Rules ›</a></div>
+        <div class="grid cols-3" id="tourRes"></div>
+      </section>
+
+      <div class="grid" style="grid-template-columns:1fr 1fr">
+        <section class="panel" style="display:flex;align-items:center;gap:16px">
+          <span style="font-size:56px">🎯</span>
+          <div style="flex:1"><h3 data-orig="Aradığını bulamadın mı?">Couldn't find what you were looking for?</h3><p class="muted" style="font-size:13px" data-orig="Daha iyi sonuçlar için farklı anahtar kelimeler dene veya kategori sayfalarımıza göz at!">For better results, try different keywords or browse our category pages!</p></div>
+          <a href="kategoriler.html" class="btn btn-orange btn-sm" data-orig="Kategorileri Keşfet">Explore Categories</a>
+        </section>
+        <section class="panel">
+          <div class="panel-head" style="margin-bottom:8px"><h3 data-orig="🔥 Popüler Aramalar">🔥 Popular Searches</h3></div>
+          <div class="chips" id="popular"></div>
+        </section>
+      </div>
+
+    </div>
+    <footer id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script>
+const PLAYERS = [
+  ['YarışKralı','🧑',48,12540],['YarışçıKız','👧',42,9870],['TurboYarış','🪖',39,8420],['YarışUstası','😎',37,7980],['HızlıYarışçı','🧑‍🦱',35,7560],
+  ['ShadowTR','🧑',24,24750],['GameMaster','🧔',42,22100],['PixelKing','👦',33,19800],['PixelQueen','👩',31,18200],['Legend34','🧑‍🦱',27,17650],
+  ['NightWolf','🐺',26,15400],['AtlasTR','👨',22,12100],['BulmacaGuru','🧠',30,11200],['FutbolStarı','⚽',29,10400],['SpeedQueen','👱‍♀️',31,9900]
+];
+const CATS = [
+  ['Yarış Oyunları','🏎️',142,'Yarış'],['Araba Yarışı','🚗',28,'Yarış'],['Motor Yarışı','🏍️',18,'Yarış'],['Offroad Yarış','🛻',12,'Yarış'],['Tekne Yarışı','🚤',7,'Yarış'],
+  ['Bulmaca Oyunları','🧩',394,'Bulmaca'],['Strateji Oyunları','🏰',521,'Strateji'],['Macera Oyunları','🗺️',418,'Macera'],['Spor Oyunları','⚽',312,'Spor'],['Zeka Oyunları','🧠',367,'Zeka'],
+  ['Simülasyon','🚜',508,'Simülasyon'],['Aksiyon Oyunları','⚔️',445,'Aksiyon'],['Kelime Oyunları','🔤',325,'Kelime']
+];
+const TEAMS = [['TurboKlan','🏎️',48,'Yarış'],['YarışAvcıları','🏁',32,'Yarış'],['OyunAvcıları','🎮',50,'Aksiyon'],['ZaferEkibi','🏆',41,'Strateji'],['BulmacaBeyinleri','🧩',27,'Bulmaca'],['FutbolDevleri','⚽',36,'Spor'],['GeceKurtları','🐺',22,'Aksiyon']];
+const TOURS = [['Haftalık Yarış Turnuvası','🏁','Yarış','Kayıt açık','2.500 🪙'],['Formula Kupası','🏎️','Yarış','Yarın başlıyor','5.000 🪙'],['Bulmaca Maratonu','🧩','Bulmaca','Devam ediyor','1.500 🪙'],['Futbol Ligi Sezon 8','⚽','Spor','Kayıt açık','3.000 🪙'],['Strateji Ustaları','🏰','Strateji','Kayıt açık','2.000 🪙'],['Aksiyon Arenası 5v5','⚔️','Aksiyon','Devam ediyor','10 💎']];
+const POPULAR = ['yarış','araba','moto','hız','formula','3d','offroad','bulmaca','futbol','zombi'];
+
+const norm = s => s.toLocaleLowerCase('tr').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i');
+const fg = document.getElementById('fGenre');
+fg.innerHTML += Object.keys(GENRE).map(k => `<option>${k}</option>`).join('');
+let q = (qs('q') || 'yarış').trim();
+
+function hl(text) {
+  if (!q) return text;
+  const i = norm(text).indexOf(norm(q));
+  return i < 0 ? text : text.slice(0, i) + '<mark>' + text.slice(i, i + q.length) + '</mark>' + text.slice(i + q.length);
+}
+function search() {
+  const nq = norm(q);
+  const match = s => !nq || norm(s).includes(nq);
+  // Eş anlamlılar: "araba" -> Yarış, "moto" -> motosiklet vb.
+  const alias = {araba:'yaris', hiz:'yaris', formula:'yaris', offroad:'yaris', '3d':'3d', moto:'moto'};
+  const extra = alias[nq];
+  let games = GAMES.filter(g => (match(g.n) || match(g.g) || (extra && (norm(g.n).includes(extra) || norm(g.g).includes(extra)))) &&
+    (!fg.value || g.g === fg.value) && (!fDiff.value || g.d === fDiff.value) && (!fMode.value || (fMode.value === 'mp' ? g.mp : !g.mp)));
+  const s = document.getElementById('sortSel').value;
+  if (s === 'rate') games.sort((a, b) => b.r - a.r);
+  if (s === 'pop') games.sort((a, b) => b.v - a.v);
+  if (s === 'rel') games.sort((a, b) => (norm(b.n).includes(nq) - norm(a.n).includes(nq)) || b.v - a.v);
+  let players = PLAYERS.filter(p => match(p[0]) || (extra && norm(p[0]).includes(extra)));
+  let cats = CATS.filter(c => match(c[0]) || (extra && norm(c[0]).includes(extra)));
+  const teams = TEAMS.filter(t => match(t[0]) || match(t[3]) || (extra && norm(t[3]).includes(extra)));
+  const tours = TOURS.filter(t => match(t[0]) || match(t[2]) || (extra && norm(t[2]).includes(extra)));
+
+  document.getElementById('qText').textContent = q || 'tümü';
+  document.getElementById('total').textContent = games.length + players.length + cats.length + teams.length + tours.length;
+  document.getElementById('cTeams').textContent = document.querySelector('.cT').textContent = teams.length;
+  document.getElementById('cTours').textContent = document.querySelector('.cTo').textContent = tours.length;
+  document.getElementById('teamRes').innerHTML = teams.map(([n, e, m, g]) => `<div class="list-row" style="border:1px solid var(--line2);border-radius:12px;padding:10px"><span style="font-size:30px">${e}</span><div style="flex:1"><b>${hl(n)}</b><br><small class="muted">${m} üye · ${g}</small></div><button class="btn btn-outline btn-sm" onclick="toast('Takım sayfaları yakında')">Gör</button></div>`).join('') || '<div class="empty">Takım bulunamadı.</div>';
+  document.getElementById('tourRes').innerHTML = tours.map(([n, e, g, st, pr]) => `<div class="list-row" style="border:1px solid var(--line2);border-radius:12px;padding:10px;background:${GENRE[g].bg.replace('135deg','90deg')}"><span style="font-size:30px">${e}</span><div style="flex:1"><b>${hl(n)}</b><br><small>${st} · Ödül ${pr}</small></div><button class="btn btn-orange btn-sm" onclick="toast('Turnuva kaydı yakında')">Katıl</button></div>`).join('') || '<div class="empty">Turnuva bulunamadı.</div>';
+  document.getElementById('cGames').textContent = document.querySelector('.cG').textContent = games.length;
+  document.getElementById('cPlayers').textContent = document.querySelector('.cP').textContent = players.length;
+  document.getElementById('cCats').textContent = document.querySelector('.cC').textContent = cats.length;
+
+  renderCards('#gameRes', games.slice(0, 10), {foot:'<span class="tag" style="font-size:11px;padding:1px 8px">HTML5</span>'});
+  document.querySelectorAll('#gameRes h4').forEach((h, i) => h.innerHTML = hl(games[i].n));
+  if (!games.length) document.getElementById('gameRes').innerHTML = '<div class="empty">Oyun bulunamadı.</div>';
+
+  document.getElementById('playerRes').innerHTML = players.slice(0, 5).map(([n, e, lv, xp]) => `
+    <div class="player"><span class="online"></span><div class="avatar">${e}</div><h4>${hl(n)}</h4>
+      <div class="lv"><span class="gold">👑 Seviye ${lv}</span><span>${fmt(xp)} XP</span></div>
+      <button class="btn btn-primary btn-sm btn-block" onclick="toast('${n} profili yakında')">Profili Gör</button></div>`).join('') || '<div class="empty">Oyuncu bulunamadı.</div>';
+
+  document.getElementById('catRes').innerHTML = cats.slice(0, 5).map(([n, e, c, g]) => `
+    <a class="catres" href="kategori.html?k=${encodeURIComponent(g)}&ad=${encodeURIComponent(n)}" style="background:${GENRE[g].bg}"><span class="ce">${e}</span><h4>${hl(n)}</h4><small>${c} Oyun</small></a>`).join('') || '<div class="empty">Kategori bulunamadı.</div>';
+
+  document.getElementById('popular').innerHTML = POPULAR.map(p => `<a class="chip sm ${norm(p) === nq ? 'on' : ''}" href="arama.html?q=${encodeURIComponent(p)}">${p}</a>`).join('');
+}
+const inp = document.getElementById('sInput'); inp.value = q;
+document.getElementById('sForm').onsubmit = e => { e.preventDefault(); q = inp.value.trim(); history.replaceState(null, '', '?q=' + encodeURIComponent(q)); search(); };
+inp.oninput = () => { q = inp.value.trim(); search(); suggest(); };
+/* Yazarken öneriler: oyun, kategori, oyuncu, takım, turnuva */
+const sg = document.getElementById('sugg'); let sgi = -1;
+function suggest() {
+  const nq = norm(inp.value.trim());
+  if (nq.length < 2) { sg.classList.remove('show'); inp.setAttribute('aria-expanded', 'false'); return; }
+  const pool = [...GAMES.map(g => [g.e, g.n, 'Oyun', 'oyun-detay.html?id=' + g.id]), ...CATS.map(c => [c[1], c[0], 'Kategori', `kategori.html?k=${encodeURIComponent(c[3])}&ad=${encodeURIComponent(c[0])}`]),
+    ...PLAYERS.map(p => [p[1], p[0], 'Oyuncu', null]), ...TEAMS.map(t => [t[1], t[0], 'Takım', null]), ...TOURS.map(t => [t[1], t[0], 'Turnuva', null])];
+  const L = pool.filter(x => norm(x[1]).includes(nq)).sort((a, b) => norm(a[1]).indexOf(nq) - norm(b[1]).indexOf(nq)).slice(0, 7);
+  sgi = -1;
+  sg.innerHTML = L.map((x, i) => `<li role="option" data-i="${i}" data-href="${x[3] || ''}" data-v="${x[1]}"><span>${x[0]}</span>${hl(x[1])}<small>${x[2]}</small></li>`).join('');
+  sg.classList.toggle('show', L.length > 0); inp.setAttribute('aria-expanded', L.length > 0);
+}
+sg.addEventListener('mousedown', e => { const li = e.target.closest('li'); if (!li) return; e.preventDefault(); pick(li); });
+function pick(li) { if (li.dataset.href) location.href = li.dataset.href; else { inp.value = q = li.dataset.v; sg.classList.remove('show'); search(); } }
+inp.addEventListener('keydown', e => {
+  const items = [...sg.children]; if (!sg.classList.contains('show') || !items.length) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sgi = (sgi + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; items.forEach((x, i) => x.classList.toggle('on', i === sgi)); }
+  if (e.key === 'Enter' && sgi >= 0) { e.preventDefault(); pick(items[sgi]); }
+  if (e.key === 'Escape') sg.classList.remove('show');
+});
+inp.addEventListener('blur', () => setTimeout(() => sg.classList.remove('show'), 150));
+document.getElementById('clearBtn').onclick = () => { inp.value = ''; q = ''; search(); inp.focus(); };
+[fg, fDiff, sortSel, fMode].forEach(s => s.onchange = search);
+document.getElementById('tabs').addEventListener('select', e => {
+  const s = e.detail.dataset.s;
+  document.getElementById(s).scrollIntoView({behavior:'smooth', block:'start'});
+});
+search();
+</script>
+</body>
+</html>

@@ -29,6 +29,7 @@ const PROFILE_DEFAULT = {
   joined: NOW - 410 * DAY, xp: 24750, coin: 5320, gem: 480, followers: 1284, following: 312, friends: 86, league: 'Elmas II'
 };
 const PROFILE = Object.assign({}, PROFILE_DEFAULT, store.get('profile', {}));
+PROFILE.lang = SITE_LANG; // arayüz dili, açık olan sayfanın dilidir
 ['avatar','privacy','notif','security','parental'].forEach(k => PROFILE[k] = Object.assign({}, PROFILE_DEFAULT[k], (store.get('profile', {}) || {})[k]));
 // Yeni açılmış hesap: örnek geçmiş gösterilmez, listeler boş başlar
 const FRESH = (store.get('profile', {}) || {}).xp === 0;

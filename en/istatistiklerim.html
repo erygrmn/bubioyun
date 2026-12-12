@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Statistics – Oyun Dünyası</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>@media(max-width:900px){.page>.grid{grid-template-columns:1fr!important}}.hb{display:grid;grid-template-columns:140px 1fr 64px;align-items:center;gap:10px;margin-bottom:8px;font-weight:800;font-size:13.5px}.hb b{text-align:right}@media(max-width:600px){.hb{grid-template-columns:96px 1fr 52px;font-size:12px}}</style>
+</head>
+<body data-page="istatistik" data-acct="istatistik">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span><a href="panel.html" data-orig="Hesabım">My Account</a><span class="sep">›</span>My Statistics</div>
+        <h1><span class="hi">📊</span>Player Statistics</h1>
+        <p class="lead" data-orig="Oynama süresi, tamamlanan bölümler, kategori dağılımı ve başarı oranın.">Play time, completed levels, category breakdown and success rate.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">📊</span></div>
+      </section>
+      <nav class="panel acct-nav" id="acctNav" aria-label="Account menu"></nav>
+      <div class="toolbar"><div class="chips" id="per" data-single><span class="chip" data-d="7" data-orig="Son 7 gün">Last 7 days</span><span class="chip on" data-d="30" data-orig="Son 30 gün">Last 30 days</span><span class="chip" data-d="45" data-orig="Tüm zamanlar">All time</span></div>
+        <label class="check" style="margin-left:auto"><input type="checkbox" id="cmp"> Compare with previous period</label></div>
+      <div class="grid cols-4" id="kpi"></div>
+      <div class="grid" style="grid-template-columns:1.5fr 1fr">
+        <section class="panel"><div class="panel-head"><h2 data-orig="⏱ Günlük Oynama Süresi (dk)">⏱ Daily Play Time (min)</h2></div><div id="daily"></div></section>
+        <section class="panel"><div class="panel-head"><h2 data-orig="🧩 Kategori Dağılımı">🧩 Category Breakdown</h2></div><div id="cats"></div></section>
+      </div>
+      <div class="grid" style="grid-template-columns:1fr 1fr">
+        <section class="panel"><div class="panel-head"><h2 data-orig="🏁 Sonuç Dağılımı">🏁 Result Breakdown</h2></div><div id="res"></div></section>
+        <section class="panel"><div class="panel-head"><h2 data-orig="📱 Cihazlar">📱 Devices</h2></div><div id="dev"></div>
+          <p class="muted" style="font-size:12px;font-weight:600;margin-top:10px">🔒 You can choose who sees your statistics in <a href="gizlilik-ayarlari.html" style="color:var(--cyan)">Privacy Settings</a>.</p></section>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/account.js"></script>
+<script>
+let days = 30;
+const range = (from, to) => SESSIONS.filter(s => s.start > NOW - from * DAY && s.start <= NOW - to * DAY);
+function hbars(rows, color) { const max = Math.max(...rows.map(r => r[1]), 1); return rows.map(r => `<div class="hb"><span>${r[0]}</span><div class="prog"><i style="width:${r[1] / max * 100}%;background:${r[2] || color}"></i></div><b>${r[3] || r[1]}</b></div>`).join(''); }
+function draw() {
+  const S = range(days, 0), P = range(days * 2, days), cmp = document.getElementById('cmp').checked;
+  const k = A => ({min: A.reduce((s, x) => s + x.dur, 0), n: A.length, lv: A.filter(x => x.res !== 'Yarıda bıraktı').length * 2, win: A.length ? Math.round(A.filter(x => /oldu|Tamam|Rekor/.test(x.res)).length / A.length * 100) : 0});
+  const a = k(S), b = k(P), d = (x, y, suf = '') => cmp ? ` <span style="color:${x >= y ? 'var(--green)' : 'var(--red)'}">${x >= y ? '▲' : '▼'} ${Math.abs(x - y)}${suf}</span>` : '';
+  document.getElementById('kpi').innerHTML = [['⏱', Math.round(a.min / 6) / 10 + ' sa', 'Oynama süresi', d(Math.round(a.min / 60), Math.round(b.min / 60), ' sa')], ['🎮', a.n, 'Oturum', d(a.n, b.n)], ['✅', a.lv, 'Tamamlanan bölüm', d(a.lv, b.lv)], ['🏆', '%' + a.win, 'Başarı oranı', d(a.win, b.win, ' puan')]]
+    .map(s => `<div class="big-stat"><span class="ic">${s[0]}</span><div><b>${s[1]}</b><small>${s[2]}${s[3]}</small></div></div>`).join('');
+  const nd = Math.min(days, 30), vals = [], labels = [];
+  for (let i = nd - 1; i >= 0; i--) { const dd = new Date(NOW - i * DAY); vals.push(SESSIONS.filter(s => new Date(s.start).toDateString() === dd.toDateString()).reduce((t, s) => t + s.dur, 0)); labels.push(nd > 10 ? (i % 5 === 0 ? dd.getDate() + '' : '') : dd.toLocaleDateString('tr-TR', {weekday: 'short'})); }
+  document.getElementById('daily').innerHTML = barChart(vals, labels, 'linear-gradient(180deg,#22e3ff,#8b3dff)', 170);
+  const byCat = {}; S.forEach(s => { const g = byId(s.g).g; byCat[g] = (byCat[g] || 0) + s.dur; });
+  document.getElementById('cats').innerHTML = hbars(Object.entries(byCat).sort((x, y) => y[1] - x[1]).slice(0, 7).map(([c, m]) => [GENRE[c].ic + ' ' + c, m, null, m + ' dk']), 'var(--grad)') || '<div class="empty-state">Bu dönemde oyun yok</div>';
+  const byRes = {}; S.forEach(s => byRes[s.res] = (byRes[s.res] || 0) + 1);
+  const RC = {'Tamamlandı':'#27e07a','1. oldu':'#ffd84a','3. oldu':'#ffb23a','Rekor kırdı':'#22e3ff','Yarıda bıraktı':'#8a86b8','Kaybetti':'#ff3b5c'};
+  document.getElementById('res').innerHTML = hbars(Object.entries(byRes).sort((x, y) => y[1] - x[1]).map(([r, n]) => [r, n, RC[r]])) || '<div class="empty-state"><span class="e">🌱</span>Bu dönemde oyun yok.</div>';
+  const byDev = {}; S.forEach(s => byDev[s.dev] = (byDev[s.dev] || 0) + 1);
+  document.getElementById('dev').innerHTML = hbars(Object.entries(byDev).map(([r, n]) => [({'Masaüstü':'🖥️','Telefon':'📱','Tablet':'📲'})[r] + ' ' + r, n, null, '%' + Math.round(n / S.length * 100)]), 'linear-gradient(90deg,#ff6a3d,#ff4fd8)') || '<div class="empty-state"><span class="e">🌱</span>Bu dönemde oyun yok.</div>';
+}
+document.getElementById('per').addEventListener('select', e => { days = +e.detail.dataset.d; draw(); });
+document.getElementById('cmp').onchange = draw;
+draw();
+</script>
+</body>
+</html>

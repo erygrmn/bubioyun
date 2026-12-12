@@ -1,0 +1,330 @@
+660	Verify Your E-mail
+661	EDITOR
+662	Parental Controls
+663	You can set a daily playtime limit from the Parental Controls panel. When time is up, your child gets a gentle warning.
+664	Parental Controls – Oyun Dünyası
+665	Enter the parental PIN (4 digits):
+666	You can manage playtime, content and chat settings with the parental control panel.
+667	How do I turn on parental controls?
+668	Editor
+669	Editorial Curation
+670	Editor's Choice
+671	Our editorial team usually reviews and publishes your game within 3 business days.
+672	Editor's pick
+673	Editor's Choice bonus
+674	Editor's Picks
+675	Editor's Picks – Oyun Dünyası
+676	Legend
+677	Legendary Driver
+678	Legendary Lord
+679	Screenshot (optional)
+680	Screenshot / Video
+681	Add a screenshot
+682	Request correction if processed incompletely or incorrectly
+683	Of course! Tell us the game you want via the New Game Request form.
+684	Knockout
+685	Elif K.
+686	Elif Kaya
+687	Gems
+688	Diamond I
+689	Diamond II
+690	Diamond III → Diamond II. Congratulations!
+691	Gems 💎:
+692	At least 2 games must be compared
+693	Get at least 2 stars
+694	At least 8 characters; use upper and lower case letters and numbers.
+695	We'll reply by e-mail within 2 business days at the latest.
+696	Top players
+697	Highest
+698	High score
+699	Most Liked
+700	Most Liked – Oyun Dünyası
+701	Area where you can improve most:
+702	Unblocked
+703	Unblock
+704	You haven't blocked any players. You can add one with the 🚫 Block button on a profile.
+705	English
+706	Accessibility
+707	Old Town
+708	Events, updates, maintenance and all the news are here.
+709	By activity
+710	=
+711	=
+712	=
+713	Yes, you can play as a guest, but you need an account to save your progress and earn rewards.
+714	Yes, you can change your username once every 30 days in profile settings.
+715	Yes. Most games work on phones and tablets; compatible games show the 📱 icon.
+716	Yes. All games are free to play. Premium membership only offers an ad-free experience and extra perks.
+717	September
+718	Educational
+719	Education
+720	Educational Games
+721	Fun
+722	Thresholds: Rookie 800 · Experienced 2,000 · Expert 4,000 · Master 7,500 · Legend 12,000 XP
+723	In case of a tie, the player who reached the score first ranks higher. If the connection drops, the last valid score in that match counts.
+724	Closest to threshold
+725	No matching records
+726	Match found! The game is starting...
+727	Matching
+728	Your accuracy in matching and sequence memory games
+729	Factory Road
+730	Doesn't matter
+731	Different Genres
+732	Try a different browser
+733	Favourite
+734	My Favourite Games
+735	My Favourite Games – Oyun Dünyası
+736	Removed from favourites
+737	Added to favourites
+738	Add Favourites
+739	Lighthouse Point
+740	Your ideas are very valuable to us. Let's make Oyun Dünyası better together!
+741	Filter, sort, play now.
+742	Filters reset
+743	Firefox · macOS · Berlin
+744	Prices are shown in Turkish Lira including VAT
+745	Prices include VAT.
+746	For physical prizes, the winner is asked for delivery details; if there is no reply within 30 days, the prize is cancelled
+747	Format
+748	Formula Cup
+749	Formula Grandstand
+750	Formula Race
+751	Trailer
+752	Football League
+753	Football League Season 8
+754	Football Games
+755	Football, basketball and more
+756	FutbolStarı
+757	Win points
+758	GameMaster
+759	Night Hunter
+760	Night Final
+761	Night Lights
+762	Night Owl
+763	Night Race
+764	GeceKurtları
+765	Revenue Source
+766	Progress
+767	Developer
+768	Developer Application
+769	Developer Partner
+770	Developer Panel
+771	Upload and test your game with the Developer Panel and reach millions of players.
+772	Developer Share
+773	Developer Agreement
+774	Developer Agreement – Oyun Dünyası
+775	Developer Relations
+776	The Developer grants Oyun Dünyası a worldwide, non-exclusive licence, valid for the term of the agreement, to publish, promote and run the game on the platform. All intellectual property rights in the game remain with the Developer.
+777	The Developer agrees to fix critical bugs in their game within 14 days of being notified.
+778	Developers
+779	Development: %
+780	Development: {0}%
+781	General
+782	General Question
+783	Total XP required
+784	Feedback
+785	No step to undo
+786	Feedback type
+787	Thanks for your feedback
+788	Don't share your real name, address, phone number or school
+789	Play online against real opponents, build a team, compete and rise to the top!
+790	Real-time list
+791	Real-time rooms and two-player games were added.
+792	Realistic graphics, smooth driving and thrilling races!
+793	Enter a valid e-mail address.
+794	Enter a valid e-mail
+795	Enter a valid username
+796	Choose a valid, available username.
+797	Invalid date (e.g. 31 February).
+798	History
+799	Sign-in & Accounts
+800	Sign In
+801	Sign In – Oyun Dünyası
+802	Click the "Forgot password" link on the sign-in screen. A reset link will be sent to your e-mail address.
+803	Sign in
+804	By signing in you accept the
+805	If you're signed in, your progress is saved to the cloud automatically and you can continue on any device.
+806	Signing in...
+807	Mystery Game
+808	Hidden games restored
+809	Restore hidden games
+810	Privacy Settings
+811	Privacy Settings – Oyun Dünyası
+812	Privacy Policy
+813	Privacy Policy – Oyun Dünyası
+814	Privacy concern
+815	For privacy questions: kvkk@oyundunyasi.com
+816	Go-Kart Race
+817	Google
+818	The graphics are great and the controls feel perfect! One of the best racing games. 👏
+819	Skyscraper Line
+820	Send
+821	Sending…
+822	See
+823	Quest Chain
+824	Quest Reward:
+825	Quests
+826	Display issue
+827	Display banner
+828	Glasses
+829	Laughing
+830	Smile
+831	Silver
+832	Day
+833	Sunset
+834	You can follow the current status on the System Status page.
+835	Update
+836	Updated
+837	At most per day
+838	At most {0}{1} per day
+839	Daily
+840	2× bonus on daily coin earnings
+841	Daily login reward
+842	Your daily login reward is ready
+843	Daily quest
+844	Daily average
+845	Daily time
+846	Daily rewards, badges, levels
+847	Security
+848	Security & Privacy
+849	Security Settings
+850	Security Settings – Oyun Dünyası
+851	Security alert
+852	For your security, your request is processed once you click the confirmation link sent to your registered e-mail address. Unconfirmed requests are cancelled after 7 days.
+853	For your security, sessions on all devices were signed out and a notice was sent to your e-mail address. You can sign in with your new password.
+854	Strong
+855	HTML5 Game
+856	HTML5 Game Platform
+857	Weekdays
+858	Weekend
+859	Weekly
+860	Weekly Racing Tournament
+861	Weekly Racing Tournament in 1 hour
+862	I finished 3rd in the Weekly Racing Tournament but my 2,500 coin prize wasn't added to my account.
+863	Weekly quest
+864	Weekly game summary
+865	Weekly tournaments and leaderboards arrived.
+866	Win prizes in weekly tournaments.
+867	Weekly summary
+868	Weekly summary and important announcements
+869	Memory
+870	Memory Games
+871	Memory Game
+872	Memory and attention
+873	Improve your memory, attention and problem-solving skills while having fun.
+874	Insults, swearing and demeaning language are forbidden
+875	About me
+876	About Us
+877	About Us – Oyun Dünyası
+878	To exercise your rights
+879	Which level?
+880	Add the games you'd like to see and our editorial team will review them.
+881	Learn which cookies we use and why, and change your preferences any time.
+882	Great
+883	Bug Type
+884	Notify me when the bug is fixed
+885	If there's an error message, copy it exactly
+886	Your incorrect personal details are corrected
+887	Steps to reproduce the bug
+888	Remind me
+889	Reminder removed
+890	Airport
+891	Ghost runs and the daily record table keep the competition alive.
+892	Survival
+893	No. Virtual currencies can only be used within the platform and cannot be converted to cash.
+894	No. All games are HTML5 games that run in the browser.
+895	Quick messages
+896	Ready?
+897	Target Master
+898	Try Now
+899	Play Now
+900	Play Now ›
+901	No XP activity yet. Play your first game!
+902	You don't have any favourite games yet.
+903	No games played yet.
+904	No records yet. Play your first game!
+905	Always New Recommendations
+906	Something for Every Taste
+907	Each level poses a new problem; trying different strategies builds flexible thinking.
+908	Earn XP and coins in every level, complete quests, collect badges.
+909	Average reply in 3 minutes, every day 09:00 – 23:00.
+910	Play 1 random game every day and win special rewards!
+911	A puzzle every day 🧩
+912	XP and mastery level earned separately in each category. See your missing goal and jump to the category.
+913	Every game is reviewed before release; parental controls are offered for children.
+914	Your best valid score or time in each game. Review the record and try again.
+915	Every track has its own curves and shortcuts. Use the first few laps to learn the track, not for speed.
+916	Each reset link can be used only once. Request a new link if needed.
+917	For players of all ages
+918	Play from anywhere
+919	Always
+920	Always on
+921	Finish 3 levels in any game
+922	Everyone · Friends · Only me
+923	My Account
+924	How do I delete my account?
+925	Delete my account
+926	I understand that my account and all my data will be permanently deleted after 30 days and that this cannot be undone.
+927	Your account is hidden; you can reopen it whenever you want
+928	Your account is ready!
+929	Don't have an account?
+930	Your account opens after your parent confirms by e-mail. Chat and purchases are off by default.
+931	Sign in to your account and keep playing
+932	Enter the e-mail address registered to your account
+933	Creating and managing your account
+934	You can delete your account, request a copy of your data or ask for a correction.
+935	You are responsible for the security of your account and the confidentiality of your password. You cannot transfer your account to someone else.
+936	Account
+937	Account & Sign-in
+938	Account & Registration
+939	Account Settings
+940	Account Settings – Oyun Dünyası
+941	Account No.
+942	Account Deletion and Data Requests
+943	You can create a request on the Account Deletion and Data Requests page. Your account is permanently deleted within 30 days.
+944	Account Deletion and Data Requests – Oyun Dünyası
+945	Account details
+946	Add account
+947	Account security
+948	Account menu
+949	Creating account…
+950	Sharing accounts or playing tournaments on someone else's behalf is forbidden
+951	Account deletion cannot be undone.
+952	Account type
+953	The account and all data are permanently deleted
+954	Anti-cheat systems ensure everyone competes on equal terms in tournaments.
+955	If cheating is detected, the player's tournament results are cancelled, prizes won are taken back and the account may be permanently closed.
+956	Preventing cheating and fraud
+957	Virtual currency obtained through cheating or exploits is taken back without warning.
+958	How do I report someone who is cheating?
+959	Cheats, bots, macros and exploiting game bugs are forbidden
+960	Using cheats, bots, automation software or game exploits
+961	The services are provided “as is”. To the extent permitted by law, Oyun Dünyası cannot be held liable for interruptions caused by planned maintenance, technical failures or bugs in third-party developers' games.
+962	Netherlands
+963	Welcome,
+964	Welcome, {0}! Your account is now active and your 500 🪙 welcome gift has been added.
+965	Welcome: 500 🪙
+966	Fulfilling legal obligations
+967	ANY NEW GAME
+968	Speed
+969	Speed Lovers
+970	For Speed Lovers
+971	Speed Master
+972	New tracks for speed lovers!
+973	Speed Demon
+974	Speed, Strategy, Exploration...
+975	The best games full of speed, competition and adrenaline are here! Pick a game and play your way to the top.
+976	Quick Start,
+977	Quick Quests, Quick Rewards!
+978	Quick Gaming Fun
+979	Your average reaction time in moments that need quick reflexes
+980	Quick and handy
+981	HızlıYarışçı
+982	IP address, device and browser information
+983	IP address, session logs, device information
+984	Instagram
+985	Discrimination based on race, religion, gender, disability or origin is strictly forbidden
+986	Survive on a deserted island, build a base and explore!
+987	DON'T MISS
+988	EXPLORE
+989	KVKK / Data Request

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multiplayer Games – Oyun Dünyası</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+.mp .gbody{text-align:center;align-items:center}
+.mp .gbody h4{font-size:19px}
+.mp .sub{color:#ddd;font-weight:700;font-size:13px;margin-top:-4px}
+.mp .rate{font-family:'Baloo 2';font-size:20px;font-weight:800}
+.room{display:flex;align-items:center;gap:12px;padding:6px 8px;border-radius:10px;border:1px solid var(--line2);background:rgba(10,8,40,.5);margin-bottom:8px}
+.room .t{width:80px;height:40px;border-radius:8px;display:grid;place-items:center;font-size:22px}
+.room .grow{flex:1;font-weight:800;font-size:14px}
+.room .cnt{font-weight:800;font-size:14px;width:70px}
+.room .btn{min-width:70px}
+.room .ping{font-size:12px;font-weight:800;width:92px;white-space:nowrap}
+.room .ping i{font-style:normal}
+.room .lock{font-size:13px}
+.room-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.create{display:none;margin-top:10px;padding:12px;border-radius:12px;border:1px solid #c54dff;background:rgba(139,61,255,.12)}
+.create.show{display:block}
+@media(max-width:600px){.room{flex-wrap:wrap}.room .ping{width:auto}}
+.quick{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
+.quick h2{font-size:30px}
+.quick .pad{font-size:110px;text-align:center;filter:drop-shadow(0 0 20px rgba(197,77,255,.8))}
+.quick .feat{padding:12px 16px;border-radius:12px;background:rgba(10,8,40,.5);border:1px solid var(--line2)}
+.searching .pad{animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.tour{display:flex;align-items:center;gap:18px;padding:16px;border-radius:14px;background:linear-gradient(110deg,#5a1fc8,#8a2ad8);border:2px solid #c54dff}
+.tour .cup{font-size:80px;filter:drop-shadow(0 0 16px rgba(255,194,26,.8))}
+.tour h3{font-size:24px;font-style:italic;text-align:center}
+.clan{display:flex;align-items:center;gap:14px;padding:8px 12px;border-radius:12px;border:1px solid var(--line2);background:rgba(10,8,40,.5);margin-bottom:8px;font-weight:800;font-size:17px}
+.clan .em{font-size:32px}
+.clan b{margin-left:auto;font-family:'Baloo 2';font-size:19px}
+</style>
+</head>
+<body data-page="cok">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span>Multiplayer Games</div>
+        <h1><span class="hi">👥</span>Multiplayer Games</h1>
+        <p class="lead" data-orig="Gerçek rakiplerle çevrimiçi oyna, takım kur, rekabet et ve zirveye çık!">Play online against real opponents, build a team, compete and rise to the top!</p>
+        <div class="hero-art"><span class="e" style="left:5%;top:40px;font-size:100px">🧑‍🎤</span><span class="e" style="left:40%;top:10px;font-size:90px">🌐</span><span class="e" style="right:10px;top:40px;font-size:100px">👩‍🎤</span></div>
+      </section>
+      <div class="strip" style="--n:5">
+        <div><span class="ic">📶</span><div><b data-orig="Çevrimiçi Oyna">Play Online</b><small data-orig="Dünya çapında rakipler">Opponents worldwide</small></div></div>
+        <div><span class="ic">👥</span><div><b data-orig="Takım Kur">Build a Team</b><small data-orig="Arkadaşlarınla oyna">Play with your friends</small></div></div>
+        <div><span class="ic">🏆</span><div><b data-orig="Turnuvalara Katıl">Join Tournaments</b><small data-orig="Ödüller kazan">Win rewards</small></div></div>
+        <div><span class="ic">📊</span><div><b data-orig="Liderlik Tablosu">Leaderboard</b><small data-orig="En iyi oyuncular">Top players</small></div></div>
+        <div><span class="ic">👑</span><div><b data-orig="Klanlara Katıl">Join Clans</b><small data-orig="Topluluk oluştur">Create a community</small></div></div>
+      </div>
+
+      <div style="display:flex;gap:10px;align-items:center">
+        <div class="ctabs auto" id="typeTabs" style="flex:1">
+          <button class="ctab on" data-t="all" style="min-width:170px" data-orig="🎮 Tümü (412)">🎮 All (412)</button>
+          <button class="ctab" data-t="team" data-orig="👥 Takım Oyunları (128)">👥 Team Games (128)</button>
+          <button class="ctab" data-t="pvp" data-orig="⚔️ Rekabetçi (156)">⚔️ Competitive (156)</button>
+          <button class="ctab" data-t="coop">🤝 Co-op (64)</button>
+        </div>
+        <select class="sel"><option data-orig="Sırala: Popüler" value="Sırala: Popüler">Sort: Popular</option><option data-orig="Sırala: Oyuncu Sayısı" value="Sırala: Oyuncu Sayısı">Sort: Number of Players</option></select>
+      </div>
+      <div class="chips fill" id="genreChips" data-single></div>
+
+      <section class="panel">
+        <div class="panel-head"><h2 data-orig="🔥 Öne Çıkan Çok Oyunculu Oyunlar">🔥 Featured Multiplayer Games</h2><a href="oyunlar.html" class="more" data-orig="Tümünü Gör ›">See All ›</a></div>
+        <div class="grid cols-5" id="featured"></div>
+      </section>
+
+      <div class="grid" style="grid-template-columns:1fr 1fr">
+        <section class="panel">
+          <div class="panel-head"><h2 data-orig="🎮 Aktif Oyun Odaları">🎮 Active Game Rooms</h2><span class="more"><span class="green">●</span> Online now <b id="online" data-orig="24.860">24,860</b> players online!</span></div>
+          <div class="room-tools">
+            <select class="sel" id="regSel" aria-label="Region"><option value="" data-orig="🌍 Tüm Bölgeler">🌍 All Regions</option><option>Türkiye</option><option data-orig="Avrupa" value="Avrupa">Europe</option><option data-orig="Orta Doğu" value="Orta Doğu">Middle East</option></select>
+            <label class="check"><input type="checkbox" id="hideFull"> Hide full rooms</label>
+            <button class="btn btn-primary btn-sm" id="createBtn" style="margin-left:auto" data-orig="➕ Oda Kur">➕ Create Room</button>
+          </div>
+          <form class="create form" id="createForm" novalidate>
+            <div class="field"><label data-orig="Oyun">Game</label><select class="select" name="game"></select></div>
+            <div class="field"><label data-orig="Oda adı">Room name</label><input class="input" name="rname" maxlength="20" placeholder="E.g. Evening Lap"></div>
+            <div class="field"><label data-orig="Kapasite">Capacity</label><select class="select" name="cap"><option>2</option><option>4</option><option selected>8</option><option>10</option></select></div>
+            <div class="field"><label data-orig="Bölge">Region</label><select class="select" name="reg"><option>Türkiye</option><option data-orig="Avrupa" value="Avrupa">Europe</option><option data-orig="Orta Doğu" value="Orta Doğu">Middle East</option></select></div>
+            <label class="check full"><input type="checkbox" name="priv"> Private room (join by code only)</label>
+            <div class="full"><button class="btn btn-orange btn-sm" data-orig="Odayı Oluştur">Create Room</button></div>
+          </form>
+          <div id="rooms"></div>
+        </section>
+        <section class="panel purple quick" id="quick">
+          <div>
+            <h2 data-orig="⚡ Hızlı Eşleşme">⚡ Quick Match</h2>
+            <p style="font-weight:700;font-size:15px" data-orig="Rakip aramakla uğraşma, hemen oynamaya başla!">Don't bother searching for opponents, start playing now!</p>
+            <div class="pad">🎮</div>
+          </div>
+          <div class="feat"><ul class="check-list"><li data-orig="Anında rakip bul">Find an opponent instantly</li><li data-orig="Dengeli eşleşme">Balanced matchmaking</li><li data-orig="Bekleme yok">No waiting</li><li data-orig="Tüm popüler oyunlar">All popular games</li></ul></div>
+          <button class="btn btn-orange btn-xl" id="matchBtn" style="grid-column:1/-1" data-orig="▶ Hızlı Eşleş ve Oyna">▶ Quick Match and Play</button>
+        </section>
+      </div>
+
+      <div class="grid" style="grid-template-columns:1fr 1fr">
+        <section class="panel">
+          <div class="panel-head"><h2 data-orig="🏆 Turnuvalar &amp; Etkinlikler">🏆 Tournaments &amp; Events</h2></div>
+          <div class="tour">
+            <div style="text-align:center"><div class="cup">🏆</div><button class="btn btn-primary btn-sm" onclick="toast('Turnuva detayları yakında')" data-orig="Detayları Gör ›">View Details ›</button></div>
+            <div style="flex:1">
+              <h3>Weekly<br>Multiplayer Tournament</h3>
+              <div style="text-align:center;font-weight:700;margin:8px 0 6px" data-orig="Turnuva Başlangıcı:">Tournament Start:</div>
+              <div class="countdown" data-seconds="224160" style="justify-content:center"><div><b data-u="d"></b><small data-orig="Gün">Day</small></div><div><b data-u="h"></b><small data-orig="Saat">Hour</small></div><div><b data-u="m"></b><small data-orig="Dk">Min</small></div><div><b data-u="s"></b><small data-orig="Sn">Sec</small></div></div>
+            </div>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2 data-orig="👑 En İyi Takımlar (Klanlar)">👑 Top Teams (Clans)</h2></div>
+          <div class="clan"><span class="rank-num r1">1</span><span class="em">🐺</span>TurboKlan<b data-orig="18.420 XP">18,420 XP</b></div>
+          <div class="clan"><span class="rank-num r2">2</span><span class="em">🦅</span>OyunAvcıları<b data-orig="16.980 XP">16,980 XP</b></div>
+          <div class="clan"><span class="rank-num r3">3</span><span class="em">👑</span>ZaferEkibi<b data-orig="15.760 XP">15,760 XP</b></div>
+          <a href="#" class="btn btn-outline btn-sm btn-block" data-orig="Tüm Klan Sıralaması ›">Full Clan Ranking ›</a>
+        </section>
+      </div>
+
+    </div>
+    <footer id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script>
+const genres = ['Aksiyon','Yarış','Spor','Strateji','Macera'];
+document.getElementById('genreChips').innerHTML = `<span class="chip on">✨ Tümü</span>` + genres.map(g => `<span class="chip">${GENRE[g].ic} ${g}</span>`).join('');
+const MP = [...GAMES.filter(g => g.mp), ...GAMES.filter(g => g.two && !g.mp)];
+const SUB = {Aksiyon:'(Multiplayer)', Yarış:'(Multiplayer)', Spor:'(Çok Oyunculu)', Macera:'(Multiplayer)', Strateji:'(Takım)'};
+let type = 'all';
+function draw() {
+  const gsel = T0(document.querySelector('#genreChips .chip.on')).split(' ').slice(1).join(' ');
+  let list = MP.filter(g => gsel === 'Tümü' || g.g === gsel);
+  if (type === 'team') list = list.filter(g => g.g === 'Aksiyon' || g.g === 'Spor' || g.g === 'Strateji');
+  if (type === 'pvp') list = list.filter(g => g.d !== 'Kolay');
+  if (type === 'coop') list = list.filter(g => g.g === 'Macera' || g.g === 'Bulmaca' || g.two);
+  renderCards('#featured', list.slice(0, 5), g => ({
+    cls:'mp', count: fmt(2000 + (g.v * 7) % 6000), fav:false, play:false, meta:false, tag:false,
+    extra:`<div class="sub">${g.n.includes('5v5') ? '(5v5)' : SUB[g.g] || '(Multiplayer)'}</div><div class="rate"><span class="star">★</span> ${rating(g.r)}</div><span class="btn btn-green btn-block">Hemen Oyna</span>`,
+    href:`oyun-oyna.html?id=${g.id}`
+  }));
+  if (!list.length) document.getElementById('featured').innerHTML = '<p class="muted">Bu seçimde oyun yok.</p>';
+}
+document.getElementById('typeTabs').addEventListener('select', e => { type = e.detail.dataset.t; draw(); });
+document.getElementById('genreChips').addEventListener('select', draw);
+draw();
+
+// Oyun odaları
+// [oyun id, ad, oyuncu, kapasite, bölge, ping ms, özel]
+const ROOMS = [[2,'Oda 382',8,10,'Türkiye',28],[9,'Oda 117',10,10,'Avrupa',64],[50,'(5v5)',4,10,'Türkiye',31],[4,'Oda 54',6,8,'Orta Doğu',92],[30,'Oda 21',3,8,'Avrupa',58]];
+const pingCls = p => p < 50 ? 'green' : p < 90 ? 'gold' : 'red';
+function drawRooms() {
+  const reg = document.getElementById('regSel').value, hide = document.getElementById('hideFull').checked;
+  document.getElementById('rooms').innerHTML = ROOMS.map((r, i) => [r, i]).filter(([r]) => (!reg || r[4] === reg) && !(hide && r[2] >= r[3])).map(([[id, name, n, max, reg, ping, priv], i]) => {
+    const g = byId(id), full = n >= max;
+    return `<div class="room"><div class="t" style="background:${genre(g).bg}">${g.e}</div><span class="grow">${priv ? '<span class="lock" title="Özel oda">🔒</span> ' : ''}${g.n} - ${name}</span>
+      <span class="ping" title="${reg} sunucusu, gecikme"><i class="${pingCls(ping)}">●</i> ${ping} ms · ${reg}</span><span class="cnt">👥 ${n} / ${max}</span>
+      <button class="btn btn-sm ${full ? 'btn-red' : 'btn-orange'}" data-i="${i}" ${full ? 'disabled' : ''}>${full ? 'Dolu' : 'Katıl'}</button></div>`;
+  }).join('') || '<p class="muted">Bu filtrede açık oda yok. Kendi odanı kurabilirsin.</p>';
+}
+document.getElementById('regSel').onchange = document.getElementById('hideFull').onchange = drawRooms;
+const cf = document.getElementById('createForm');
+cf.game.innerHTML = MP.slice(0, 12).map(g => `<option value="${g.id}">${g.e} ${g.n}</option>`).join('');
+document.getElementById('createBtn').onclick = () => cf.classList.toggle('show');
+cf.onsubmit = e => {
+  e.preventDefault();
+  const name = cf.rname.value.trim() || 'Oda ' + (100 + Math.floor(Math.random() * 900));
+  const code = Math.random().toString(36).slice(2, 8).toUpperCase();
+  ROOMS.unshift([+cf.game.value, name, 1, +cf.cap.value, cf.reg.value, 20 + Math.floor(Math.random() * 40), cf.priv.checked]);
+  cf.reset(); cf.classList.remove('show'); drawRooms();
+  toast(`Oda kuruldu. Oda kodu: ${code}. Arkadaşlarınla paylaş.`);
+};
+document.getElementById('rooms').onclick = e => {
+  const b = e.target.closest('button[data-i]'); if (!b || b.disabled) return;
+  const r = ROOMS[b.dataset.i]; r[2]++; drawRooms();
+  toast(`${byId(r[0]).n} odasına katıldın!`);
+  setTimeout(() => location.href = `oyun-oyna.html?id=${r[0]}`, 900);
+};
+drawRooms();
+setInterval(() => { const o = document.getElementById('online'); o.textContent = fmt(24860 + Math.floor(Math.random() * 400 - 200)); }, 3000);
+
+// Hızlı eşleşme
+document.getElementById('matchBtn').onclick = e => {
+  const b = e.currentTarget, q = document.getElementById('quick');
+  if (q.classList.contains('searching')) return;
+  q.classList.add('searching'); let s = 0;
+  const iv = setInterval(() => { b.textContent = `⏳ Rakip aranıyor... ${++s}s`; }, 1000);
+  b.textContent = '⏳ Rakip aranıyor... 0s';
+  setTimeout(() => {
+    clearInterval(iv); q.classList.remove('searching');
+    const g = MP[Math.floor(Math.random() * MP.length)];
+    b.textContent = `✔ Rakip bulundu: ${g.n}`; toast('Eşleşme bulundu! Oyun başlıyor...');
+    setTimeout(() => location.href = `oyun-oyna.html?id=${g.id}`, 1200);
+  }, 3000);
+};
+</script>
+</body>
+</html>

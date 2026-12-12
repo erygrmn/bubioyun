@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suggestions and Feedback – Oyun Dünyası</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>.help-row{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-top:14px;align-items:start}@media(max-width:1100px){.help-row{grid-template-columns:1fr}}</style>
+</head>
+<body data-page="talepler">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero ">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span><a href="yardim-merkezi.html" data-orig="Yardım Merkezi">Help Centre</a><span class="sep">›</span>Suggestions and Feedback</div>
+        <h1><span class="hi">💡</span>Suggestions and <span class="grad" data-orig="Geri Bildirim">Feedback</span></h1>
+        <p class="lead" data-orig="Fikirlerin bizim için çok değerli. Oyun Dünyası'nı birlikte daha iyi yapalım!">Your ideas are very valuable to us. Let's make Oyun Dünyası better together!</p>
+        
+        <div class="hero-art"><span class="e" style="right:70px;top:30px;font-size:100px">💡</span><span class="e" style="right:220px;top:80px;font-size:56px">💬</span></div>
+      </section>
+      <div class="help-row">
+        <section class="panel glow">
+          <form id="mainForm" class="form" novalidate>
+            <div class="field full"><label>Rate your experience <span class="req">*</span></label>
+              <div class="opt-cards" style="grid-template-columns:repeat(5,1fr)">
+                <label><input type="radio" name="rate" value="1" required><span class="ic">😡</span>Very bad</label>
+                <label><input type="radio" name="rate" value="2"><span class="ic">😕</span>Bad</label>
+                <label><input type="radio" name="rate" value="3"><span class="ic">😐</span>Medium</label>
+                <label><input type="radio" name="rate" value="4"><span class="ic">🙂</span>Good</label>
+                <label><input type="radio" name="rate" value="5"><span class="ic">🤩</span>Great</label>
+              </div></div>
+            <div class="field"><label data-orig="Geri bildirim türü">Feedback type</label><select class="select" name="type"><option data-orig="Öneri" value="Öneri">Suggestion</option><option data-orig="Şikayet" value="Şikayet">Complaint</option><option data-orig="Teşekkür" value="Teşekkür">Thanks</option><option data-orig="Tasarım" value="Tasarım">Design</option><option data-orig="Performans" value="Performans">Performance</option></select></div>
+            <div class="field"><label data-orig="Hangi bölüm?">Which level?</label><select class="select" name="area"><option data-orig="Genel" value="Genel">General</option><option data-orig="Ana sayfa" value="Ana sayfa">Home page</option><option data-orig="Oyunlar" value="Oyunlar">Games</option><option data-orig="Turnuvalar" value="Turnuvalar">Tournaments</option><option data-orig="Mağaza" value="Mağaza">Store</option><option data-orig="Profil" value="Profil">Profile</option><option data-orig="Mobil" value="Mobil">Mobile</option></select></div>
+            <div class="field full"><label>Your message <span class="req">*</span></label><textarea class="textarea" name="msg" required maxlength="1000" placeholder="What do you love, and what would you like us to change?" oninput="document.getElementById('cnt').textContent=this.value.length"></textarea><small><span id="cnt">0</span>/1000</small></div>
+            <label class="check full"><input type="checkbox" name="beta"> I'd like to join the Beta Players group that tests new features</label>
+            <div class="full" style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-primary btn-lg" type="submit" data-orig="📨 Gönder">📨 Send</button>
+              <button class="btn btn-ghost" type="reset" data-orig="Temizle">Clear</button>
+            </div>
+          </form>
+          <div class="success" id="success">
+            <div class="big">✅</div><h2 data-orig="Teşekkürler! 💜">Thank you! 💜</h2>
+            <p id="successText" style="color:var(--muted);font-weight:700"></p>
+            <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap">
+              <a class="btn btn-primary" href="destek-taleplerim.html" data-orig="📋 Taleplerime Git">📋 Go to My Requests</a>
+              <a class="btn btn-outline" href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a>
+            </div>
+          </div>
+        </section>
+        <aside style="display:flex;flex-direction:column;gap:14px">
+          <section class="panel"><div class="panel-head"><h2 data-orig="✅ Sizden Gelenler, Yaptıklarımız">✅ What You Asked, What We Did</h2></div>
+            <div class="timeline">
+              <div class="tl-item"><b data-orig="Karanlık / aydınlık tema">Dark / light theme</b><small data-orig="Aralık 2026 · 3.240 öneri">December 2026 · 3,240 suggestions</small></div>
+              <div class="tl-item"><b data-orig="Oyun karşılaştırma aracı">Game comparison tool</b><small data-orig="Aralık 2026 · 1.180 öneri">December 2026 · 1,180 suggestions</small></div>
+              <div class="tl-item"><b data-orig="Kısa süreli oyunlar sayfası">Short games page</b><small data-orig="Kasım 2026 · 960 öneri">November 2026 · 960 suggestions</small></div>
+              <div class="tl-item"><b data-orig="Mobil arayüz yenilemesi">Mobile interface refresh</b><small data-orig="Kasım 2026 · 2.050 öneri">November 2026 · 2,050 suggestions</small></div>
+            </div></section>
+        </aside>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/content.js"></script>
+<script>
+handleForm(document.getElementById('mainForm'), fd => {
+  document.getElementById('mainForm').style.display = 'none';
+  document.getElementById('successText').textContent = fd.get('rate') >= 4 ? 'Beğenmene çok sevindik! Önerin ürün ekibine iletildi.' : 'Daha iyisini yapmak için çalışacağız. Önerin ürün ekibine iletildi.';
+  document.getElementById('success').classList.add('show');
+});
+</script>
+</body>
+</html>

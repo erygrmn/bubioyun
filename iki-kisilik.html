@@ -119,7 +119,7 @@ const TWO = [...GAMES.filter(g => g.two), ...GAMES.filter(g => g.mp && !g.two)];
 const isLocal = g => g.id % 2 === 0 || g.two && g.id % 3 === 0;
 let mode = 'all';
 function draw() {
-  const gsel = document.querySelector('#genreChips .chip.on').textContent.split(' ').slice(1).join(' ');
+  const gsel = T0(document.querySelector('#genreChips .chip.on')).split(' ').slice(1).join(' ');
   let list = TWO.filter(g => (gsel === 'Tümü' || g.g === gsel) && (mode === 'all' || (mode === 'local') === isLocal(g)));
   renderCards('#featured', list.slice(0, 5), g => ({
     fav:false, foot:`<span>👥 2 Oyuncu</span><span class="mode-ic" title="${isLocal(g) ? 'Aynı cihaz' : 'Çevrimiçi'}">${isLocal(g) ? '🖥️' : '📶'}</span>`, meta:false,

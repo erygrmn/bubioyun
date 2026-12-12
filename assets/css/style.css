@@ -555,3 +555,6 @@ h1,h2,h3,h4,.display{font-family:'Baloo 2','Nunito',sans-serif;line-height:1.15}
 [data-acct] .page>.grid>*{min-width:0}
 [data-acct] .toolbar{flex-wrap:wrap}
 [data-acct] .ctabs{flex-wrap:wrap}
+
+/* Dil seçici */
+.lang-sw{font-weight:800;font-size:13px;letter-spacing:.5px;text-decoration:none}

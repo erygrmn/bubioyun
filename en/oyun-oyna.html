@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Play – Oyun Dünyası</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+.ghead{display:flex;align-items:center;gap:16px}
+.ghead .cover-sm{width:90px;height:64px;border-radius:12px;display:grid;place-items:center;font-size:40px;border:2px solid var(--line2)}
+.ghead h1{font-size:34px;font-style:italic}
+.ghead .meta{display:flex;flex-wrap:wrap;gap:14px;font-weight:700;font-size:13px}
+.ghead .acts{margin-left:auto;display:flex;gap:8px}
+.frame{position:relative;border-radius:16px 16px 0 0;overflow:hidden;border:2px solid var(--line2);border-bottom:none;background:#000;aspect-ratio:16/10}
+.frame canvas{display:block;width:100%;height:100%}
+.hud{position:absolute;pointer-events:none;font-family:'Baloo 2';text-align:center;background:rgba(10,8,40,.8);border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:4px 16px;line-height:1.1}
+.hud small{display:block;font-family:'Nunito';font-size:12px;font-weight:700;color:#ddd}
+.hud b{font-size:28px}
+.hud.pos{top:12px;left:60px}
+.hud.lap{top:12px;left:50%;transform:translateX(-50%)}
+.hud.time{top:12px;right:12px;font-size:26px;font-weight:800;padding:6px 16px}
+.hud.speed{right:16px;bottom:16px;width:110px;height:110px;border-radius:50%;display:grid;place-content:center;border:4px solid var(--cyan);box-shadow:0 0 18px rgba(34,227,255,.6)}
+.hud.speed b{font-size:34px}
+.mini-lb{position:absolute;top:62px;right:12px;display:flex;flex-direction:column;gap:4px;pointer-events:none}
+.mini-lb div{display:flex;gap:12px;min-width:150px;padding:3px 12px;border-radius:8px;background:rgba(10,8,40,.85);border:1px solid rgba(255,255,255,.25);font-weight:800;font-size:13px}
+.mini-lb div.me{background:linear-gradient(90deg,#ff8a1a,#ff5a1a)}
+.pause-btn{position:absolute;top:12px;left:12px;width:38px;height:38px;border-radius:10px;background:rgba(10,8,40,.85);border:1px solid rgba(255,255,255,.3);font-size:16px;font-weight:900}
+.touch{position:absolute;bottom:20px;left:20px;display:flex;gap:14px}
+.touch button{width:62px;height:62px;border-radius:50%;border:3px solid rgba(255,255,255,.7);background:rgba(10,8,40,.6);font-size:26px;font-weight:900}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,8,40,.75);text-align:center}
+.overlay.hide{display:none}
+.overlay h2{font-size:40px;font-style:italic;margin-bottom:6px}
+.overlay p{color:var(--muted);font-weight:700;margin-bottom:16px}
+.ctrlbar{display:flex;align-items:center;gap:18px;padding:10px 16px;font-weight:700;font-size:13.5px;border-radius:0 0 16px 16px;border-top:none}
+.ctrlbar .sep{width:1px;height:18px;background:var(--line2)}
+.ctrlbar button{font-size:18px}
+.ctrlbar input[type=range]{accent-color:#a04dff;width:90px}
+.side-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);font-weight:700;font-size:13px}
+.side-row:last-child{border:none}
+.side-row .grow{flex:1}
+.qtask{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:13px;font-weight:700}
+.qtask .grow{flex:1}
+.ok{color:var(--green)}
+</style>
+</head>
+<body data-page="oyunlar">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+      <div class="split">
+        <div class="stack" style="gap:10px">
+          <div>
+            <div class="crumb"><a href="index.html">🏠</a><span class="sep">›</span><a id="crumbCat" href="kategori.html" data-orig="Yarış Oyunları">Racing Games</a><span class="sep">›</span><a class="gName" id="crumbGame" href="oyun-detay.html" data-orig="Oyun">Game</a></div>
+            <div class="ghead">
+              <div class="cover-sm" id="coverSm"></div>
+              <div><h1 class="gName" data-orig="Oyun">Game</h1>
+                <div class="meta"><span><span class="star">★</span> <b id="gRate"></b></span><span>🎮 <span id="gGenre"></span></span><span>🛡️ HTML5</span><span>📦 20 MB</span><span data-orig="⏱ 5 - 20 dk">⏱ 5 - 20 min</span></div></div>
+              <div class="acts"><button class="btn btn-primary btn-sm" id="favBtn" data-orig="♡ Favori">♡ Favourite</button><button class="btn btn-ghost btn-sm" onclick="navigator.clipboard?.writeText(location.href);toast('Bağlantı kopyalandı')" data-orig="🔗 Paylaş">🔗 Share</button></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="frame" id="frame">
+              <canvas id="cv" width="960" height="600"></canvas>
+              <button class="pause-btn" id="pauseBtn" aria-label="Pause">❚❚</button>
+              <div class="hud pos"><small data-orig="Pozisyon">Position</small><b id="hPos">8/8</b></div>
+              <div class="hud lap"><small data-orig="Tur">Lap</small><b id="hLap">1/3</b></div>
+              <div class="hud time">⏱ <span id="hTime" data-orig="00:00.000">00:00,000</span></div>
+              <div class="mini-lb" id="miniLb"></div>
+              <div class="hud speed"><b id="hSpeed">0</b><small data-orig="km/s">km/h</small></div>
+              <div class="touch"><button id="tLeft">‹</button><button id="tRight">›</button></div>
+              <div class="overlay" id="overlay">
+                <div>
+                  <h2 id="ovTitle" data-orig="Hazır mısın?">Ready?</h2>
+                  <p id="ovText" data-orig="← → ile şerit değiştir, ↑ gaz, ↓ fren. Diğer araçlara çarpma!">Change lanes with ← →, ↑ accelerate, ↓ brake. Don't hit other vehicles!</p>
+                  <button class="btn btn-orange btn-lg" id="startBtn" data-orig="▶ Yarışı Başlat">▶ Start Race</button>
+                  <div><button class="btn btn-ghost btn-sm" id="altBtn" style="display:none;margin-top:8px"></button></div>
+                </div>
+              </div>
+            </div>
+            <div class="panel ctrlbar">
+              <button id="fsBtn" title="Full screen">⛶</button>
+              <button id="restartBtn" title="Restart">↻</button>
+              <button id="saveBtn" title="Save game">💾</button>
+              <span id="saveInfo" style="font-size:12px;color:var(--muted);font-weight:700"></span>
+              <span>🎮</span><span class="sep"></span>
+              <span><span class="star">★</span> <span class="gRate2"></span></span><span class="sep"></span>
+              <span id="gVotes"></span><span class="sep"></span>
+              <span><span id="gPlays"></span> oynanma</span>
+              <span style="margin-left:auto">🔊</span><input type="range" min="0" max="100" value="70" aria-label="Sound">
+              <button title="Settings">⚙️</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="stack">
+          <section class="panel">
+            <div class="panel-head" style="margin-bottom:6px"><h3 data-orig="📊 Oyun İlerlemen">📊 Your Game Progress</h3></div>
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <div><small class="muted" data-orig="Tamamlanan Bölüm">Completed Levels</small><div style="font-weight:800;font-size:16px">17 / 25</div></div>
+              <div class="ring" style="--p:68"><div><b data-orig="%68">68%</b></div></div>
+            </div>
+            <div class="side-row">Personal Record<span class="grow"></span><b>02:14:36</b></div>
+            <div class="side-row">XP Earned<span class="grow"></span><b data-orig="2.450 XP">2,450 XP</b></div>
+            <a href="bolum-secimi.html" class="btn btn-orange btn-block" id="levelBtn" style="margin-top:8px" data-orig="Bölüm Seç ›">Choose Level ›</a>
+          </section>
+          <section class="panel">
+            <div class="panel-head" style="margin-bottom:6px"><h3 data-orig="🎁 Hızlı Görevler">🎁 Quick Quests</h3></div>
+            <div class="qtask"><span class="ok">✔</span><span class="grow" data-orig="3 turu ilk 3'te bitir">Finish 3 laps in the top 3</span>3/3</div>
+            <div class="qtask"><span class="ok">✔</span><span class="grow" data-orig="Nitro'yu 5 kez kullan">Use nitro 5 times</span>5/5</div>
+            <div class="qtask"><span>☐</span><span class="grow" data-orig="Kendi rekorunu kır">Beat your own record</span>0/1</div>
+            <div class="qtask" style="margin-top:6px">Prize: <span class="tag">+100 XP</span><span class="tag">🪙 +250</span></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head" style="margin-bottom:6px"><h3 data-orig="🏆 Bu Oyunun Liderleri">🏆 Leaders of This Game</h3></div>
+            <div class="side-row"><span class="rank-num r1">1</span><span class="avatar sm">🧔</span><span class="grow">TurboTR</span>01:58:24</div>
+            <div class="side-row"><span class="rank-num r2">2</span><span class="avatar sm">👦</span><span class="grow">RaceMaster</span>02:01:37</div>
+            <div class="side-row"><span class="rank-num r3">3</span><span class="avatar sm">🧑</span><span class="grow">ShadowTR</span>02:14:36</div>
+            <a href="#" class="btn btn-outline btn-block btn-sm" style="margin-top:8px" data-orig="Tüm Sıralama">Full Ranking</a>
+          </section>
+        </aside>
+      </div>
+    </div>
+    <footer id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script>
+const g = byId(qs('id') || 1), gm = genre(g);
+document.title = g.n + ' – Oyna';
+document.querySelectorAll('.gName').forEach(e => e.textContent = g.n);
+const cs = document.getElementById('coverSm'); cs.textContent = g.e; cs.style.background = gm.bg;
+document.getElementById('gRate').textContent = rating(g.r);
+document.querySelector('.gRate2').textContent = rating(g.r);
+document.getElementById('gGenre').textContent = g.g;
+document.getElementById('gVotes').textContent = fmt(g.v) + ' oy';
+document.getElementById('gPlays').textContent = g.p;
+document.getElementById('crumbGame').href = `oyun-detay.html?id=${g.id}`;
+const cc = document.getElementById('crumbCat'); cc.textContent = g.g + ' Oyunları'; cc.href = `kategori.html?k=${encodeURIComponent(g.g)}`;
+document.getElementById('levelBtn').href = `bolum-secimi.html?id=${g.id}`;
+const favB = document.getElementById('favBtn');
+const paintFav = () => { const on = FAVS.has(g.id); favB.classList.toggle('btn-red', on); favB.textContent = on ? '♥ Favoride' : '♡ Favori'; };
+favB.onclick = () => { FAVS.has(g.id) ? FAVS.delete(g.id) : FAVS.add(g.id); localStorage.setItem('favs', JSON.stringify([...FAVS])); paintFav(); toast(FAVS.has(g.id) ? 'Favorilere eklendi' : 'Favorilerden çıkarıldı'); };
+paintFav();
+
+/* ================= Basit HTML5 yarış oyunu =================
+   3 şerit, üstten gelen araçlardan kaç; mesafe ile tur ve pozisyon hesaplanır. */
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const W = cv.width, H = cv.height, ROAD_L = 240, ROAD_W = 480, LANES = 3, LANE_W = ROAD_W / LANES;
+const LAP_LEN = 6000, LAPS = 3;
+const RIVALS = ['TurboTR','RaceMaster','SpeedX','DriftQueen','NightWolf','PixelKing','Legend34'];
+let st;
+const keys = {};
+function reset() {
+  st = {run:false, over:false, lane:1, x:laneX(1), speed:0, dist:0, t:0, cars:[], spawn:0, scroll:0, hits:0,
+        rivals:RIVALS.map((n, i) => ({n, d:-(i + 1) * 60, v:150 + Math.random() * 40}))};
+  draw(); hud();
+}
+function laneX(l) { return ROAD_L + LANE_W * l + LANE_W / 2; }
+function fmtTime(ms) { const m = Math.floor(ms / 60000), s = Math.floor(ms / 1000) % 60, x = Math.floor(ms % 1000); return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}.${String(x).padStart(3,'0')}`; }
+
+function update(dt) {
+  const target = keys.ArrowDown ? 60 : keys.ArrowUp ? 260 : 200;
+  st.speed += (target - st.speed) * Math.min(1, dt * 1.5);
+  st.x += (laneX(st.lane) - st.x) * Math.min(1, dt * 12);
+  st.dist += st.speed * dt * 3; st.t += dt * 1000; st.scroll = (st.scroll + st.speed * dt * 3) % 80;
+  st.rivals.forEach(r => { r.v += (Math.random() - .5) * 20 * dt; r.v = Math.max(170, Math.min(235, r.v)); r.d += r.v * dt * 3; });
+  // trafik
+  st.spawn -= dt;
+  if (st.spawn <= 0) { st.cars.push({lane:Math.floor(Math.random() * LANES), y:-80, v:90 + Math.random() * 40, e:['🚙','🚕','🚓','🚚','🚗'][Math.floor(Math.random() * 5)]}); st.spawn = .6 + Math.random() * .7; }
+  st.cars.forEach(c => c.y += (st.speed - c.v) * dt * 3);
+  st.cars = st.cars.filter(c => c.y < H + 100 && c.y > -200);
+  // çarpışma
+  st.cars.forEach(c => {
+    if (!c.hit && Math.abs(laneX(c.lane) - st.x) < LANE_W * .55 && Math.abs(c.y - (H - 110)) < 70) {
+      c.hit = true; st.speed *= .35; st.hits++; cv.parentElement.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}], 200);
+    }
+  });
+  if (st.dist >= LAP_LEN * LAPS) finish();
+}
+function draw() {
+  // çimen & yol
+  ctx.fillStyle = '#1b6b3a'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#2a2d48'; ctx.fillRect(ROAD_L, 0, ROAD_W, H);
+  // kerb
+  for (let y = -80 + st.scroll; y < H; y += 80) {
+    ctx.fillStyle = '#ff3b5c'; ctx.fillRect(ROAD_L - 16, y, 16, 40); ctx.fillRect(ROAD_L + ROAD_W, y, 16, 40);
+    ctx.fillStyle = '#fff'; ctx.fillRect(ROAD_L - 16, y + 40, 16, 40); ctx.fillRect(ROAD_L + ROAD_W, y + 40, 16, 40);
+    ctx.fillStyle = 'rgba(255,255,255,.8)';
+    for (let l = 1; l < LANES; l++) ctx.fillRect(ROAD_L + LANE_W * l - 3, y + 10, 6, 40);
+  }
+  // kenar süsleri
+  ctx.font = '40px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for (let y = -160 + (st.scroll * 2) % 160; y < H; y += 160) { ctx.fillText('🌴', 120, y); ctx.fillText('🏢', W - 120, y + 80); }
+  // trafik
+  ctx.font = '64px serif';
+  st.cars.forEach(c => drawCar(c.e, laneX(c.lane), c.y));
+  drawCar(g.g === 'Yarış' ? g.e : '🏎️', st.x, H - 110, true);
+}
+function drawCar(e, x, y, me) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(Math.PI / 2); // yandan görünen emoji araçlar yukarı baksın
+  if (me) { ctx.shadowColor = '#22e3ff'; ctx.shadowBlur = 25; }
+  ctx.font = me ? '78px serif' : '64px serif'; ctx.fillText(e, 0, 0); ctx.restore();
+}
+function hud() {
+  const all = st.rivals.map(r => ({n:r.n, d:r.d})).concat({n:'ShadowTR', d:st.dist, me:true}).sort((a, b) => b.d - a.d);
+  const pos = all.findIndex(a => a.me) + 1;
+  document.getElementById('hPos').textContent = `${pos}/8`;
+  document.getElementById('hLap').textContent = `${Math.min(LAPS, Math.floor(st.dist / LAP_LEN) + 1)}/${LAPS}`;
+  document.getElementById('hTime').textContent = fmtTime(st.t);
+  document.getElementById('hSpeed').textContent = Math.round(st.speed);
+  document.getElementById('miniLb').innerHTML = all.slice(0, 4).map((a, i) => `<div class="${a.me ? 'me' : ''}"><span>${i + 1}</span>${a.n}</div>`).join('');
+  return pos;
+}
+function finish() {
+  st.run = false; st.over = true;
+  const pos = hud();
+  sessionStorage.setItem('lastRace', JSON.stringify({pos, time:st.t, hits:st.hits, id:g.id}));
+  localStorage.removeItem(SAVE_KEY); paintSave();   // yarış bitti, kayıt temizlenir
+  showOverlay('🏁 Yarış Bitti!', `${pos}. oldun · Süre ${fmtTime(st.t)} · ${st.hits} çarpışma`, 'Sonuçları Gör ›', () => location.href = `bolum-sonuc.html?id=${g.id}`);
+}
+function showOverlay(t, p, b, fn, alt) {
+  document.getElementById('ovTitle').textContent = t; document.getElementById('ovText').textContent = p;
+  const btn = document.getElementById('startBtn'); btn.textContent = b; btn.onclick = fn;
+  const ab = document.getElementById('altBtn'); ab.style.display = alt ? '' : 'none'; if (alt) { ab.textContent = alt[0]; ab.onclick = alt[1]; }
+  document.getElementById('overlay').classList.remove('hide');
+}
+let last = 0;
+function loop(ts) {
+  const dt = Math.min(.05, (ts - last) / 1000); last = ts;
+  if (st.run) { update(dt); draw(); hud(); }
+  requestAnimationFrame(loop);
+}
+function start() { document.getElementById('overlay').classList.add('hide'); st.run = true; }
+function move(d) { if (st.run) st.lane = Math.max(0, Math.min(LANES - 1, st.lane + d)); }
+
+addEventListener('keydown', e => {
+  if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key) && st.run) e.preventDefault();
+  if (e.key === 'ArrowLeft' && !keys[e.key]) move(-1);
+  if (e.key === 'ArrowRight' && !keys[e.key]) move(1);
+  if (e.key === ' ' || e.key === 'p') togglePause();
+  keys[e.key] = true;
+});
+addEventListener('keyup', e => keys[e.key] = false);
+document.getElementById('tLeft').onclick = () => move(-1);
+document.getElementById('tRight').onclick = () => move(1);
+function togglePause() {
+  if (st.over) return;
+  if (st.run) { st.run = false; saveGame(true); showOverlay('Duraklatıldı', 'İlerlemen otomatik kaydedildi. Devam etmek için tıkla.', '▶ Devam Et', start); }
+  else start();
+}
+document.getElementById('pauseBtn').onclick = togglePause;
+document.getElementById('restartBtn').onclick = () => { reset(); showOverlay('Hazır mısın?', '← → ile şerit değiştir, ↑ gaz, ↓ fren.', '▶ Yarışı Başlat', start); };
+document.getElementById('fsBtn').onclick = () => document.getElementById('frame').requestFullscreen?.();
+document.getElementById('startBtn').onclick = start;
+
+/* ---- Kaydet / kayıttan devam et (tarayıcıda saklanır; gerçek sistemde bulut kaydı) ---- */
+const SAVE_KEY = 'save_' + g.id;
+function paintSave() {
+  const sv = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
+  document.getElementById('saveInfo').textContent = sv ? 'Kayıt: ' + new Date(sv.at).toLocaleTimeString('tr-TR', {hour:'2-digit', minute:'2-digit'}) : '';
+}
+function saveGame(quiet) {
+  if (st.over || st.dist <= 0) { if (!quiet) toast('Kaydedilecek ilerleme yok'); return; }
+  localStorage.setItem(SAVE_KEY, JSON.stringify({at:Date.now(), st:{...st, run:false}}));
+  paintSave(); if (!quiet) toast('💾 Oyun kaydedildi');
+}
+document.getElementById('saveBtn').onclick = () => saveGame(false);
+addEventListener('pagehide', () => { if (st.run) saveGame(true); });
+
+/* ---- Bağlantı kesilirse oyunu duraklat ve kurtar ---- */
+addEventListener('offline', () => { if (st.run) { st.run = false; saveGame(true); } showOverlay('📡 Bağlantı koptu', 'İlerlemen kaydedildi. Bağlantı gelince kaldığın yerden devam edebilirsin.', '▶ Devam Et', start); });
+addEventListener('online', () => toast('Bağlantı yeniden kuruldu'));
+
+reset(); paintSave();
+const saved = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
+if (saved) {
+  const lapNo = Math.min(LAPS, Math.floor(saved.st.dist / LAP_LEN) + 1);
+  showOverlay('💾 Kayıtlı oyun bulundu', `Tur ${lapNo}/${LAPS} · Süre ${fmtTime(saved.st.t)} · ${new Date(saved.at).toLocaleString('tr-TR')}`, '▶ Kaldığın Yerden Devam Et',
+    () => { st = saved.st; draw(); hud(); start(); },
+    ['Yeni yarış başlat', () => { localStorage.removeItem(SAVE_KEY); paintSave(); reset(); showOverlay('Hazır mısın?', '← → ile şerit değiştir, ↑ gaz, ↓ fren.', '▶ Yarışı Başlat', start); }]);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

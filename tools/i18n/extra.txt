@@ -1,0 +1,181 @@
+#geliştirici	#developer
+#yarış	#racing
+#bulmaca	#puzzle
+#ipucu	#tips
+#ebeveyn	#parents
+Beceri grafiği	Skill chart
+Beğeni oranı	Like rate
+Bildirimler	Notifications
+Bu oyun için veri yok	No data for this game
+Favorilere ekle	Add to favourites
+Hediyeler	Gifts
+Kaldır	Remove
+Kategori uzmanlığın	Your category mastery
+Mesajlar	Messages
+Oyun, kategori veya oyuncu ara...	Search games, categories or players...
+Sil	Delete
+Son güncelleme	Last updated
+Uzmanlık üyelere özeldir	Mastery is for members only
+Yayın tarihi	Release date
+Yeni 4 haneli PIN	New 4-digit PIN
+Çocuğun kullanıcı adı	Your child's username
+Elmas ekle	Add gems
+Kontrol Paneli	Dashboard
+Seviye 24 	Level 24 
+© 2025 Oyun Dünyası. Tüm hakları saklıdır.	© 2025 Oyun Dünyası. All rights reserved.
+SSS	FAQ
+KVKK	KVKK
+En yeni	Newest
+🏆 En üst seviye!	🏆 Top level!
+Güncel sürümle uyumlu	Compatible with the current version
+👁️ Görür	👁️ Can see
+Görür	Can see
+Özel oda	Private room
+🏛️ Müzede	🏛️ In museum
+✖ Hayır	✖ No
+🔒 Göremez	🔒 Can't see
+Göremez	Can't see
+Çakışma	Conflict
+Alışılmadık konum	Unusual location
+Eski sürüm: dönüştürülerek yüklenir	Old version: converted when loaded
+Aynı cihaz	Same device
+Bazı bilgiler yalnız arkadaşlarına açık	Some details are visible to friends only
+Destek Ekibi	Support Team
+Güncelleme yok	No updates
+Güncellendi:	Updated:
+Güncellendi	Updated
+Hız, aksiyon ve uzun soluklu	fast-paced, action-packed and long-lasting
+Rahat ve keyifli	relaxed and enjoyable
+Kaynak oturum	Source session
+Okundu yap	Mark as read
+Okunmadı yap	Mark as unread
+ShadowTR (Sen)	ShadowTR (You)
+Takipçi	Followers
+son etkinlik	last active
+· Ödül:	· Prize:
+Ödül	Prize
+Çevrimiçi	Online
+şu an aktif	active now
+↩️ Ters kayıt	↩️ Reversal
+✅ Doğrulandı	✅ Verified
+✔ Doğrulandı	✔ Verified
+Doğrulandı	Verified
+✅ Geçildi	✅ Passed
+✔ Beta başvurun alındı	✔ Beta application received
+✔ Hatırlatılacak	✔ Reminder set
+✔ Takip Ediliyor	✔ Following
+✔ Takip ediyorsun	✔ You're following
+✖ Müzeden çıkar	✖ Remove from museum
+➕ Takip Et	➕ Follow
+🏛️ Sergile	🏛️ Display
+📍 Buradasın	📍 You are here
+📍 Şu an	📍 Now
+🔔 Hatırlat	🔔 Remind me
+🧪 Beta'ya Katıl	🧪 Join the Beta
+İçindekiler	Contents
+📑 İçindekiler	📑 Contents
+Diğer Metinler	Other Documents
+ortalamanın	vs. average
+{0} oyundan ölçüldü	measured from {0} games
+{0} gündür değişmedi	unchanged for {0} days
+{0} cihaz	{0} devices
+son etkinlik {0}	last active {0}
+Şu an: {0}	Now: {0}
+Tümü ({0})	All ({0})
+✨ Tümü ({0})	✨ All ({0})
+{0} Bölüm	{0} Levels
+Sosyal	Social
+Orta Doğu sunucusu, gecikme	Middle East server, latency
+Oyunlarım	My Games
+Sezon ödülleri:	Season rewards:
+Eğitim	Education
+Kişisel	Personal
+{0} şüpheli	{0} suspicious
+{0} dk okuma	{0} min read
+Rehber	Guide
+Etkinlik	Event
+Haber	News
+İpucu	Tip
+Duyuru	Announcement
+{0} değerlendirme	{0} ratings
+⏳ {0} saat içinde yenilenir	⏳ Refreshes in {0} hours
+{0} saat içinde yenilenir	Refreshes in {0} hours
+{0} (kilitli)	{0} (locked)
+Acemi	Beginner
+Aksesuar	Accessory
+Basketbol	Basketball
+Beceri	Skill
+Beceriler	Skills
+Bilge	Wise
+Bilinmiyor	Unknown
+Bronz	Bronze
+Ciddi	Serious
+Cmt	Sat
+Cum	Fri
+Pzt	Mon
+Sal	Tue
+Çar	Wed
+Per	Thu
+Paz	Sun
+Dedektif	Detective
+Deneyimli	Experienced
+Dikkat	Attention
+Dolu	Full
+Ebeveyn	Parent
+Esmer	Tan
+Favoriler	Favourites
+Favorilerim	My Favourites
+Fizik	Physics
+Futbol	Football
+Gece	Night
+Gizlilik	Privacy
+Hareket	Motion
+Herkes	Everyone
+Herkesle	With everyone
+Kahkaha	Laughter
+Kahve	Brown
+Kariyer	Career
+Kart	Card
+Kask	Helmet
+Kaybetti	Lost
+Kel	Bald
+Kelime	Word
+Kimse	No one
+Koleksiyoncu	Collector
+Koyu	Dark
+Ligler	Leagues
+Masa	Table
+Matematik	Maths
+Mesaj	Message
+Mor	Purple
+Motosiklet	Motorcycle
+Muzip	Cheeky
+Olay	Event
+Orman	Forest
+Oturum	Session
+Oturumlar	Sessions
+Panel	Dashboard
+Pembe	Pink
+Profilim	My Profile
+Ralli	Rally
+Referans	Referral
+Refleks	Reflex
+Rekorlar	Records
+Rozet	Badge
+Serbest	Free
+Silindir	Top Hat
+Siyah	Black
+Sohbet	Chat
+Standart	Standard
+Takip	Follow
+Tamamlananlar	Completed
+Tekrar Oyna	Play Again
+Ten	Skin
+Turuncu	Orange
+Uzun	Long
+Yok	None
+Zorluk	Difficulty
+Profil	Profile
+Ayarlar	Settings
+Hesap	Account
+Avatar	Avatar
