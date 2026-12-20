@@ -189,6 +189,7 @@ const NAV = [
   ['oyun-kayitlarim.html','☁️','Oyun Kayıtlarım','kayit'],
   ['oyun-editoru.html','🛠️','Oyun Editörü','oyunedit'],
   ['gelistirici-paneli.html','⭐','Oyun Geliştirici Paneli','gelistirici'],
+  ['reklamveren-paneli.html','📣','Reklamveren Paneli','reklamveren'],
   ['istatistiklerim.html','📈','İstatistiklerim','istatistik'],
   ['title','HESABIM'],
   ['panel.html','🧭','Kontrol Paneli','panel'],
@@ -261,7 +262,7 @@ function buildShell() {
     foot.className = 'footer';
     foot.innerHTML = `
       <a href="index.html" class="logo" style="padding:0"><div class="logo-icon" style="font-size:28px">🎮</div><div class="logo-text" style="font-size:18px">OYUN<span>DÜNYASI</span></div></a>
-      <nav class="flinks"><a href="hakkimizda.html">Hakkımızda</a><a href="nasil-calisir.html">Nasıl Çalışır?</a><a href="sss.html">SSS</a><a href="yardim-merkezi.html">Yardım</a><a href="blog.html">Blog</a><a href="iletisim.html">İletişim</a><a href="kullanim-kosullari.html">Kullanım Koşulları</a><a href="gizlilik-politikasi.html">Gizlilik Politikası</a><a href="kvkk.html">KVKK</a><a href="cerez-politikasi.html">Çerez Politikası</a></nav>
+      <nav class="flinks"><a href="hakkimizda.html">Hakkımızda</a><a href="nasil-calisir.html">Nasıl Çalışır?</a><a href="sss.html">SSS</a><a href="yardim-merkezi.html">Yardım</a><a href="blog.html">Blog</a><a href="iletisim.html">İletişim</a><a href="reklamveren-paneli.html">Reklam Ver</a><a href="kurumsal-oyun-talebi.html">Kurumsal</a><a href="kullanim-kosullari.html">Kullanım Koşulları</a><a href="gizlilik-politikasi.html">Gizlilik Politikası</a><a href="kvkk.html">KVKK</a><a href="cerez-politikasi.html">Çerez Politikası</a></nav>
       <div class="social"><a href="#" aria-label="YouTube">▶</a><a href="#" aria-label="Discord">💬</a><a href="#" aria-label="Instagram">📷</a><a href="#" aria-label="X">𝕏</a></div>
       <div class="copy">© 2025 Oyun Dünyası. Tüm hakları saklıdır.</div>`;
   }

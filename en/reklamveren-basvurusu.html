@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advertiser Application – Oyun Dünyası</title>
+<meta name="description" content="Register your company to advertise on Oyun Dünyası. Company, contact, billing and contract details are reviewed; some sectors cannot advertise.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="reklamveren" data-ad="basvuru">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span><a href="reklamveren-paneli.html" data-orig="Reklamveren Paneli">Advertiser Panel</a><span class="sep">›</span>Advertiser Application</div>
+        <h1><span class="hi">📝</span>Advertiser Application</h1>
+        <p class="lead" data-orig="Oyun Dünyası’nda reklam vermek için firma kaydı oluştur. Firma, yetkili, fatura ve sözleşme bilgileri incelenir; bazı sektörler reklam veremez.">Register your company to advertise on Oyun Dünyası. Company, contact, billing and contract details are reviewed; some sectors cannot advertise.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">📝</span></div>
+      </section>
+      <nav class="panel acct-nav" id="aNav" aria-label="Advertiser menu"></nav>
+
+      <div class="grid" style="grid-template-columns:1.4fr 1fr;gap:18px;align-items:start">
+        <section class="panel glow" id="formP"><div class="panel-head"><h2 data-orig="📝 Firma Bilgileri">📝 Company Details</h2></div>
+          <form id="f" novalidate>
+            <div class="field"><label for="company" data-orig="Firma unvanı">Company name</label><input class="input" id="company" maxlength="80"></div>
+            <div class="grid cols-2"><div class="field"><label for="tax" data-orig="Vergi kimlik no">Tax ID no.</label><input class="input" id="tax" maxlength="10" inputmode="numeric"></div><div class="field"><label for="sector" data-orig="Sektör">Sector</label><select class="select" id="sector"></select></div></div>
+            <h4 style="margin:10px 0 6px" data-orig="👤 Yetkili">👤 Contact Person</h4>
+            <div class="grid cols-2"><div class="field"><label for="person" data-orig="Ad Soyad">Full Name</label><input class="input" id="person" maxlength="60"></div><div class="field"><label for="title" data-orig="Unvan">Title</label><input class="input" id="title" maxlength="40"></div></div>
+            <div class="grid cols-2"><div class="field"><label for="email" data-orig="E-posta">E-mail</label><input class="input" id="email" type="email" maxlength="80"></div><div class="field"><label for="phone" data-orig="Telefon">Phone</label><input class="input" id="phone" maxlength="18"></div></div>
+            <h4 style="margin:10px 0 6px" data-orig="🧾 Fatura">🧾 Invoice</h4>
+            <div class="field"><label for="addr" data-orig="Fatura adresi">Billing address</label><input class="input" id="addr" maxlength="160"></div>
+            <div class="field"><label for="invMail" data-orig="Fatura e-postası">Billing email</label><input class="input" id="invMail" type="email" maxlength="80"></div>
+            <label class="check" style="display:flex;gap:8px;font-weight:700;margin-top:8px"><input type="checkbox" id="terms"> <span><a href="reklamveren-sozlesmesi.html" style="color:var(--cyan)" data-orig="Reklamveren Sözleşmesi">Advertiser Agreement</a>— I have read and accept it.</span></label>
+            <label class="check" style="display:flex;gap:8px;font-weight:700;margin-top:6px"><input type="checkbox" id="policy"> I confirm my ads will follow the child-appropriate content policy.</label>
+            <button type="submit" class="btn btn-primary btn-lg" style="margin-top:12px" data-orig="📤 Başvuruyu gönder">📤 Send application</button>
+          </form></section>
+        <div>
+          <section class="panel"><div class="panel-head"><h2 data-orig="📋 Başvuru Durumu">📋 Application Status</h2></div><div id="st"></div></section>
+          <section class="panel"><div class="panel-head"><h2 data-orig="🚫 Reklam Veremeyen Sektörler">🚫 Sectors That Cannot Advertise</h2></div><ul class="check-list" id="ban"></ul><p class="muted" style="font-weight:700" data-orig="Platformun oyuncularının önemli bölümü 18 yaş altıdır.">A large share of the platform's players are under 18.</p></section>
+        </div>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/account.js"></script>
+<script src="../assets/js/world.js"></script>
+<script src="../assets/js/quests.js"></script>
+<script src="../assets/js/leaders.js"></script>
+<script src="../assets/js/social.js"></script>
+<script src="../assets/js/ads.js"></script>
+<script>
+const APP_ST = {inceleme: ['⏳ İncelemede', 'wait'], onayli: ['✅ Onaylandı', 'done'], red: ['✖ Reddedildi', 'down'], geri: ['↩️ Geri çekildi', 'closed']};
+document.getElementById('sector').innerHTML = '<option value="">Sektör seç…</option>' + AD_SECTORS.map(x => `<option>${x}</option>`).join('') + AD_BANNED.map(x => `<option>${x}</option>`).join('');
+document.getElementById('ban').innerHTML = AD_BANNED.map(x => `<li>${x}</li>`).join('');
+function draw() {
+  const a = AD.app, open = !a || a.st === 'red' || a.st === 'geri';
+  document.getElementById('formP').hidden = !open;
+  document.getElementById('st').innerHTML = !a ? '<div class="empty-state"><span class="e">📝</span>Henüz başvurun yok. Formu doldurup gönder.</div>'
+    : `<div class="kv-list"><div><span>Başvuru no</span><b>${a.id}</b></div><div><span>Durum</span><b>${adPill(APP_ST, a.st)}</b></div><div><span>Firma</span><b>${esc(a.company)}</b></div><div><span>VKN</span><b>${a.tax.slice(0, 2)}••••••${a.tax.slice(-2)}</b></div><div><span>Sektör</span><b>${a.sector}</b></div><div><span>Sözleşme sürümü</span><b>${a.ver}</b></div></div>
+      <div class="timeline" style="margin-top:12px">${a.hist.slice().reverse().map(h => `<div class="tl-item"><b>${APP_ST[h.st] ? APP_ST[h.st][0] : h.st}</b><small>${fmtDT(h.at)} · ${esc(h.note)}</small></div>`).join('')}</div>
+      ${a.st === 'inceleme' ? '<p class="muted" style="font-weight:700">İnceleme genellikle 1–2 iş günü sürer.</p><button type="button" class="btn btn-ghost btn-block" id="wd">↩️ Başvuruyu geri çek</button>' : a.st === 'onayli' ? '<a class="btn btn-primary btn-block" href="reklamveren-paneli.html">📣 Reklamveren paneline git</a>' : ''}`;
+}
+document.getElementById('f').onsubmit = e => { e.preventDefault(); const v = id => document.getElementById(id).value;
+  adApply({company: v('company'), tax: v('tax'), sector: v('sector'), person: v('person'), title: v('title'), email: v('email'), phone: v('phone'), addr: v('addr'), invMail: v('invMail'), terms: document.getElementById('terms').checked, policy: document.getElementById('policy').checked}); };
+document.getElementById('st').onclick = e => { const b = e.target.closest('#wd'); if (b && adArm(b)) adWithdraw(); };
+adRefresh();
+</script>
+</body>
+</html>

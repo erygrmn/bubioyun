@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kampanya Oluştur – Oyun Dünyası</title>
+<meta name="description" content="Hedef, kreatif, reklam alanı, tarih ve bütçe belirleyip kampanyanı onaya gönder. İçerik, bütçe ve yaş politikası kontrol edilir.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="reklamveren" data-ad="olustur">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="reklamveren-paneli.html">Reklamveren Paneli</a><span class="sep">›</span>Kampanya Oluştur</div>
+        <h1><span class="hi">➕</span>Kampanya Oluştur</h1>
+        <p class="lead">Hedef, kreatif, reklam alanı, tarih ve bütçe belirleyip kampanyanı onaya gönder. İçerik, bütçe ve yaş politikası kontrol edilir.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">➕</span></div>
+      </section>
+      <nav class="panel acct-nav" id="aNav" aria-label="Reklamveren menüsü"></nav>
+
+      <div id="lock"></div>
+      <div id="main">
+      <div class="note" id="mode"></div>
+      <div class="grid" style="grid-template-columns:1.4fr 1fr;gap:18px;align-items:start">
+        <div>
+          <section class="panel glow"><div class="panel-head"><h2>1️⃣ Hedef</h2></div>
+            <div class="field"><label for="nm">Kampanya adı</label><input class="input" id="nm" maxlength="60"></div>
+            <div class="grid cols-3" id="goal"></div></section>
+          <section class="panel"><div class="panel-head"><h2>2️⃣ Kreatif</h2></div>
+            <div class="field"><label for="h">Başlık</label><input class="input" id="h" maxlength="40"></div>
+            <div class="field"><label for="t">Metin</label><input class="input" id="t" maxlength="90"></div>
+            <div class="field"><label for="url">Hedef bağlantı</label><input class="input" id="url" maxlength="200" placeholder="https://…"></div>
+            <div class="grid cols-2"><div class="field"><label>Simge</label><div class="dv-covers" id="ic"></div></div><div class="field"><label for="color">Renk</label><input class="input" id="color" type="color" value="#ff8a1a" style="height:44px"></div></div>
+            <div class="grid cols-2"><div class="field"><label for="img">Görsel (PNG/JPG/GIF, en fazla 1 MB)</label><input class="input" id="img" type="file" accept="image/png,image/jpeg,image/gif"></div><div class="field"><label for="vid">Video (MP4/WebM, en fazla 10 MB)</label><input class="input" id="vid" type="file" accept="video/mp4,video/webm"><button type="button" class="btn btn-ghost btn-sm" id="vdemo" style="margin-top:4px">🎬 Örnek video kullan</button></div></div>
+            <p class="muted" style="font-weight:700" id="files"></p></section>
+          <section class="panel"><div class="panel-head"><h2>3️⃣ Reklam Alanları</h2><a class="more" href="reklam-alanlari.html">Alanları incele ›</a></div><div class="dv-checks" id="slots" style="flex-direction:column"></div></section>
+          <section class="panel"><div class="panel-head"><h2>4️⃣ Hedef Kitle</h2><select class="select" id="saved" style="max-width:240px" aria-label="Kayıtlı kitle"></select></div>
+            <div class="field"><label>Yaş grupları</label><div class="chips" id="ages"></div></div>
+            <div class="field"><label>İlgi alanı (oyun kategorisi, isteğe bağlı)</label><div class="chips" id="ints"></div></div>
+            <div class="field"><label>Cihaz</label><div class="chips" id="devs"></div></div>
+            <div class="field"><label>Bölge</label><div class="chips" id="regs"></div></div>
+            <div class="field"><label>Hedefleme türü</label><div class="seg" id="ctx"><button type="button" data-x="1">📄 Bağlamsal (sayfa içeriği)</button><button type="button" data-x="0">🧭 İlgi alanına göre</button></div><p class="muted" style="font-weight:700;margin-top:6px" id="ctxn"></p></div>
+            <div class="field"><label>Hassas kategoriler</label><div class="chips"><span id="sens"></span></div><p class="muted" style="font-weight:700;margin-top:6px">🔒 Sağlık, inanç, köken gibi hassas verilerle hedefleme yapılmaz.</p></div></section>
+          <section class="panel"><div class="panel-head"><h2>5️⃣ Tarih ve Bütçe</h2></div>
+            <div class="grid cols-2"><div class="field"><label for="start">Başlangıç</label><input class="input" id="start" type="date"></div><div class="field"><label for="end">Bitiş</label><input class="input" id="end" type="date"></div></div>
+            <div class="grid cols-2"><div class="field"><label for="daily">Günlük bütçe (₺)</label><input class="input" id="daily" type="number" min="100" step="50"></div><div class="field"><label for="total">Toplam bütçe (₺)</label><input class="input" id="total" type="number" min="100" step="100"></div></div>
+            <div class="kv-list" id="calc"></div>
+            <button type="button" class="btn btn-primary btn-lg" id="go" style="margin-top:12px">📤 Onaya gönder</button></section>
+        </div>
+        <div>
+          <section class="panel" style="position:sticky;top:12px"><div class="panel-head"><h2>👁️ Önizleme</h2></div><div id="prev"></div>
+            <div class="kv-list" style="margin-top:10px" id="sum"></div>
+            <ul class="check-list" style="margin-top:10px"><li>Başlık ve metin içerik denetiminden geçer</li><li>Toplam bütçe onaya gönderilince bakiyende bloke edilir</li><li>Günlük ve toplam bütçe asla aşılmaz</li><li>13 yaş altına davranışsal hedefleme yapılmaz</li></ul></section>
+        </div>
+      </div>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script src="assets/js/quests.js"></script>
+<script src="assets/js/leaders.js"></script>
+<script src="assets/js/social.js"></script>
+<script src="assets/js/ads.js"></script>
+<script>
+let AU = {ages: ['genc', 'y18'], ints: [], dev: Object.keys(AD_DEVICES), reg: AD_REGIONS.slice(), ctx: false};
+const tog = (arr, v) => arr.includes(v) ? arr.filter(x => x !== v) : arr.concat(v);
+function audDraw() {
+  if (AU.ages.includes('cocuk')) AU.ctx = true;
+  document.getElementById('ages').innerHTML = Object.entries(AD_AGES).map(([k, a]) => `<button type="button" class="chip sm${AU.ages.includes(k) ? ' on' : ''}" data-a="${k}">${a[0]} ${a[1]}</button>`).join('');
+  document.getElementById('ints').innerHTML = AD_INTERESTS.map(k => `<button type="button" class="chip sm${AU.ints.includes(k) ? ' on' : ''}" data-i="${k}">${k}</button>`).join('');
+  document.getElementById('devs').innerHTML = Object.entries(AD_DEVICES).map(([k, n]) => `<button type="button" class="chip sm${AU.dev.includes(k) ? ' on' : ''}" data-d="${k}">${n}</button>`).join('');
+  document.getElementById('regs').innerHTML = AD_REGIONS.map(k => `<button type="button" class="chip sm${AU.reg.includes(k) ? ' on' : ''}" data-r="${k}">${k}</button>`).join('');
+  document.querySelectorAll('#ctx button').forEach(b => { b.classList.toggle('on', (b.dataset.x === '1') === !!AU.ctx); b.disabled = b.dataset.x === '0' && AU.ages.includes('cocuk'); });
+  document.getElementById('ctxn').textContent = AU.ages.includes('cocuk') ? '🧒 13 yaş altı seçildiği için yalnız bağlamsal hedefleme kullanılır; oyun arası ve ödüllü video alanları bu kitleye gösterilmez.' : AU.ctx ? 'Reklam, seçili kategorilerdeki sayfalarda gösterilir; oyuncu profili kullanılmaz.' : 'Reklam, bu kategorilerde oynayan 13 yaş üstü oyunculara gösterilir.';
+}
+function audBind(after) {
+  const on = (id, key, attr) => document.getElementById(id).onclick = e => { const b = e.target.closest('[data-' + attr + ']'); if (b) { AU[key] = tog(AU[key], b.dataset[attr]); audDraw(); if (after) after(); } };
+  on('ages', 'ages', 'a'); on('ints', 'ints', 'i'); on('devs', 'dev', 'd'); on('regs', 'reg', 'r');
+  document.getElementById('ctx').onclick = e => { const b = e.target.closest('[data-x]'); if (b && !b.disabled) { AU.ctx = b.dataset.x === '1'; audDraw(); if (after) after(); } };
+}
+const ICS = ['📣', '🌽', '🍿', '🎒', '🧃', '👟', '🎧', '📚', '🧸', '🍫', '🚲', '🎮'];
+let GOAL = 'bilinirlik', SL = AD_SLOTS[adQ('alan')] ? [adQ('alan')] : ['ust'], IC = ICS[0], IMG = '', VID = '', EDIT = adCamp(adQ('id')), FILLED = false;
+function form() { const v = id => document.getElementById(id).value;
+  return {name: v('nm'), goal: GOAL, slots: SL, aud: AU, start: v('start'), end: v('end'), daily: v('daily'), total: v('total'), cr: {h: v('h'), t: v('t'), url: v('url'), ic: IC, color: v('color'), img: IMG, video: VID}}; }
+function fill() {
+  FILLED = true;
+  if (EDIT) { const c = EDIT, r = c.rev || c; GOAL = r.goal; SL = r.slots.slice(); AU = JSON.parse(JSON.stringify(r.aud)); IC = r.cr.ic; IMG = r.cr.img; VID = r.cr.video;
+    [['nm', r.name], ['h', r.cr.h], ['t', r.cr.t], ['url', r.cr.url], ['color', r.cr.color], ['start', c.start], ['end', c.end], ['daily', c.daily], ['total', c.total]].forEach(([k, val]) => document.getElementById(k).value = val); }
+  else { document.getElementById('start').value = dKey(D0(NOW) + DAY); document.getElementById('end').value = dKey(D0(NOW) + 15 * DAY); document.getElementById('daily').value = 300; document.getElementById('total').value = 4000; }
+}
+function live() {
+  const f = form(), d = f.start && f.end && f.end >= f.start ? adDays(f.start, f.end) : 0, cpm = SL.length ? SL.reduce((a, k) => a + AD_SLOTS[k][4], 0) / SL.length : 0, w = adWallet();
+  document.getElementById('calc').innerHTML = `<div><span>Süre</span><b>${d} gün</b></div><div><span>Ortalama CPM</span><b>${cpm ? adTL(cpm) : '—'}</b></div><div><span>Günlük tahmini gösterim</span><b>${cpm ? fmt(Math.round(f.daily / cpm * 1000)) : '—'}</b></div><div><span>Kullanılabilir bakiye</span><b>${adTL(w.free)}</b></div>`;
+  document.getElementById('prev').innerHTML = adPreview(f.cr, SL[0]);
+  document.getElementById('sum').innerHTML = `<div><span>Hedef</span><b>${AD_GOALS[GOAL][1]}</b></div><div><span>Tahmini erişim</span><b>${fmt(adReach(AU))} oyuncu/gün</b></div><div><span>Ölçülen</span><b>${AD_GOALS[GOAL][2]}</b></div>`;
+  document.getElementById('files').textContent = [IMG && '🖼️ ' + IMG, VID && '🎬 ' + VID].filter(Boolean).join(' · ');
+}
+function draw() {
+  const ok = adApproved();
+  document.getElementById('lock').innerHTML = ok ? '' : adLock();
+  document.getElementById('main').hidden = !ok;
+  if (!ok) return;
+  EDIT = adCamp(adQ('id'));
+  if (!FILLED) fill();
+  document.getElementById('mode').hidden = !EDIT;
+  document.getElementById('mode').innerHTML = EDIT ? `✏️ <b>${esc(EDIT.name)}</b> kampanyasını düzenliyorsun (${AD_CST[EDIT.st][0]}). ${['aktif', 'duraklatildi'].includes(EDIT.st) ? 'Bütçe ve bitiş tarihi hemen uygulanır; kreatif, alan ve kitle değişiklikleri yeni sürüm olarak onaya gider, bu sırada onaylı sürüm yayında kalır.' : ''}` : '';
+  document.getElementById('start').disabled = !!EDIT && ['aktif', 'duraklatildi'].includes(EDIT.st);
+  document.getElementById('go').textContent = EDIT ? '💾 Değişiklikleri kaydet' : '📤 Onaya gönder';
+  document.getElementById('goal').innerHTML = Object.entries(AD_GOALS).map(([k, g]) => `<button type="button" class="wcard${k === GOAL ? ' on' : ''}" data-g="${k}" style="cursor:pointer;text-align:left"><span class="ic">${g[0]}</span><h4>${g[1]}</h4><p>Ölçüm: ${g[2]}</p></button>`).join('');
+  document.getElementById('ic').innerHTML = ICS.map(c => `<button type="button" data-c="${c}" class="${c === IC ? 'on' : ''}" aria-label="Simge ${c}">${c}</button>`).join('');
+  const kids = AU.ages.includes('cocuk');
+  document.getElementById('slots').innerHTML = Object.entries(AD_SLOTS).map(([k, s]) => { const dis = kids && !AD_KIDS_SLOTS.includes(k);
+    return `<label style="${dis ? 'opacity:.5' : ''}"><input type="checkbox" value="${k}"${SL.includes(k) ? ' checked' : ''}${dis ? ' disabled' : ''}> ${s[0]} <b>${s[1]}</b> · ${s[2]} · CPM ${adTL(s[4])}${dis ? ' · 🧒 13 yaş altına gösterilmez' : ''}</label>`; }).join('');
+  document.getElementById('saved').innerHTML = '<option value="">Kayıtlı kitle seç…</option>' + AD.auds.map(a => `<option value="${a.id}">${esc(a.name)}</option>`).join('');
+  document.getElementById('sens').innerHTML = AD_SENSITIVE.map(x => `<span class="chip sm" style="opacity:.45">🔒 ${x}</span>`).join('');
+  audDraw(); live();
+}
+audBind(() => { if (AU.ages.includes('cocuk')) SL = SL.filter(k => AD_KIDS_SLOTS.includes(k)); draw(); });
+document.getElementById('goal').onclick = e => { const b = e.target.closest('[data-g]'); if (b) { GOAL = b.dataset.g; draw(); } };
+document.getElementById('ic').onclick = e => { const b = e.target.closest('[data-c]'); if (b) { IC = b.dataset.c; draw(); } };
+document.getElementById('slots').onchange = () => { SL = [...document.querySelectorAll('#slots input:checked')].map(i => i.value); live(); };
+document.getElementById('saved').onchange = e => { const a = AD.auds.find(x => x.id === e.target.value); if (a) { AU = JSON.parse(JSON.stringify(a.a)); if (AU.ages.includes('cocuk')) SL = SL.filter(k => AD_KIDS_SLOTS.includes(k)); draw(); } };
+['nm', 'h', 't', 'url', 'color', 'start', 'end', 'daily', 'total'].forEach(id => document.getElementById(id).oninput = live);
+document.getElementById('img').onchange = e => { const f = e.target.files[0]; if (!f) return; if (f.size > 1048576 || !/^image\/(png|jpeg|gif)$/.test(f.type)) { toast('✖ Görsel PNG/JPG/GIF ve en fazla 1 MB olmalı'); e.target.value = ''; return; } IMG = f.name.slice(0, 60); live(); };
+document.getElementById('vid').onchange = e => { const f = e.target.files[0]; if (!f) return; if (f.size > 10 * 1048576 || !/^video\/(mp4|webm)$/.test(f.type)) { toast('✖ Video MP4/WebM ve en fazla 10 MB olmalı'); e.target.value = ''; return; } VID = f.name.slice(0, 60); live(); };
+document.getElementById('vdemo').onclick = () => { VID = 'ornek-reklam-15sn.mp4'; live(); };
+document.getElementById('go').onclick = () => {
+  if (EDIT) { const r = adEdit(EDIT.id, form()); if (r === 'rev') toast('⏳ Bütçe/tarih uygulandı; kreatif değişikliği yeni sürüm olarak onaya gitti'); else if (r === 'budget') toast('💾 Bütçe ve tarih güncellendi'); else if (r) toast('📤 Kampanya yeniden onaya gönderildi'); if (r) setTimeout(() => location.href = 'kampanyalarim.html', 700); return; }
+  const id = adCreate(form()); if (id) setTimeout(() => location.href = 'kampanyalarim.html', 700);
+};
+adRefresh();
+</script>
+</body>
+</html>

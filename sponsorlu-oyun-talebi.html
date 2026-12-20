@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sponsorlu Oyun Talebi – Oyun Dünyası</title>
+<meta name="description" content="Markana özel bir oyun yaptır. Oyun fikrini, hedefini ve teslim kapsamını gönder; teklif ve hak sahipliği onayından sonra geliştirme başlar.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="reklamveren" data-ad="soyun">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="reklamveren-paneli.html">Reklamveren Paneli</a><span class="sep">›</span>Sponsorlu Oyun Talebi</div>
+        <h1><span class="hi">🎮</span>Sponsorlu Oyun Talebi</h1>
+        <p class="lead">Markana özel bir oyun yaptır. Oyun fikrini, hedefini ve teslim kapsamını gönder; teklif ve hak sahipliği onayından sonra geliştirme başlar.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🎮</span></div>
+      </section>
+      <nav class="panel acct-nav" id="aNav" aria-label="Reklamveren menüsü"></nav>
+
+      <div id="lock"></div>
+      <div id="main">
+      <div class="grid" style="grid-template-columns:1.4fr 1fr;gap:18px;align-items:start">
+        <div>
+          <section class="panel glow"><div class="panel-head"><h2>🎮 Talep Formu</h2></div>
+            <div class="field"><label for="brand">Marka / ürün</label><input class="input" id="brand" maxlength="60"></div>
+            <div class="field"><label for="idea">Oyun fikri</label><textarea class="textarea" id="idea" rows="4" maxlength="800" placeholder="Oyuncu ne yapacak, marka oyunda nasıl yer alacak?"></textarea></div>
+            <div class="field"><label>Hedefler</label><div class="dv-checks" id="goals"></div></div>
+            <div class="field"><label for="age">Hedef yaş</label><select class="select" id="age"><option value="0">Tüm yaşlar (çocuk dostu)</option><option value="13" selected>13 yaş ve üstü</option><option value="18">18 yaş ve üstü</option></select></div>
+            <div class="field"><label>Teslim kapsamı</label><div class="grid cols-3" id="scope"></div></div>
+            <div class="field"><label>Hak sahipliği</label><div class="dv-checks" id="ip" style="flex-direction:column"></div></div>
+            <div class="field"><label for="date">İstenen teslim tarihi</label><input class="input" id="date" type="date"><small class="muted" id="dmin"></small></div>
+            <label class="check" style="display:flex;gap:8px;font-weight:700;margin-top:8px"><input type="checkbox" id="assets"> Oyunda kullanılacak marka varlıklarının (logo, karakter, müzik) kullanım hakkı bizde.</label>
+            <button type="button" class="btn btn-primary btn-lg" id="go" style="margin-top:12px">📤 Özel oyun talebi gönder</button></section>
+        </div>
+        <div>
+          <section class="panel"><div class="panel-head"><h2>💼 Taleplerim ve Teklifler</h2></div><div id="list"></div></section>
+          <div class="note">🧭 Süreç: talep → teklif (fiyat, süre, hak modeli) → kabul → sözleşme ve geliştirici ataması. Sponsorlu oyunlarda reklam etiketi görünür, oyuncudan pazarlama verisi toplanmaz.</div>
+          <a class="btn btn-ghost btn-block" href="kurumsal-oyun-talebi.html">🏢 Eğitim veya iç iletişim için kurumsal oyun</a>
+          <a class="btn btn-ghost btn-block" style="margin-top:6px" href="gelistirici-destek.html">🛟 Geliştirici destek merkezi</a>
+        </div>
+      </div>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script src="assets/js/quests.js"></script>
+<script src="assets/js/leaders.js"></script>
+<script src="assets/js/social.js"></script>
+<script src="assets/js/ads.js"></script>
+<script>
+const SGOALS = {bilinir: 'Marka bilinirliği', urun: 'Ürün tanıtımı', egitim: 'Eğitici içerik', sadakat: 'Müşteri sadakati', veri: 'Oyunculardan pazarlama verisi toplama'};
+let SCP = 'mini', IP = 'platform', INIT = false;
+function draw() {
+  const ok = adApproved();
+  document.getElementById('lock').innerHTML = ok ? '' : adLock();
+  document.getElementById('main').hidden = !ok;
+  if (!ok) return;
+  if (!INIT) { INIT = true; document.getElementById('brand').value = AD.app.company;
+    document.getElementById('goals').innerHTML = Object.entries(SGOALS).map(([k, n]) => `<label><input type="checkbox" value="${k}"${k === 'bilinir' ? ' checked' : ''}> ${n}</label>`).join(''); }
+  document.getElementById('scope').innerHTML = Object.entries(AD_SCOPE).map(([k, s]) => `<button type="button" class="wcard${k === SCP ? ' on' : ''}" data-k="${k}" style="cursor:pointer;text-align:left"><span class="ic">${s[0]}</span><h4>${s[1]}</h4><p>${adTL(s[2])}’den başlayan · en az ${s[3]} hafta</p></button>`).join('');
+  document.getElementById('ip').innerHTML = Object.entries(AD_IP).map(([k, n]) => `<label><input type="radio" name="ip" value="${k}"${k === IP ? ' checked' : ''}> ${n}</label>`).join('');
+  const min = dKey(D0(NOW) + AD_SCOPE[SCP][3] * 7 * DAY), d = document.getElementById('date');
+  d.min = min; if (!d.value || d.value < min) d.value = min;
+  document.getElementById('dmin').textContent = 'Bu kapsam için en erken teslim: ' + fmtD(min);
+  document.getElementById('list').innerHTML = AD.sreq.map(r => `<div class="list-row" style="align-items:flex-start"><div class="grow"><h4>${esc(r.brand)} ${adPill(AD_SRST, r.st)}</h4><p><span>${AD_SCOPE[r.scope][1]}</span> · <span>${AD_IP[r.ip]}</span> · <span>teslim tarihi ${fmtD(r.date)}</span></p><p class="muted">${esc(r.idea.slice(0, 120))}${r.idea.length > 120 ? '…' : ''}</p>
+    ${r.offer ? `<div class="kv-list" style="margin-top:6px"><div><span>Teklif</span><b>${adTL(r.offer.price)} + KDV</b></div><div><span>Geliştirme süresi</span><b>${r.offer.weeks} hafta</b></div><div><span>Hak modeli</span><b>${AD_IP[r.ip]}</b></div></div>` : ''}
+    ${r.st === 'teklif' ? `<div style="display:flex;gap:6px;margin-top:6px"><button type="button" class="btn btn-primary btn-sm" data-y="${r.id}">🤝 Teklifi kabul et</button><button type="button" class="btn btn-ghost btn-sm" data-n="${r.id}">✖ Reddet</button></div>` : ''}
+    <small class="muted">${r.id} · ${fmtDT(r.hist[r.hist.length - 1].at)} · ${esc(r.hist[r.hist.length - 1].note)}</small></div></div>`).join('') || '<p class="muted" style="font-weight:700">Henüz talebin yok.</p>';
+}
+document.getElementById('scope').onclick = e => { const b = e.target.closest('[data-k]'); if (b) { SCP = b.dataset.k; draw(); } };
+document.getElementById('ip').onchange = e => { IP = e.target.value; };
+document.getElementById('list').onclick = e => { const y = e.target.closest('[data-y]'), n = e.target.closest('[data-n]'); if (y && adArm(y)) adOffer(y.dataset.y, true); if (n && adArm(n)) adOffer(n.dataset.n, false); };
+document.getElementById('go').onclick = () => {
+  const f = {brand: document.getElementById('brand').value, idea: document.getElementById('idea').value, goals: [...document.querySelectorAll('#goals input:checked')].map(i => i.value), age: document.getElementById('age').value, scope: SCP, ip: IP, date: document.getElementById('date').value, assets: document.getElementById('assets').checked};
+  if (adSReq(f)) { document.getElementById('idea').value = ''; document.getElementById('assets').checked = false; }
+};
+adRefresh();
+</script>
+</body>
+</html>

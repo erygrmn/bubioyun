@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ad Budget – Oyun Dünyası</title>
+<meta name="description" content="Total and daily budget, spend and remaining amount. Adjust budgets, top up or stop a campaign. Spend control prevents overruns.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="reklamveren" data-ad="butce">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span><a href="reklamveren-paneli.html" data-orig="Reklamveren Paneli">Advertiser Panel</a><span class="sep">›</span>Ad Budget</div>
+        <h1><span class="hi">💰</span>Ad Budget</h1>
+        <p class="lead" data-orig="Toplam ve günlük bütçe, harcama ve kalan tutar. Bütçeyi ayarla, bakiye yükle veya kampanyayı durdur. Harcama kontrolü limit aşımını engeller.">Total and daily budget, spend and remaining amount. Adjust budgets, top up or stop a campaign. Spend control prevents overruns.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">💰</span></div>
+      </section>
+      <nav class="panel acct-nav" id="aNav" aria-label="Advertiser menu"></nav>
+
+      <div id="lock"></div>
+      <div id="main">
+      <div class="grid cols-4" id="stats"></div>
+      <div class="grid" style="grid-template-columns:1.6fr 1fr;gap:18px;align-items:start">
+        <section class="panel glow"><div class="panel-head"><h2 data-orig="🎯 Kampanya Bütçeleri">🎯 Campaign Budgets</h2><a class="more" href="kampanyalarim.html" data-orig="Kampanyalarım ›">My campaigns ›</a></div><div id="list"></div></section>
+        <div>
+          <section class="panel"><div class="panel-head"><h2 data-orig="💳 Bakiye Yükle">💳 Top Up Balance</h2></div>
+            <div class="chips" id="quick"><button type="button" class="chip sm" data-q="1000" data-orig="1.000 ₺">1,000 ₺</button><button type="button" class="chip sm" data-q="5000" data-orig="5.000 ₺">5,000 ₺</button><button type="button" class="chip sm" data-q="10000" data-orig="10.000 ₺">10,000 ₺</button></div>
+            <div class="field" style="margin-top:8px"><label for="amt" data-orig="Tutar (₺)">Amount (₺)</label><input class="input" id="amt" type="number" min="500" step="100" value="5000"></div>
+            <button type="button" class="btn btn-primary btn-block" id="load" data-orig="💳 Kartla yükle">💳 Top up by card</button>
+            <p class="muted" style="font-weight:700;margin-top:6px">Minimum ₺500. Top-ups appear in <a href="reklam-faturalari.html" style="color:var(--cyan)" data-orig="ödeme geçmişinde">payment history</a> .</p></section>
+          <section class="panel"><div class="panel-head"><h2 data-orig="🛡️ Harcama Kontrolü">🛡️ Spend Control</h2></div><ul class="check-list">
+            <li data-orig="Günlük harcama günlük bütçeyi asla geçmez">Daily spend never exceeds the daily budget</li><li data-orig="Toplam bütçe dolunca kampanya kendiliğinden durur">The campaign stops by itself when the total budget is used up</li><li data-orig="Onaya gönderilen kampanyanın kalan bütçesi bakiyende bloke edilir">The remaining budget of a submitted campaign is held from your balance</li><li data-orig="Bütçe, harcanan tutarın altına indirilemez">The budget cannot be set below the amount already spent</li><li data-orig="Durdurulan kampanyanın kalan bütçesi hemen serbest kalır">The remaining budget of a stopped campaign is released immediately</li></ul></section>
+        </div>
+      </div>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/account.js"></script>
+<script src="../assets/js/world.js"></script>
+<script src="../assets/js/quests.js"></script>
+<script src="../assets/js/leaders.js"></script>
+<script src="../assets/js/social.js"></script>
+<script src="../assets/js/ads.js"></script>
+<script>
+let ED = '';
+function draw() {
+  const ok = adApproved();
+  document.getElementById('lock').innerHTML = ok ? '' : adLock();
+  document.getElementById('main').hidden = !ok;
+  if (!ok) return;
+  const w = adWallet();
+  document.getElementById('stats').innerHTML = statsHTML([['💳', adTL(w.balance), 'Bakiye'], ['🔒', adTL(w.held), 'Kampanyalara bloke'], ['✅', adTL(w.free), 'Kullanılabilir'], ['💸', adTL(w.spent), 'Toplam harcama']]);
+  const open = c => ['inceleme', 'planli', 'aktif', 'duraklatildi'].includes(c.st);
+  const L = AD.camps.slice().sort((a, b) => open(b) - open(a));
+  document.getElementById('list').innerHTML = L.map(c => { const S = adSim(c), sp = adSumK(S, 'cost'), td = S.find(d => d.t === D0(NOW)), today = td ? td.cost : 0, rem = Math.max(0, c.total - sp), e = ED === c.id;
+    return `<div class="list-row" style="align-items:flex-start;flex-wrap:wrap"><span style="font-size:30px">${c.cr.ic}</span><div class="grow" style="min-width:240px"><h4>${esc(c.name)} ${adPill(AD_CST, c.st)}</h4>
+      <div class="kv-list"><div><span>Toplam bütçe</span><b>${adTL(c.total)}</b></div><div><span>Günlük bütçe</span><b>${adTL(c.daily)}</b></div><div><span>Harcanan</span><b>${adTL(sp)}</b></div><div><span>Kalan</span><b style="color:var(--gold)">${adTL(rem)}</b></div>${open(c) ? `<div><span>Bugün</span><b>${adTL(today)} / ${adTL(c.daily)}</b></div>` : ''}</div>
+      <div class="bar gold" style="margin:6px 0"><i style="width:${Math.min(100, sp / Math.max(1, c.total) * 100)}%"></i></div>
+      ${e ? `<div class="grid cols-2" style="gap:8px"><div class="field"><label for="t_${c.id}">Toplam (₺)</label><input class="input" id="t_${c.id}" type="number" value="${c.total}" min="${Math.ceil(sp)}"></div><div class="field"><label for="d_${c.id}">Günlük (₺)</label><input class="input" id="d_${c.id}" type="number" value="${c.daily}" min="100"></div></div><small class="muted">En az ${adTL(sp)} (harcanan) · en fazla günlük × ${adDays(c.start, c.end)} gün</small>` : ''}
+      ${open(c) ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${e ? `<button type="button" class="btn btn-primary btn-sm" data-sv="${c.id}">💾 Kaydet</button><button type="button" class="btn btn-ghost btn-sm" data-e="">Vazgeç</button>` : `<button type="button" class="btn btn-ghost btn-sm" data-e="${c.id}">✏️ Bütçeyi ayarla</button>`}
+        ${c.st === 'aktif' ? `<button type="button" class="btn btn-ghost btn-sm" data-p="${c.id}">⏸️ Duraklat</button>` : ''}${c.st === 'duraklatildi' ? `<button type="button" class="btn btn-ghost btn-sm" data-r="${c.id}">▶️ Devam et</button>` : ''}
+        <button type="button" class="btn btn-red btn-sm" data-s="${c.id}">⏹️ Durdur</button></div>` : ''}</div></div>`; }).join('') || '<div class="empty-state"><span class="e">🎯</span>Kampanya yok.</div>';
+}
+document.getElementById('list').onclick = e => { const b = x => e.target.closest('[data-' + x + ']');
+  if (b('e')) { ED = b('e').dataset.e; draw(); return; }
+  if (b('sv')) { const id = b('sv').dataset.sv; if (adBudget(id, document.getElementById('t_' + id).value, document.getElementById('d_' + id).value)) { ED = ''; draw(); } return; }
+  if (b('p')) adPause(b('p').dataset.p, true); if (b('r')) adPause(b('r').dataset.r, false);
+  if (b('s') && adArm(b('s'))) adStop(b('s').dataset.s); };
+document.getElementById('quick').onclick = e => { const b = e.target.closest('[data-q]'); if (b) document.getElementById('amt').value = b.dataset.q; };
+document.getElementById('load').onclick = () => adLoadBal(document.getElementById('amt').value);
+adRefresh();
+</script>
+</body>
+</html>

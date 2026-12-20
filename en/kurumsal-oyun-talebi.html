@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Corporate Game Request – Oyun Dünyası</title>
+<meta name="description" content="Request a custom game for your organisation for training, promotion or employee communication. Leave your purpose, scope and contact details; our sales and development teams review the request.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="reklamveren" data-ad="kurumsal">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span><a href="reklamveren-paneli.html" data-orig="Reklamveren Paneli">Advertiser Panel</a><span class="sep">›</span>Corporate Game Request</div>
+        <h1><span class="hi">🏢</span>Corporate Game Request</h1>
+        <p class="lead" data-orig="Eğitim, tanıtım veya çalışan iletişimi için kurumuna özel oyun iste. Amacını, kapsamını ve iletişim bilgini bırak; talebin satış ve geliştirme ekiplerince değerlendirilir.">Request a custom game for your organisation for training, promotion or employee communication. Leave your purpose, scope and contact details; our sales and development teams review the request.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🏢</span></div>
+      </section>
+      <nav class="panel acct-nav" id="aNav" aria-label="Advertiser menu"></nav>
+
+      <div class="grid" style="grid-template-columns:1.4fr 1fr;gap:18px;align-items:start">
+        <div>
+          <section class="panel glow"><div class="panel-head"><h2 data-orig="🏢 Teklif Talebi">🏢 Quote Request</h2></div>
+            <div class="field"><label data-orig="Amaç">Purpose</label><div class="grid cols-4" id="pur"></div></div>
+            <div class="grid cols-2"><div class="field"><label for="org" data-orig="Kurum adı">Organisation name</label><input class="input" id="org" maxlength="80"></div>
+              <div class="field"><label for="sector" data-orig="Sektör">Sector</label><select class="select" id="sector"><option value="" data-orig="Seç…">Select…</option><option data-orig="Eğitim kurumu" value="Eğitim kurumu">Educational institution</option><option data-orig="Kamu" value="Kamu">Public sector</option><option data-orig="Sağlık" value="Sağlık">Healthcare</option><option data-orig="Finans" value="Finans">Finance</option><option data-orig="Perakende" value="Perakende">Retail</option><option data-orig="Üretim" value="Üretim">Production</option><option data-orig="Teknoloji" value="Teknoloji">Technology</option><option data-orig="Diğer" value="Diğer">Other</option></select></div></div>
+            <div class="field"><label for="scope" data-orig="Kapsam">Scope</label><textarea class="textarea" id="scope" rows="4" maxlength="800" placeholder="What topic it covers, who will play, how many levels, what results you want to measure…"></textarea></div>
+            <div class="grid cols-2"><div class="field"><label for="size" data-orig="Tahmini kullanıcı sayısı">Estimated number of users</label><input class="input" id="size" type="number" min="10" step="10" value="200"></div>
+              <div class="field"><label data-orig="Dil">Language</label><div class="dv-checks" id="langs"><label><input type="checkbox" value="tr" checked> Türkçe</label><label><input type="checkbox" value="en"> English</label></div></div></div>
+            <h3 style="margin-top:10px" data-orig="📇 İletişim">📇 Contact</h3>
+            <div class="grid cols-3"><div class="field"><label for="nm" data-orig="Ad soyad">Full name</label><input class="input" id="nm" maxlength="60"></div><div class="field"><label for="em" data-orig="E-posta">E-mail</label><input class="input" id="em" type="email" maxlength="80"></div><div class="field"><label for="ph" data-orig="Telefon (isteğe bağlı)">Phone (optional)</label><input class="input" id="ph" type="tel" maxlength="18"></div></div>
+            <label class="check" style="display:flex;gap:8px;font-weight:700;margin-top:8px"><input type="checkbox" id="kvkk"> <span>I agree that my contact details are processed only for this request (<a href="gizlilik-politikasi.html" style="color:var(--cyan)" data-orig="Gizlilik">Privacy</a>).</span></label>
+            <button type="button" class="btn btn-primary btn-lg" id="go" style="margin-top:12px" data-orig="📨 Teklif iste">📨 Request a quote</button></section>
+        </div>
+        <div>
+          <section class="panel"><div class="panel-head"><h2 data-orig="📬 Taleplerim">📬 My Requests</h2></div><div id="list"></div></section>
+          <section class="panel"><div class="panel-head"><h2 data-orig="🧭 Süreç">🧭 Process</h2></div><div class="timeline">
+            <div class="tl-item"><b data-orig="📨 Talep alınır">📨 Request received</b><small data-orig="Numara verilir ve e-postana iletilir">A number is assigned and emailed to you</small></div>
+            <div class="tl-item"><b data-orig="💼 Satış ekibi">💼 Sales team</b><small data-orig="Bütçe, süre ve lisans ihtiyacı netleşir">Budget, timeline and licensing needs are clarified</small></div>
+            <div class="tl-item"><b data-orig="🛠️ Geliştirme değerlendirmesi">🛠️ Development assessment</b><small data-orig="Teknik kapsam ve takvim çıkarılır">Technical scope and schedule are drawn up</small></div>
+            <div class="tl-item"><b data-orig="📄 Teklif">📄 Offer</b><small data-orig="Yazılı teklif ve örnek bölüm planı">Written offer and sample level plan</small></div></div></section>
+          <a class="btn btn-ghost btn-block" href="kurumsal-lig.html" data-orig="🏢 Kurumsal lig">🏢 Corporate league</a>
+          <a class="btn btn-ghost btn-block" style="margin-top:6px" href="sponsorlu-oyun-talebi.html" data-orig="🎮 Marka için sponsorlu oyun">🎮 Sponsored game for a brand</a>
+        </div>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/account.js"></script>
+<script src="../assets/js/world.js"></script>
+<script src="../assets/js/quests.js"></script>
+<script src="../assets/js/leaders.js"></script>
+<script src="../assets/js/social.js"></script>
+<script src="../assets/js/ads.js"></script>
+<script>
+let PUR = 'egitim', INIT = false;
+function draw() {
+  if (!INIT) { INIT = true;
+    if (AD.app) { document.getElementById('org').value = AD.app.company; document.getElementById('nm').value = AD.app.person; document.getElementById('em').value = AD.app.email; } }
+  document.getElementById('pur').innerHTML = Object.entries(AD_KPUR).map(([k, p]) => `<button type="button" class="wcard${k === PUR ? ' on' : ''}" data-k="${k}" style="cursor:pointer;text-align:left"><span class="ic">${p[0]}</span><h4>${p[1]}</h4></button>`).join('');
+  const HI = {alindi: '📨', satis: '💼', gelistirme: '🛠️'};
+  document.getElementById('list').innerHTML = AD.kreq.map(k => `<div class="list-row" style="align-items:flex-start"><span style="font-size:28px">${AD_KPUR[k.pur][0]}</span><div class="grow"><h4>${k.id} · ${esc(k.org)} ${adPill(AD_SRST, k.st)}</h4><p>${AD_KPUR[k.pur][1]} · ${fmt(k.size)} kullanıcı · ${k.langs.map(x => x.toUpperCase()).join(', ')}</p>
+    <div class="timeline">${k.hist.slice().reverse().map(h => `<div class="tl-item"><b>${HI[h.st] || '•'} ${esc(h.note)}</b><small>${fmtDT(h.at)}</small></div>`).join('')}</div></div></div>`).join('') || '<p class="muted" style="font-weight:700">Henüz talebin yok. Kurumsal talep için reklamveren hesabı gerekmez.</p>';
+}
+document.getElementById('pur').onclick = e => { const b = e.target.closest('[data-k]'); if (b) { PUR = b.dataset.k; draw(); } };
+document.getElementById('go').onclick = () => { const v = id => document.getElementById(id).value;
+  const id = adKReq({pur: PUR, org: v('org'), sector: v('sector'), scope: v('scope'), size: v('size'), langs: [...document.querySelectorAll('#langs input:checked')].map(i => i.value), name: v('nm'), email: v('em'), phone: v('ph'), kvkk: document.getElementById('kvkk').checked});
+  if (id) { toast('📨 Talep numaran: ' + id + ' · Satış ekibi en geç 2 iş günü içinde dönecek'); document.getElementById('scope').value = ''; document.getElementById('kvkk').checked = false; } };
+adRefresh();
+</script>
+</body>
+</html>

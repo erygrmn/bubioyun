@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fatura ve Ödeme Geçmişi – Oyun Dünyası</title>
+<meta name="description" content="Aylık faturalar, bakiye yüklemeleri, iadeler ve dönem kayıtları. Belgeyi görüntüle, yazdır veya bir kayıt için destek iste. Tüm kayıtlar bakiyenle eşleştirilir.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="reklamveren" data-ad="fatura">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="reklamveren-paneli.html">Reklamveren Paneli</a><span class="sep">›</span>Fatura ve Ödeme Geçmişi</div>
+        <h1><span class="hi">🧾</span>Fatura ve Ödeme Geçmişi</h1>
+        <p class="lead">Aylık faturalar, bakiye yüklemeleri, iadeler ve dönem kayıtları. Belgeyi görüntüle, yazdır veya bir kayıt için destek iste. Tüm kayıtlar bakiyenle eşleştirilir.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🧾</span></div>
+      </section>
+      <nav class="panel acct-nav" id="aNav" aria-label="Reklamveren menüsü"></nav>
+
+      <div id="lock"></div>
+      <div id="main">
+      <div class="grid cols-4" id="stats"></div>
+      <div class="grid" style="grid-template-columns:1.6fr 1fr;gap:18px;align-items:start">
+        <div>
+          <section class="panel glow"><div class="panel-head"><h2>📒 Kayıtlar</h2><div class="seg" id="tab"></div></div><div class="tbl-wrap" id="tbl"></div></section>
+          <section class="panel" id="docP" hidden><div class="panel-head"><h2>📄 Belge</h2><button type="button" class="btn btn-ghost btn-sm noprint" id="pr">🖨️ Yazdır</button></div><div id="doc"></div></section>
+        </div>
+        <div>
+          <section class="panel"><div class="panel-head"><h2>⚖️ Hesap Eşleştirme</h2></div><div class="kv-list" id="rec"></div></section>
+          <section class="panel"><div class="panel-head"><h2>↩️ İade Talebi</h2></div>
+            <div class="field"><label for="ramt">Tutar (₺)</label><input class="input" id="ramt" type="number" min="1" step="100"></div>
+            <div class="field"><label for="rwhy">Açıklama</label><input class="input" id="rwhy" maxlength="120" placeholder="Örn. dönem sonu kullanılmayan bakiye"></div>
+            <button type="button" class="btn btn-ghost btn-block" id="ref">↩️ İade iste</button>
+            <p class="muted" style="font-weight:700;margin-top:6px">Yalnız kullanılabilir bakiye iade edilir; kampanyalara bloke tutar iade edilmez.</p></section>
+        </div>
+      </div>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script src="assets/js/quests.js"></script>
+<script src="assets/js/leaders.js"></script>
+<script src="assets/js/social.js"></script>
+<script src="assets/js/ads.js"></script>
+<script>
+let TAB = 'fatura', DOC = '';
+const TABS = [['fatura', '🧾 Faturalar'], ['odeme', '💳 Ödemeler'], ['iade', '↩️ İadeler']];
+const ym = k => k.slice(5, 7) + '/' + k.slice(0, 4);
+const sup = id => `<a class="btn btn-ghost btn-sm" href="destek-talebi.html?konu=odeme&ref=${id}">🛟 Destek</a>`;
+function draw() {
+  const ok = adApproved();
+  document.getElementById('lock').innerHTML = ok ? '' : adLock();
+  document.getElementById('main').hidden = !ok;
+  if (!ok) return;
+  const I = adInvoices(), w = adWallet();
+  document.getElementById('stats').innerHTML = statsHTML([['🧾', I.length, 'Fatura dönemi'], ['💳', adTL(w.loaded), 'Toplam yükleme'], ['💸', adTL(I.reduce((a, x) => a + x.tot, 0)), 'Faturalanan (KDV dahil)'], ['↩️', adTL(w.refunded), 'İade']]);
+  document.getElementById('tab').innerHTML = TABS.map(([k, n]) => `<button type="button" data-t="${k}" class="${k === TAB ? 'on' : ''}">${n}</button>`).join('');
+  const T = document.getElementById('tbl');
+  if (TAB === 'fatura') T.innerHTML = I.length ? `<table class="table"><thead><tr><th>Dönem</th><th>Net</th><th>KDV %20</th><th>Toplam</th><th>Durum</th><th></th></tr></thead><tbody>${I.map(x => `<tr><td><b>${ym(x.ym)}</b><br><small class="muted" style="white-space:nowrap">${x.id}</small></td><td style="white-space:nowrap">${adTL(x.net)}</td><td style="white-space:nowrap">${adTL(x.kdv)}</td><td style="white-space:nowrap"><b>${adTL(x.tot)}</b></td><td>${adPill(AD_IST, x.st)}</td><td><div style="display:flex;flex-direction:column;gap:4px"><button type="button" class="btn btn-ghost btn-sm" data-doc="${x.id}">📄 Belge</button>${sup(x.id)}</div></td></tr>`).join('')}</tbody></table>` : '<div class="empty-state"><span class="e">🧾</span>Henüz fatura dönemi yok.</div>';
+  if (TAB === 'odeme') T.innerHTML = AD.pays.length ? `<table class="table"><thead><tr><th>Tarih</th><th>İşlem</th><th>Yöntem</th><th>Tutar</th><th></th></tr></thead><tbody>${AD.pays.map(p => `<tr><td>${fmtDT(p.at)}</td><td><b>Bakiye yükleme</b><br><small class="muted">${p.id}</small></td><td>${esc(p.method)}</td><td style="white-space:nowrap"><b>${adTL(p.amt)}</b></td><td><div style="display:flex;flex-direction:column;gap:4px"><button type="button" class="btn btn-ghost btn-sm" data-doc="${p.id}">📄 Dekont</button>${sup(p.id)}</div></td></tr>`).join('')}</tbody></table>` : '<div class="empty-state"><span class="e">💳</span>Henüz ödeme yok. <a href="reklam-butcesi.html" style="color:var(--cyan)">Bakiye yükle</a></div>';
+  if (TAB === 'iade') T.innerHTML = AD.refunds.length ? `<table class="table"><thead><tr><th>Tarih</th><th>Talep</th><th>Tutar</th><th>Durum</th><th></th></tr></thead><tbody>${AD.refunds.map(r => `<tr><td>${fmtDT(r.at)}</td><td><b>${r.id}</b><br><small class="muted">${esc(r.why || '—')}</small></td><td><b>${adTL(r.amt)}</b></td><td>${adPill(AD_RST, r.st)}</td><td>${sup(r.id)}</td></tr>`).join('')}</tbody></table>` : '<div class="empty-state"><span class="e">↩️</span>İade talebin yok.</div>';
+  const net = I.reduce((a, x) => a + x.net, 0), okR = Math.abs(net - w.spent) < 0.05 && Math.abs(w.loaded - w.spent - w.refunded - w.balance) < 0.05;
+  document.getElementById('rec').innerHTML = `<div><span>Yüklemeler</span><b>${adTL(w.loaded)}</b></div><div><span>− Reklam harcaması</span><b>${adTL(w.spent)}</b></div><div><span>− İadeler</span><b>${adTL(w.refunded)}</b></div><div><span>= Bakiye</span><b>${adTL(w.balance)}</b></div><div><span>Faturalanan net</span><b>${adTL(net)}</b></div><div><span>Eşleşme</span><b>${okR ? '<span class="status done">✅ Kayıtlar eşleşiyor</span>' : '<span class="status down">⚠️ Fark var</span>'}</b></div>`;
+  document.getElementById('ramt').max = Math.max(0, Math.floor(w.free));
+  const inv = I.find(x => x.id === DOC), pay = AD.pays.find(x => x.id === DOC), a = AD.app;
+  document.getElementById('docP').hidden = !(inv || pay);
+  const head = `<div class="kv-list"><div><span>Düzenleyen</span><b>Oyun Dünyası Teknoloji A.Ş.</b></div><div><span>Alıcı</span><b>${esc(a.company)}</b></div><div><span>VKN</span><b>${a.tax}</b></div><div><span>Fatura adresi</span><b>${esc(a.addr)}</b></div>`;
+  if (inv) document.getElementById('doc').innerHTML = head + `<div><span>Fatura no</span><b>${inv.id}</b></div><div><span>Dönem</span><b>${ym(inv.ym)}</b></div></div>
+    <table class="table" style="margin-top:8px"><thead><tr><th>Kampanya</th><th>Tutar</th></tr></thead><tbody>${Object.entries(inv.rows).map(([id, v]) => { const c = adCamp(id); return `<tr><td>${c ? esc(c.name) : id} <small class="muted">${id}</small></td><td>${adTL(v)}</td></tr>`; }).join('')}
+    <tr><td><b>Ara toplam</b></td><td>${adTL(inv.net)}</td></tr><tr><td>KDV %20</td><td>${adTL(inv.kdv)}</td></tr><tr><td><b>Genel toplam</b></td><td><b>${adTL(inv.tot)}</b></td></tr></tbody></table>
+    <p class="muted" style="font-weight:700;margin-top:8px">${inv.st === 'acik' ? 'Dönem sürüyor; fatura ay sonunda kesinleşir.' : 'Tutar reklam bakiyesinden tahsil edilmiştir.'} Bu belge bilgilendirme amaçlıdır.</p>`;
+  if (pay) document.getElementById('doc').innerHTML = head + `<div><span>Dekont no</span><b>${pay.id}</b></div><div><span>Tarih</span><b>${fmtDT(pay.at)}</b></div><div><span>Yöntem</span><b>${esc(pay.method)}</b></div><div><span>Tutar</span><b>${adTL(pay.amt)}</b></div></div><p class="muted" style="font-weight:700;margin-top:8px">Bakiye yükleme dekontu. Yüklenen tutar reklam harcamalarında kullanılır; KDV harcama faturasında gösterilir.</p>`;
+}
+document.getElementById('tab').onclick = e => { const b = e.target.closest('[data-t]'); if (b) { TAB = b.dataset.t; draw(); } };
+document.getElementById('tbl').onclick = e => { const b = e.target.closest('[data-doc]'); if (b) { DOC = DOC === b.dataset.doc ? '' : b.dataset.doc; draw(); if (DOC) document.getElementById('docP').scrollIntoView({behavior: 'smooth'}); } };
+document.getElementById('pr').onclick = () => window.print();
+document.getElementById('ref').onclick = () => { if (adRefund(document.getElementById('ramt').value, document.getElementById('rwhy').value)) { document.getElementById('ramt').value = ''; document.getElementById('rwhy').value = ''; TAB = 'iade'; draw(); } };
+adRefresh();
+</script>
+</body>
+</html>

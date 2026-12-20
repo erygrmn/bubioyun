@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ad Performance – Oyun Dünyası</title>
+<meta name="description" content="Report of impressions, clicks, valid engagements and cost. Filter by campaign, placement and date and export as CSV. Invalid traffic is removed from the report.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="reklamveren" data-ad="perf">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span><a href="reklamveren-paneli.html" data-orig="Reklamveren Paneli">Advertiser Panel</a><span class="sep">›</span>Ad Performance</div>
+        <h1><span class="hi">📊</span>Ad Performance</h1>
+        <p class="lead" data-orig="Gösterim, tıklama, geçerli etkileşim ve maliyet raporu. Kampanya, alan ve tarihe göre filtrele, CSV olarak dışa aktar. Geçersiz trafik rapordan ayıklanır.">Report of impressions, clicks, valid engagements and cost. Filter by campaign, placement and date and export as CSV. Invalid traffic is removed from the report.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">📊</span></div>
+      </section>
+      <nav class="panel acct-nav" id="aNav" aria-label="Advertiser menu"></nav>
+
+      <div id="lock"></div>
+      <div id="main">
+      <section class="panel"><div class="grid cols-3" style="align-items:end">
+        <div class="field"><label for="camp" data-orig="Kampanya">Campaign</label><select class="select" id="camp"></select></div>
+        <div class="field"><label for="slot" data-orig="Reklam alanı">Ad placement</label><select class="select" id="slot"></select></div>
+        <div class="field"><label data-orig="Dönem">Period</label><div class="seg" id="per"></div></div></div></section>
+      <div class="grid cols-4" id="stats"></div>
+      <div class="grid" style="grid-template-columns:1.5fr 1fr;gap:18px;align-items:start">
+        <div>
+          <section class="panel glow"><div class="panel-head"><h2 id="chartT" data-orig="📈 Günlük Geçerli Gösterim">📈 Daily Valid Impressions</h2></div><div id="chart"></div></section>
+        </div>
+        <div>
+          <section class="panel"><div class="panel-head"><h2 data-orig="📖 Metrik Tanımları">📖 Metric Definitions</h2></div><div class="kv-list">
+            <div><span data-orig="Gösterim">Impressions</span><b data-orig="Reklamın en az %50’si 1 sn ekranda kaldı">At least 50% of the ad was on screen for 1 s</b></div>
+            <div><span data-orig="Geçersiz trafik">Invalid traffic</span><b data-orig="Bot, tekrar yenileme ve hileli tıklamalar">Bots, repeated reloads and fraudulent clicks</b></div>
+            <div><span data-orig="Geçerli gösterim">Valid impressions</span><b data-orig="Gösterim − geçersiz trafik">Impressions − invalid traffic</b></div>
+            <div><span data-orig="Tıklama">Clicks</span><b data-orig="Geçerli gösterimden gelen tekil tıklama">Unique clicks from valid impressions</b></div>
+            <div><span data-orig="Etkileşim">Engagement</span><b data-orig="Tamamlanan video izleme veya oyun arası etkileşim">Completed video view or interstitial engagement</b></div>
+            <div><span data-orig="Maliyet">Cost</span><b data-orig="Yalnız geçerli gösterimler ücretlendirilir (CPM)">Only valid impressions are charged (CPM)</b></div>
+            <div><span>CTR</span><b data-orig="Tıklama ÷ geçerli gösterim">Clicks ÷ valid impressions</b></div></div>
+            <p class="muted" style="font-weight:700;margin-top:8px" data-orig="Tanımlar sabittir; raporlar arasında değişmez. Veriler günde bir kez kesinleşir.">Definitions are fixed and do not change between reports. Data is finalised once a day.</p></section>
+          <a class="btn btn-ghost btn-block" href="reklam-butcesi.html" data-orig="💰 Reklam bütçesi">💰 Ad budget</a>
+        </div>
+      </div>
+      <section class="panel"><div class="panel-head"><h2 data-orig="📋 Kampanya Bazında">📋 By Campaign</h2><button type="button" class="btn btn-ghost btn-sm" id="csv" data-orig="⬇️ CSV dışa aktar">⬇️ Export CSV</button></div><div class="tbl-wrap" id="tbl"></div></section>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/account.js"></script>
+<script src="../assets/js/world.js"></script>
+<script src="../assets/js/quests.js"></script>
+<script src="../assets/js/leaders.js"></script>
+<script src="../assets/js/social.js"></script>
+<script src="../assets/js/ads.js"></script>
+<script>
+let PRD = 30, INIT = false;
+const PRDS = [[7, '7 gün'], [30, '30 gün'], [90, '90 gün'], [0, 'Tümü']];
+// Bir kampanyanın günlük satırları, alan filtresine göre CPM payıyla bölünür
+function rows(c, slot) {
+  const S = adSim(c), from = PRD ? D0(NOW) - (PRD - 1) * DAY : 0;
+  const share = slot ? (c.slots.includes(slot) ? AD_SLOTS[slot][4] / c.slots.reduce((a, k) => a + AD_SLOTS[k][4], 0) : 0) : 1;
+  return S.filter(d => d.t >= from).map(d => ({t: d.t, imp: d.imp * share, bad: d.bad * share, clk: d.clk * share, eng: d.eng * share, cost: d.cost * share}));
+}
+function agg(R) { const s = k => adSumK(R, k), imp = s('imp'), bad = s('bad'), val = imp - bad, clk = s('clk'), cost = s('cost');
+  return {imp, bad, val, clk, eng: s('eng'), cost, ctr: val ? clk / val : 0, cpm: val ? cost / val * 1000 : 0, cpc: clk ? cost / clk : 0}; }
+function data() { const cid = document.getElementById('camp').value, slot = document.getElementById('slot').value;
+  return AD.camps.filter(c => (!cid || c.id === cid) && adSim(c).length).map(c => [c, rows(c, slot)]); }
+const pct = x => (x * 100).toFixed(2).replace('.', ',') + '%';
+function draw() {
+  const ok = adApproved();
+  document.getElementById('lock').innerHTML = ok ? '' : adLock();
+  document.getElementById('main').hidden = !ok;
+  if (!ok) return;
+  if (!INIT) { INIT = true;
+    document.getElementById('camp').innerHTML = '<option value="">Tüm kampanyalar</option>' + AD.camps.filter(c => adSim(c).length).map(c => `<option value="${c.id}">${c.cr.ic} ${esc(c.name)}</option>`).join('');
+    document.getElementById('slot').innerHTML = '<option value="">Tüm alanlar</option>' + Object.entries(AD_SLOTS).map(([k, s]) => `<option value="${k}">${s[0]} ${s[1]}</option>`).join('');
+    if (adQ('id') && adCamp(adQ('id'))) document.getElementById('camp').value = adQ('id'); }
+  document.getElementById('per').innerHTML = PRDS.map(([k, n]) => `<button type="button" data-v="${k}" class="${k === PRD ? 'on' : ''}">${n}</button>`).join('');
+  const D = data(), T = agg(D.flatMap(x => x[1]));
+  document.getElementById('stats').innerHTML = statsHTML([['👁️', fmt(Math.round(T.val)), 'Geçerli gösterim'], ['🖱️', fmt(Math.round(T.clk)), 'Tıklama · CTR ' + pct(T.ctr)], ['🎮', fmt(Math.round(T.eng)), 'Geçerli etkileşim'], ['💸', adTL(T.cost), 'Maliyet']]);
+  const days = PRD || Math.max(7, Math.min(90, Math.ceil((D0(NOW) - Math.min(...D.flatMap(x => x[1].map(d => d.t)).concat(D0(NOW)))) / DAY) + 1)), v = Array(days).fill(0);
+  D.forEach(([c, R]) => R.forEach(d => { const i = days - 1 - Math.round((D0(NOW) - d.t) / DAY); if (i >= 0) v[i] += d.imp - d.bad; }));
+  const step = Math.ceil(days / 14), B = [], BL = [];   // en fazla 14 çubuk: günler gruplanır
+  for (let i = days % step ? days % step - step : 0; i < days; i += step) { let t = 0; for (let j = Math.max(0, i); j < i + step; j++) t += v[j]; B.push(Math.round(t)); BL.push((d => d.getDate() + '/' + (d.getMonth() + 1))(new Date(D0(NOW) - (days - 1 - Math.max(0, i)) * DAY))); }
+  document.getElementById('chartT').textContent = step > 1 ? `📈 Geçerli Gösterim (${step} günlük)` : '📈 Günlük Geçerli Gösterim';
+  document.getElementById('chart').innerHTML = D.length ? barChart(B, BL, 'var(--cyan)', 160) : '<div class="empty-state"><span class="e">📊</span>Bu filtrede veri yok.</div>';
+  document.getElementById('tbl').innerHTML = D.length ? `<table class="table"><thead><tr><th>Kampanya</th><th>Gösterim</th><th>Geçersiz</th><th>Geçerli</th><th>Tıklama</th><th>CTR</th><th>Etkileşim</th><th>Maliyet</th><th>CPM</th><th>CPC</th></tr></thead><tbody>${D.map(([c, R]) => { const a = agg(R);
+    return `<tr><td><b>${c.cr.ic} ${esc(c.name)}</b><br>${adPill(AD_CST, c.st)}</td><td>${fmt(Math.round(a.imp))}</td><td class="red">−${fmt(Math.round(a.bad))}</td><td><b>${fmt(Math.round(a.val))}</b></td><td>${fmt(Math.round(a.clk))}</td><td>${pct(a.ctr)}</td><td>${fmt(Math.round(a.eng))}</td><td>${adTL(a.cost)}</td><td>${adTL(a.cpm)}</td><td>${a.clk ? adTL(a.cpc) : '—'}</td></tr>`; }).join('')}</tbody></table>`
+    : '<div class="empty-state"><span class="e">📋</span>Raporlanacak kampanya yok.</div>';
+}
+document.getElementById('per').onclick = e => { const b = e.target.closest('[data-v]'); if (b) { PRD = Number(b.dataset.v); draw(); } };
+document.getElementById('camp').onchange = draw; document.getElementById('slot').onchange = draw;
+document.getElementById('csv').onclick = () => {
+  const D = data(); if (!D.length) { toast('✖ Dışa aktarılacak veri yok'); return; }
+  const q = x => '"' + String(x).replace(/"/g, '""') + '"', n = x => (Math.round(x * 100) / 100).toFixed(2);
+  const L = [['tarih', 'kampanya_id', 'kampanya', 'gosterim', 'gecersiz', 'gecerli_gosterim', 'tiklama', 'etkilesim', 'maliyet_tl'].join(',')];
+  D.forEach(([c, R]) => R.forEach(d => L.push([dKey(d.t), c.id, q(c.name), Math.round(d.imp), Math.round(d.bad), Math.round(d.imp - d.bad), Math.round(d.clk), Math.round(d.eng), n(d.cost)].join(','))));
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + L.join('\n')], {type: 'text/csv;charset=utf-8'})); a.download = 'reklam-performansi-' + dKey(NOW) + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+  toast('⬇️ ' + (L.length - 1) + ' satır dışa aktarıldı');
+};
+adRefresh();
+</script>
+</body>
+</html>

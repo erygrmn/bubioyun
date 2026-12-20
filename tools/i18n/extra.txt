@@ -5512,3 +5512,571 @@ Skor {0} (sandbox)	Score {0} (sandbox)
 ilk görülme {0}	first seen {0}
 son görülme {0}	last seen {0}
 son yüklenen {0}	latest upload {0}
+# Geliştirici paneli (184–205)
+(harcanan) · en fazla günlük ×	(spent) · at most daily ×
+) altına inemez	)
+) aşamaz	)
+). Önce bakiye yükle	). Top up your balance first
+, günlük	, daily
+/gün	/day
+13 yaş altına davranışsal hedefleme yapılmaz	No behavioural targeting of under-13s
+13 yaş altına yalnız bağlamsal reklam	Contextual ads only for under-13s
+13 yaş altına “	Ads are not shown to under-13s in “
+13 yaş altına “{0}” alanında reklam gösterilmez	Ads are not shown to under-13s in the “{0}” placement
+13 yaş altını içeren kitlelerde yalnız bağlamsal (sayfa içeriğine göre) hedefleme kullanılır	Audiences that include under-13s can only use contextual (page content) targeting
+13 yaş ve üstü	13 and over
+16:9 · en fazla 30 sn	16:9 · max 30 s
+18 yaş ve üstü	18 and over
+1️⃣ Hedef	1️⃣ Objective
+2️⃣ Kreatif	2️⃣ Creative
+3️⃣ Reklam Alanları	3️⃣ Ad Placements
+4️⃣ Hedef Kitle	4️⃣ Target Audience
+5️⃣ Tarih ve Bütçe	5️⃣ Dates and Budget
+<br><small class="gold">⏳ yeni sürüm onayda</small>	<br><small class="gold">⏳ new version in review</small>
+<p class="muted" style="font-weight:700">İnceleme genellikle 1–2 iş günü sürer.</p><button type="button" class="btn btn-ghost btn-block" id="wd">↩️ Başvuruyu geri çek</button>	<p class="muted" style="font-weight:700">Review usually takes 1–2 business days.</p><button type="button" class="btn btn-ghost btn-block" id="wd">↩️ Withdraw application</button>
+<span class="status done">✅ Kayıtlar eşleşiyor</span>	<span class="status done">✅ Records match</span>
+<span class="status wait">⏳ Yeni sürüm onayda</span>	<span class="status wait">⏳ New version in review</span>
+Ad soyad	Full name
+Aktif ve geçmiş reklam kampanyaların; durum, harcama ve tarih. Duraklat, düzenle veya raporu aç. Yayında her zaman onaylı sürüm gösterilir.	Your active and past ad campaigns with status, spend and dates. Pause, edit or open the report. The approved version is always the one that runs.
+Alanları incele ›	Browse placements ›
+Ana sayfa üst banner	Home page top banner
+Ana sayfanın en üstünde, oyun vitrininin üzerinde.	At the very top of the home page, above the game showcase.
+Ara toplam	Subtotal
+Ataşehir, İstanbul	Ataşehir, Istanbul
+Aylık faturalar, bakiye yüklemeleri, iadeler ve dönem kayıtları. Belgeyi görüntüle, yazdır veya bir kayıt için destek iste. Tüm kayıtlar bakiyenle eşleştirilir.	Monthly invoices, balance top-ups, refunds and period records. View or print a document, or ask for support about a record. All records are reconciled with your balance.
+Aynı anda en fazla 10 açık kampanyan olabilir	You can have at most 10 open campaigns at a time
+Aynı e-postayla günde en fazla 3 talep gönderilebilir	At most 3 requests per day can be sent from the same email
+Bakiye yükle	Top up balance
+Bakiye yükleme	Balance top-up
+Bakiye yükleme dekontu. Yüklenen tutar reklam harcamalarında kullanılır; KDV harcama faturasında gösterilir.	Balance top-up receipt. The amount is used for ad spend; VAT is shown on the spend invoice.
+Banner, oyun arası, ödüllü video ve sponsor alanları. Boyut, cihaz, fiyat, sıklık sınırı ve önümüzdeki 7 günün boş envanterini incele, alanı önizle.	Banner, interstitial, rewarded video and sponsor placements. Check size, devices, price, frequency cap and free inventory for the next 7 days, and preview the placement.
+Başlangıç tarihi geçmişte olamaz	The start date cannot be in the past
+Başlangıç ve bitiş tarihini seç	Choose start and end dates
+Başlık ve metin içerik denetiminden geçer	Headline and text go through content moderation
+Başvurunu geri çektin; yeniden başvurabilirsin	You withdrew your application; you can apply again
+Beslenme çantasına Kıtır	Kıtır for the lunchbox
+Bir oyun seç	Choose a game
+Biten kampanya düzenlenemez	A finished campaign cannot be edited
+Bitiş tarihi başlangıçtan önce olamaz	The end date cannot be before the start date
+Bot, tekrar yenileme ve hileli tıklamalar	Bots, repeated reloads and fraudulent clicks
+Bu ay harcama	Spend this month
+Bu belge bilgilendirme amaçlıdır.	This document is for information only.
+Bu filtrede kampanya yok.	No campaigns match this filter.
+Bu filtrede veri yok.	No data for this filter.
+Bu kapsam için en erken teslim	Earliest delivery for this scope is
+Bu kapsam için en erken teslim {0} hafta sonra	Earliest delivery for this scope is {0} weeks from now
+Bu kapsam için en erken teslim:	Earliest delivery for this scope:
+Bölüm aralarında, en fazla 10 dakikada bir, 5 sn sonra geçilebilir.	Between levels, at most once every 10 minutes, skippable after 5 s.
+Bütçe	Budget
+Bütçe artışı için kullanılabilir bakiye yetersiz (	Not enough available balance for the budget increase (
+Bütçe artışı için kullanılabilir bakiye yetersiz ({0})	Not enough available balance for the budget increase ({0})
+Bütçe ve bitiş tarihi hemen uygulanır; kreatif, alan ve kitle değişiklikleri yeni sürüm olarak onaya gider, bu sırada onaylı sürüm yayında kalır.	Budget and end date apply immediately; creative, placement and audience changes go to review as a new version while the approved version keeps running.
+Bütçe ›	Budget ›
+Bütçe, harcanan tutarın altına indirilemez	The budget cannot be set below the amount already spent
+Bütçe, süre ve lisans ihtiyacı netleşir	Budget, timeline and licensing needs are clarified
+Bütçe/tarih güncellendi	Budget/dates updated
+Bütçe: toplam	Budget: total
+Bütçe: toplam {0}, günlük {1}	Budget: total {0}, daily {1}
+Cinsel yönelim	Sexual orientation
+Dekont no	Receipt no.
+Din ve inanç	Religion and belief
+Doğu Anadolu	Eastern Anatolia
+Durdurulan kampanyanın kalan bütçesi hemen serbest kalır	The remaining budget of a stopped campaign is released immediately
+Dönem sürüyor; fatura ay sonunda kesinleşir.	The period is ongoing; the invoice is finalised at month end.
+Düzenlenip yeniden onaya gönderildi	Edited and resubmitted for review
+Düzenleyen	Issued by
+En az 500 ₺. Yüklemeler	Minimum ₺500. Top-ups appear in
+En az bir bölge seç	Choose at least one region
+En az bir cihaz seç	Choose at least one device
+En az bir hedef seç	Choose at least one goal
+En az bir reklam alanı seç	Choose at least one ad placement
+En az bir yaş grubu seç	Choose at least one age group
+En az {0} (harcanan) · en fazla günlük × {1} gün	At least {0} (spent) · at most daily × {1} days
+En az {0} ₺ yükleyebilirsin	You can top up at least ₺{0}
+En fazla 10 kayıtlı kitlen olabilir	You can have at most 10 saved audiences
+En fazla 3 bekleyen sponsorluk başvurun olabilir	You can have at most 3 pending sponsorship applications
+En fazla kullanılabilir bakiye (	At most the available balance (
+En fazla kullanılabilir bakiye ({0}) iade edilebilir	At most the available balance ({0}) can be refunded
+Etkileşim	Engagement
+Etkileşim hedefi için ödüllü video veya oyun arası alanı seç	For the engagement objective choose the rewarded video or interstitial placement
+Etkinlik / fuar	Event / trade fair
+Etnik köken	Ethnic origin
+Eğitici içerik	Educational content
+Eğitim kurumu	Educational institution
+Eğitim, tanıtım veya çalışan iletişimi için kurumuna özel oyun iste. Amacını, kapsamını ve iletişim bilgini bırak; talebin satış ve geliştirme ekiplerince değerlendirilir.	Request a custom game for your organisation for training, promotion or employee communication. Leave your purpose, scope and contact details; our sales and development teams review the request.
+Eşleşme	Match
+Fatura adresi	Billing address
+Fatura adresini tam yaz	Enter the full billing address
+Fatura dönemi	Billing periods
+Fatura e-postası	Billing email
+Fatura no	Invoice no.
+Fatura ve Ödeme	Invoices and Payments
+Fatura ve Ödeme Geçmişi	Invoice and Payment History
+Fatura ve Ödeme Geçmişi – Oyun Dünyası	Invoice and Payment History – Oyun Dünyası
+Faturalanan (KDV dahil)	Invoiced (incl. VAT)
+Faturalanan net	Invoiced net
+Finans	Finance
+Firma unvanı	Company name
+Firma unvanını tam yaz	Enter the full company name
+Firma ve reklam uygunluğu onaylandı	Company and ad eligibility approved
+Fırında pişmiş, kızartılmamış atıştırmalık.	Baked, not fried snacks.
+Geliştirme ekibi kapsamı değerlendiriyor	The development team is assessing the scope
+Geliştirme süresi	Development time
+Genel toplam	Grand total
+Genç oyuncular – yarış/aksiyon	Young players – racing/action
+Geçerli	Valid
+Geçerli bir fatura e-postası yaz	Enter a valid billing email
+Geçerli bir yetkili e-postası yaz	Enter a valid contact email
+Geçerli etkileşim	Valid engagements
+Geçerli gösterim	Valid impressions
+Geçerli gösterim (30 gün)	Valid impressions (30 days)
+Geçerli gösterimden gelen tekil tıklama	Unique clicks from valid impressions
+Geçersiz	Invalid
+Geçersiz trafik	Invalid traffic
+Görsel (PNG/JPG/GIF, en fazla 1 MB)	Image (PNG/JPG/GIF, max 1 MB)
+Gösterim	Impressions
+Gösterim − geçersiz trafik	Impressions − invalid traffic
+Gösterim, tıklama, geçerli etkileşim ve maliyet raporu. Kampanya, alan ve tarihe göre filtrele, CSV olarak dışa aktar. Geçersiz trafik rapordan ayıklanır.	Report of impressions, clicks, valid engagements and cost. Filter by campaign, placement and date and export as CSV. Invalid traffic is removed from the report.
+Güneydoğu Anadolu	Southeastern Anatolia
+Günlük (₺)	Daily (₺)
+Günlük bütçe	Daily budget
+Günlük bütçe (₺)	Daily budget (₺)
+Günlük bütçe en az	Daily budget must be at least
+Günlük bütçe en az {0} ₺ olmalı	Daily budget must be at least ₺{0}
+Günlük harcama günlük bütçeyi asla geçmez	Daily spend never exceeds the daily budget
+Günlük tahmini gösterim	Estimated daily impressions
+Günlük ve toplam bütçe asla aşılmaz	Daily and total budgets are never exceeded
+Gıda ve içecek	Food and beverage
+Hak modeli	Rights model
+Hak sahipliği	Ownership
+Hak sahipliği modelini seç	Choose an ownership model
+Haklar platformda kalır, marka lisans alır	Rights stay with the platform, the brand gets a licence
+Hangi konuyu anlatacak, kimler oynayacak, kaç bölüm, ölçmek istediğiniz sonuçlar…	What topic it covers, who will play, how many levels, what results you want to measure…
+Harcama / bütçe	Spend / budget
+Hassas kategoriler	Sensitive categories
+Hassas kategorilerle hedefleme yok	No targeting by sensitive categories
+Hassas veri kategorileriyle hedefleme yapılamaz	Targeting by sensitive data categories is not allowed
+Hedef Kitle	Target Audience
+Hedef Kitle Seçimi	Target Audience
+Hedef Kitle Seçimi – Oyun Dünyası	Target Audience – Oyun Dünyası
+Hedef bağlantı	Destination link
+Hedef bağlantı https:// ile başlayan geçerli bir adres olmalı	The destination link must be a valid address starting with https://
+Hedef bağlantı reklam politikasına aykırı bir siteye gidiyor	The destination link goes to a site that violates the ad policy
+Hedef yaş	Target age
+Hedef, kreatif, reklam alanı, tarih ve bütçe belirleyip kampanyanı onaya gönder. İçerik, bütçe ve yaş politikası kontrol edilir.	Set the objective, creative, placements, dates and budget, then send your campaign for review. Content, budget and age policy are checked.
+Hedefleme türü	Targeting type
+Hedefler	Goals
+Henüz fatura dönemi yok.	No billing periods yet.
+Henüz kampanyan yok. İlk kampanyanı oluştur.	You have no campaigns yet. Create your first one.
+Henüz sponsorluk başvurun yok.	You have no sponsorship applications yet.
+Henüz talebin yok.	You have no requests yet.
+Henüz talebin yok. Kurumsal talep için reklamveren hesabı gerekmez.	You have no requests yet. No advertiser account is needed for a corporate request.
+Henüz ödeme yok.	No payments yet.
+Kampanya	Campaign
+Kampanya Oluştur	Create Campaign
+Kampanya Oluştur – Oyun Dünyası	Create Campaign – Oyun Dünyası
+Kampanya adı	Campaign name
+Kampanya adı 3–60 karakter olmalı	Campaign name must be 3–60 characters
+Kampanya bulunamadı	Campaign not found
+Kampanya duraklatılmış değil	The campaign is not paused
+Kampanya durduruldu; kalan bütçe serbest bırakıldı	Campaign stopped; remaining budget released
+Kampanya en fazla 90 gün sürebilir	A campaign can run for at most 90 days
+Kampanya hedefini seç	Choose a campaign objective
+Kampanya tarihi sona erdi	Campaign end date passed
+Kampanya yok.	No campaigns.
+Kampanya zaten kapalı	The campaign is already closed
+Kampanyalara bloke	Held for campaigns
+Kampanyalarım	My Campaigns
+Kampanyalarım – Oyun Dünyası	My Campaigns – Oyun Dünyası
+Kampanyalarım ›	My campaigns ›
+Kampanyalarının bütçe, gösterim ve performans özeti tek ekranda. Yeni kampanya oluştur veya raporlara geç.	Budget, impressions and performance of your campaigns on one screen. Create a new campaign or go to reports.
+Kamu	Public sector
+Kapalı kampanyanın bütçesi değişmez	A closed campaign's budget cannot change
+Kapsam	Scope
+Kapsamlı oyun + kampanya	Full game + campaign
+Kapsamı anlat (en az 30 karakter)	Describe the scope (at least 30 characters)
+Kategori sayfası başlığında “… sunar” rozeti.	A “presented by …” badge in the category page header.
+Katılım ve ödül koşulları	Entry and prize terms
+Katılım ve ödül koşullarını yaz (en az 20 karakter)	Write the entry and prize terms (at least 20 characters)
+Katılım yaşı	Entry age
+Kayıtlı kitle	Saved audience
+Kayıtlı kitle seç…	Choose a saved audience…
+Kayıtlı kitlen yok.	You have no saved audiences.
+Kazanan sayısı	Number of winners
+Kazanan sayısı 1–100 olmalı	Number of winners must be 1–100
+Kenar banner	Side banner
+Kesin konum	Precise location
+Kesin konum kullanılmaz, yalnız bölge	No precise location, region only
+Kimler katılabilir, sıralama nasıl belirlenir, ödüller nasıl teslim edilir…	Who can enter, how ranking works, how prizes are delivered…
+Kitle adı	Audience name
+Kitle adı 3–40 karakter olmalı	Audience name must be 3–40 characters
+Kitle en az 1.000 kişiden küçükse reklam gösterilmez	Ads are not shown if the audience is smaller than 1,000 people
+Kredi kartı (3D Secure)	Credit card (3D Secure)
+Kredi kartı ••4417	Credit card ••4417
+Kripto yatırım	Crypto investment
+Kullanılabilir	Available
+Kullanılabilir bakiye	Available balance
+Kullanılabilir bakiye yetersiz (	Not enough available balance (
+Kullanılabilir bakiye yetersiz ({0}). Önce bakiye yükle	Not enough available balance ({0}). Top up your balance first
+Kumar ve bahis	Gambling and betting
+Kurum adı	Organisation name
+Kurum adını yaz	Enter the organisation name
+Kurumsal Oyun	Corporate Game
+Kurumsal Oyun Talebi	Corporate Game Request
+Kurumsal Oyun Talebi – Oyun Dünyası	Corporate Game Request – Oyun Dünyası
+Kıtır Atıştırmalık A.Ş.	Kıtır Snacks Inc.
+Kıtır Kupası	Kıtır Cup
+Kıtır Mısır kışa hazır!	Kıtır Corn is ready for winter!
+Kış Kampanyası – Kıtır Mısır	Winter Campaign – Kıtır Corn
+Logo + “sunar” rozeti	Logo + “presents” badge
+Marka / ürün	Brand / product
+Marka bilinirliği	Brand awareness
+Marka varlıklarının (logo, karakter, müzik) kullanım hakkını onayla	Confirm you hold the rights to the brand assets (logo, characters, music)
+Markan adına ödüllü bir turnuva düzenle. Turnuva adı, sponsor görseli, tarih ve ödül bilgilerini gönder; ödül, marka ve yarışma koşulları incelenir.	Run a prize tournament in your brand's name. Send the name, sponsor image, dates and prize; the prize, brand and competition terms are reviewed.
+Markana özel bir oyun yaptır. Oyun fikrini, hedefini ve teslim kapsamını gönder; teklif ve hak sahipliği onayından sonra geliştirme başlar.	Get a custom game made for your brand. Send the idea, goal and delivery scope; development starts after the offer and ownership are agreed.
+Medya ve eğlence	Media and entertainment
+Metin	Text
+Mini oyun (1 bölüm)	Mini game (1 level)
+Mobil alt banner	Mobile bottom banner
+Müşteri sadakati	Customer loyalty
+Nakit ödül verilemez	Cash prizes are not allowed
+Nakit ödül verilmez; coin, ürün veya hediye çeki olabilir	No cash prizes; coins, products or gift vouchers are allowed
+Numara verilir ve e-postana iletilir	A number is assigned and emailed to you
+Okula Dönüş – Bulmaca Severler	Back to School – Puzzle Fans
+Onaya gönderildi	Sent for review
+Onaya gönderilen kampanyanın kalan bütçesi bakiyende bloke edilir	The remaining budget of a submitted campaign is held from your balance
+Onaylandı. Turnuva takvimine eklendi.	Approved. Added to the tournament calendar.
+Ortak kullanım (marka + platform)	Shared use (brand + platform)
+Ortalama CPM	Average CPM
+Oyun Dünyası’nda reklam vermek için firma kaydı oluştur. Firma, yetkili, fatura ve sözleşme bilgileri incelenir; bazı sektörler reklam veremez.	Register your company to advertise on Oyun Dünyası. Company, contact, billing and contract details are reviewed; some sectors cannot advertise.
+Oyun arası geçiş	Interstitial
+Oyun fikri	Game idea
+Oyun fikrini anlat (en az 30 karakter)	Describe the game idea (at least 30 characters)
+Oyun hakları markaya geçer	Game rights transfer to the brand
+Oyun listelerinin sağ sütununda.	In the right column of game lists.
+Oyuncak ve hobi	Toys and hobbies
+Oyuncu ne yapacak, marka oyunda nasıl yer alacak?	What will the player do, and how will the brand appear in the game?
+Oyuncu ödül için kendi isteğiyle izler; izleme tamamlanınca sayılır.	Players choose to watch for a reward; counted when the view completes.
+Oyuncudan pazarlama verisi toplamak sponsorlu oyunlarda yasaktır	Collecting marketing data from players is forbidden in sponsored games
+Oyunculardan pazarlama verisi toplama	Collect marketing data from players
+Oyunda kullanılacak marka varlıklarının (logo, karakter, müzik) kullanım hakkı bizde.	We hold the rights to the brand assets (logo, characters, music) used in the game.
+Pazarlama Müdürü	Marketing Manager
+Perakende	Retail
+Performans ›	Performance ›
+Platformun oyuncularının önemli bölümü 18 yaş altıdır.	A large share of the platform's players are under 18.
+Raporlanacak kampanya yok.	No campaigns to report.
+Reklam Alanları	Ad Placements
+Reklam Alanları – Oyun Dünyası	Ad Placements – Oyun Dünyası
+Reklam Bütçesi	Ad Budget
+Reklam Bütçesi – Oyun Dünyası	Ad Budget – Oyun Dünyası
+Reklam Performansı	Ad Performance
+Reklam Performansı – Oyun Dünyası	Ad Performance – Oyun Dünyası
+Reklam alanı	Ad placement
+Reklam başlığı	Ad headline
+Reklam başlığı 3–40 karakter olmalı	Ad headline must be 3–40 characters
+Reklam içerik politikasını onaylamalısın	You must accept the ad content policy
+Reklam metni 10–90 karakter olmalı	Ad text must be 10–90 characters
+Reklam metni burada görünür.	Ad text appears here.
+Reklam vermek için önce reklamveren başvurusu yapmalısın	To advertise, first apply for an advertiser account
+Reklam, bu kategorilerde oynayan 13 yaş üstü oyunculara gösterilir.	The ad is shown to players over 13 who play these categories.
+Reklam, seçili kategorilerdeki sayfalarda gösterilir; oyuncu profili kullanılmaz.	The ad is shown on pages in the selected categories; player profiles are not used.
+Reklamlarımın çocuklara uygun içerik politikasına uyacağını onaylıyorum.	I confirm my ads will follow the child-appropriate content policy.
+Reklamveren Başvurusu	Advertiser Application
+Reklamveren Başvurusu – Oyun Dünyası	Advertiser Application – Oyun Dünyası
+Reklamveren Paneli	Advertiser Panel
+Reklamveren Paneli – Oyun Dünyası	Advertiser Panel – Oyun Dünyası
+Reklamveren başvurun inceleniyor	Your advertiser application is under review
+Reklamveren başvurun reddedildi	Your advertiser application was rejected
+Reklamveren hesabın zaten onaylı	Your advertiser account is already approved
+Reklamveren menüsü	Advertiser menu
+Reklamveren sözleşmesini kabul etmelisin	You must accept the advertiser agreement
+Reklamın en az %50’si 1 sn ekranda kaldı	At least 50% of the ad was on screen for 1 s
+Reklamın kime gösterileceğini seç: izinli oyun kategorileri, cihaz, bölge ve yaş grubu. Çocuklara davranışsal hedefleme yapılmaz, hassas veri kullanılmaz.	Choose who sees your ad: allowed game categories, device, region and age group. No behavioural targeting of children and no sensitive data.
+Renk	Colour
+Satış ekibine yönlendirildi	Forwarded to the sales team
+Sağlık	Healthcare
+Sağlık durumu	Health condition
+Sektör	Sector
+Sektör seç	Choose a sector
+Sektör seç…	Choose a sector…
+Simge	Icon
+Siyasi görüş	Political opinion
+Siyasi reklam	Political ads
+Sonuçlanmamış bir iade talebin var	You already have a pending refund request
+Sponsor alanı	Sponsor slot
+Sponsor görseli (PNG/JPG, en fazla 1 MB, isteğe bağlı)	Sponsor image (PNG/JPG, max 1 MB, optional)
+Sponsor simgesi	Sponsor icon
+Sponsorlu Oyun	Sponsored Game
+Sponsorlu Oyun Talebi	Sponsored Game Request
+Sponsorlu Oyun Talebi – Oyun Dünyası	Sponsored Game Request – Oyun Dünyası
+Sponsorlu Turnuva	Sponsored Tournament
+Sponsorlu Turnuva Oluştur	Create Sponsored Tournament
+Sponsorlu Turnuva Oluştur – Oyun Dünyası	Create Sponsored Tournament – Oyun Dünyası
+Standart oyun (5–10 bölüm)	Standard game (5–10 levels)
+Sıralama, oyunun hile korumalı skorlarıyla belirlenir	Ranking uses the game's cheat-protected scores
+Tahmini erişim	Estimated reach
+Tahmini kullanıcı sayısı	Estimated number of users
+Tahmini kullanıcı sayısı en az 10 olmalı	Estimated number of users must be at least 10
+Talep alındı	Request received
+Talep amacını seç	Choose the purpose of the request
+Tamamlanan izleme / etkileşim	Completed views / engagements
+Tamamlanan video izleme veya oyun arası etkileşim	Completed video view or interstitial engagement
+Tanımlar sabittir; raporlar arasında değişmez. Veriler günde bir kez kesinleşir.	Definitions are fixed and do not change between reports. Data is finalised once a day.
+Tek seferde en fazla 500.000 ₺ yüklenebilir	At most ₺500,000 can be topped up at once
+Teklif hazırlandı	Offer prepared
+Teklif kabul edildi; sözleşme ve geliştirici ataması başladı	Offer accepted; contract and developer assignment started
+Teklif reddedildi	Offer declined
+Teknik kapsam ve takvim çıkarılır	Technical scope and schedule are drawn up
+Teknoloji	Technology
+Telefon (isteğe bağlı)	Phone (optional)
+Telefonda sayfa altına sabit küçük banner.	Small banner fixed to the bottom of the page on phones.
+Teslim kapsamı	Delivery scope
+Teslim kapsamını seç	Choose a delivery scope
+Toplam bütçe	Total budget
+Toplam bütçe (₺)	Total budget (₺)
+Toplam bütçe doldu, yayın durdu	Total budget used up, delivery stopped
+Toplam bütçe dolunca kampanya kendiliğinden durur	The campaign stops by itself when the total budget is used up
+Toplam bütçe günlük bütçeden az olamaz	Total budget cannot be less than the daily budget
+Toplam bütçe harcanan tutarın (	Total budget cannot go below the amount spent (
+Toplam bütçe harcanan tutarın ({0}) altına inemez	Total budget cannot go below the amount spent ({0})
+Toplam bütçe onaya gönderilince bakiyende bloke edilir	The total budget is held from your balance when sent for review
+Toplam bütçe şimdiye kadarki harcamanın altına inemez	Total budget cannot go below spend so far
+Toplam bütçe, günlük bütçe × gün sayısını (	Total budget cannot exceed daily budget × number of days (
+Toplam bütçe, günlük bütçe × gün sayısını ({0}) aşamaz	Total budget cannot exceed daily budget × number of days ({0})
+Toplam bütçe, günlük bütçe × gün sayısını aşamaz	Total budget cannot exceed daily budget × number of days
+Toplam harcama	Total spend
+Toplam ve günlük bütçe, harcama ve kalan tutar. Bütçeyi ayarla, bakiye yükle veya kampanyayı durdur. Harcama kontrolü limit aşımını engeller.	Total and daily budget, spend and remaining amount. Adjust budgets, top up or stop a campaign. Spend control prevents overruns.
+Toplam yükleme	Total top-ups
+Toplam ödül değeri (₺)	Total prize value (₺)
+Turnuva 1–30 gün sürmeli	The tournament must last 1–30 days
+Turnuva adı 4–40 karakter olmalı	Tournament name must be 4–40 characters
+Turnuva en erken 7 gün sonra başlar (inceleme ve duyuru)	A tournament starts at least 7 days out (review and announcement)
+Turnuva en erken 7 gün sonra başlayabilir (inceleme ve duyuru süresi)	A tournament can start at least 7 days from now (review and announcement time)
+Turnuva kurallarını kabul etmelisin	You must accept the tournament rules
+Turnuva takvimi ›	Tournament calendar ›
+Tutar (₺)	Amount (₺)
+Tutar reklam bakiyesinden tahsil edilmiştir.	The amount was charged to the ad balance.
+Tüm alanlar	All placements
+Tüm kampanyalar	All campaigns
+Tüm yaşlar	All ages
+Tüm yaşlar (çocuk dostu)	All ages (child-friendly)
+Tütün ve elektronik sigara	Tobacco and e-cigarettes
+Tıklama	Clicks
+Tıklama · CTR	Clicks · CTR
+Tıklama ÷ geçerli gösterim	Clicks ÷ valid impressions
+Vergi kimlik no	Tax ID no.
+Video (MP4/WebM, en fazla 10 MB)	Video (MP4/WebM, max 10 MB)
+Videoyu izle, oyunda 50 coin kazan.	Watch the video, earn 50 coins in game.
+Web sitesi trafiği	Website traffic
+Yalnız geçerli gösterimler ücretlendirilir (CPM)	Only valid impressions are charged (CPM)
+Yalnız kullanılabilir bakiye iade edilir; kampanyalara bloke tutar iade edilmez.	Only available balance can be refunded; amounts held for campaigns cannot.
+Yalnız yayındaki kampanya duraklatılabilir	Only a running campaign can be paused
+Yanıtlanacak teklif yok	No offer to respond to
+Yayında kampanya	Running campaigns
+Yayındaki onaylı sürüm	Approved version running
+Yazılı teklif ve örnek bölüm planı	Written offer and sample level plan
+Yaş grupları	Age groups
+Yeni acı soslu Kıtır Mısır marketlerde. Oyun arası en iyi atıştırmalık.	New spicy Kıtır Corn in stores. The best snack between games.
+Yeni aile boyu paket	New family-size pack
+Yeni sürüm onaya gönderildi; onaylı sürüm yayında kalır	New version sent for review; the approved version keeps running
+Yeni sürüm onaylandı ve yayına alındı	New version approved and live
+Yeni sürüm reddedildi:	New version rejected:
+Yeniden başlatıldı	Resumed
+Yetkili kişinin adını ve soyadını yaz	Enter the contact person's full name
+Yüklemeler	Top-ups
+bağlamsal	contextual
+bin gösterim	per 1,000 impressions
+boş/gün	free/day
+görünür.	.
+gösterim · 🖱️	impressions · 🖱️
+günlük)	days)
+ilgi alanı	interest
+kampanyasını düzenliyorsun (	campaign (
+kampanyasını düzenliyorsun ({0}). {1}	campaign ({0}). {1}
+kullanıcı ·	users ·
+kullanılabilir	available
+okudum; ödülleri süresinde teslim edeceğimi kabul ediyorum.	; I agree to deliver prizes on time.
+oyuncu/gün	players/day
+sabit rozet	fixed badge
+satır dışa aktarıldı	rows exported
+sıklık	frequency
+sıklık {0}/gün	frequency {0}/day
+tekil oyuncu / gün	unique players / day
+tüm kategoriler	all categories
+tıklama	clicks
+{0} Bu belge bilgilendirme amaçlıdır.	{0} This document is for information only.
+{0} boş/gün	{0} free/day
+{0} oyuncu/gün	{0} players/day
+{0} · {1} kullanıcı · {2}	{0} · {1} users · {2}
+{0}’den başlayan · en az {1} hafta	from {0} · at least {1} weeks
+· 📅 günlük	· 📅 daily
+· 🧒 13 yaş altına gösterilmez	· 🧒 not shown to under-13s
+· 🧒 13 yaş altına yok	· 🧒 not for under-13s
+Çalışan eğitimi / iç iletişim	Employee training / internal comms
+Ödül değeri en az 1.000 ₺ olmalı	Prize value must be at least ₺1,000
+Ödül türü	Prize type
+Ödül türü seç	Choose a prize type
+Ödüllü Video – Yeni Paket	Rewarded Video – New Pack
+Ödüllü video	Rewarded video
+Ödüllü video alanı için video kreatifi gerekli	The rewarded video placement needs a video creative
+Ölçülen	Measured
+Ölçüm:	Measured by:
+Ölçüm: {0}	Measured by: {0}
+Örn. Kıtır Kupası	E.g. Kıtır Cup
+Örn. dönem sonu kullanılmayan bakiye	E.g. unused balance at period end
+Örn: Genç yarış oyuncuları	E.g. Young racing players
+Ürün / marka tanıtımı	Product / brand promotion
+Ürün tanıtımı	Product promotion
+Ürün ödüllü turnuvalar 13 yaş altına açılamaz	Tournaments with product prizes cannot be open to under-13s
+Ürün ödüllü turnuvalar 13 yaş altına açılmaz	Tournaments with product prizes are not open to under-13s
+ödeme geçmişinde	payment history
+örnek bir markanın reklamveren paneli	a sample brand's advertiser panel
+İade talebin yok.	You have no refund requests.
+İade tutarı gir	Enter a refund amount
+İletişim bilgilerimin yalnız bu talep için işlenmesini kabul ediyorum (	I agree that my contact details are processed only for this request (
+İletişim bilgilerinin bu talep için işlenmesine onay vermelisin	You must consent to your contact details being processed for this request
+İletişim kişisinin adını ve soyadını yaz	Enter the contact person's full name
+İlgi alanı (oyun kategorisi, isteğe bağlı)	Interest (game category, optional)
+İlk 10 oyuncuya Kıtır kolisi ve 2.000 coin.	A box of Kıtır and 2,000 coins for the top 10 players.
+İngilizce	English
+İstenen teslim tarihi	Requested delivery date
+İç Anadolu	Central Anatolia
+’den başlayan · en az	and up · at least
+“{0}” sektörü Oyun Dünyası’nda reklam veremez	The “{0}” sector cannot advertise on Oyun Dünyası
+” alanında reklam gösterilmez	” placement
+” sektörü Oyun Dünyası’nda reklam veremez	” sector cannot advertise on Oyun Dünyası
+₺ olmalı	₺
+₺ yükleyebilirsin	₺
+↩️ İade Talebi	↩️ Refund Request
+↩️ İade iste	↩️ Request refund
+↩️ İade talebin alındı	↩️ Refund request received
+↩️ İadeler	↩️ Refunds
+− Reklam harcaması	− Ad spend
+− İadeler	− Refunds
+⏳ Bütçe/tarih uygulandı; kreatif değişikliği yeni sürüm olarak onaya gitti	⏳ Budget/dates applied; the creative change went to review as a new version
+⏳ Değerlendiriliyor	⏳ Under evaluation
+⏳ İnceleniyor	⏳ Under review
+⏸️ Duraklatıldı	⏸️ Paused
+⏸️ Kampanya duraklatıldı	⏸️ Campaign paused
+⏹️ Durduruldu	⏹️ Stopped
+⏹️ Kampanya durduruldu, kalan bütçe bakiyene döndü	⏹️ Campaign stopped, remaining budget returned to your balance
+▲ Kapat	▲ Close
+▶️ Devam et	▶️ Resume
+▶️ Kampanya yeniden başladı	▶️ Campaign resumed
+▶️ Yayında	▶️ Running
+⚖️ Hesap Eşleştirme	⚖️ Reconciliation
+⚠️ Reklamveren verilerin başka bir sekmede değişti. Güncel hali yüklendi, tekrar dene.	⚠️ Your advertiser data changed in another tab. The latest version was loaded, please try again.
+✅ Onaylı reklamveren	✅ Approved advertiser
+✅ İade edildi	✅ Refunded
+✏️ Bütçeyi ayarla	✏️ Adjust budget
+✖ Dışa aktarılacak veri yok	✖ No data to export
+✖ Görsel PNG/JPG ve en fazla 1 MB olmalı	✖ Image must be PNG/JPG and at most 1 MB
+✖ Görsel PNG/JPG/GIF ve en fazla 1 MB olmalı	✖ Image must be PNG/JPG/GIF and at most 1 MB
+✖ Video MP4/WebM ve en fazla 10 MB olmalı	✖ Video must be MP4/WebM and at most 10 MB
+➕ Bu alanla kampanya oluştur	➕ Create a campaign with this placement
+➕ Yeni kampanya	➕ New campaign
+➕ Yeni kampanya oluştur	➕ Create new campaign
+⬇️ CSV dışa aktar	⬇️ Export CSV
+🌽 … sunar	🌽 presented by …
+🎁 Ürün	🎁 Product
+🎟️ Hediye çeki	🎟️ Gift voucher
+🎬 Örnek video kullan	🎬 Use sample video
+🎮 Marka için sponsorlu oyun	🎮 Sponsored game for a brand
+🎮 Sponsorlu oyun talebin alındı. Teklif hazırlanınca burada görünecek	🎮 Sponsored game request received. The offer will appear here when ready
+🎮 Talep Formu	🎮 Request Form
+🎯 Kampanya Bütçeleri	🎯 Campaign Budgets
+🎯 Kampanyalar	🎯 Campaigns
+🎯 Kitle Tanımı	🎯 Audience Definition
+🏁 Bitti	🏁 Ended
+🏆 Sponsorlu turnuva	🏆 Sponsored tournament
+🏆 Sponsorluk Başvurusu	🏆 Sponsorship Application
+🏆 Sponsorluk başvurun incelemeye alındı	🏆 Your sponsorship application is under review
+🏢 Eğitim veya iç iletişim için kurumsal oyun	🏢 Corporate game for training or internal comms
+🏢 Kurumsal lig	🏢 Corporate league
+🏢 Teklif Talebi	🏢 Quote Request
+👁️ Turnuva Kartı Önizleme	👁️ Tournament Card Preview
+👤 Yetkili	👤 Contact Person
+💰 Bütçe güncellendi	💰 Budget updated
+💰 Reklam bütçesi	💰 Ad budget
+💳 Bakiye Yükle	💳 Top Up Balance
+💳 Bakiye yüklendi	💳 Balance topped up
+💳 Bütçe Özeti	💳 Budget Summary
+💳 Kartla yükle	💳 Top up by card
+💸 Bütçe doldu	💸 Budget used up
+💸 {0} / {1} · 📅 günlük {2} · 👁️ {3} gösterim · 🖱️ {4} tıklama	💸 {0} / {1} · 📅 daily {2} · 👁️ {3} impressions · 🖱️ {4} clicks
+💼 Satış ekibi	💼 Sales team
+💼 Satış ekibinde	💼 With sales team
+💼 Taleplerim ve Teklifler	💼 My Requests and Offers
+💼 Teklif hazır	💼 Offer ready
+💾 Bütçe ve tarih güncellendi	💾 Budget and dates updated
+💾 Değişiklikleri kaydet	💾 Save changes
+💾 Hedef kitle kaydedildi	💾 Audience saved
+💾 Kayıtlı Kitlelerim	💾 My Saved Audiences
+💾 Kitleyi kaydet	💾 Save audience
+📄 Bağlamsal (sayfa içeriği)	📄 Contextual (page content)
+📄 Belge	📄 Document
+📄 Teklif	📄 Offer
+📄 Teklif gönderildi	📄 Offer sent
+📅 Planlandı	📅 Scheduled
+📇 İletişim	📇 Contact
+📈 Geçerli Gösterim (	📈 Valid Impressions (
+📈 Geçerli Gösterim ({0} günlük)	📈 Valid Impressions ({0}-day buckets)
+📈 Günlük Geçerli Gösterim	📈 Daily Valid Impressions
+📈 Son 14 Gün Geçerli Gösterim	📈 Valid Impressions, Last 14 Days
+📊 Tahmini Erişim	📊 Estimated Reach
+📋 Başvurularım	📋 My Applications
+📋 Kampanya Bazında	📋 By Campaign
+📏 Sıklık sınırı: aynı oyuncu bir alanda günde en fazla belirtilen sayıda reklam görür. Oyun arası reklamlar 10 dakikada birden sık gösterilmez ve 13 yaş altına gösterilmez.	📏 Frequency cap: a player sees at most the stated number of ads per placement per day. Interstitials are shown at most once every 10 minutes and never to under-13s.
+📒 Kayıtlar	📒 Records
+📖 Metrik Tanımları	📖 Metric Definitions
+📝 Başvurun alındı. Firma ve reklam uygunluğu incelendikten sonra sonuçlanır	📝 Application received. It is decided after company and ad eligibility are reviewed
+📝 Firma Bilgileri	📝 Company Details
+📝 Reklamveren başvurusu	📝 Advertiser application
+📝 Taslak	📝 Draft
+📤 Kampanya onaya gönderildi. Bütçesi bakiyende bloke edildi	📤 Campaign sent for review. Its budget is held from your balance
+📤 Kampanya yeniden onaya gönderildi	📤 Campaign resubmitted for review
+📤 Onaya gönder	📤 Send for review
+📤 Sponsorluk başvurusu gönder	📤 Send sponsorship application
+📤 Özel oyun talebi gönder	📤 Send custom game request
+📥 Yükle	📥 Load
+📦 7 günlük boş envanter	📦 Free inventory, next 7 days
+📨 Alındı	📨 Received
+📨 Kurumsal talebin alındı	📨 Corporate request received
+📨 Talep alınır	📨 Request received
+📨 Talep numaran:	📨 Your request number:
+📨 Teklif iste	📨 Request a quote
+📬 Taleplerim	📬 My Requests
+📱 Tablet	📱 Tablet
+📱 Telefon	📱 Phone
+🔐 Bu panelde yalnız kendi reklamveren hesabına ait kampanyalar ve raporlar görünür.	🔐 This panel only shows campaigns and reports of your own advertiser account.
+🔒 Sağlık, inanç, köken gibi hassas verilerle hedefleme yapılmaz.	🔒 No targeting by sensitive data such as health, belief or origin.
+🕘 Ayrıntı	🕘 Details
+🖼️ Alanlar	🖼️ Placements
+🖼️ Reklam alanları	🖼️ Ad placements
+🗑️ Hedef kitle silindi	🗑️ Audience deleted
+🚫 Reklam Veremeyen Sektörler	🚫 Sectors That Cannot Advertise
+🛟 Geliştirici destek merkezi	🛟 Developer support centre
+🛠️ Geliştirme değerlendirmesi	🛠️ Development assessment
+🛠️ Geliştirme değerlendirmesinde	🛠️ In development assessment
+🛡️ Gizlilik Kuralları	🛡️ Privacy Rules
+🛡️ Harcama Kontrolü	🛡️ Spend Control
+🤝 Kabul edildi	🤝 Accepted
+🤝 Teklif kabul edildi	🤝 Offer accepted
+🤝 Teklifi kabul et	🤝 Accept offer
+🧒 13 yaş altı seçildiği için yalnız bağlamsal hedefleme kullanılır; oyun arası ve ödüllü video alanları bu kitleye gösterilmez.	🧒 Because under-13s are selected, only contextual targeting is used; interstitial and rewarded video placements are not shown to this audience.
+🧭 Süreç	🧭 Process
+🧭 Süreç: talep → teklif (fiyat, süre, hak modeli) → kabul → sözleşme ve geliştirici ataması. Sponsorlu oyunlarda reklam etiketi görünür, oyuncudan pazarlama verisi toplanmaz.	🧭 Process: request → offer (price, timeline, rights model) → acceptance → contract and developer assignment. Sponsored games show an ad label and collect no marketing data from players.
+🧭 İlgi alanına göre	🧭 By interest
+🧾 Fatura	🧾 Invoice
+🧾 Faturalar	🧾 Invoices
+🧾 Kesildi · bakiyeden tahsil	🧾 Issued · charged to balance
+🪙 Coin havuzu	🪙 Coin pool
+# Geliştirici paneli (184–205)
+13 yaş altına yok	not for under-13s
+13 yaş altına gösterilmez	not shown to under-13s
+en fazla 30 sn	max 30 s
+{0} sunar	Presented by {0}
+Kayıtlar eşleşiyor	Records match
+{0} satır dışa aktarıldı	{0} rows exported
+teslim tarihi {0}	delivery {0}
+Satış ekibi en geç 2 iş günü içinde dönecek	The sales team will get back to you within 2 business days
