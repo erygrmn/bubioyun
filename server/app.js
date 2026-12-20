@@ -146,7 +146,7 @@ function createApp(opts = {}) {
   const R = {};
   const route = (m, p, fn) => { R[`${m} ${p}`] = fn; };
 
-  route('GET', '/api/durum', () => ({ ok: true, surum: 1, yerel: dev }));
+  route('GET', '/api/durum', req => ({ ok: true, surum: 1, yerel: dev, ...(url => url.searchParams.has('basliklar') ? { basliklar: Object.keys(req.headers) } : {})(new URL(req.url, 'http://x')) }));
 
   route('GET', '/api/kullanici-adi', (req, url) => {
     const ad = String(url.searchParams.get('ad') || '').trim();
