@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Following – Game World</title>
+<meta name="description" content="Players you follow and their latest posts. Unfollow or open their profiles.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="sosyal" data-sn="takip">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span><a href="arkadaslarim.html" data-orig="Sosyal">Social</a><span class="sep">›</span>Following</div>
+        <h1><span class="hi">➡️</span>Following</h1>
+        <p class="lead" data-orig="Takip ettiğin oyuncular ve son paylaşımları. Takibi bırakabilir veya profillerini açabilirsin.">Players you follow and their latest posts. Unfollow or open their profiles.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">➡️</span></div>
+      </section>
+      <nav class="panel acct-nav" id="sNav" aria-label="Social menu"></nav>
+
+      <div class="grid" style="grid-template-columns:1fr 1.3fr;gap:18px;align-items:start">
+        <section class="panel glow"><div class="panel-head"><h2 data-orig="➡️ Takip Edilenler">➡️ Following</h2><span class="more" id="cnt"></span></div><div id="list"></div></section>
+        <section class="panel"><div class="panel-head"><h2 data-orig="📰 Son Paylaşımları">📰 Their Latest Posts</h2><a class="more" href="topluluk-akisi.html" data-orig="Tüm akış ›">Full feed ›</a></div><div id="posts"></div></section>
+      </div>
+      <div class="note" data-orig="👁️ Takip ettiğin oyuncuların yalnız herkese açık paylaşımlarını görürsün. Arkadaşlarına özel içerikler için arkadaş olman gerekir.">👁️ You only see public posts from players you follow. Friends-only content requires friendship.</div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/account.js"></script>
+<script src="../assets/js/world.js"></script>
+<script src="../assets/js/quests.js"></script>
+<script src="../assets/js/leaders.js"></script>
+<script src="../assets/js/social.js"></script>
+<script>
+function draw() {
+  const L = SC.following.filter(n => !isBl(n));
+  document.getElementById('cnt').textContent = `${L.length} oyuncu`;
+  document.getElementById('list').innerHTML = L.map(n => pRow(n, `${isFr(n) ? '🤝 Arkadaşın · ' : ''}${simLeague(pByName(n))}`, `<div style="display:flex;gap:6px"><a class="btn btn-ghost btn-sm" href="profil.html?u=${encodeURIComponent(n)}">👤</a><button type="button" class="btn btn-ghost btn-sm" data-un="${esc(n)}">Takibi bırak</button></div>`)).join('') || '<div class="empty-state"><span class="e">➡️</span>Kimseyi takip etmiyorsun. <a href="arkadas-bul.html" style="color:var(--cyan)">Oyuncu bul ›</a></div>';
+  const P = feedAll().filter(p => SC.following.includes(p.n)).slice(0, 12);
+  document.getElementById('posts').innerHTML = P.map(p => `<div class="list-row"><span style="font-size:24px">${p.ic}</span><div class="grow"><b>${esc(p.n)}</b> ${esc(p.txt)}<p>${p.kind} · ${ago(p.at)}</p></div></div>`).join('') || '<div class="empty-state"><span class="e">📰</span>Takip ettiklerinden yeni paylaşım yok.</div>';
+}
+document.getElementById('list').onclick = e => { const b = e.target.closest('[data-un]'); if (b) followUser(b.dataset.un); };
+sRefresh();
+</script>
+</body>
+</html>

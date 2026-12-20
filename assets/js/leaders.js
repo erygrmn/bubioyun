@@ -27,7 +27,10 @@ const COUNTRIES = [['Türkiye', '🇹🇷'], ['Almanya', '🇩🇪'], ['Azerbayc
 const flagOf = c => (COUNTRIES.find(x => x[0] === c) || ['', '🏳️'])[1];
 const CLANS = ['Oyun Klanı', 'GeceKurtları', 'Turbo Ekip', 'Bulmaca Birliği', 'Kızıl Ejderler', 'Mavi Şimşek', 'Kartal Filosu', 'Yıldız Avcıları', 'Gölge Lonca', 'Demir Kalkan', 'Rüzgar Takımı', 'Piksel Ordusu', 'Altın Pençe', 'Kuzey Işıkları', 'Ateş Topu', 'Sessiz Okçular', 'Neon Sürücüler', 'Zeka Küpü', 'Fırtına Birliği', 'Efsane 34'];
 const CLAN_IC = ['🛡️', '🐺', '🏎️', '🧩', '🐉', '⚡', '🦅', '🌟', '🌑', '⚔️', '🌪️', '👾', '🦁', '🌌', '🔥', '🏹', '🚦', '🧠', '⛈️', '👑'];
-const MY_CLAN = 'Oyun Klanı';
+/* Oyuncunun takımı sosyal modülden gelir (takım kurma/ayrılma); kendi kurduğu takım listeye eklenir */
+const SC0 = store.get('social', null);
+const MY_CLAN = SC0 && SC0.v === 1 ? SC0.team : 'Oyun Klanı';
+if (MY_CLAN && !CLANS.includes(MY_CLAN)) { CLANS.push(MY_CLAN); CLAN_IC.push(((SC0.myTeams || {})[MY_CLAN] || {}).ic || '🛡️'); }
 
 /* ---- Lig basamakları ---- */
 const TIERS = [['Bronz', '🥉', '#c77b3a'], ['Gümüş', '🥈', '#c9d1e0'], ['Altın', '🥇', '#ffd84a'], ['Platin', '💠', '#7be3d6'], ['Elmas', '💎', '#7cc8ff'], ['Usta', '🔮', '#c54dff'], ['Efsane', '👑', '#ff8a1a']];
@@ -54,7 +57,7 @@ const POOL = (() => {
     const cr = r(), country = cr < .72 ? 'Türkiye' : COUNTRIES[1 + Math.floor(r() * (COUNTRIES.length - 1))][0];
     const skill = Math.pow(r(), 1.25);
     L.push({n, av: AVS[Math.floor(r() * AVS.length)], skill, country, hideGeo: r() < .12, city: country === 'Türkiye' && r() < .85 ? LCITIES[Math.floor(Math.pow(r(), 1.5) * LCITIES.length)] : null,
-      clan: r() < .7 ? CLANS[1 + Math.floor(r() * (CLANS.length - 1))] : null, aff: Object.keys(GENRE)[Math.floor(r() * Object.keys(GENRE).length)], at: NOW - Math.floor(r() * 900) * DAY, act: .4 + r() * .8});
+      clan: r() < .7 ? CLANS[Math.floor(r() * 20)] : null, aff: Object.keys(GENRE)[Math.floor(r() * Object.keys(GENRE).length)], at: NOW - Math.floor(r() * 900) * DAY, act: .4 + r() * .8});
   }
   return L;
 })();
@@ -136,13 +139,13 @@ function cityBoard(off = 0) {
 
 /* ---- Arkadaşlar ve takımlar ---- */
 const blockedL = () => store.get('blocked', []);
-const friendNames = () => [...(typeof QFRIENDS !== 'undefined' ? QFRIENDS.map(f => f[0]) : []), 'PixelQueen', 'AtlasTR', 'KaptanDeniz', 'ZeynepPro', 'Mavi06', 'Pars35', 'NovaTR'].filter((n, i, a) => a.indexOf(n) === i && !blockedL().includes(n));
+const friendNames = () => { const S = store.get('social', null); return (S && S.v === 1 ? S.friends.map(f => f.n) : [...(typeof QFRIENDS !== 'undefined' ? QFRIENDS.map(f => f[0]) : []), 'PixelQueen', 'AtlasTR', 'KaptanDeniz', 'ZeynepPro', 'Mavi06', 'Pars35', 'NovaTR']).filter((n, i, a) => a.indexOf(n) === i && !blockedL().includes(n)); };
 function clanBoard(off = 0) {
   const B = board('s', off), M = {};
   CLANS.forEach((c, i) => M[c] = {c, ic: CLAN_IC[i], pts: 0, n: 0, max: 25 + (lHash(c) % 4) * 5, members: []});
   B.rows.forEach(x => { const c = x.p.clan && M[x.p.clan]; if (c) { c.members.push(x); c.n++; } });
   /* Katkı kuralı: en iyi 20 üyenin puanı, üye başına haftalık en fazla 5.000 */
-  Object.values(M).forEach(c => { c.members.sort((a, b) => b.pts - a.pts); const wk = Math.max(1, (Math.min(Date.now(), B.to) - B.from) / (7 * DAY)); c.pts = c.members.slice(0, 20).reduce((s, x) => s + Math.min(x.pts, Math.round(5000 * wk)), 0); c.n = Math.max(c.n, c.c === MY_CLAN ? 20 : c.n); });
+  Object.values(M).forEach(c => { c.members.sort((a, b) => b.pts - a.pts); const wk = Math.max(1, (Math.min(Date.now(), B.to) - B.from) / (7 * DAY)); c.pts = c.members.slice(0, 20).reduce((s, x) => s + Math.min(x.pts, Math.round(5000 * wk)), 0); });
   const L = Object.values(M).sort((a, b) => b.pts - a.pts); L.forEach((c, i) => c.rank = i + 1);
   return {L, from: B.from, to: B.to, closed: B.closed};
 }
@@ -202,7 +205,7 @@ function lRefresh() {
     const cur = document.body.dataset.ln, grp = LNAV.find(g => g[2].some(x => x[2] === cur)) || LNAV[0], S = leagueState(), G = general(), me = G.find(x => x.me);
     el.innerHTML = `<div class="acct-top">${LNAV.map(g => `<a href="${g[2][0][0]}" class="${g === grp ? 'on' : ''}">${g[1]} ${g[0]}</a>`).join('')}</div>`
       + `<div class="acct-sub">${grp[2].map(x => `<a href="${x[0]}" class="${x[2] === cur ? 'on' : ''}">${x[1]}</a>`).join('')}</div>`
-      + `<div class="wres"><span>🏆 Genel <b>#${me.rank}</b></span><span>${tierIc(S.league)} <b>${S.league}</b> · ${S.lp} LP</span><span>📅 <b>Sezon ${S.season.no}</b> · ${qLeft(S.season.to - Date.now())}</span><span>🏙️ <b>${LB.city || 'Şehir seçilmedi'}</b></span><span>🛡️ <b>${MY_CLAN}</b></span></div>`;
+      + `<div class="wres"><span>🏆 Genel <b>#${me.rank}</b></span><span>${tierIc(S.league)} <b>${S.league}</b> · ${S.lp} LP</span><span>📅 <b>Sezon ${S.season.no}</b> · ${qLeft(S.season.to - Date.now())}</span><span>🏙️ <b>${LB.city || 'Şehir seçilmedi'}</b></span><span>🛡️ <b>${MY_CLAN ? esc(MY_CLAN) : 'Takımsız'}</b></span></div>`;
     if (!SESSION && !document.querySelector('.guest-note')) el.insertAdjacentHTML('afterend', `<div class="note guest-note">👋 Giriş yapmadın, <b>örnek bir oyuncunun sıralamaları</b> gösteriliyor. Tercihler yalnız bu tarayıcıda saklanır. <a href="giris.html?next=${location.pathname.split('/').pop()}" style="color:var(--cyan);font-weight:800">Giriş yap</a> · <a href="uye-ol.html" style="color:var(--cyan);font-weight:800">Ücretsiz üye ol</a></div>`);
   }
   if (typeof draw === 'function') draw();

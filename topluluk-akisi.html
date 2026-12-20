@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topluluk Akışı – Oyun Dünyası</title>
+<meta name="description" content="Oyuncuların başarı paylaşımları. Kendi başarını paylaş, tepki ver, yorum yaz veya uygunsuz içeriği bildir.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="sosyal" data-sn="akis">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="arkadaslarim.html">Sosyal</a><span class="sep">›</span>Topluluk Akışı</div>
+        <h1><span class="hi">📰</span>Topluluk Akışı</h1>
+        <p class="lead">Oyuncuların başarı paylaşımları. Kendi başarını paylaş, tepki ver, yorum yaz veya uygunsuz içeriği bildir.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">📰</span></div>
+      </section>
+      <nav class="panel acct-nav" id="sNav" aria-label="Sosyal menü"></nav>
+
+      <div class="grid" style="grid-template-columns:1.5fr 1fr;gap:18px;align-items:start">
+        <div>
+          <section class="panel glow"><div class="panel-head"><h2>📣 Başarını Paylaş</h2></div><form id="sf" class="grid" style="gap:10px"><select class="select" id="src" aria-label="Başarı"></select><input class="input" id="note" maxlength="200" placeholder="Bir not ekle (isteğe bağlı)…" aria-label="Not"><button class="btn btn-primary" type="submit">📣 Paylaş</button></form></section>
+          <section class="panel"><div class="toolbar"><div class="seg" id="f"></div></div><div id="feed" style="margin-top:10px"></div></section>
+        </div>
+        <section class="panel"><div class="panel-head"><h2>🛡️ Topluluk Kuralları</h2></div><ul class="check-list"><li>Yalnız oyun başarıları paylaşılabilir; serbest görsel yüklenemez</li><li>Yorumlar otomatik filtreden geçer</li><li>Bildirilen içerik moderatör incelemesine gider</li><li>Engellediğin oyuncuların paylaşımlarını görmezsin</li></ul><a class="btn btn-ghost btn-block" style="margin-top:10px" href="oyuncu-vitrini.html">🏅 Oyuncu vitrinim</a></section>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script src="assets/js/quests.js"></script>
+<script src="assets/js/leaders.js"></script>
+<script src="assets/js/social.js"></script>
+<script>
+let F = 'all', openC = null, repP = null;
+function sources() {
+  const L = []; (typeof RECORDS !== 'undefined' ? RECORDS : []).slice(0, 6).forEach(r => L.push({key: 'rec' + r.g, ic: '🔥', kind: 'Rekor', txt: `${byId(r.g).n} oyununda ${r.time ? fmtMs(r.time) : fmt(r.score) + ' puan'} rekoru kırdı`}));
+  const T = (store.get('tourn', {}) || {}).settled || {}; Object.entries(T).slice(0, 4).forEach(([id, x]) => x.rank && L.push({key: 'tr' + id, ic: '🏆', kind: 'Turnuva', txt: `turnuvada ${x.rank}. oldu`}));
+  const S = leagueState(); L.push({key: 'lg' + S.season.no + S.league, ic: tierIc(S.league), kind: 'Lig', txt: `${S.league} liginde yarışıyor`});
+  return L;
+}
+function draw() {
+  const SRC = sources();
+  document.getElementById('src').innerHTML = SRC.map((s, i) => `<option value="${i}" ${SC.posts.some(p => p.src === s.key) ? 'disabled' : ''}>${s.ic} ${s.txt}${SC.posts.some(p => p.src === s.key) ? ' (paylaşıldı)' : ''}</option>`).join('');
+  const L = feedAll().filter(p => F === 'all' || (F === 'fr' ? isFr(p.n) || SC.following.includes(p.n) : p.mine)).slice(0, 30);
+  document.getElementById('feed').innerHTML = L.map(p => { const C = SC.comments[p.id] || [], my = SC.likes[p.id]; return `<div class="list-row" style="flex-direction:column;align-items:stretch"><div style="display:flex;gap:10px;align-items:center"><span style="font-size:28px">${p.ic}</span><div class="grow"><b>${avOf(p.n)} ${p.mine ? 'Sen' : `<a href="profil.html?u=${encodeURIComponent(p.n)}">${esc(p.n)}</a>`}</b> ${esc(p.txt)}<p>${p.kind} · ${ago(p.at)}</p>${p.note ? `<p style="color:#d8d4ff">“${esc(p.note)}”</p>` : ''}</div>${p.mine ? `<button type="button" class="btn btn-ghost btn-sm" data-del="${p.id}" aria-label="Sil">🗑️</button>` : `<button type="button" class="btn btn-ghost btn-sm" data-rp="${p.id}" aria-label="Bildir">⚠️</button>`}</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${REACTS.map(e => `<button type="button" class="chip sm ${my === e ? 'on' : ''}" data-re="${p.id}|${e}">${e} ${(p.likes + (my === e ? 1 : 0)) && e === '👍' ? p.likes + (my === e ? 1 : 0) : my === e ? 1 : ''}</button>`).join('')}<button type="button" class="chip sm" data-oc="${p.id}">💬 ${C.length || ''}</button></div>
+    ${repP === p.id ? `<div class="note" style="margin-top:8px"><select class="select" id="rw">${REASONS.map(r => `<option value="${r[0]}">${r[1]}</option>`).join('')}</select><button type="button" class="btn btn-primary btn-sm" style="margin-top:6px" data-rs="${p.id}">Bildir</button></div>` : ''}
+    ${openC === p.id ? `<div style="margin-top:8px">${C.map(c => `<p style="font-weight:600"><b>${esc(c.n)}</b> ${esc(c.txt)} <small class="muted">${ago(c.t)}</small></p>`).join('')}<form data-cf="${p.id}" style="display:flex;gap:6px;margin-top:6px"><input class="input" maxlength="200" placeholder="Yorum yaz…" aria-label="Yorum" style="flex:1"><button class="btn btn-primary btn-sm" type="submit">Gönder</button></form></div>` : ''}</div>`; }).join('') || '<div class="empty-state"><span class="e">📰</span>Gösterilecek paylaşım yok.</div>';
+}
+seg(document.getElementById('f'), F, [['all', '🌍 Herkes'], ['fr', '👥 Arkadaş & takip'], ['me', '🧑 Benim']], v => { F = v; draw(); });
+document.getElementById('sf').onsubmit = e => { e.preventDefault(); const s = sources()[+document.getElementById('src').value]; if (sharePost(s, document.getElementById('note').value)) document.getElementById('note').value = ''; };
+const feed = document.getElementById('feed');
+feed.addEventListener('click', e => { const t = e.target.closest('[data-re],[data-oc],[data-rp],[data-rs],[data-del]'); if (!t) return;
+  if (t.dataset.re) { const [id, em] = t.dataset.re.split('|'); reactPost(id, em); }
+  else if (t.dataset.oc) { openC = openC === t.dataset.oc ? null : t.dataset.oc; draw(); }
+  else if (t.dataset.rp) { repP = repP === t.dataset.rp ? null : t.dataset.rp; draw(); }
+  else if (t.dataset.del) delPost(t.dataset.del);
+  else { const p = feedAll().find(x => x.id === t.dataset.rs); if (fileReport({n: p.n, why: document.getElementById('rw').value, txt: 'Paylaşım bildirimi: ' + p.txt, ref: p.id, ev: [{k: 'Paylaşım', v: p.txt, t: p.at}], src: 'Topluluk akışı'})) { scTx(s => { s.hidden.push(p.id); }); repP = null; } } });
+feed.addEventListener('submit', e => { const f = e.target.closest('[data-cf]'); if (!f) return; e.preventDefault(); commentPost(f.dataset.cf, f.querySelector('input').value); });
+sRefresh();
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team Applications – Game World</title>
+<meta name="description" content="Membership applications to your team and candidate profiles. Officers accept or reject; capacity and other team membership are checked.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="takim" data-sn="tbasvuru">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span><a href="arkadaslarim.html" data-orig="Sosyal">Social</a><span class="sep">›</span>Team Applications</div>
+        <h1><span class="hi">📝</span>Team Applications</h1>
+        <p class="lead" data-orig="Takımına gelen üyelik başvuruları ve aday profilleri. Yetkililer kabul veya ret verir; kapasite ve başka takım üyeliği kontrol edilir.">Membership applications to your team and candidate profiles. Officers accept or reject; capacity and other team membership are checked.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">📝</span></div>
+      </section>
+      <nav class="panel acct-nav" id="sNav" aria-label="Social menu"></nav>
+
+      <div class="grid" style="grid-template-columns:1.5fr 1fr;gap:18px;align-items:start">
+        <section class="panel glow"><div class="panel-head"><h2 data-orig="📥 Gelen Başvurular">📥 Incoming Applications</h2><span class="more" id="cnt"></span></div><div id="in"></div></section>
+        <div>
+          <section class="panel"><div class="panel-head"><h2 data-orig="📤 Benim Başvurularım">📤 My Applications</h2></div><div id="out"></div></section>
+          <section class="panel"><div class="panel-head"><h2 data-orig="📏 Kontroller">📏 Checks</h2></div><ul class="check-list"><li data-orig="Takım kapasitesi doluysa kabul edilemez">Can't accept when the team is full</li><li data-orig="Başka bir takımın üyesi olan aday kabul edilemez">Candidates who belong to another team can't be accepted</li><li data-orig="Yalnız Lider ve Yardımcılar yanıt verebilir">Only the Leader and Officers can respond</li></ul></section>
+        </div>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/account.js"></script>
+<script src="../assets/js/world.js"></script>
+<script src="../assets/js/quests.js"></script>
+<script src="../assets/js/leaders.js"></script>
+<script src="../assets/js/social.js"></script>
+<script>
+function draw() {
+  const A = teamApps(), T = SC.team ? teamMembers(SC.team) : null, auth = tCan('apps');
+  document.getElementById('cnt').textContent = SC.team ? `${A.filter(a => a.st === 'bekliyor').length} bekliyor · kapasite ${T.M.length}/${T.max}` : '';
+  document.getElementById('in').innerHTML = !SC.team ? '<div class="empty-state"><span class="e">🛡️</span>Bir takımda değilsin.</div>' : A.map(a => { const p = pByName(a.n);
+    return pRow(a.n, `⭐ ${a.lv}. seviye · ${simLeague(p)} · ${ago(a.at)}${a.msg ? ' · <i>' + esc(a.msg) + '</i>' : ''}${a.other ? ` · <span class="red">⚠️ ${esc(a.other)} üyesi</span>` : ''}`,
+      a.st !== 'bekliyor' ? `<span class="tag">${a.st === 'ok' ? '✔ Kabul edildi' : '✖ Reddedildi'}</span>` : auth ? `<div style="display:flex;gap:6px"><button type="button" class="btn btn-primary btn-sm" data-ok="${a.id}">✔ Kabul</button><button type="button" class="btn btn-ghost btn-sm" data-no="${a.id}">Reddet</button></div>` : '<span class="muted" style="font-size:12px;font-weight:700">🔒 yetki yok</span>'); }).join('') || '<div class="empty-state"><span class="e">📭</span>Bekleyen başvuru yok.</div>';
+  document.getElementById('out').innerHTML = SC.appsOut.map(a => `<div class="list-row"><div class="grow"><b>${esc(a.c)}</b><p>${a.st === 'bekliyor' ? '⏳ Bekliyor' : a.st} · ${ago(a.at)}</p></div>${a.st === 'bekliyor' ? `<button type="button" class="btn btn-ghost btn-sm" data-cx="${a.id}">↩ Geri çek</button>` : ''}</div>`).join('') || '<p class="muted" style="font-weight:700">Gönderdiğin başvuru yok.</p>';
+}
+document.querySelector('.page').addEventListener('click', e => { const t = e.target.closest('[data-ok],[data-no],[data-cx]'); if (!t) return; if (t.dataset.ok) decideApp(t.dataset.ok, true); else if (t.dataset.no) decideApp(t.dataset.no, false); else cancelApp(t.dataset.cx); });
+sRefresh();
+</script>
+</body>
+</html>

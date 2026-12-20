@@ -43,19 +43,18 @@
 <script src="../assets/js/quests.js"></script>
 <script src="../assets/js/leaders.js"></script>
 <script>
-let off = 0, sel = MY_CLAN;
+let off = 0, sel = MY_CLAN || CLANS[0];
 function draw() {
-  const C = clanBoard(off), mine = C.L.find(c => c.c === MY_CLAN), t = C.L.find(c => c.c === sel) || mine;
+  const C = clanBoard(off), mine = C.L.find(c => c.c === MY_CLAN), t = C.L.find(c => c.c === sel) || mine || C.L[0];
   document.getElementById('st').textContent = C.closed ? '🔒 Sezon kapandı' : `⏳ Kapanışa ${qLeft(C.to - Date.now())}`;
-  document.getElementById('stats').innerHTML = statsHTML([['🛡️', MY_CLAN, 'Takımın'], ['🏆', '#' + mine.rank, 'Takım sırası'], ['⭐', fmt(mine.pts), 'Takım puanı'], ['👥', `${mine.n}/${mine.max}`, 'Üye']]);
+  document.getElementById('stats').innerHTML = statsHTML(mine ? [['🛡️', esc(MY_CLAN), 'Takımın'], ['🏆', '#' + mine.rank, 'Takım sırası'], ['⭐', fmt(mine.pts), 'Takım puanı'], ['👥', `${mine.n}/${mine.max}`, 'Üye']] : [['🛡️', '—', 'Takımın'], ['🏆', C.L.length, 'Takım'], ['⭐', fmt(C.L[0].pts), 'Liderin puanı'], ['➕', '<a href="takimlar.html">Takım bul ›</a>', 'Bir takıma katıl']]);
   document.getElementById('cnt').textContent = `Sezon ${seasonOf(C.from).no} · ${C.L.length} takım`;
   document.getElementById('tbl').innerHTML = `<div class="tbl-wrap"><table class="table"><thead><tr><th>#</th><th>Takım</th><th>Üye</th><th>Puan</th><th></th></tr></thead><tbody>${C.L.map(c => `<tr class="${c.c === MY_CLAN ? 'me' : ''}"><td><b>${medal(c.rank)}</b></td><td>${c.ic} <b>${esc(c.c)}</b></td><td>${c.n}/${c.max}</td><td><b>${fmt(c.pts)}</b></td><td><button type="button" class="btn btn-ghost btn-sm" data-t="${esc(c.c)}">👁️</button></td></tr>`).join('')}</tbody></table></div>`;
   document.getElementById('th').textContent = `${t.ic} ${t.c}`;
   const M = t.members.slice(0, 20), myRow = board('s', off).rows.find(x => x.me);
   document.getElementById('team').innerHTML = `<div class="kv-list"><div><span>🏆 Sıra</span><b>#${t.rank}</b></div><div><span>⭐ Puan</span><b>${fmt(t.pts)}</b></div><div><span>👥 Üye</span><b>${t.n}/${t.max}</b></div></div>
     <h4 style="margin:12px 0 6px">En çok katkı verenler</h4>${(t.c === MY_CLAN && myRow ? [myRow].concat(M.filter(x => !x.me)).sort((a, b) => b.pts - a.pts).slice(0, 8) : M.slice(0, 8)).map(x => `<div class="list-row ${x.me ? 'me' : ''}"><span style="font-size:20px">${lAv(x.n)}</span><b class="grow">${esc(x.n)}${x.me ? ' (sen)' : ''}</b><span>${fmt(x.pts)}</span></div>`).join('') || '<p class="muted">Bu dönemde katkı yok.</p>'}
-    <button type="button" class="btn btn-ghost btn-block" style="margin-top:10px" id="tp">🛡️ Takım profili</button>`;
-  document.getElementById('tp').onclick = () => toast('🛡️ Takım profili sayfası yakında geliyor.');
+    <a class="btn btn-ghost btn-block" style="margin-top:10px" href="takim-profili.html?t=${encodeURIComponent(t.c)}">🛡️ Takım profili</a>`;
 }
 seg(document.getElementById('per'), '0', [['0', 'Bu sezon'], ['1', 'Geçen sezon']], v => { off = +v; draw(); });
 document.getElementById('tbl').onclick = e => { const b = e.target.closest('[data-t]'); if (b) { sel = b.dataset.t; draw(); } };

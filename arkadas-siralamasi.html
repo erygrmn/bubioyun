@@ -24,7 +24,7 @@
       </section>
       <nav class="panel acct-nav" id="lNav" aria-label="Liderlik menüsü"></nav>
 
-      <section class="panel"><div class="toolbar"><div class="seg" id="per"></div></div></section>
+      <section class="panel"><div class="toolbar"><div class="seg" id="per"></div><div class="end"><a class="btn btn-ghost btn-sm" href="arkadaslarim.html">👥 Arkadaşlarım</a></div></div></section>
       <div class="grid" style="grid-template-columns:1.4fr 1fr;gap:18px;align-items:start">
         <section class="panel glow"><div class="panel-head"><h2 id="h"></h2><span class="more" id="cnt"></span></div><div id="tbl"></div></section>
         <section class="panel"><div class="panel-head"><h2>🆚 Karşılaştır</h2></div><div id="cmp"></div></section>
@@ -47,7 +47,7 @@ function draw() {
   document.getElementById('cnt').textContent = `${rows.length - 1} arkadaş`;
   document.getElementById('tbl').innerHTML = lbTable(rows, [['Oyuncu', x => nameCell(x, {city: false})], [unit, x => `<b>${fmt(x.pts)}</b>`], ['', x => x.me ? '' : `<button type="button" class="btn btn-ghost btn-sm" data-u="${esc(x.n)}">🆚</button>`]], 50);
   if (!sel || !rows.some(x => x.n === sel && !x.me)) sel = (rows.find(x => !x.me) || {}).n;
-  if (!sel) { document.getElementById('cmp').innerHTML = '<div class="empty-state"><span class="e">👥</span>Henüz arkadaşın yok. Oyunculara profillerinden arkadaşlık isteği gönderebilirsin.</div>'; return; }
+  if (!sel) { document.getElementById('cmp').innerHTML = '<div class="empty-state"><span class="e">👥</span>Henüz arkadaşın yok.</div><a class="btn btn-primary btn-block" href="arkadas-bul.html">🔍 Arkadaş bul</a>'; return; }
   const me = rows.find(x => x.me), f = rows.find(x => x.n === sel), G = general(), gm = G.find(x => x.me), gf = G.find(x => x.n === sel), W = board('w', 0), wm = W.rows.find(x => x.me), wf = W.rows.find(x => x.n === sel);
   const L = [['🏆 Genel sıra', '#' + gm.rank, '#' + gf.rank, gm.rank < gf.rank], ['⚡ XP', fmt(gm.pts), fmt(gf.pts), gm.pts > gf.pts], ['🗓️ Haftalık puan', fmt(wm ? wm.pts : 0), fmt(wf ? wf.pts : 0), (wm ? wm.pts : 0) > (wf ? wf.pts : 0)], ['🛡️ Lig', leagueState().league, simLeague(f.p), leagueState().step > stepOf(simLeague(f.p))]];
   document.getElementById('cmp').innerHTML = `<div style="display:flex;justify-content:space-around;text-align:center;margin-bottom:10px"><div><span style="font-size:40px">🧑</span><br><b>Sen</b></div><b style="align-self:center;font-size:22px">🆚</b><div><span style="font-size:40px">${lAv(sel)}</span><br><b>${esc(sel)}</b></div></div>

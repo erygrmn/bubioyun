@@ -75,7 +75,7 @@ handleForm(document.getElementById('form'), fd => {
   if (ok) { navigator.clipboard && navigator.clipboard.writeText(link(id)).catch(() => {}); SEL.clear(); drawFr(); document.getElementById('form').reset(); document.getElementById('cnt').textContent = '0/140'; }
 });
 drawFr();
-document.getElementById('lk').innerHTML = soon('132', 'Arkadaşlarım');
+document.getElementById('lk').innerHTML = `<a href="arkadaslarim.html" style="color:var(--cyan);font-weight:800">Arkadaşlarım ›</a>`;
 qRefresh();
 </script>
 </body>

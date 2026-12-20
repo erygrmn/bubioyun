@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oyuncu Şikayetleri – Oyun Dünyası</title>
+<meta name="description" content="Kural ihlallerini bildir ve şikayetlerinin durumunu takip numarasıyla izle. Kanıtlara yalnız moderatörler erişir.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="sosyal" data-sn="sikayet">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="arkadaslarim.html">Sosyal</a><span class="sep">›</span>Oyuncu Şikayetleri</div>
+        <h1><span class="hi">⚠️</span>Oyuncu Şikayetleri</h1>
+        <p class="lead">Kural ihlallerini bildir ve şikayetlerinin durumunu takip numarasıyla izle. Kanıtlara yalnız moderatörler erişir.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">⚠️</span></div>
+      </section>
+      <nav class="panel acct-nav" id="sNav" aria-label="Sosyal menü"></nav>
+
+      <div class="grid" style="grid-template-columns:1fr 1.2fr;gap:18px;align-items:start">
+        <section class="panel glow"><div class="panel-head"><h2>⚠️ Yeni Şikayet</h2></div>
+          <form id="rf" class="grid" style="gap:10px">
+            <label class="field"><span style="font-weight:800">Oyuncu</span><input class="input" id="rn" placeholder="Kullanıcı adı" autocomplete="off"></label>
+            <div class="field"><span style="font-weight:800">Neden</span><div class="chips" id="rw"></div></div>
+            <label class="field"><span style="font-weight:800">Açıklama</span><textarea class="input" id="rt" rows="3" maxlength="500" placeholder="Ne oldu? Tarih, oyun veya oda bilgisini ekle (en az 10 karakter)"></textarea></label>
+            <div class="field"><span style="font-weight:800">Kanıt</span><select class="select" id="ev"><option value="">Kanıt ekleme</option></select><small>Ekran görüntüsü yükleme yerine platform kayıtları (mesaj, maç) bağlanır; bu kayıtlar yalnız moderatörlere açılır.</small></div>
+            <label class="check"><input type="checkbox" id="rb"> Bu oyuncuyu ayrıca engelle</label>
+            <button class="btn btn-primary" type="submit">📨 Şikayeti gönder</button>
+          </form>
+        </section>
+        <section class="panel"><div class="panel-head"><h2>📋 Şikayetlerim</h2><span class="more" id="cnt"></span></div><div id="list"></div></section>
+      </div>
+      <div class="note">🔐 Şikayet ettiğin kişiye kimliğin bildirilmez. Moderatör kararı kayda geçer; karara itiraz için destek talebi açabilirsin: <a href="destek-talebi.html?konu=sikayet" style="color:var(--cyan);font-weight:800">Destek talebi ›</a></div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script src="assets/js/quests.js"></script>
+<script src="assets/js/leaders.js"></script>
+<script src="assets/js/social.js"></script>
+<script>
+let why = 'taciz', openR = qs('id');
+document.getElementById('rn').value = qs('u') || '';
+function evOpts() { const n = document.getElementById('rn').value.trim(), c = n && SC.convos[n]; document.getElementById('ev').innerHTML = '<option value="">Kanıt ekleme</option>' + (c ? c.msgs.filter(m => !m.me).slice(-5).map(m => `<option value="${m.id}">✉️ “${esc(m.txt).slice(0, 40)}”</option>`).join('') : '') + '<option value="mac">🎮 Son ortak maç kaydı</option>'; }
+function draw() {
+  document.getElementById('rw').innerHTML = REASONS.map(r => `<button type="button" class="chip sm ${r[0] === why ? 'on' : ''}" data-w="${r[0]}">${r[1]}</button>`).join('');
+  document.getElementById('cnt').textContent = `${SC.reports.length} kayıt`;
+  document.getElementById('list').innerHTML = SC.reports.map(r => { const S = repState(r);
+    return `<div class="list-row" style="flex-direction:column;align-items:stretch"><a href="?id=${r.id}" data-o="${r.id}" style="display:flex;gap:10px;align-items:center;text-decoration:none;color:inherit"><b style="color:var(--cyan)">${r.id}</b><span class="grow"><b>${esc(r.n)}</b> · ${reasonTxt(r.why)}</span><span class="tag">${S.steps[S.cur][0]} ${S.steps[S.cur][1]}</span></a>
+      ${openR === r.id ? `<div style="margin-top:8px"><div class="kv-list">${S.steps.map((s, i) => `<div style="${i > S.cur ? 'opacity:.45' : ''}"><span>${s[0]} ${s[1]}</span><b>${i <= S.cur ? fmtD(s[2]) + ' ' + new Date(s[2]).toLocaleTimeString('tr-TR', {hour: '2-digit', minute: '2-digit'}) : 'bekleniyor'}</b></div>`).join('')}</div>
+        <p style="font-weight:600;margin-top:8px">📝 ${esc(r.txt)}</p><p class="muted" style="font-weight:700">📎 Kanıt: ${r.ev.length ? r.ev.length + ' kayıt (🔒 yalnız moderatörler görebilir)' : 'yok'} · Kaynak: ${r.src}</p>
+        ${S.dec ? `<div class="note" style="margin-top:6px"><b>${S.dec[0]}</b> · ${S.dec[1]} <small class="muted">(${S.mod})</small></div>` : '<p class="muted" style="font-weight:700">Moderatör incelemesi genellikle 24 saat içinde sonuçlanır.</p>'}</div>` : ''}</div>`; }).join('') || '<div class="empty-state"><span class="e">🛡️</span>Henüz şikayette bulunmadın.</div>';
+}
+evOpts();
+document.getElementById('rn').onchange = evOpts;
+document.getElementById('rw').onclick = e => { const b = e.target.closest('[data-w]'); if (b) { why = b.dataset.w; draw(); } };
+document.getElementById('list').onclick = e => { const a = e.target.closest('[data-o]'); if (a) { e.preventDefault(); openR = openR === a.dataset.o ? null : a.dataset.o; draw(); } };
+document.getElementById('rf').onsubmit = e => { e.preventDefault(); const n = document.getElementById('rn').value.trim(), ev = document.getElementById('ev').value, c = SC.convos[n], m = c && c.msgs.find(x => x.id === ev);
+  const id = fileReport({n, why, txt: document.getElementById('rt').value, ref: ev, ev: ev ? [m ? {k: 'Mesaj', v: m.txt, t: m.t} : {k: 'Maç kaydı', v: 'Son ortak maç', t: Date.now()}] : [], src: 'Şikayet formu', block: document.getElementById('rb').checked});
+  if (id) { openR = id; document.getElementById('rt').value = ''; draw(); } };
+sRefresh();
+</script>
+</body>
+</html>

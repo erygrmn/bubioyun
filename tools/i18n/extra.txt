@@ -2769,3 +2769,731 @@ Efsane 34	Legend 34
 Bu ligdesin: {0}	You are in this league: {0}
 zirve: {0}	peak: {0}
 zirve {0}	peak {0}
+# Sosyal platform (132–152)
+(paylaşıldı)	(shared)
+(yaş sınırı)	(age limit)
+1.000 altın kuruluş ücreti (bakiye: {0})	1,000 coin founding fee (balance: {0})
+10+ takım maçı kazandı	Won 10+ team matches
+13 yaş altı	Under 13
+13 yaş altı ve yetişkin hesaplar birbirini aramada görmez	Under-13 and adult accounts don't see each other in search
+18 yaş altı oyuncular yalnız doğrulanmış rehberlerle eşleşebilir	Players under 18 can only match with verified mentors
+18 yaş altı oyuncular yalnız doğrulanmış rehberlerle eşleşir	Players under 18 only match with verified mentors
+25+ üye	25+ members
+3 kişi	3 players
+5 kişi	5 players
+30 gün aktif seri	30-day active streak
+3–20 karakter	3–20 characters
+4–12 harf veya rakam	4–12 letters or digits
+🎮 Oyna ve katkı ver	🎮 Play and contribute
+⚔️ Takım maçları	⚔️ Team matches
+📝 Başvurular	📝 Applications
+Bu odaya yaş sınırı nedeniyle giremezsin.	You can't enter this room because of its age limit.
+Bu odada yalnız hazır mesajlar kullanılır	Only preset messages can be used in this room
+Ayarları yalnız lider değiştirebilir.	Only the leader can change settings.
+Henüz mesaj yok. İlk mesajı sen gönder.	No messages yet. Send the first one.
+Moderatör incelemesi genellikle 24 saat içinde sonuçlanır.	Moderator review usually finishes within 24 hours.
+Mesajları görmek ve yazmak için odaya gir.	Enter the room to see and write messages.
+✔ Hazır	✔ Ready
+⏳ Hazırlanıyor	⏳ Getting ready
+Kadroda değilsin	You're not in the lineup
+içeridesin	you're in
+⌛ Katılım olmadı	⌛ No participation
+⏳ Başvurun bekliyor	⏳ Your application is pending
+✔ Doğrulanmış	✔ Verified
+🔒 Yaşına uygun değil	🔒 Not suitable for your age
+Ad benzersiz olmalı ve topluluk kurallarına uymalı. Kurucu, takımın tek lideridir; liderlik daha sonra devredilebilir.	The name must be unique and follow community rules. The founder is the team's only leader; leadership can be transferred later.
+Aktif oyuncuyum, her gün oynarım.	I'm an active player, I play every day.
+Alındı	Received
+Amblem	Emblem
+Aranmayı kapatan profiller sonuçlarda çıkmaz	Profiles that turned off search don't appear in results
+Ara…	Search…
+Arkadaş Bul	Find Friends
+Arkadaş Bul – Oyun Dünyası	Find Friends – Game World
+Arkadaş adı yaz, yeni konuşma başlat…	Type a friend's name to start a conversation…
+Arkadaş ara	Search friends
+Arkadaş ara…	Search friends…
+Arkadaş listen, çevrimiçi durumları ve oynadıkları oyunlar. Davet et, mesaj yaz veya arkadaşlıktan çıkar.	Your friends list, their online status and the games they're playing. Invite, message or unfriend.
+Arkadaş sınırına (300) ulaştın	You've reached the friend limit (300)
+Arkadaşlarım – Oyun Dünyası	My Friends – Game World
+Arkadaşlarını davet et	Invite your friends
+Arkadaşlarının durumu da kendi gizlilik ayarlarına göre görünür; gizleyenler "🔒 Durum gizli" olarak listelenir.	Your friends' status also follows their own privacy settings; those who hide it are listed as "🔒 Status hidden".
+Arkadaşlık isteği	Friend request
+Arkadaşlık ve takip ilişkisi kaldırılır	Friendship and follow links are removed
+Arkadaşlık İstekleri	Friend Requests
+Arkadaşlık İstekleri – Oyun Dünyası	Friend Requests – Game World
+Arkadaşlıktan çıkar	Unfriend
+Arkadaşım önerdi 🙂	A friend recommended you 🙂
+Aynı anda tek bir rehberlik isteğin olabilir	You can have only one mentoring request at a time
+Aynı konuda 24 saat içinde zaten şikayette bulundun	You already reported this within the last 24 hours
+Ayrıca:	Also:
+Açık çok oyunculu odalar: oyun, mod, kapasite, ping ve bölge. Dolu, kapalı ve uygun olmayan odalar ayrı gösterilir.	Open multiplayer rooms: game, mode, capacity, ping and region. Full, closed and incompatible rooms are listed separately.
+Açıksa arkadaşın olmayan oyuncular seni ancak onayınla takip edebilir.	If on, non-friends can follow you only with your approval.
+Bağlantı paylaşmak yasaktır	Sharing links is not allowed
+Bağlantıyı seçip kopyala	Select and copy the link
+Bağış	Donation
+Başka bir takımın üyesi olan aday kabul edilemez	Candidates who belong to another team can't be accepted
+Başvuru bekliyor	Application pending
+Başvuru geri çekildi.	Application withdrawn.
+Başvuru reddedildi.	Application rejected.
+Başvuru yanıtlama	Answering applications
+Başvurular	Applications
+Başvuruları yalnız Lider ve Yardımcılar yanıtlayabilir	Only the Leader and Officers can answer applications
+Bekleyen başvuru yok.	No pending applications.
+Bekleyen istek	Pending requests
+Bekleyen isteğin yok.	You have no pending requests.
+Benimle oynar mısın?	Will you play with me?
+Bildirilen içerik moderatör incelemesine gider	Reported content goes to moderator review
+Bir konuşma seç.	Pick a conversation.
+Bir not ekle (isteğe bağlı)…	Add a note (optional)…
+Bir takıma katıl	Join a team
+Bir takımda değilsin	You're not in a team
+Bir takımda değilsin.	You're not in a team.
+Bir şikayet nedeni seç	Choose a report reason
+Biri takım arıyor mu?	Is anyone looking for a team?
+Birlikte yarışalım mı?	Shall we race together?
+Boş bırakırsan oda herkese açık olur	Leave empty to make the room public
+Boş mesaj gönderilemez	You can't send an empty message
+Bu akşam turnuvaya kim geliyor?	Who's joining the tournament tonight?
+Bu başarıyı zaten paylaştın	You already shared this achievement
+Bu başvuru zaten yanıtlandı	This application was already answered
+Bu filtrede arkadaş yok.	No friends in this filter.
+Bu filtrede açık oda yok. Kendi odanı oluştur!	No open rooms in this filter. Create your own!
+Bu filtrede rehber yok.	No mentors in this filter.
+Bu filtrede takım yok.	No teams in this filter.
+Bu istek artık beklemede değil	This request is no longer pending
+Bu işlem için yetkin yok (yalnız alt roller düzenlenebilir)	You don't have permission (only lower roles can be edited)
+Bu maçın sonucu zaten kesinleşti	This match's result is already final
+Bu oda yalnız 12 yaş ve altı oyunculara açık	This room is only for players aged 12 and under
+Bu oda {0}+ yaş içindir	This room is for ages {0}+
+Bu odada yalnız hazır mesajlar kullanılabilir	Only preset messages can be used in this room
+Bu odaya katılınamaz: {0}	Can't join this room: {0}
+Bu odaya katılınamaz:	Can't join this room:
+Bu oyun yaş sınırın nedeniyle kullanılamaz	This game isn't available because of your age limit
+Bu oyun çok oyunculu odaları desteklemiyor	This game doesn't support multiplayer rooms
+Bu oyuncu arkadaş listende değil	This player isn't on your friends list
+Bu oyuncu mesaj almıyor	This player doesn't accept messages
+Bu oyuncu takip edilemiyor	This player can't be followed
+Bu oyuncu yalnız arkadaşlarından mesaj alıyor	This player only accepts messages from friends
+Bu oyuncu zaten engelli	This player is already blocked
+Bu oyuncuya istek gönderilemiyor	Requests can't be sent to this player
+Bu oyuncuya zaten bekleyen bir isteğin var	You already have a pending request to this player
+Bu oyuncuyu ayrıca engelle	Also block this player
+Bu oyuncuyu da engelle	Block this player too
+Bu oyuncuyu engelledin	You blocked this player
+Bu saatte başka bir takım maçı var	There's another team match at this time
+Bu sayfa için bir takımda olmalısın.	You need to be in a team for this page.
+Bu takım adı kullanılıyor	This team name is taken
+Bu takım dolu	This team is full
+Bu takım en az {0}. seviye istiyor	This team requires at least level {0}
+Bu takım yalnız davetle üye alıyor	This team accepts members by invitation only
+Bu takım üye listesini yalnız üyelerine gösteriyor.	This team shows its member list to members only.
+Bu takıma bekleyen bir başvurun var	You have a pending application to this team
+Bu takıma geç	Switch to this team
+Bugün turnuva var mı?	Is there a tournament today?
+Bulmaca Köşesi	Puzzle Corner
+Bulmaca ve strateji meraklıları.	Puzzle and strategy fans.
+Böyle bir oyuncu bulunamadı	No such player found
+Davet edebileceğin arkadaş yok.	No friends to invite.
+Davet edilen	Invited
+Davet gönderme	Sending invites
+Davet için yetkin yok	You don't have permission to invite
+Deneyimli oyunculardan rehberlik al veya rehber ol. Konu ve uygunluğa göre eşleş; yaş ve güvenlik kuralları uygulanır.	Get guidance from experienced players or become a mentor. Match by topic and availability; age and safety rules apply.
+Derin strateji tartışmaları (18+)	In-depth strategy discussions (18+)
+Destek talebi ›	Support request ›
+Düello atar mısın? ⚔️	Send me a duel? ⚔️
+Ekran görüntüsü yükleme yerine platform kayıtları (mesaj, maç) bağlanır; bu kayıtlar yalnız moderatörlere açılır.	Instead of uploading screenshots, platform records (messages, matches) are attached; only moderators can access them.
+Elmas ligine çıktım sonunda 💎	Finally made it to Diamond league 💎
+Emin misin?	Are you sure?
+En az 2 harf yaz	Type at least 2 letters
+En az 2 oyuncu bekleniyor…	Waiting for at least 2 players…
+En az 3 karakter	At least 3 characters
+En az bir konu seç	Pick at least one topic
+En düşük seviye	Minimum level
+En fazla 14 gün sonrasına maç planlanabilir	Matches can be planned up to 14 days ahead
+Engeli kaldır?	Unblock?
+Engelle	Block
+Engellediğin bir oyuncunun isteğini kabul edemezsin	You can't accept a request from a player you blocked
+Engellediğin hesaplar ve engel tarihleri. Engel; mesaj, davet, istek ve profil erişimini anında keser.	Accounts you blocked and when. A block instantly cuts messages, invites, requests and profile access.
+Engellediğin kimse yok.	You haven't blocked anyone.
+Engellediğin oyuncuların paylaşımlarını görmezsin	You don't see posts from players you blocked
+Engellediğin veya seni engelleyen oyuncular görünmez	Players you blocked or who blocked you don't appear
+Engellenen Oyuncular	Blocked Players
+Engellenen Oyuncular – Oyun Dünyası	Blocked Players – Game World
+Engellenen oyuncular ›	Blocked players ›
+Engelli oyuncu davet edilemez	Blocked players can't be invited
+Eşleşen oyuncu bulunamadı.	No matching players found.
+GG herkese!	GG everyone!
+Gelen istek yok.	No incoming requests.
+Gelen ve giden arkadaşlık isteklerin. Kabul et, reddet ya da gönderdiğin isteği geri çek.	Your incoming and outgoing friend requests. Accept, decline or withdraw a request you sent.
+Genel Sohbet	General Chat
+Geçerli bir rakip takım seç	Choose a valid opponent team
+Geçersiz oyun modu	Invalid game mode
+Geçersiz rol	Invalid role
+Gizlilik ayarları ›	Privacy settings ›
+Gönderdiğin başvuru yok.	You haven't sent any applications.
+Gönderilmiş istek yok.	No sent requests.
+Görev Merkezi ›	Quest Center ›
+Görüşürüz! 👋	See you! 👋
+Gösterilecek paylaşım yok.	No posts to show.
+Güvenliğin için bağlantı paylaşılamaz	For your safety, links can't be shared
+Hafta içi akşam	Weekday evenings
+Haftalık takım görevlerinin tamamı	All weekly team quests
+Haha süper 😄	Haha great 😄
+Hangi oyun daha zor sizce?	Which game do you think is harder?
+Hazır olmayan: {0}	Not ready: {0}
+Hazır olmayan:	Not ready:
+Hazırım	I'm ready
+Henüz arkadaşın yok.	You have no friends yet.
+Henüz istek göndermedin.	You haven't sent a request yet.
+Henüz kayıt yok.	No records yet.
+Henüz konuşma yok.	No conversations yet.
+Henüz şikayette bulunmadın.	You haven't reported anyone yet.
+Her akşam birlikte turnuvaya gireriz.	We enter tournaments together every evening.
+Her gün 18–21	Daily 18–21
+Herkes hazır değil: {0}	Not everyone is ready: {0}
+Herkes hazır değil:	Not everyone is ready:
+Herkes hazır! Maçı başlatabilirsin.	Everyone's ready! You can start the match.
+Herkes seni takip edebilir.	Anyone can follow you.
+Herkese açık, her konudan sohbet	Open to all, chat about anything
+Kadro 3 veya 5 kişi olmalı	The lineup must be 3 or 5 players
+Kadro seçimi (	Lineup (
+Kadroda takım üyesi olmayan oyuncu var	The lineup has a player who isn't a team member
+Kadroya tam {0} oyuncu seç	Pick exactly {0} players for the lineup
+Kanıt	Evidence
+Kanıt ekleme	No evidence
+Kapasite 2, 4, 6 veya 8 olmalı	Capacity must be 2, 4, 6 or 8
+Kapasite dolu	Capacity full
+Karar verildi	Decision made
+Karşı tarafa bildirim gönderilmez	The other person is not notified
+Kayıt silindi.	Record deleted.
+Kendine istek gönderemezsin	You can't send a request to yourself
+Kendini engelleyemezsin	You can't block yourself
+Kendini şikayet edemezsin	You can't report yourself
+Kendinle aynı veya üst roldeki üyeyi çıkaramazsın	You can't remove a member with the same or a higher role
+Kimse kendi rolündeki veya üstündeki birini düzenleyemez.	No one can edit someone with the same or a higher role.
+Kimseyi takip etmiyorsun.	You aren't following anyone.
+Kişisel bilgi (telefon, adres, e-posta) paylaşma	Don't share personal info (phone, address, email)
+Konu odalarında toplulukla sohbet et. Her odanın kuralları ve yaş sınırı vardır; odalar moderatörlerce izlenir.	Chat with the community in topic rooms. Each room has rules and an age limit; rooms are watched by moderators.
+Kullanıcı adı yaz (en az 2 harf)…	Type a username (at least 2 letters)…
+Kullanıcı adıyla oyuncu ara ve arkadaşlık isteği gönder. Aramada yalnız aranmaya izin veren profiller görünür.	Search players by username and send friend requests. Only profiles that allow search appear.
+Kural ihlallerini bildir ve şikayetlerinin durumunu takip numarasıyla izle. Kanıtlara yalnız moderatörler erişir.	Report rule violations and track them with a tracking number. Only moderators can access evidence.
+Kıdemli	Veteran
+Kıdemli/Üye rolü ve çıkarma	Veteran/Member roles and removal
+Kısa bir açıklama yaz (en az 10 karakter)	Write a short description (at least 10 characters)
+Kısa bir tanıtım yaz (isteğe bağlı)	Write a short intro (optional)
+Lider	Leader
+Lider ayrılmadan önce liderliği başka bir üyeye devretmeli	The leader must transfer leadership before leaving
+Liderlik {0} oyuncusuna devredildi	Leadership transferred to {0}
+Liderliği devret?	Transfer leadership?
+Liderliği devretme	Transferring leadership
+Liderliği yalnız lider devredebilir	Only the leader can transfer leadership
+Listelerin görünür.	Your lists are visible.
+Maç bulunamadı	Match not found
+Maç en az 10 dakika sonrası için planlanmalı	A match must be planned at least 10 minutes ahead
+Maç için en az 2 oyuncu gerekli	At least 2 players are needed for a match
+Maç kaydı	Match record
+Maç planlamayı Lider ve Yardımcılar yapabilir.	The Leader and Officers can plan matches.
+Maç planlamayı yalnız Lider ve Yardımcılar yapabilir	Only the Leader and Officers can plan matches
+Maçlar	Matches
+Maçı yalnız ev sahibi başlatabilir	Only the host can start the match
+Merhaba! 👋	Hello! 👋
+Mesaj bildirimi: “{0}”	Message report: “{0}”
+Mesaj en fazla 300 karakter olabilir	A message can be at most 300 characters
+Mesaj topluluk kurallarına uymayan bir ifade içeriyor	The message contains wording that breaks community rules
+Mesaj yazmak için önce odaya gir	Enter the room first to write
+Mesaj yaz…	Write a message…
+Mesajlar – Oyun Dünyası	Messages – Game World
+Mevcut takımından ({0}) ayrılmalısın	You must leave your current team ({0})
+Minikler Odası	Little Ones' Room
+Mod	Mode
+Moderatör uyarılarına uy	Follow moderator warnings
+Moderatör #{0}	Moderator #{0}
+Ne oldu? Tarih, oyun veya oda bilgisini ekle (en az 10 karakter)	What happened? Add date, game or room info (at least 10 characters)
+Neden	Reason
+Neyi geliştirmek istiyorsun? (isteğe bağlı)	What do you want to improve? (optional)
+Not (yalnız sen görürsün)	Note (only you can see it)
+Oda Oluştur	Create Room
+Oda bulunamadı	Room not found
+Oda kodu (ör. R1234)	Room code (e.g. R1234)
+Oda parolası	Room password
+Odadaki oyuncular, hazır durumu, takım seçimi ve oda kodu. Herkes hazır olunca ev sahibi maçı başlatır.	Players in the room, ready status, team choice and room code. When everyone is ready, the host starts the match.
+Odana dön ›	Back to your room ›
+Odana git ›	Go to your room ›
+Odaya mesaj yaz…	Write to the room…
+Odayı kapatana veya maçı başlatana kadar ev sahibi sensin. Davet bağlantısıyla gelenler parola sormadan girer.	You're the host until you close the room or start the match. People with the invite link join without a password.
+Olur, akşam bakarız 👍	Sure, let's check tonight 👍
+Oluşturunca üretilir	Generated on creation
+Oyun Odaları	Game Rooms
+Oyun Odaları – Oyun Dünyası	Game Rooms – Game World
+Oyun Odası Oluştur	Create Game Room
+Oyun Odası Oluştur – Oyun Dünyası	Create Game Room – Game World
+Oyun Odası – Oyun Dünyası	Game Room – Game World
+Oyuncu adı	Player name
+Oyuncu bul ›	Find players ›
+Oyuncu topluluk kuralları konusunda uyarıldı.	The player was warned about community rules.
+Oyuncu Şikayetleri	Player Reports
+Oyuncu Şikayetleri – Oyun Dünyası	Player Reports – Game World
+Oyuncuların başarı paylaşımları. Kendi başarını paylaş, tepki ver, yorum yaz veya uygunsuz içeriği bildir.	Players' achievement posts. Share your own, react, comment or report inappropriate content.
+Oyuncuya 7 günlük sohbet kısıtlaması uygulandı.	The player received a 7-day chat restriction.
+Parola (isteğe bağlı)	Password (optional)
+Parola (varsa)	Password (if any)
+Parola 4–12 harf/rakam olmalı	Password must be 4–12 letters/digits
+Parola veya davet bağlantısı hatalı	Wrong password or invite link
+Paylaşılacak bir başarı seç	Pick an achievement to share
+Paylaşım	Post
+Paylaşım bildirimi: {0}	Post report: {0}
+Paylaşım bildirimi:	Post report:
+Paylaşım kaldırıldı.	Post removed.
+Planlanmış maç yok.	No planned matches.
+Profilinde yalnız sayılar görünür.	Only the counts show on your profile.
+Profilini ve paylaşımlarını göremez, sen de onunkileri görmezsin	They can't see your profile or posts, and you don't see theirs
+Rahatsız olursan tek tıkla bildirebilirsin	If you feel uncomfortable, you can report with one click
+Rakip takım	Opponent team
+Rehber bulunamadı	Mentor not found
+Rehber olmak için en az 16 yaşında olmalısın	You must be at least 16 to be a mentor
+Rehber olmak için en az 20. seviye gerekli	Level 20 is required to be a mentor
+Rehber profilin kapatıldı.	Your mentor profile is closed.
+Rehberin bu konuda desteği yok	This mentor doesn't cover that topic
+Rehberin kontenjanı dolu	This mentor is fully booked
+Rehberler en az 16 yaşında ve 20. seviyede olmalı	Mentors must be at least 16 and level 20
+Rehberlik kapatıldı.	Mentoring closed.
+Rehberliği kapat	Stop mentoring
+Rekabetçi ama eğlenceli bir ekip.	A competitive but fun crew.
+Rekor denemesi yapıyorum, şans dileyin 😅	Going for a record, wish me luck 😅
+Rol	Role
+Rolün:	Your role:
+Sana mesaj atabilen	Who can message you
+Sana mesaj, arkadaşlık isteği veya oda daveti gönderemez	They can't send you messages, friend requests or room invites
+Saygılı ol; hakaret ve zorbalık yasaktır	Be respectful; insults and bullying are forbidden
+Seni takip eden oyuncular. Takipçiyi inceleyebilir, kaldırabilir ve kimlerin takip edebileceğini seçebilirsin.	Players who follow you. Review or remove followers and choose who can follow you.
+Seni takip ediyor	Follows you
+Seviye şartı	Level requirement
+Sezon ilk 3	Season top 3
+Sezon sırası	Season rank
+Sohbet Odaları	Chat Rooms
+Sohbet Odaları – Oyun Dünyası	Chat Rooms – Game World
+Son ortak maç	Last shared match
+Sosyal menü	Social menu
+Spam ve reklam yapma	No spam or advertising
+Strateji Kulübü	Strategy Club
+Sunulan kanıtlar kural ihlali için yeterli bulunmadı.	The evidence wasn't enough to show a rule violation.
+Takibi bırak	Unfollow
+Takip Ettiklerim	Following
+Takip Ettiklerim – Oyun Dünyası	Following – Game World
+Takip bırakıldı.	Unfollowed.
+Takip ettiklerinden yeni paylaşım yok.	No new posts from people you follow.
+Takip ettiğin oyuncular ve son paylaşımları. Takibi bırakabilir veya profillerini açabilirsin.	Players you follow and their latest posts. Unfollow or open their profiles.
+Takip isteklerini onayla	Approve follow requests
+Takipçi ara	Search followers
+Takipçi bulunamadı.	No followers found.
+Takipçi ve takip listelerimi gizle	Hide my follower and following lists
+Takipçilerim	My Followers
+Takipçilerim – Oyun Dünyası	My Followers – Game World
+Takipçiyi kaldırmak onu engellemez; tekrar takip edebilir. Kalıcı olarak uzak tutmak için engelle.	Removing a follower doesn't block them; they can follow again. Block them to keep them away.
+Takım Başvuruları	Team Applications
+Takım Başvuruları – Oyun Dünyası	Team Applications – Game World
+Takım Görevleri	Team Quests
+Takım Görevleri – Oyun Dünyası	Team Quests – Game World
+Takım Karşılaşmaları	Team Matches
+Takım Karşılaşmaları – Oyun Dünyası	Team Matches – Game World
+Takım Oluştur	Create Team
+Takım Oluştur – Oyun Dünyası	Create Team – Game World
+Takım Profili	Team Profile
+Takım Profili – Oyun Dünyası	Team Profile – Game World
+Takım Yönetimi	Team Management
+Takım Yönetimi – Oyun Dünyası	Team Management – Game World
+Takım adı	Team name
+Takım adı 3–20 karakter olmalı (harf, rakam, boşluk)	Team name must be 3–20 characters (letters, digits, spaces)
+Takım ara	Search teams
+Takım ara…	Search teams…
+Takım ayarları	Team settings
+Takım ayarları güncellendi	Team settings updated
+Takım ayarlarını yalnız lider değiştirebilir	Only the leader can change team settings
+Takım bul	Find a team
+Takım bul ›	Find a team ›
+Takım görevi: {0}	Team quest: {0}
+Takım kapasitesi dolu	Team capacity is full
+Takım kapasitesi doluysa kabul edilemez	Can't accept when the team is full
+Takım kasasına 20.000 altın	20,000 coins to the team vault
+Takım kataloğu: seviye, üye sayısı, katılım koşulları ve başvuru durumu. Sana uygun takımı bul ve başvur.	Team catalog: level, member count, joining requirements and application status. Find a team that suits you and apply.
+Takım kur	Create a team
+Takım kurmak 1.000 altın ister	Creating a team costs 1,000 coins
+Takım kurmak için en az 10. seviye olmalısın	You must be at least level 10 to create a team
+Takım kurmak için önce {0} takımından ayrılmalısın	To create a team, first leave {0}
+Takım maçları: rakip, kadro ve skor. Maç planla, maç saatinde katıl; sonuç doğrulanmış yarış skorlarıyla belirlenir.	Team matches: opponent, lineup and score. Plan a match and join at match time; the result comes from verified race scores.
+Takım maçı	Team match
+Takım sayfası ›	Team page ›
+Takım seçimi yalnız takım yarışında	Team choice is only for team races
+Takım yarışı en az 4 kişilik oda ister	A team race needs a room of at least 4
+Takıma katılıyor musun?	Are you joining the team?
+Takımca 150 oyun oturumu	150 game sessions as a team
+Takımca 25 kişisel rekor	25 personal records as a team
+Takımca 40 kez ilk 3	Top 3 finishes 40 times as a team
+Takımca tamamlanan haftalık ortak hedefler, üye katkıları ve ödüller. Katkın, takıma katıldığın andan itibaren sayılır.	Weekly shared team goals, member contributions and rewards. Your contribution counts from the moment you joined.
+Takımlar dengeli değil	Teams aren't balanced
+Takımlar ve Klanlar	Teams and Clans
+Takımlar ve Klanlar – Oyun Dünyası	Teams and Clans – Game World
+Takımsız	No team
+Takımım	My Team
+Takımın · {0}	Your team · {0}
+Takımın üyeleri, başarıları ve sıralaması. Takımına ait değilse başvurabilir, takım görevlerini inceleyebilirsin.	The team's members, achievements and ranking. If it's not your team, you can apply and view its quests.
+Takımına gelen üyelik başvuruları ve aday profilleri. Yetkililer kabul veya ret verir; kapasite ve başka takım üyeliği kontrol edilir.	Membership applications to your team and candidate profiles. Officers accept or reject; capacity and other team membership are checked.
+Takımını birkaç cümleyle tanıt	Describe your team in a few sentences
+Tamamdır!	Done!
+Tarih ve saat	Date and time
+Tebrikler! 🎉	Congrats! 🎉
+Telefon veya e-posta gibi kişisel bilgiler paylaşılamaz	Personal info like phone or email can't be shared
+Teşekkürler 🙏	Thanks 🙏
+Topluluk Akışı	Community Feed
+Topluluk Akışı – Oyun Dünyası	Community Feed – Game World
+Topluluk Hedefleri ›	Community Goals ›
+Topluluk akışı	Community feed
+Tur taktikleri, rekorlar ve araçlar	Lap tactics, records and vehicles
+Turnuva Salonu	Tournament Hall
+Turnuva duyuruları ve takım arama	Tournament news and team search
+Turnuvalara katılmak istiyorum.	I want to join tournaments.
+Tüm akış ›	Full feed ›
+Tüm bölgeler	All regions
+Tüm iletişim platform içinde kalır; kişisel bilgi paylaşılmaz	All communication stays on the platform; no personal info is shared
+Tüm konular	All topics
+Tüm modlar	All modes
+Tüm tipler	All types
+Usta-Çırak	Mentoring
+Usta-Çırak Merkezi	Mentoring Center
+Usta-Çırak Merkezi – Oyun Dünyası	Mentoring Center – Game World
+Yalnız Lider ve Yardımcılar yanıt verebilir	Only the Leader and Officers can respond
+Yalnız davetle	Invite only
+Yalnız doğrulanmış rehberler	Verified mentors only
+Yalnız ev sahibi oyuncu çıkarabilir	Only the host can remove players
+Yalnız hazır mesajlarla güvenli sohbet	Safe chat with preset messages only
+Yalnız katılabileceklerim	Only ones I can join
+Yalnız kullanıcı adıyla arama yapılır; e-posta veya gerçek ad aranamaz	Search works by username only; email or real names can't be searched
+Yalnız oyun başarıları paylaşılabilir; serbest görsel yüklenemez	Only game achievements can be shared; free image uploads aren't allowed
+Yardımcı	Officer
+Yardımcı atama	Appointing officers
+Yarın oynayalım	Let's play tomorrow
+Yarış Tutkunları	Racing Fans
+Yarış maç penceresi dışında oynandı	The race was played outside the match window
+Yaş politikası gereği bu eşleşme yapılamaz	This match isn't allowed under the age policy
+Yaş politikası gereği bu oyuncuya istek gönderilemiyor	Under the age policy, requests can't be sent to this player
+Yaş politikası gereği yalnız arkadaşlar mesajlaşabilir	Under the age policy, only friends can message each other
+Yeni bir takım kur: ad, amblem, açıklama ve üyelik tipi. Kurucu olarak takımın lideri olursun.	Create a new team: name, emblem, description and membership type. As founder you become its leader.
+Yeni konuşma	New conversation
+Yeni oyunculara rehberlik ederiz.	We guide new players.
+Yeni rekorumu gördün mü? 🏁	Did you see my new record? 🏁
+Yeni sezon çok iyi başladı 🔥	The new season started great 🔥
+Yorum	Comment
+Yorum yaz…	Write a comment…
+Yorumlar otomatik filtreden geçer	Comments go through an automatic filter
+Yönetim	Management
+Zaten arkadaşsınız	You're already friends
+Zaten açık bir odan var. Önce ondan çık	You already have an open room. Leave it first
+Zaten bu takımdasın	You're already in this team
+Zaten takımda	Already in the team
+{0} arkadaş listenden çıkarıldı.	{0} was removed from your friends.
+{0} engelli. Mesajlar gizlendi.	{0} is blocked. Messages are hidden.
+{0} engelli. Önce engeli kaldırmalısın	{0} is blocked. Unblock them first
+{0} kasasına bağış	Donation to {0} vault
+{0} kişi	{0} people
+{0} liginde yarışıyor	is competing in {0} league
+{0} odadan çıkarıldı.	{0} was removed from the room.
+{0} oyuncusunun engeli kaldırıldı.	{0} was unblocked.
+{0} oyununda {1} rekoru kırdı	set a {1} record in {0}
+{0} rolü: {1}	{0} role: {1}
+{0} takip isteklerini onaylıyor. Önce arkadaşlık isteği gönder	{0} approves follow requests. Send a friend request first
+{0} takipçilerinden kaldırıldı.	{0} was removed from your followers.
+{0} takım	{0} teams
+{0} takıma davet edildi	{0} invited to the team
+{0} takımdan çıkarıldı	{0} removed from the team
+{0} takımdan çıkarıldı.	{0} was removed from the team.
+{0} takımı kuruldu	{0} team founded
+{0} tarihinde engellendi{1}	Blocked on {0}{1}
+{0} {1} · {2} katıldı	{0} {1} · joined {2}
+{0} · 👥 {1} kişi · 🛡️ moderatör çevrimiçi	{0} · 👥 {1} people · 🛡️ moderator online
+{0} üye	{0} members
+{0} şu an {1} takımının üyesi	{0} is currently a member of {1}
+{0} / {1} · senin katkın:	{0} / {1} · your contribution:
+· senin katkın:	· your contribution:
+· ödül: {0}	· reward: {0}
+· ödül:	· reward:
+· Başka bir takıma katılmak için önce ayrılmalısın.	· To join another team, leave first.
+· Platform geneli:	· Platform-wide:
+· davetli	· invited
+· kadro:	· lineup:
+· senin skorun {0}	· your score {0}
+· {0} gizli profil gösterilmedi	· {0} hidden profiles not shown
+· {0} tarihinden beri arkadaş	· friends since {0}
+· üyeliğin	· member since
+· ⚠️ yaş grubu farklı	· ⚠️ different age group
+{g} oyununda yeni rekor kırdı	set a new record in {g}
+{g} oyununu %100 tamamladı	completed {g} 100%
+{l} ligine yükseldi	was promoted to {l} league
+“{b}” rozetini kazandı	earned the “{b}” badge
+Çevrimiçi durumunu gören	Who sees your online status
+Çok hızlı mesaj gönderiyorsun. {0} sn bekle	You're sending messages too fast. Wait {0} s
+Çıkar	Remove
+Önce diğer odandan çık	Leave your other room first
+Önce mevcut takımından ({0}) ayrılmalısın	First leave your current team ({0})
+Önce takımından ayrıl	Leave your team first
+Özel mesajlaşma. Konuşmayı sessize alabilir, uygunsuz mesajları tek tıkla bildirebilirsin.	Private messaging. Mute conversations and report inappropriate messages with one click.
+Özel oyun odası kur: oyun, mod, kapasite, bölge ve isteğe bağlı parola. Oda kodu ve davet bağlantısı otomatik üretilir.	Create a private game room: game, mode, capacity, region and an optional password. The room code and invite link are generated automatically.
+Üye bulunamadı	Member not found
+Üye rolleri, davetler ve takım ayarları. İşlemler yetki sırasına göre yapılır ve denetim kaydına yazılır.	Member roles, invites and team settings. Actions follow the permission hierarchy and are written to the audit log.
+Üyelik tipi	Membership type
+Üyelik tipini seç	Choose a membership type
+çevrimiçi	online
+örnek bir oyuncunun sosyal hesabı	a sample player's social account
+üye	member
+İptal	Cancel
+İpucu paylaşımı (çözüm vermek yasak)	Hint sharing (no full solutions)
+İstek geri çekildi.	Request withdrawn.
+İstek reddedildi. Karşı tarafa bildirim gönderilmez.	Request declined. The other person isn't notified.
+İstekler	Requests
+İyi oyunlar! 🎮	Good games! 🎮
+Şehrinden ve takımından	From your city and team
+Şikayet edilen oyuncu bulunamadı	Reported player not found
+Şikayet et	Report
+Şikayet formu	Report form
+Şikayet ile birlikte	Together with a report
+Şikayetlerim	My Reports
+Şu an bir odada değilsin.	You're not in a room right now.
+Şu an oyundayım, sonra yazarım	I'm in a game, I'll write later
+şu an	now
+🔍 “{0}” için sonuçlar	🔍 Results for “{0}”
+ℹ️ Engel Ne Yapar?	ℹ️ What Does Blocking Do?
+ℹ️ İhlal bulunamadı	ℹ️ No violation found
+↔️ Karşılıklı takip	↔️ Mutual follow
+↩ Geri çek	↩ Withdraw
+↩ İptal	↩ Cancelled
+⏱️ Zamana karşı	⏱️ Time trial
+⏳ Lobide	⏳ In lobby
+▶ Maç başladı	▶ Match started
+▶ Maç başlıyor!	▶ Match starting!
+▶ Maça katıl	▶ Join match
+▶ Maçı başlat	▶ Start match
+▶ Oyuna gir	▶ Enter game
+⚔️ Maçlar	⚔️ Matches
+⚙️ Oda Ayarları	⚙️ Room Settings
+⚙️ Takım Ayarları	⚙️ Team Settings
+⚠️ Sosyal verilerin başka bir sekmede değişti. Güncel hali yüklendi, tekrar dene.	⚠️ Your social data changed in another tab. The latest version was loaded; try again.
+⚠️ Uyarı verildi	⚠️ Warning issued
+⚠️ Yeni Şikayet	⚠️ New Report
+⚠️ {0} üyesi	⚠️ member of {0}
+⚫ {0} görüldü	⚫ seen {0}
+⛔ Dolu	⛔ Full
+⛔ Dolu, Kapalı veya Uygun Olmayan	⛔ Full, Closed or Incompatible
+✅ Aktif	✅ Active
+✅ Başvuru kabul edildi, yeni üye takımda.	✅ Application accepted; the new member is on the team.
+✅ Katılabilirsin	✅ You can join
+✅ Rehber profilin açık: {0}	✅ Your mentor profile is live: {0}
+✉️ Mesaj	✉️ Message
+✉️ Yalnız davetle	✉️ Invite only
+✉️ {0} takıma davet edildi.	✉️ {0} was invited to the team.
+✔ Ad uygun	✔ Name available
+✔ Arkadaşsınız	✔ Friends
+✔ Hazırım	✔ I'm ready
+✔ Kabul edildi	✔ Accepted
+✔ İhlal tespit edildi	✔ Violation confirmed
+✖ Bu ad kullanılıyor	✖ This name is taken
+✖ Bu hafta en fazla {0} altın daha bağışlayabilirsin	✖ You can donate at most {0} more coins this week
+✖ Böyle bir oyuncu bulunamadı	✖ No such player found
+✖ En az 100 altın bağışlanabilir	✖ The minimum donation is 100 coins
+✖ Haftalık bağış sınırı kişi başı 5.000 altın	✖ Weekly donation limit is 5,000 coins per person
+✖ Hazır değilim	✖ Not ready
+✖ Kabul edilmedi	✖ Not accepted
+✖ Oda artık listede değil	✖ The room is no longer listed
+✖ Ortak hedef henüz tamamlanmadı	✖ The shared goal isn't complete yet
+✖ Uygun değil	✖ Not available
+✖ Ödül için bu hafta göreve katkı vermiş olmalısın	✖ You must have contributed this week to claim the reward
+❓ Diğer	❓ Other
+➕ Arkadaş bul	➕ Find friends
+➕ Geri takip	➕ Follow back
+➕ Oda oluştur	➕ Create room
+➕ Takım kur	➕ Create team
+➕ Yeni Engel	➕ New Block
+➕ {0} takip ediliyor.	➕ Now following {0}.
+➕ İstek gönder	➕ Send request
+➡️ Katıl	➡️ Join
+➡️ Takip Edilenler	➡️ Following
+⭐ {0}. seviye · {1} · ★ {2} · {3} çırak · 🕒 {4}	⭐ level {0} · {1} · ★ {2} · {3} mentees · 🕒 {4}
+🇩🇪 Frankfurt	🇩🇪 Frankfurt
+🇳🇱 Amsterdam	🇳🇱 Amsterdam
+🇹🇷 İstanbul	🇹🇷 Istanbul
+🇺🇸 ABD Doğu	🇺🇸 US East
+🌍 Açık	🌍 Public
+🌍 Dünya kurma	🌍 World building
+🎉 Tamamlandı	🎉 Completed
+🎓 Rehber profilin yayında. Doğrulama 48 saat içinde tamamlanır.	🎓 Your mentor profile is live. Verification completes within 48 hours.
+🎓 Rehberler	🎓 Mentors
+🎓 Rehberlik iste	🎓 Request mentoring
+🎓 {0} rehberine istek gönderildi.	🎓 Request sent to mentor {0}.
+🎭 Kimlik taklidi	🎭 Impersonation
+🎮 Davet et	🎮 Invite
+🎮 Odalara göz at	🎮 Browse rooms
+🎮 Odayı oluştur	🎮 Create room
+🎮 Oyunda	🎮 In game
+🎮 Son ortak maç kaydı	🎮 Last shared match record
+🎮 {0} odası oluşturuldu.	🎮 Room {0} created.
+🎯 Rekor denemeleri	🎯 Record attempts
+🎯 Takım görevleri	🎯 Team quests
+🏁 Klasik yarış	🏁 Classic race
+🏁 Maç bitti, odayı kapat	🏁 Match over, close the room
+🏁 Oda kapatıldı.	🏁 Room closed.
+🏁 Tamamlandı	🏁 Completed
+🏁 Yarış çizgileri	🏁 Racing lines
+🏅 Başarılar	🏅 Achievements
+🏅 Oyuncu vitrinim	🏅 My showcase
+🏆 Kazandık	🏆 We won
+🏆 Takım sıralaması	🏆 Team ranking
+🏆 Turnuva hazırlığı	🏆 Tournament prep
+🏗️ Takım Bilgileri	🏗️ Team Details
+👁️ Takip ettiğin oyuncuların yalnız herkese açık paylaşımlarını görürsün. Arkadaşlarına özel içerikler için arkadaş olman gerekir.	👁️ You only see public posts from players you follow. Friends-only content requires friendship.
+👋 Odadan ayrıldın.	👋 You left the room.
+👋 Odadan çıktın.	👋 You left the room.
+👑 Ev sahibi ·	👑 Host ·
+👥 Arkadaş & takip	👥 Friends & following
+👥 Arkadaş Listesi	👥 Friends List
+👥 Arkadaşlarım	👥 My Friends
+👥 Oyuncular	👥 Players
+👥 Takipçiler	👥 Followers
+👥 Takım yarışı	👥 Team race
+👥 Üyeler	👥 Members
+👥 Üyeler ve Roller	👥 Members and Roles
+💔 Kaybettik	💔 We lost
+💡 Önerilen Oyuncular	💡 Suggested Players
+💥 Eleme	💥 Elimination
+💬 Konuşmalar	💬 Conversations
+💬 Yorumun eklendi.	💬 Your comment was added.
+💬 {0} odasına girdin. Kurallara uymayı unutma.	💬 You entered {0}. Remember the rules.
+💾 Takım ayarları kaydedildi.	💾 Team settings saved.
+📅 Maç Planla	📅 Plan a Match
+📅 Takım maçı planlandı. Rakip takıma davet gönderildi.	📅 Team match planned. An invite was sent to the opponent.
+📋 Davet bağlantısı kopyalandı	📋 Invite link copied
+📋 Kurma Şartları	📋 Requirements
+📋 Şikayetlerim	📋 My Reports
+📎 Kanıt: {0} · Kaynak: {1}	📎 Evidence: {0} · Source: {1}
+📏 Kontroller	📏 Checks
+📜 Oda kuralları	📜 Room rules
+📝 Başvur	📝 Apply
+📝 Başvuru ile	📝 By application
+📝 Başvurun gönderildi. Takım yetkilileri yanıtlayınca bildirim alacaksın.	📝 Application sent. You'll be notified when team officers respond.
+📝 Bekleyen başvurun: {0}	📝 Pending application: {0}
+📢 Spam / dolandırıcılık	📢 Spam / scam
+📣 Başarın toplulukta paylaşıldı.	📣 Your achievement was shared with the community.
+📣 Başarını Paylaş	📣 Share Your Achievement
+📣 Paylaş	📣 Share
+📤 Benim Başvurularım	📤 My Applications
+📤 Giden İstekler	📤 Outgoing Requests
+📤 Gönderdiğin İstekler	📤 Requests You Sent
+📤 Skorun ({0}) takım maçına işlendi.	📤 Your score ({0}) was added to the team match.
+📥 Gelen Başvurular	📥 Incoming Applications
+📥 Gelen İstekler	📥 Incoming Requests
+📨 Bekleyen İstekler	📨 Pending Requests
+📨 Rehberlik İsteklerim	📨 My Mentoring Requests
+📨 Tüm istekler ({0})	📨 All requests ({0})
+📨 {0} oyuncusuna arkadaşlık isteği gönderildi.	📨 Friend request sent to {0}.
+📨 İstek gönder	📨 Send request
+📨 Şikayeti gönder	📨 Send report
+📰 Son Paylaşımları	📰 Their Latest Posts
+🔍 Arkadaş bul	🔍 Find friends
+🔐 Şikayet ettiğin kişiye kimliğin bildirilmez. Moderatör kararı kayda geçer; karara itiraz için destek talebi açabilirsin:	🔐 The reported person isn't told who you are. The moderator's decision is recorded; to appeal, open a support request:
+🔑 Katıl	🔑 Join
+🔑 Kodla katıl	🔑 Join with code
+🔑 Yetkilerin	🔑 Your Permissions
+🔒 Durum gizli	🔒 Status hidden
+🔒 Kapalı	🔒 Closed
+🔒 Parolalı	🔒 Password
+🔒 Parolalı (listede kilitli görünür)	🔒 Password (shown locked in the list)
+🔒 Takip Gizliliği	🔒 Follow Privacy
+🔒 Takip istekleri onayına bağlı.	🔒 Follow requests need your approval.
+🔒 yetki yok	🔒 no permission
+🔓 Herkese açık	🔓 Open to all
+🔔 Bildirimler açıldı	🔔 Notifications on
+🔔 Sesi aç	🔔 Unmute
+🔕 Konuşma sessize alındı	🔕 Conversation muted
+🔕 Sessize al	🔕 Mute
+🔗 Davet bağlantısı	🔗 Invite link
+🔞 Uygunsuz içerik	🔞 Inappropriate content
+🔞 {0}+ yaş	🔞 Ages {0}+
+🔴 Kırmızı Takım	🔴 Red Team
+🔵 Mavi Takım	🔵 Blue Team
+🕹️ Hile veya hata istismarı	🕹️ Cheating or exploit abuse
+🗂️ Odalar	🗂️ Rooms
+😠 Taciz veya zorbalık	😠 Harassment or bullying
+🙈 Listelerin gizlendi.	🙈 Your lists are hidden.
+🚪 Ayrıl	🚪 Leave
+🚪 Odadan çık	🚪 Leave room
+🚪 Takımdan ayrıldın.	🚪 You left the team.
+🚪 {0} odasına katıldın.	🚪 You joined room {0}.
+🚪 {0} takımından ayrıl	🚪 Leave {0}
+🚫 Emin misin? Tekrar tıkla	🚫 Sure? Click again
+🚫 Engelle	🚫 Block
+🚫 Engellenenler	🚫 Blocked
+🚫 {0} engellendi. Sana mesaj, istek veya davet gönderemez.	🚫 {0} is blocked. They can't send you messages, requests or invites.
+🛡️ Arama Kuralları	🛡️ Search Rules
+🛡️ Aynı oyuncuya ikinci istek gönderilemez. Karşı taraf da sana istek gönderdiyse doğrudan arkadaş olursunuz. Engellediğin oyuncuların istekleri sana ulaşmaz.	🛡️ You can't send a second request to the same player. If they also sent you one, you become friends right away. Requests from players you blocked don't reach you.
+🛡️ Mesajlar moderasyondan geçer: hakaret, bağlantı ve telefon/e-posta gibi kişisel bilgiler engellenir. 30 saniyede en fazla 5 mesaj gönderilebilir. 13 yaş altı hesaplar yalnız arkadaşlarıyla mesajlaşır.	🛡️ Messages are moderated: insults, links and personal info like phone/email are blocked. At most 5 messages per 30 seconds. Under-13 accounts can only message friends.
+🛡️ Takım Kataloğu	🛡️ Team Catalog
+🛡️ Takımı kur · 🪙 1.000	🛡️ Create team · 🪙 1,000
+🛡️ Takımın:	🛡️ Your team:
+🛡️ Topluluk Kuralları	🛡️ Community Rules
+🛡️ {0} kuruldu! Kuruluş ücreti: 1.000 altın	🛡️ {0} founded! Founding fee: 1,000 coins
+🛡️ {0} takımına katıldın!	🛡️ You joined {0}!
+🛡️ {0} · üyeliğin {1} tarihinden beri	🛡️ {0} · member since {1}
+🛡️ Şikayetin alındı. Takip numarası: {0}	🛡️ Report received. Tracking number: {0}
+🟢 Katılabileceğin Odalar	🟢 Rooms You Can Join
+🟢 Senin Durumun	🟢 Your Status
+🟢 Çevrimiçi	🟢 Online
+🤝 Arkadaşsınız	🤝 Friends
+🤝 Arkadaşın	🤝 Your friend
+🤝 Arkadaşın ·	🤝 Your friend ·
+🤝 {0} artık arkadaşın.	🤝 {0} is now your friend.
+🤝 {0} ile artık arkadaşsınız (o da sana istek göndermişti).	🤝 You and {0} are now friends (they had sent you a request too).
+🤝 İsteğini kabul et	🤝 Accept their request
+🤬 Hakaret / küfür	🤬 Insults / swearing
+🧑 Benim	🧑 Mine
+🧑‍🏫 Rehber Ol	🧑‍🏫 Become a Mentor
+🧑‍🏫 Rehber olarak kaydol	🧑‍🏫 Sign up as a mentor
+🧠 Zeka oyunları	🧠 Brain games
+🧩 Bulmaca stratejisi	🧩 Puzzle strategy
+🧭 Bağlantılar	🧭 Links
+🧭 Henüz bir takımda değilsin. Bir takıma başvur veya kendi takımını kur.	🧭 You're not in a team yet. Apply to one or create your own.
+🧮 Katkılar doğrulanmış oyun olaylarından hesaplanır ve yalnız takım üyeliğin süresince yapılan oyunlar sayılır. Ödülü almak için hedef tamamlanmış ve senin de katkın olmalı. Bireysel görevlerin için:	🧮 Contributions come from verified game events, and only games played while you're a member count. To claim a reward, the goal must be complete and you must have contributed. For your personal quests:
+🧾 Denetim Kaydı	🧾 Audit Log
+🪙 Bağış yap	🪙 Donate
+🪙 {0} altın takım kasasına eklendi.	🪙 {0} coins added to the team vault.
+{0} çevrimiçi	{0} online
+okunmamış	unread
+{0} okunmamış	{0} unread
+{0} oynuyor	playing {0}
+yalnız arkadaşların	only your friends
+herkes	everyone
+hiç kimse	no one
+yaş grubu farklı	different age group
+ev sahibi {0}	host {0}
+Klasik yarış	Classic race
+Zamana karşı	Time trial
+Takım yarışı	Team race
+Arkadaşın	Your friend
+{0} oyununu %100 tamamladı	completed {0} 100%
+{0} oyununda yeni rekor kırdı	set a new record in {0}
+{0} ligine yükseldi	was promoted to {0} league
+“{0}” rozetini kazandı	earned the “{0}” badge
+Başvuru ile	By application
+en az {0}. seviye	level {0}+
+seviye şartı yok	no level requirement
+Sv. {0}	Lv. {0}
+{0} kuruldu	founded {0}
+sezon {0}	season {0}
+Takımca {0} kez ilk 3	Top 3 finishes {0} times as a team
+Takımca {0} kişisel rekor	{0} personal records as a team
+Takımca {0} oyun oturumu	{0} game sessions as a team
+{0} sonra	in {0}
+{0}. seviye	level {0}
+Yarış çizgileri	Racing lines
+Dünya kurma	World building
+Rekor denemeleri	Record attempts
+Bulmaca stratejisi	Puzzle strategy
+Turnuva hazırlığı	Tournament prep
+Zeka oyunları	Brain games
+“{0}”	“{0}”

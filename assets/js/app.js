@@ -184,8 +184,8 @@ const NAV = [
   ['dunyam.html','🗺️','Oyun Dünyam','dunya', '<span class="pill purple">Yeni</span>'],
   ['oyun-pasaportum.html','👁️','Oyun Pasaportu','pasaport'],
   ['lig-merkezi.html','🛡️','Ligler','lig'],
-  ['#','👥','Arkadaşlar','', '<span class="pill blue">12</span>'],
-  ['takim-siralamasi.html','🧑‍🤝‍🧑','Takımlar & Klanlar'],
+  ['arkadaslarim.html','👥','Arkadaşlar','sosyal', '<span class="pill blue">12</span>'],
+  ['takimlar.html','🧑‍🤝‍🧑','Takımlar & Klanlar','takim'],
   ['oyun-kayitlarim.html','☁️','Oyun Kayıtlarım','kayit'],
   ['#','⭐','Oyun Geliştirici Paneli'],
   ['istatistiklerim.html','📈','İstatistiklerim','istatistik'],
@@ -247,7 +247,7 @@ function buildShell() {
       <a class="icon-btn lang-sw notranslate" href="${langUrl(SITE_LANG === 'en' ? 'tr' : 'en')}" hreflang="${SITE_LANG === 'en' ? 'tr' : 'en'}" title="${SITE_LANG === 'en' ? 'Türkçe' : 'English'}">${SITE_LANG === 'en' ? 'TR' : 'EN'}</a>
       <button class="icon-btn gift" aria-label="Hediyeler">🎁</button>
       <a class="icon-btn" href="bildirimler.html" aria-label="Bildirimler">🔔${unread ? `<span class="dot">${unread}</span>` : ''}</a>
-      <button class="icon-btn" aria-label="Mesajlar">✉️</button>
+      <a class="icon-btn" href="mesajlar.html" aria-label="Mesajlar">✉️</a>
       <a class="user" href="${SESSION ? 'panel.html' : 'giris.html'}" title="${SESSION ? 'Kontrol Paneli' : 'Giriş Yap'}">
         <div class="avatar">🧑</div>
         <div class="user-info"><div class="name">${(SESSION && SESSION.name || 'ShadowTR').replace(/[<>&"]/g, '')}</div><div class="lvl">Seviye 24 <b>24.750 XP</b></div><div class="bar"><i style="width:72%"></i></div></div>

@@ -54,6 +54,10 @@
 </div>
 <script src="assets/js/app.js"></script>
 <script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script src="assets/js/quests.js"></script>
+<script src="assets/js/leaders.js"></script>
+<script src="assets/js/social.js"></script>
 <script>
 // ?u=Ad ile başka oyuncu; yoksa kendi profilin (ziyaretçi gözüyle önizleme)
 const u = (qs('u') || '').replace(/[^\wÇĞİÖŞÜçğıöşü.-]/g, '').slice(0, 20);
@@ -63,14 +67,14 @@ const OTHERS = {NightWolf:{a:{skin:2,hair:2,hairColor:0,eyes:1,mouth:2,acc:1,bg:
   GizliOyuncu:{a:{skin:1,hair:0,hairColor:0,eyes:2,mouth:2,acc:2,bg:0},lv:12,league:'Gümüş',title:'Acemi',priv:{profile:'friends'},bio:''}};
 const P = own ? {name: PROFILE.name, a: PROFILE.avatar, lv: LV.level, league: PROFILE.league, title: PROFILE.title, priv: PROFILE.privacy, bio: PROFILE.bio, frame: PROFILE.frame, cover: PROFILE.cover}
   : Object.assign({name: u, frame: 0, cover: (u.length % 3)}, OTHERS[u] || {a:{skin:u.length % 4,hair:u.length % 4,hairColor:1,eyes:0,mouth:0,acc:u.length % 3,bg:u.length % 3},lv:5 + u.length,league:'Altın',title:'Oyuncu',priv:{profile:'all',stats:'all',history:'friends'},bio:''});
-const isFriend = store.get('following', []).includes(P.name);
+const isFriend = isFr(P.name), isFollow = SC.following.includes(P.name);
 const can = f => own || P.priv[f] === 'all' || (P.priv[f] === 'friends' && isFriend);
-const blocked = store.get('blocked', []).includes(P.name);
+const blocked = isBl(P.name);
 document.title = P.name + ' – Oyuncu Profili';
 const card = document.getElementById('card');
 if (blocked) {
   card.innerHTML = `<div class="empty-state"><span class="e">🚫</span>Bu oyuncuyu engelledin. Profilini ve mesajlarını göremezsin.<br><button class="btn btn-ghost btn-sm" id="unblock" style="margin-top:10px">Engeli kaldır</button></div>`;
-  document.getElementById('unblock').onclick = () => { store.set('blocked', store.get('blocked', []).filter(x => x !== P.name)); location.reload(); };
+  document.getElementById('unblock').onclick = () => { if (unblockUser(P.name)) location.reload(); };
   ['badgesP','recP','statP','actP'].forEach(id => document.getElementById(id).style.display = 'none');
 } else {
   card.innerHTML = `<div class="cover" style="background:${COVERS[P.cover][0]}"></div>
@@ -78,10 +82,10 @@ if (blocked) {
       <div class="grow"><h2>${esc(P.name)} <span class="tag" style="font-size:12px">⭐ Seviye ${P.lv}</span></h2>
         <p class="gold" style="font-weight:800">👑 ${esc(P.title)} · 🛡️ ${P.league} Ligi</p>
         ${can('profile') && P.bio ? `<p style="font-weight:600;color:#d8d4ff;margin-top:4px">${esc(P.bio)}</p>` : ''}
-        ${own ? '' : `<p class="muted" style="font-size:12.5px;font-weight:700;margin-top:4px">${isFriend ? '✔ Takip ediyorsun' : 'Bazı bilgiler yalnız arkadaşlarına açık'}</p>`}</div>
+        ${own ? '' : `<p class="muted" style="font-size:12.5px;font-weight:700;margin-top:4px">${isFriend ? '🤝 Arkadaşsınız' : isFollow ? '✔ Takip ediyorsun' : 'Bazı bilgiler yalnız arkadaşlarına açık'}</p>`}</div>
       <div class="acts">${own
         ? `<a class="btn btn-primary btn-sm" href="profil-duzenle.html">✏️ Profili Düzenle</a><button class="btn btn-ghost btn-sm" id="share">🔗 Profili Paylaş</button><a class="btn btn-ghost btn-sm" href="profil.html?u=GizliOyuncu">👁️ Başka profil örneği</a>`
-        : `<button class="btn btn-primary btn-sm" id="follow">${isFriend ? '✔ Takip Ediliyor' : '➕ Takip Et'}</button><button class="btn btn-outline btn-sm" id="friendReq">👥 Arkadaşlık İsteği</button><button class="btn btn-ghost btn-sm" id="block">🚫 Engelle</button><button class="btn btn-ghost btn-sm" onclick="location.href='destek-talebi.html?konu=sikayet'">⚠️ Şikayet Et</button>`}</div></div>
+        : `<button class="btn btn-primary btn-sm" id="follow">${isFollow ? '✔ Takip Ediliyor' : '➕ Takip Et'}</button><button class="btn btn-outline btn-sm" id="friendReq">👥 Arkadaşlık İsteği</button><button class="btn btn-ghost btn-sm" id="block">🚫 Engelle</button><button class="btn btn-ghost btn-sm" onclick="location.href='oyuncu-sikayetleri.html?u='+encodeURIComponent(P.name)">⚠️ Şikayet Et</button>`}</div></div>
     <div class="prof-stats">${[['👥', PROFILE.followers, 'Takipçi'],['➡️', PROFILE.following, 'Takip'],['🤝', PROFILE.friends, 'Arkadaş'],['🏅', 24, 'Rozet']].map(s => `<div><b>${fmt(s[1])}</b><small>${s[0]} ${s[2]}</small></div>`).join('')}</div>`;
   if (!can('profile')) {
     ['badgesP','recP','statP','actP'].forEach(id => document.getElementById(id).style.display = 'none');
@@ -100,9 +104,9 @@ if (blocked) {
     : '<div class="empty-state"><span class="e">🔒</span>Oyun geçmişi yalnız arkadaşlara açık</div>';
   const $ = id => document.getElementById(id);
   if ($('share')) $('share').onclick = async () => { const url = location.href.split('?')[0] + '?u=' + encodeURIComponent(P.name); try { if (navigator.share) await navigator.share({title: P.name, url}); else { await navigator.clipboard.writeText(url); toast('Profil bağlantısı kopyalandı'); } } catch {} };
-  if ($('follow')) $('follow').onclick = () => { const f = store.get('following', []); const on = !f.includes(P.name); store.set('following', on ? [...f, P.name] : f.filter(x => x !== P.name)); toast(on ? P.name + ' takip ediliyor' : 'Takip bırakıldı'); setTimeout(() => location.reload(), 500); };
-  if ($('friendReq')) $('friendReq').onclick = e => { e.currentTarget.disabled = true; e.currentTarget.textContent = '⏳ İstek gönderildi'; toast('Arkadaşlık isteği gönderildi'); };
-  if ($('block')) $('block').onclick = () => { if (!confirm(P.name + ' engellensin mi? Sana mesaj gönderemez ve profilini göremezsin.')) return; store.set('blocked', [...store.get('blocked', []), P.name]); location.reload(); };
+  if ($('follow')) $('follow').onclick = () => { if (followUser(P.name)) setTimeout(() => location.reload(), 500); };
+  if ($('friendReq')) { const fr = $('friendReq'); if (isFriend) { fr.textContent = '✉️ Mesaj'; fr.onclick = () => location.href = 'mesajlar.html?u=' + encodeURIComponent(P.name); } else if (SC.reqOut.some(r => r.n === P.name && r.st === 'bekliyor')) { fr.disabled = true; fr.textContent = '⏳ İstek gönderildi'; } else fr.onclick = () => { if (sendReq(P.name)) { fr.disabled = true; fr.textContent = isFr(P.name) ? '🤝 Arkadaşsınız' : '⏳ İstek gönderildi'; } }; }
+  if ($('block')) $('block').onclick = e => { const b = e.currentTarget; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = '🚫 Emin misin? Tekrar tıkla'; return; } if (blockUser(P.name, 'Profil')) setTimeout(() => location.reload(), 400); };
 }
 </script>
 </body>
