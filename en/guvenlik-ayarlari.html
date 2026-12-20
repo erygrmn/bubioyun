@@ -51,6 +51,7 @@
     <footer class="footer" id="footer"></footer>
   </main>
 </div>
+<script src="../assets/js/api.js"></script>
 <script src="../assets/js/app.js"></script>
 <script src="../assets/js/account.js"></script>
 <script>
@@ -108,6 +109,41 @@ document.getElementById('sess').onclick = e => { const b = e.target.closest('[da
 document.getElementById('killAll').onclick = () => reauth('Diğer tüm oturumları kapatmak', () => { SESS = SESS.filter(x => x.cur); store.set('secSessions', SESS); logEv('🚪 Diğer tüm oturumlar kapatıldı', ''); toast('Diğer tüm oturumlar kapatıldı'); drawSess(); score(); drawLog(); });
 function drawLog() { document.getElementById('log').innerHTML = '<thead><tr><th>Tarih</th><th>Olay</th><th>Ayrıntı</th></tr></thead><tbody>' + LOG.slice(0, 10).map(l => `<tr><td>${fmtDT(l[0])}</td><td><b>${l[1]}</b></td><td class="muted">${l[2]}</td></tr>`).join('') + '</tbody>'; }
 score(); drawTfa(); drawSess(); drawLog();
+
+/* Sunucu modu (üye girişi yapılmışsa): şifre, oturumlar ve güvenlik kayıtları gerçek verilerle çalışır.
+   İki adımlı doğrulama henüz tarayıcıda (demo) kalır. */
+if (OD.isMember()) OD.available().then(async srv => {
+  if (!srv) return;
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+  const devName = ua => {
+    const os = /Android/.test(ua) ? ['📱', 'Android'] : /iPad/.test(ua) ? ['📲', 'iPad'] : /iPhone/.test(ua) ? ['📱', 'iPhone'] : /Windows/.test(ua) ? ['💻', 'Windows'] : /Mac OS/.test(ua) ? ['💻', 'macOS'] : /Linux/.test(ua) ? ['💻', 'Linux'] : ['🖥️', 'Bilinmeyen cihaz'];
+    const br = /Edg\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /Firefox\//.test(ua) ? 'Firefox' : /Chrome\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : 'Tarayıcı';
+    return os[0] + ' ' + os[1] + ' · ' + br;
+  };
+  async function load() {
+    const [o, k] = await Promise.all([OD.call('/api/oturumlar'), OD.call('/api/guvenlik-kayitlari')]);
+    if (o.ok) {
+      SESS = o.data.oturumlar.map(x => ({id: x.id, dev: esc(devName(x.cihaz)), loc: 'Giriş ' + esc(fmtDT(x.baslangic)), ip: esc(x.ip), at: x.son, cur: x.bu}));
+      SEC.pwAt = o.data.sifreTarihi; saveSec();
+    }
+    if (k.ok) { LOG.length = 0; k.data.kayitlar.forEach(x => LOG.push([x.at, esc(x.event), esc(devName(x.detail).includes('Bilinmeyen') ? x.detail : devName(x.detail))])); }
+    drawSess(); drawLog(); score();
+  }
+  load();
+  f.onsubmit = async e => { e.preventDefault();
+    [f.cur, f.np, f.np2].forEach(i => i.classList.remove('err'));
+    if (!f.cur.value) { f.cur.classList.add('err'); return toast('Mevcut şifreni gir'); }
+    if (strength(f.np.value) < 3 || f.np.value.length < 8) { f.np.classList.add('err'); return toast('Yeni şifre yeterince güçlü değil'); }
+    if (f.np.value !== f.np2.value) { f.np2.classList.add('err'); return toast('Şifreler eşleşmiyor'); }
+    const r = await OD.call('/api/sifre-degistir', {mevcut: f.cur.value, yeni: f.np.value, digerleri: f.others.checked});
+    if (!r.ok) { (r.data.hata === 'mevcut' ? f.cur : f.np).classList.add('err'); return toast(r.data.mesaj || 'Şifre değiştirilemedi'); }
+    f.reset(); f.np.oninput(); toast('✅ Şifren güncellendi. E-posta adresine güvenlik bildirimi gönderildi.'); load();
+  };
+  document.getElementById('sess').onclick = async e => { const b = e.target.closest('[data-k]'); if (!b) return;
+    const r = await OD.call('/api/oturum-kapat', {id: b.dataset.k}); toast(r.ok ? 'Oturum kapatıldı' : r.data.mesaj); load(); };
+  document.getElementById('killAll').onclick = () => reauth('Diğer tüm oturumları kapatmak', async () => {
+    const r = await OD.call('/api/oturum-kapat', {digerleri: true}); toast(r.ok ? 'Diğer tüm oturumlar kapatıldı' : r.data.mesaj); load(); });
+});
 </script>
 </body>
 </html>

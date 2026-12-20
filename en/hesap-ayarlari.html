@@ -57,6 +57,7 @@
     <footer class="footer" id="footer"></footer>
   </main>
 </div>
+<script src="../assets/js/api.js"></script>
 <script src="../assets/js/app.js"></script>
 <script src="../assets/js/account.js"></script>
 <script>
@@ -89,7 +90,7 @@ document.getElementById('export').onclick = () => {
   const data = {profil: PROFILE, tercihler: store.get('acctPrefs', {}), favoriler: JSON.parse(localStorage.getItem('favs') || '[]'), xpDefteri: LEDGER, oturumlar: SESSIONS, kayitlar: allSaves(), olusturma: new Date().toISOString(), not: 'Demo dışa aktarma. Gerçek sistemde veri talebi KVKK kapsamında 30 gün içinde e-postayla iletilir.'};
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'})); a.download = 'oyun-dunyasi-verilerim.json'; a.click(); URL.revokeObjectURL(a.href); toast('📦 Veri dosyan indirildi');
 };
-document.getElementById('logout').onclick = () => { if (!confirm('Çıkış yapılsın mı?')) return; localStorage.removeItem('session'); sessionStorage.removeItem('session'); location.href = 'giris.html'; };
+document.getElementById('logout').onclick = async () => { if (!confirm('Çıkış yapılsın mı?')) return; await OD.logout(); location.href = 'giris.html'; };
 </script>
 </body>
 </html>

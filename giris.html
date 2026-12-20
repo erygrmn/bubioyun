@@ -173,6 +173,7 @@ body{min-height:100vh}
 </div>
 
 <div class="toast" id="toast"></div>
+<script src="assets/js/api.js"></script>
 <script>
 /* Bu sayfa ortak kabuğu (menü/üst çubuk) kullanmaz; app.js'teki yardımcıların küçük bir kopyası: */
 function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200); }
@@ -187,7 +188,8 @@ if (user) {
   document.getElementById('loggedCard').style.display = 'block';
   document.getElementById('loggedAs').textContent = user.name + ' olarak oturum açık';
 }
-document.getElementById('logout').onclick = () => { localStorage.removeItem('session'); sessionStorage.removeItem('session'); location.reload(); };
+document.getElementById('logout').onclick = async () => { await OD.logout(); location.reload(); };
+if (new URLSearchParams(location.search).get('bitti') && !user) { const err = document.getElementById('err'); err.textContent = 'Oturumun sona erdi. Devam etmek için tekrar giriş yap.'; err.classList.add('show'); }
 
 /* Şifre göster/gizle + Caps Lock uyarısı */
 const pw = document.getElementById('pw');
@@ -215,14 +217,30 @@ form.addEventListener('submit', e => {
   }
   err.classList.remove('show');
   btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Giriş yapılıyor...';
-  setTimeout(() => {
+  OD.available().then(async srv => {
+    if (!srv) return demoLogin();
+    // Gerçek giriş: şifre HTTPS üzerinden sunucuya gider, oturum güvenli çerezde tutulur
+    const r = await OD.call('/api/giris', {kimlik: id, sifre: p, hatirla: form.remember.checked});
+    if (r.ok && await OD.begin(r.data.kullanici, form.remember.checked)) {
+      btn.innerHTML = '✅ Giriş başarılı'; toast('Hoş geldin, ' + r.data.kullanici.name + '! 🎮');
+      return setTimeout(() => location.href = safeNext, 700);
+    }
+    if (r.status === 403 && r.data.hata === 'dogrulanmadi') {
+      const k = r.data.kayit; sessionStorage.setItem('pendingReg', JSON.stringify({name: k.ad, email: k.eposta, child: k.cocuk, srv: true, at: Date.now()}));
+      return location.href = 'eposta-dogrulama.html';
+    }
+    btn.disabled = false; btn.innerHTML = '▶ Giriş Yap';
+    err.textContent = r.data.mesaj || 'Giriş yapılamadı.'; err.classList.add('show');
+    if (r.status === 401) { form.pw.classList.add('err'); form.pw.select(); }
+  });
+  function demoLogin() { setTimeout(() => {
     const name = id.includes('@') ? id.split('@')[0] : id;
     const s = { name, at: Date.now() };
     (form.remember.checked ? localStorage : sessionStorage).setItem('session', JSON.stringify(s));
     btn.innerHTML = '✅ Giriş başarılı';
     toast('Hoş geldin, ' + name + '! 🎮');
     setTimeout(() => location.href = safeNext, 700);
-  }, 900);
+  }, 900); }
 });
 form.addEventListener('input', e => { e.target.classList.remove('err'); err.classList.remove('show'); });
 

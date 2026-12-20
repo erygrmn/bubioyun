@@ -7653,3 +7653,60 @@ zeka	brain
 ✏️ Paket ve meta verisiyle düzenle	✏️ Edit with package and metadata
 simülasyon	simulation
 ✅ Değişkenler tanımlı, gizli veri yok, bağlantılar https ve alan içi.	✅ Variables defined, no secrets, links are https and on-domain.
+İstek çok büyük.	The request is too large.
+İstek okunamadı.	The request could not be read.
+Oturumun kapanmış. Lütfen tekrar giriş yap.	Your session has ended. Please sign in again.
+Çok fazla kayıt denemesi. Lütfen biraz sonra tekrar dene.	Too many sign-up attempts. Please try again a little later.
+3–16 karakter olmalı; boşluk ve özel karakter kullanılamaz.	Must be 3–16 characters; spaces and special characters are not allowed.
+Geçersiz doğum tarihi.	Invalid date of birth.
+Bu e-posta adresiyle zaten bir hesap var. Giriş yapmayı ya da şifreni sıfırlamayı dene.	An account with this email already exists. Try signing in or resetting your password.
+Bekleyen bir kayıt bulunamadı. Lütfen yeniden kayıt ol.	No pending sign-up was found. Please sign up again.
+Yeni kod istemeden önce biraz bekle.	Please wait a moment before requesting a new code.
+Çok fazla kod istedin. Lütfen 1 saat sonra tekrar dene.	You requested too many codes. Please try again in 1 hour.
+Kod bulunamadı. Yeni kod iste.	Code not found. Request a new code.
+E-posta veya kullanıcı adını ve şifreni yaz.	Enter your email or username and your password.
+Çok fazla giriş denemesi. Lütfen 15 dakika sonra tekrar dene.	Too many sign-in attempts. Please try again in 15 minutes.
+Bu hesap için çok fazla hatalı deneme yapıldı. Güvenliğin için 15 dakika bekle veya şifreni sıfırla.	Too many failed attempts for this account. For your security, wait 15 minutes or reset your password.
+E-posta/kullanıcı adı veya şifre hatalı.	Incorrect email/username or password.
+Hesabın henüz doğrulanmadı. E-postana gelen kodu gir.	Your account is not verified yet. Enter the code sent to your email.
+Bu sıfırlama bağlantısı tanınmadı.	This reset link was not recognized.
+Bu bağlantı zaten kullanıldı.	This link has already been used.
+Bağlantının süresi doldu.	The link has expired.
+Çok fazla deneme. Lütfen biraz sonra tekrar dene.	Too many attempts. Please try again a little later.
+Mevcut şifren hatalı.	Your current password is incorrect.
+Yeni şifre eskisiyle aynı olamaz.	The new password cannot be the same as the old one.
+Bu oturum kapatılamaz; çıkış yapmak için Çıkış düğmesini kullan.	This session can't be ended here; use the Sign out button to sign out.
+Hesabının veri kotası doldu.	Your account's data quota is full.
+İzin verilmeyen kaynak.	Origin not allowed.
+İstek JSON olmalı.	The request must be JSON.
+Sunucuda bir hata oluştu. Lütfen tekrar dene.	A server error occurred. Please try again.
+Böyle bir API ucu yok.	No such API endpoint.
+Sunucuya ulaşılamadı. İnternet bağlantını ya da sunucunun açık olduğunu kontrol et.	Could not reach the server. Check your internet connection or that the server is running.
+Oturumun sona erdi. Devam etmek için tekrar giriş yap.	Your session has ended. Sign in again to continue.
+Giriş yapılamadı.	Could not sign in.
+Kayıt yapılamadı.	Could not sign up.
+Kod gönderilemedi.	Could not send the code.
+Doğrulama yapılamadı.	Could not verify.
+Hesabın etkinleşti ama verilerin yüklenemedi. Giriş sayfasından tekrar dene.	Your account is active but your data could not be loaded. Try again from the sign-in page.
+Yerel mod: gerçek e-posta gönderilmez (sunucu penceresinde de görünür). Kodun: {0}	Local mode: no real email is sent (it also appears in the server window). Your code: {0}
+Yerel mod: gerçek e-posta gönderilmez (sunucu penceresinde de görünür).	Local mode: no real email is sent (it also appears in the server window).
+Sunucuya ulaşılamadı	Could not reach the server
+Tekrar dene	Try again
+Bağlantı gönderilemedi.	Could not send the link.
+Şifre değiştirilemedi.	Could not change the password.
+Şifre değiştirilemedi	Could not change the password
+Giriş {0}	Signed in {0}
+Bilinmeyen cihaz	Unknown device
+Hesap oluşturuldu	Account created
+E-posta doğrulandı	Email verified
+Giriş	Sign in
+Hatalı şifre denemesi	Failed password attempt
+Şifre sıfırlandı	Password reset
+✅ Hesap oluşturuldu	✅ Account created
+🔓 Giriş	🔓 Sign in
+⛔ Hatalı şifre denemesi	⛔ Failed password attempt
+🔑 Şifre sıfırlandı	🔑 Password reset
+Velinin e-posta adresine ({0}) 6 haneli onay kodu gönderdik.	We sent a 6-digit approval code to your parent's email ({0}).
+{0} adresine 6 haneli bir kod gönderdik.	We sent a 6-digit code to {0}.
+{0} hesabı için yeni şifreni belirle	Set a new password for {0}
+⏳ Kod {0} içinde geçersiz olacak	⏳ The code expires in {0}

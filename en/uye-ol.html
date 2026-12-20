@@ -153,6 +153,7 @@ body{min-height:100vh}
   </section>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../assets/js/api.js"></script>
 <script>
 /* Bu sayfa ortak kabuğu kullanmaz. NOT: Statik önyüz; gerçek kayıt, kod gönderimi ve token
    doğrulaması sunucuda (HTTPS) yapılmalıdır. Şifreler hiçbir yerde saklanmaz. */
@@ -178,8 +179,17 @@ const unH = document.getElementById('unH'); let unT;
 function unCheck() { const v = f.un.value.trim();
   if (!v) { unH.className = 'hint'; unH.textContent = '3–16 karakter; harf, rakam, _ ve . kullanılabilir.'; return false; }
   if (!/^[A-Za-z0-9_.ÇĞİÖŞÜçğıöşü]{3,16}$/.test(v)) { unH.className = 'hint bad'; unH.textContent = '✖ 3–16 karakter olmalı; boşluk ve özel karakter kullanılamaz.'; return false; }
-  if (TAKEN.includes(v.toLocaleLowerCase('tr'))) { const s = [v + Math.floor(Math.random() * 90 + 10), v + '_tr', v + '.oyun']; unH.className = 'hint bad'; unH.innerHTML = '✖ Bu kullanıcı adı alınmış. Öneriler: ' + s.map(x => `<a class="link" data-s="${x}">${x}</a>`).join(', '); return false; }
+  if (!SRV && TAKEN.includes(v.toLocaleLowerCase('tr'))) { const s = [v + Math.floor(Math.random() * 90 + 10), v + '_tr', v + '.oyun']; unH.className = 'hint bad'; unH.innerHTML = '✖ Bu kullanıcı adı alınmış. Öneriler: ' + s.map(x => `<a class="link" data-s="${x}">${x}</a>`).join(', '); return false; }
+  if (SRV) { srvCheck(v); return SRV_OK[v] !== false; }
   unH.className = 'hint ok'; unH.textContent = '✔ Kullanılabilir'; return true; }
+/* Sunucu açıksa ad gerçekten sorgulanır */
+let SRV = false; const SRV_OK = {}; OD.available().then(v => SRV = v);
+function srvCheck(v) {
+  const show = () => { if (f.un.value.trim() !== v) return; if (SRV_OK[v]) { unH.className = 'hint ok'; unH.textContent = '✔ Kullanılabilir'; }
+    else { const s = [v + Math.floor(Math.random() * 90 + 10), v + '_tr', v + '.oyun'].filter(x => x.length <= 16); unH.className = 'hint bad'; unH.innerHTML = '✖ Bu kullanıcı adı alınmış. Öneriler: ' + s.map(x => `<a class="link" data-s="${x}">${x}</a>`).join(', '); } };
+  if (v in SRV_OK) return show();
+  OD.call('/api/kullanici-adi?ad=' + encodeURIComponent(v)).then(r => { if (r.ok) { SRV_OK[v] = !!r.data.uygun; show(); } });
+}
 f.un.addEventListener('input', () => { clearTimeout(unT); unH.className = 'hint'; unH.textContent = '⏳ Kontrol ediliyor…'; unT = setTimeout(unCheck, 400); });
 unH.onclick = e => { const a = e.target.closest('[data-s]'); if (a) { f.un.value = a.dataset.s; unCheck(); } };
 /* Yaş politikası: 13 altı veli onayı; 5 altı kayıt yok */
@@ -197,7 +207,16 @@ f.onsubmit = e => { e.preventDefault(); err.classList.remove('show');
   if (a < 5) return fail('Oyun Dünyası’na kayıt için en az 5 yaşında olmalısın.', f.y);
   if (a < 13 && (!/^\S+@\S+\.\S+$/.test(f.pe.value) || f.pe.value === f.em.value)) return fail('Velinin e-posta adresini yaz (senin adresinden farklı olmalı).', f.pe);
   if (!f.terms.checked || !f.kvkk.checked) return fail('Devam etmek için zorunlu (*) onay kutularını işaretle.');
-  const btn = document.getElementById('go'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Hesap oluşturuluyor…';
+  const btn = document.getElementById('go'), BTN0 = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Hesap oluşturuluyor…';
+  if (SRV) return OD.call('/api/kayit', {ad: f.un.value.trim(), eposta: f.em.value.trim(), sifre: f.pw.value, gun: +f.d.value, ay: +f.m.value + 1, yil: +f.y.value,
+      veliEposta: a < 13 ? f.pe.value.trim() : '', kosullar: f.terms.checked, kvkk: f.kvkk.checked, pazarlama: f.mkt.checked}).then(r => {
+    if (!r.ok) { btn.disabled = false; btn.innerHTML = BTN0; const el = {ad: f.un, ad_alinmis: f.un, eposta: f.em, eposta_kayitli: f.em, sifre: f.pw, dogum: f.d, yas: f.y, veli: f.pe}[r.data.hata];
+      if (r.data.hata === 'ad_alinmis') SRV_OK[f.un.value.trim()] = false;
+      return fail(r.data.mesaj || 'Kayıt yapılamadı.', el); }
+    const k = r.data.kayit;
+    sessionStorage.setItem('pendingReg', JSON.stringify({name: k.ad, email: k.eposta, child: k.cocuk, srv: true, code: r.data.kod, at: Date.now()}));
+    location.href = 'eposta-dogrulama.html';
+  });
   setTimeout(() => {
     // Bekleyen kayıt: doğrulama tamamlanana kadar hesap etkin değil (şifre saklanmaz)
     sessionStorage.setItem('pendingReg', JSON.stringify({name: f.un.value.trim(), email: f.em.value.trim(), child: a < 13, parent: a < 13 ? f.pe.value.trim() : '', by: +f.y.value, mkt: f.mkt.checked, at: Date.now()}));

@@ -160,6 +160,7 @@ body{min-height:100vh}
   </section>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../assets/js/api.js"></script>
 <script>
 /* Bu sayfa ortak kabuğu kullanmaz. NOT: Statik önyüz; gerçek kayıt, kod gönderimi ve token
    doğrulaması sunucuda (HTTPS) yapılmalıdır. Şifreler hiçbir yerde saklanmaz. */
@@ -178,6 +179,8 @@ const TTL = 30 * 60 * 1000;
 function show(id) { ['c1','c2','c3'].forEach(c => $(c).style.display = c === id ? '' : 'none'); }
 function done(ic, t, s, btn, href) { $('c3i').textContent = ic; $('c3t').textContent = t; $('c3s').textContent = s; $('c3b').textContent = btn; $('c3b').href = href; show('c3'); }
 const token = qp('token');
+OD.available().then(srv => srv ? srvFlow() : demoFlow());
+function demoFlow() {
 if (token) {
   // Token tek kullanımlık ve süreli: kullanılmış veya süresi dolmuşsa reddedilir
   const T = store.get('resetTokens', {})[token];
@@ -216,6 +219,50 @@ if (token) {
   }
   $('f1').onsubmit = e => { e.preventDefault(); const b = $('b1'); b.disabled = true; b.innerHTML = '<span class="spin"></span> Gönderiliyor…'; setTimeout(() => { b.disabled = false; b.innerHTML = '📨 Sıfırlama Bağlantısı Gönder'; send(); }, 700); };
   $('again').onclick = () => { send(); toast('Bağlantı tekrar gönderildi'); };
+  $('f1').addEventListener('input', e => { e.target.classList.remove('err'); $('err1').classList.remove('show'); });
+}
+}
+
+/* Sunucu modu: bağlantı sunucuda üretilir ve e-postayla gönderilir; şifre sunucuda değişir */
+async function srvFlow() {
+  const KIND = {gecersiz: ['⚠️', 'Bağlantı geçersiz', 'Bu sıfırlama bağlantısı tanınmadı. Bağlantıyı eksiksiz kopyaladığından emin ol veya yeni bir bağlantı iste.'],
+    kullanildi: ['🔁', 'Bağlantı zaten kullanıldı', 'Her sıfırlama bağlantısı yalnız bir kez kullanılabilir. Gerekirse yeni bir bağlantı iste.'],
+    suresi_doldu: ['⌛', 'Bağlantının süresi doldu', 'Sıfırlama bağlantıları 30 dakika geçerlidir. Yeni bir bağlantı iste.']};
+  const bad = k => { const x = KIND[k] || KIND.gecersiz; done(x[0], x[1], x[2], 'Yeni bağlantı iste', 'sifremi-unuttum.html'); };
+  if (token) {
+    const r = await OD.call('/api/sifre-token?t=' + encodeURIComponent(token));
+    if (!r.ok) return r.status === 0 ? done('📡', 'Sunucuya ulaşılamadı', r.data.mesaj, 'Tekrar dene', location.href) : bad(r.data.hata);
+    show('c2'); $('sub2').textContent = r.data.eposta + ' hesabı için yeni şifreni belirle';
+    eye($('eye'), $('np')); meter($('np'), $('pwBar'), $('pwH'));
+    $('f2').onsubmit = async e => { e.preventDefault(); const np = $('np'), np2 = $('np2'), er = $('err2');
+      const no = (m, el) => { er.textContent = m; er.classList.add('show'); if (el) { el.classList.add('err'); el.focus(); } };
+      if (np.value.length < 8 || strength(np.value) < 3) return no('Şifre en az 8 karakter olmalı ve harf ile rakam içermeli.', np);
+      if (np.value !== np2.value) return no('Şifreler eşleşmiyor.', np2);
+      const x = await OD.call('/api/sifre-yenile', {token, sifre: np.value});
+      if (!x.ok) return x.data.hata === 'sifre' ? no(x.data.mesaj, np) : KIND[x.data.hata] ? bad(x.data.hata) : no(x.data.mesaj || 'Şifre değiştirilemedi.');
+      history.replaceState(null, '', 'sifremi-unuttum.html');
+      OD.clearLocal(); localStorage.removeItem('session'); sessionStorage.removeItem('session');
+      done('✅', 'Şifren güncellendi', 'Güvenliğin için tüm cihazlardaki oturumlar kapatıldı ve e-posta adresine bilgi gönderildi. Yeni şifrenle giriş yapabilirsin.', '▶ Giriş Yap', 'giris.html');
+    };
+    $('f2').addEventListener('input', e => { e.target.classList.remove('err'); $('err2').classList.remove('show'); });
+    return;
+  }
+  if (qp('e')) $('em').value = qp('e');
+  let cd;
+  function cooldown(s) { const b = $('again'); b.disabled = true; clearInterval(cd); const tick = () => { b.textContent = s > 0 ? `Tekrar gönder (${s} sn)` : '↻ Bağlantıyı tekrar gönder'; b.disabled = s-- > 0; if (s < -1) clearInterval(cd); }; tick(); cd = setInterval(tick, 1000); }
+  async function send() {
+    const em = $('em'); if (!/^\S+@\S+\.\S+$/.test(em.value)) { $('err1').textContent = 'Geçerli bir e-posta adresi yaz.'; $('err1').classList.add('show'); em.classList.add('err'); em.focus(); return false; }
+    const r = await OD.call('/api/sifre-sifirla', {eposta: em.value.trim()});
+    if (!r.ok) { $('err1').textContent = r.data.mesaj || 'Bağlantı gönderilemedi.'; $('err1').classList.add('show'); return false; }
+    const dl = $('demoLink').closest('.demo');
+    if (r.data.devLink) { $('demoLink').href = r.data.devLink; dl.firstChild.textContent = 'Yerel mod: gerçek e-posta gönderilmez (sunucu penceresinde de görünür). '; dl.style.display = ''; }
+    else dl.style.display = 'none';
+    $('f1').style.display = 'none'; $('err1').classList.remove('show');
+    $('ok1').innerHTML = `📨 <b>${mask(em.value).replace(/[<>&"]/g, "")}</b> adresine kayıtlı bir hesap varsa, birkaç dakika içinde şifre sıfırlama bağlantısı gelecek. Bağlantı <b>30 dakika</b> geçerli ve tek kullanımlıktır. Gereksiz (spam) klasörünü de kontrol et.`;
+    $('ok1').classList.add('show'); $('after').style.display = ''; cooldown(60); return true;
+  }
+  $('f1').onsubmit = async e => { e.preventDefault(); const b = $('b1'); b.disabled = true; b.innerHTML = '<span class="spin"></span> Gönderiliyor…'; await send(); b.disabled = false; b.innerHTML = '📨 Sıfırlama Bağlantısı Gönder'; };
+  $('again').onclick = async () => { if (await send()) toast('Bağlantı tekrar gönderildi'); };
   $('f1').addEventListener('input', e => { e.target.classList.remove('err'); $('err1').classList.remove('show'); });
 }
 </script>
