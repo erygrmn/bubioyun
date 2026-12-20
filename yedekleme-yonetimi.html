@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yedekleme Yönetimi – Oyun Dünyası</title>
+<meta name="description" content="Yedek tarihi, kapsam, bütünlük ve geri yükleme testi. Yedek başlat, test ortamına geri yükle; şifreleme, ayrı depolama ve geri dönüş onayı gerekir.">
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="yonetim" data-ym="yedek">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="yonetim-paneli.html">Yönetim Paneli</a><span class="sep">›</span>Yedekleme Yönetimi</div>
+        <h1><span class="hi">💾</span>Yedekleme Yönetimi</h1>
+        <p class="lead">Yedek tarihi, kapsam, bütünlük ve geri yükleme testi. Yedek başlat, test ortamına geri yükle; şifreleme, ayrı depolama ve geri dönüş onayı gerekir.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">💾</span></div>
+      </section>
+      <nav class="panel acct-nav" id="yNav" aria-label="Yönetim menüsü"></nav>
+
+      <section class="panel"><div class="panel-head"><h2>➕ Elle Yedek</h2></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select class="select" id="bs" style="width:auto" aria-label="Kapsam"><option>Artımlı</option><option>Tam</option></select><button type="button" class="btn btn-primary btn-sm" id="bk">💾 Yedek başlat</button><span class="muted" style="font-weight:700">Yedekler AES-256 ile şifrelenir ve ayrı bölgede saklanır. Saklama: günlük 30 gün, haftalık tam 12 hafta.</span></div></section>
+      <div id="yr"></div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script src="assets/js/quests.js"></script>
+<script src="assets/js/leaders.js"></script>
+<script src="assets/js/social.js"></script>
+<script src="assets/js/admin.js"></script>
+<script src="assets/js/admin-data.js"></script>
+<script>
+document.addEventListener('click', e => { if (e.target.id !== 'bk') return; const sc = document.getElementById('bs').value;
+  ynTx(s => { ynNeed(s, 'sistem'); if (ynRes(s, 'yedek').some(y => y.st === 'suruyor')) throw new Error('Süren bir yedekleme var'); const id = 'YD-' + dKey(Date.now()).replace(/-/g, '') + '-' + new Date().getHours() + pad2(new Date().getMinutes()); if (ynHas(s, 'yedek', id)) throw new Error('Bu dakika içinde zaten yedek alındı'); ynRes(s, 'yedek').unshift({id, scope: sc, size: sc === 'Tam' ? 184 : 7, enc: true, loc: 'Ayrı bölge (Frankfurt)', hash: true, at: Date.now(), st: 'tamam'}); ynLog(s, 'Elle yedek alındı (' + sc + ')', 'yedek', id, ''); }, '💾 Yedek alındı ve bütünlüğü doğrulandı'); });
+
+function draw() {
+  ynPage('yedek', 'yr', {});
+}
+ynRefresh();
+</script>
+</body>
+</html>

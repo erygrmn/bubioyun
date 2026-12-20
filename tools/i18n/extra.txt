@@ -6080,3 +6080,1576 @@ Kayıtlar eşleşiyor	Records match
 {0} satır dışa aktarıldı	{0} rows exported
 teslim tarihi {0}	delivery {0}
 Satış ekibi en geç 2 iş günü içinde dönecek	The sales team will get back to you within 2 business days
+# Yönetim paneli (245–310)
+(argo ifade)	(slang)
+(mevcut paket:	(current package:
+(sınır 50 MB)	(limit 50 MB)
+(çift onaylı)	(dual-approved)
+) bir öncekinden (	) than the previous one (
+) büyük olmalı	) must be greater
+). Kaydedilen değişiklikler denetim izine yazılır.	). Saved changes are written to the audit trail.
+, yüklenme	, upload
+/ 2.000.000 coin). Ödülü veya hedefi düzenle	/ 2,000,000 coins). Edit the reward or the goal
+1 kez tetiklendi ✅	Triggered once ✅
+10 hane	10 digits
+10 yarış kazan	Win 10 races
+100 bulmaca çöz	Solve 100 puzzles
+3 farklı	3 different
+3 robot seti	Set of 3 robots
+42.000 aktif oyuncu varsayımı	Assuming 42,000 active players
+5 alan, ör. 0 3 * * *	5 fields, e.g. 0 3 * * *
+5 dakikada 340 başarısız giriş denemesi (85.•.•.•)	340 failed login attempts in 5 minutes (85.•.•.•)
+7 gün üst üste giriş	Log in 7 days in a row
+7. gün dönüş	Day-7 return
+: bütçe aşımı	: budget overrun
+: kritik eşik aşıldı	: critical threshold exceeded
+API Yönetimi	API Management
+API Yönetimi – Oyun Dünyası	API Management – Game World
+API anahtarları ve limitler	API keys and limits
+API uçları, anahtar kapsamı, limit ve hata oranı. Anahtarı iptal et veya limiti düzenle; kimlik doğrulama, kapsam ve denetim kaydı zorunludur.	API endpoints, key scopes, limits and error rates. Revoke a key or edit its limit; authentication, scope and an audit record are required.
+API v2 kullanımdan kalkıyor; v3’e geçin.	API v2 is being retired; switch to v3.
+Ad / unvan	Name / title
+Ada Kodlar	Island Coders
+Adım kimlikleri tekil olmalı	Step IDs must be unique
+Aktif abone	Active subscribers
+Aktif oyuncu (24 sa)	Active players (24 h)
+Aktif oyuncu, oyun, gelir, hata ve bekleyen iş göstergeleri. Bir uyarıdan ilgili yönetim modülüne geç; özet rolüne göre gösterilir.	Active players, games, revenue, errors and pending work. Jump from an alert to the related admin module; the summary follows your role.
+Aktif veya eski kural düzenlenemez; yeni bir taslak oluştur	An active or old rule cannot be edited; create a new draft
+Akıllı Kitap Yayınları	Smart Book Publishing
+Alan dışı bağlantı:	Off-domain link:
+Alarm / olay	Alarm / incident
+Alarm alıcısı	Alarm recipient
+Altın direksiyon çerçevesi	Gold steering wheel frame
+Altın isim	Gold name
+Alıcı (yalnız şirket adresi)	Recipient (company address only)
+Ana sayfa blokları	Home page blocks
+Anahtar hemen geçersiz olur; sahibine e-posta ile bildirilir.	The key stops working immediately; its owner is notified by email.
+Anahtarı iptal et	Revoke key
+Anlık bildirim	Push notification
+Anormal skorlar, olay tekrarları ve oyun sürümü. Vakayı incele, skoru karantinaya al; otomatik sinyal kesin suç sayılmaz, insan incelemesi gerekir.	Abnormal scores, repeated events and game version. Review the case and quarantine the score; an automatic signal is not proof, a human review is required.
+Antik Bulmacalar	Ancient Puzzles
+Arkadaş daveti	Friend invite
+Artımlı	Incremental
+Arşivle	Archive
+Askıya al	Suspend
+Askıyı kaldır	Lift suspension
+Authorization: Bearer od_sk_live_•••• doğrulandı	Authorization: Bearer od_sk_live_•••• verified
+Aylık paket + %10 mağaza indirimi	Monthly plan + 10% shop discount
+Aylık ödül bütçesi aşılır (	Monthly reward budget exceeded (
+Aylık ödül bütçesi aşılır ({0} / 2.000.000 coin). Ödülü veya hedefi düzenle	Monthly reward budget exceeded ({0} / 2,000,000 coins). Edit the reward or the goal
+Aynı anda tek sezon aktif olabilir; önce aktif sezonu kapat	Only one season can be active at a time; close the active season first
+Aynı cihazdan 12 hesap	12 accounts from the same device
+Aynı metin 24 saat içinde zaten gönderiliyor (tekrar gönderim engeli)	The same text is already being sent within 24 hours (duplicate send block)
+Aynı olay 40 kez tekrarlandı	The same event repeated 40 times
+Aynı olayın önceki sürümü “eski” olur. Geçmişte verilen XP değişmez.	The previous version of the same event becomes “old”. XP already awarded does not change.
+Aynı tutarda karşı yönlü yeni bir kayıt eklenir; asıl kayıt silinmez.	A new opposite entry of the same amount is added; the original entry is not deleted.
+Aynı ürün için iki kez ücret alındı	Charged twice for the same product
+Ayrı bölge (Frankfurt)	Separate region (Frankfurt)
+Açık itiraz varken sonuç kesinleşemez	The result cannot be finalised while an appeal is open
+Açılan hak	Unlocked perk
+Açılış	Opening
+Aşım tutarını iade et	Refund the overrun
+BEDAVA COIN için bu siteye gir!!!	Visit this site for FREE COINS!!!
+Bahar Şampiyonası	Spring Championship
+Bahar Şampiyonası kayıtları açıldı.	Spring Championship registration is open.
+Bakiye eksiye düşemez	Balance cannot go negative
+Bakım Modu	Maintenance Mode
+Bakım Modu Yönetimi	Maintenance Mode Management
+Bakım Modu Yönetimi – Oyun Dünyası	Maintenance Mode Management – Game World
+Bakım kaydı yok.	No maintenance records.
+Bakım mesajı burada görünür.	The maintenance message appears here.
+Bakım modu AÇIK	Maintenance mode ON
+Bakım modu kapalı	Maintenance mode is off
+Bakım modu kapatıldı	Maintenance mode turned off
+Bakım modunu aç, planla veya kapat. Kullanıcılara gösterilecek mesajı ve izinli IP adreslerini belirle; açma işlemi iki adımlı doğrulama ister ve kayda geçer.	Turn maintenance mode on, schedule it or turn it off. Set the message users see and the allowed IP addresses; turning it on needs two-step verification and is logged.
+Bakım planlandı	Maintenance scheduled
+Bakım öncesi tam yedek alındı	Full backup taken before maintenance
+Bana ata	Assign to me
+Banner ve Ana Sayfa	Banners and Home Page
+Banner ve Ana Sayfa Yönetimi	Banner and Home Page Management
+Banner ve Ana Sayfa Yönetimi – Oyun Dünyası	Banner and Home Page Management – Game World
+Banner, vitrin sırası, bağlantı ve cihaz önizlemesi. Ana sayfa bloklarını düzenle; yayın önizlemesi ve geçerli bağlantı kontrolü yapılır.	Banners, showcase order, links and device preview. Edit home page blocks; a publish preview and a valid-link check are run.
+Basamak adı	Tier name
+Bayrak: karanlık tema	Flag: dark theme
+Bayrak: sesli takım sohbeti	Flag: team voice chat
+Bayrak: yeni mağaza tasarımı	Flag: new shop design
+Bağlantı	Link
+Bağlantı (site içi sayfa veya https)	Link (on-site page or https)
+Bağlantı hatası, tekrar dene	Connection error, try again
+Bağlantı kontrol edildi	Link checked
+Bağlantı yayınlamadan önce kontrol edilir.	The link is checked before publishing.
+Başarı Yönetimi	Achievement Management
+Başarı Yönetimi – Oyun Dünyası	Achievement Management – Game World
+Başarı adı	Achievement name
+Başarı olay koşulları ve ödül eşikleri. Başarı oluştur ve etkinleştir; koşul motoru test olaylarıyla doğrulanır.	Achievement event conditions and reward thresholds. Create and activate achievements; the condition engine is verified with test events.
+Başka kategoriyle birleştir	Merge into another category
+Başlangıç (boş = hemen)	Start (empty = now)
+Başlangıç adımı yok (önkoşulsuz en az bir adım gerekli)	No starting step (at least one step without prerequisites is required)
+Başlat	Start
+Başvuruyu onayla	Approve application
+Belge yok	No documents
+Belgeleri doğrula	Verify documents
+Bildirim Yönetimi	Notification Management
+Bildirim Yönetimi – Oyun Dünyası	Notification Management – Game World
+Bildirim kampanyaları	Notification campaigns
+Bildirim kuyruğunu gönder	Send the notification queue
+Bildirim türü, hedef rol, kanal ve zaman. Tasarla, önizle ve gönder; kullanıcı izni, hız sınırı ve tekrar gönderim kontrol edilir.	Notification type, target role, channel and time. Design, preview and send; user consent, rate limits and duplicate sends are checked.
+Bildirimi doğrula	Validate notification
+Bin ziyaret · bot trafiği ve izlemeyi reddeden ziyaretçiler hariç	Thousand visits · excluding bot traffic and visitors who declined tracking
+Bina adı	Building name
+Bina inşaatı	Building construction
+Bina türleri	Building types
+Bina türü, seviye, maliyet ve süre. Bina planı ve yükseltme kuralı tanımla; maliyet dengesi ve eski dünya kayıtlarıyla uyum test edilir.	Building type, level, cost and duration. Define building plans and upgrade rules; cost balance and compatibility with existing world saves are tested.
+Bina ve Geliştirme Yönetimi	Building and Upgrade Management
+Bina ve Geliştirme Yönetimi – Oyun Dünyası	Building and Upgrade Management – Game World
+Bir oyuncunun gün içindeki olay sayısı	A player's events in a day
+Bir oyundan en fazla 6 parça düşer;	At most 6 pieces drop from one game;
+Bir oyundan en fazla 6 parça düşer; {0} parça için en az {1} kaynak oyun gerekli	At most 6 pieces drop from one game; {0} pieces need at least {1} source games
+Bir takım kürsüde iki kez yer alamaz	A team cannot appear twice on the podium
+Bir turnuvayı 1. bitir	Finish a tournament in 1st place
+Bir yarışta rekor kır	Set a record in a race
+Birleştir	Merge
+Bitir ve incelemeye al	End and send to review
+Bitiş başlangıçtan sonra olmalı	End must be after start
+Bitiş başlangıçtan önce olamaz	End cannot be before start
+Bitiş tarihi geçmiş	End date has passed
+Blog Yönetimi	Blog Management
+Blog Yönetimi – Oyun Dünyası	Blog Management – Game World
+Bot (ayrıldı)	Bot (left)
+Bot Tespit	Bot Detection
+Bot Tespit Merkezi	Bot Detection Centre
+Bot Tespit Merkezi – Oyun Dünyası	Bot Detection Centre – Game World
+Branş	Event
+Branşlar, etaplar, madalyalar ve takvim. Olimpiyat branşı oluştur, sonuçları kesinleştir; branş sonuçları ve madalya hesabı tutarlı olmalıdır.	Events, stages, medals and schedule. Create Olympic events and finalise results; event results and the medal count must be consistent.
+Brüt gelir	Gross revenue
+Bu adla başka bir oyun var	Another game already has this name
+Bu adla rol var	A role with this name exists
+Bu anahtar var	This key exists
+Bu anahtar ve dilde şablon var	A template with this key and language exists
+Bu dakika içinde zaten yedek alındı	A backup was already taken this minute
+Bu eşiklerle bazı oyuncuların seviyesi düşer; “seviye düşürülmez” seçeneğini işaretle	These thresholds would lower some players' levels; tick “levels are never lowered”
+Bu işlem için hesabında iki adımlı doğrulama açık olmalı	Two-step verification must be on for your account to do this
+Bu işlem için zaten onay bekleyen bir talep var	There is already a request awaiting approval for this action
+Bu işlem için “{0}” yetkisi gerekli. Rolün: {1}	This action needs the “{0}” permission. Your role: {1}
+Bu işlem “{0}” durumundaki kayda uygulanamaz	This action cannot be applied to a record in “{0}” status
+Bu kanala izin veren	Consented to this channel
+Bu kitleye son 24 saatte 3 bildirim gitti; hız sınırı	This audience got 3 notifications in the last 24 hours; rate limit
+Bu kullanıcı adı kullanılıyor	This username is taken
+Bu modül için “	This module needs the “
+Bu modül için “{0}” yetkisi gerekli. Rolün:	This module needs the “{0}” permission. Your role:
+Bu oyun zaten inceleme kuyruğunda	This game is already in the review queue
+Bu sayfa kaldırıldı	This page was removed
+Bu sürüme geri dön	Roll back to this version
+Bu turnuvada incelenmemiş hile sinyali var (Hile tespit merkezi)	This tournament has an unreviewed cheat signal (Cheat Detection Centre)
+Bu ödül başka bir sette veriliyor; set ödülü tekil olmalı	This reward is given by another set; set rewards must be unique
+Bulmaca Bilginleri	Puzzle Scholars
+Bulmaca Dehası	Puzzle Genius
+Bulmaca Odası	Puzzle Room
+Bulmaca Ormanı	Puzzle Forest
+Bulmaca Yolculuğu	Puzzle Journey
+Bölge Yönetimi	Region Management
+Bölge Yönetimi – Oyun Dünyası	Region Management – Game World
+Bölge adı	Region name
+Bölge adı, tema, oyunlar ve açılma koşulu. Bölge ekle, şart düzenle; ön koşul grafiği ve oyunların yayın durumu doğrulanır.	Region name, theme, games and unlock condition. Add regions and edit conditions; the prerequisite graph and the games' publish status are verified.
+Bölge kendisinin ön koşulu olamaz	A region cannot be its own prerequisite
+Bölgeler	Regions
+Bölgeleri düzenle ›	Edit regions ›
+Bölüm ödülleri	Level rewards
+Bütün bölge oyunları yayında	All region games are published
+Bütün bölgelere başlangıçtan erişilebiliyor	Every region is reachable from the start
+Bütünlük	Integrity
+Bütünlüğü bozuk yedek geri yüklenemez	A backup with failed integrity cannot be restored
+Büyük Usta	Grandmaster
+CPU, bellek, disk, gecikme ve servis sağlığı. Alarmı incele ve olay kaydı aç; eşikler ve izleme verileri operasyon ekibine yönlendirilir.	CPU, memory, disk, latency and service health. Review alarms and open incidents; thresholds and monitoring data go to the operations team.
+Canlıya geri yükle	Restore to production
+Canonical adres	Canonical URL
+Coin (+/−)	Coins (+/−)
+Coin düzeltme	Coin adjustment
+Coin kaynakları, harcama kalemleri, sınırlar ve denge. Ekonomi kuralını değiştir ve simüle et; para üretimi ve tüketimi izlenir, yetkili onay gerekir.	Coin sources, spending items, limits and balance. Change and simulate economy rules; currency creation and consumption are tracked, and an authorised approval is required.
+Coin satışı	Coin sales
+Cron alanı	Cron field
+Cron alanı {0} aralık dışında: {1}	Cron field {0} out of range: {1}
+Cron alanı {0} geçersiz: {1}	Cron field {0} is invalid: {1}
+Cron ifadesi (dk sa gün ay hafta)	Cron expression (min hour day month weekday)
+DB bağlantı havuzu dolu	DB connection pool is full
+Dahili – mobil uygulama	Internal – mobile app
+Dakikada 600+ istek	600+ requests per minute
+Dakikalık istek limiti	Requests per minute limit
+Damga adı	Stamp name
+Damgalar, kategoriler ve kazanım koşulları. Pasaport setini düzenle; mevcut damgalar korunur, yeni koşul sürümlenir.	Stamps, categories and earning conditions. Edit the passport set; existing stamps are kept and new conditions are versioned.
+Dağıtılan ödül	Rewards given
+Dağıtımı test et	Test distribution
+Defter = giriş + çıkış	Ledger = in + out
+Defter ›	Ledger ›
+Defterde bu hesaba ait son işlem yok.	No recent ledger entries for this account.
+Demo yönetim paneli.	Demo admin panel.
+Destek Talebi Yönetimi	Support Ticket Management
+Destek Talebi Yönetimi – Oyun Dünyası	Support Ticket Management – Game World
+Destek Talepleri	Support Tickets
+Destek kuyruğu	Support queue
+Destek talebi	Support ticket
+Destek uzmanı	Support agent
+Değişiklik taslak olarak kaydedilir; yürürlüğe girmesi için simülasyon ve ikinci bir yetkilinin onayı gerekir.	The change is saved as a draft; it needs a simulation and a second authorised approval to take effect.
+Değişiklik yok	No changes
+Değişiklik yok.	No changes.
+Değişkenler uyuşmuyor: Türkçe	Variables don't match: Turkish
+Değişkenler uyuşmuyor: Türkçe {0}, İngilizce {1}	Variables don't match: Turkish {0}, English {1}
+Değişkenler: {{ad}} {{kullanici}} {{link}} {{kod}} {{tarih}} {{tutar}} {{oyun}}	Variables: {{ad}} {{kullanici}} {{link}} {{kod}} {{tarih}} {{tutar}} {{oyun}}
+Dil Yönetimi	Language Management
+Dil Yönetimi – Oyun Dünyası	Language Management – Game World
+Dil anahtarları	Language keys
+Dil anahtarları, çeviriler ve eksik metinler. Çeviriyi düzenle ve yayınla; varsayılan dile geri dönüş ve değişken uyumu test edilir.	Language keys, translations and missing text. Edit and publish translations; fallback to the default language and variable matching are tested.
+Dosya türü:	File type:
+Doğrudan	Direct
+Doğrulama kodu hatalı	Verification code is wrong
+Doğrulama kodu iste (kod 5 dakika geçerlidir)	Request a verification code (valid for 5 minutes)
+Durum sayfası güncellendi	Status page updated
+Duyuru Yönetimi	Announcement Management
+Duyuru Yönetimi – Oyun Dünyası	Announcement Management – Game World
+Duyuru en az 24 saat önce yayınlandı	The announcement was published at least 24 hours ago
+Duyuru en fazla 60 gün yayında kalabilir	An announcement can stay live for at most 60 days
+Duyuru metni	Announcement text
+Duyuru metni, hedef rol ve yayın aralığı. Duyuru oluştur, zamanla veya kaldır; hedef görünürlük ve tarih kontrol edilir.	Announcement text, target role and publish window. Create, schedule or remove announcements; target visibility and dates are checked.
+Dönem sonuna sarkan	Spilling past period end
+Dönem sonuna sarkan {0} işlem (ertesi gün kapanır)	{0} transactions spilling past period end (settled next day)
+Döngü var:	Cycle found:
+Döngü:	Cycle:
+Döngüsel hiyerarşi oluşur:	This would create a circular hierarchy:
+Dönüşüm	Conversion
+Dünya Haritası Yönetimi	World Map Management
+Dünya Haritası Yönetimi – Oyun Dünyası	World Map Management – Game World
+Dünya haritası yayınlandı v	World map published v
+Dünya haritası, bölgeler ve bağlantı grafiği. Haritayı düzenle, önizle ve yayınla; erişilemeyen bölge ve sürüm geçişi kontrol edilir.	World map, regions and connection graph. Edit, preview and publish the map; unreachable regions and version migration are checked.
+Düzeltilen işlem:	Corrected transaction:
+Düzeltilen işlem: {0}	Corrected transaction: {0}
+Düzeltme iste	Request changes
+Düzenlendi	Edited
+Düzenlenen görev taslağa döner ve yeniden simüle edilmelidir. Olay şartı yalnız şemada tanımlı olaylardan seçilebilir.	An edited quest returns to draft and must be simulated again. The event condition can only use events defined in the schema.
+Düşme	Relegation
+Düşme (son %)	Relegation (bottom %)
+Düşük	Low
+Düşük puan / olumsuz eleştiri	Low rating / negative criticism
+Dış kaynaklı http betiği yok	No external http scripts
+Dışa aktarıldı (	Exported (
+E-posta adresimi değiştiremiyorum	I can't change my email address
+E-posta adresini doğrula	Verify your email address
+E-posta Şablonları	Email Templates
+E-posta Şablonları – Oyun Dünyası	Email Templates – Game World
+E-posta şablonları	Email templates
+Efsane rozeti	Legend badge
+Ekle / Düzenle	Add / Edit
+Ekonomi kuralları	Economy rules
+Eksik / hatalı	Missing / wrong
+Eleştirmen	Critic
+Elle yedek alındı (	Manual backup taken (
+Elle çalıştırma:	Manual run:
+Elle çalıştırma: {0}	Manual run: {0}
+En az 8 kayıt gerekli	At least 8 records required
+En fazla başarısız giriş	Max failed logins
+En yüksek seviye	Highest level
+Erişilemeyen adımlar:	Unreachable steps:
+Erişilemeyen bölge varken harita yayınlanamaz	The map cannot be published while a region is unreachable
+Erişilemeyen bölge:	Unreachable region:
+Erken kaldır	Lift early
+Eski Kampanya	Old Campaign
+Eski SDK sürümü kullanılıyor	Old SDK version in use
+Eski kayıtlar	Existing saves
+Eski sürüm paketinden skor	Score from an old version package
+Etiket Yönetimi	Tag Management
+Etiket Yönetimi – Oyun Dünyası	Tag Management – Game World
+Etiket kendisiyle birleştirilemez	A tag cannot be merged into itself
+Etiket listesi, eş anlamlılar ve kullanım sayısı. Etiket oluştur, birleştir veya kaldır; arama indeksi ve ilişkiler güncellenir.	Tag list, synonyms and usage count. Create, merge or remove tags; the search index and relations are updated.
+Etiket {0} oyunda kullanılıyor; önce birleştir veya oyunlardan çıkar	The tag is used in {0} games; merge it or remove it from the games first
+Etkinleştir	Activate
+Etkinlikler, güncellemeler ve geliştirici haberleri.	Events, updates and developer news.
+Ev adresim … , gelin beraber oynayalım	My home address is … , come and play together
+Eş anlamlılar	Synonyms
+Eş anlamlılar (virgülle)	Synonyms (comma-separated)
+Eşik (adet)	Threshold (count)
+Eşik aşan oyun	Games over threshold
+Eşikler	Thresholds
+Faaliyet sonucu	Operating result
+Fare/dokunma hareketi yok	No mouse/touch movement
+Finans düzeltmesi ikinci bir yetkilinin onayından sonra deftere ters/ek kayıt olarak işlenir.	A finance adjustment is posted to the ledger as a reversing/extra entry after a second authorised approval.
+Finans uzmanı	Finance specialist
+Finans çift kontrolü: ödemeyi ikinci bir yetkili onaylar.	Finance dual control: a second authorised admin approves the payment.
+Firavun avatarı	Pharaoh avatar
+Firma hesabı onaylı değil	Company account is not approved
+Firma listesi, yetkili ve sözleşme durumu. Başvuruyu onayla veya hesabı kısıtla; firma doğrulaması ve reklam politikası uygulanır.	Company list, contact person and contract status. Approve applications or restrict accounts; company verification and the ad policy apply.
+Fiyat (coin)	Price (coins)
+Fiyat (₺)	Price (₺)
+Fiyat değişikliği yalnız yeni satın almalara uygulanır; geçmiş siparişlerdeki fiyat ve oyuncuların sahipliği korunur.	A price change applies only to new purchases; past order prices and players' ownership are kept.
+Fiziksel olarak imkânsız süre	Physically impossible time
+GET /oyunlar 200	GET /games 200
+Galaksi teması	Galaxy theme
+Gece Kurtları	Night Wolves
+Gece Ligi	Night League
+Gecikme (p95)	Latency (p95)
+Gelir (24 sa)	Revenue (24 h)
+Gelir dönemleri	Revenue periods
+Gelir dönemleri, paylaşım, kesinti ve ödeme. Mutabakat yap, ödemeyi onayla; sözleşme oranları ve finans çift kontrolü uygulanır.	Revenue periods, share, deductions and payouts. Reconcile and approve payouts; contract rates and finance dual control apply.
+Gelir ve Gider	Revenue and Costs
+Gelir ve Gider Raporları	Revenue and Cost Reports
+Gelir ve Gider Raporları – Oyun Dünyası	Revenue and Cost Reports – Game World
+Gelir, gider, iade ve dönem mutabakatı. Rapor oluştur ve dışa aktar; finans kayıtları ödeme sağlayıcısı ve muhasebe ile karşılaştırılır.	Revenue, costs, refunds and period reconciliation. Build and export reports; finance records are compared with the payment provider and accounting.
+Geliştirici Gelir Yönetimi	Developer Revenue Management
+Geliştirici Gelir Yönetimi – Oyun Dünyası	Developer Revenue Management – Game World
+Geliştirici Geliri	Developer Revenue
+Geliştirici Yönetimi	Developer Management
+Geliştirici Yönetimi – Oyun Dünyası	Developer Management – Game World
+Geliştirici aptalın teki	The developer is an idiot
+Geliştirici başvuruları, projeler ve sözleşme durumu. Onayla, askıya al, belgeleri incele; hak sahipliği ve proje erişimleri doğrulanır.	Developer applications, projects and contract status. Approve, suspend and review documents; rights ownership and project access are verified.
+Geliştirici başvurusu	Developer application
+Geliştirici hesapları	Developer accounts
+Geliştirici payları	Developer shares
+Geliştirici ödeme dosyası	Developer payout file
+Geliştirici ödemeleri 15’inde yapılır	Developer payouts are made on the 15th
+Geliştiriciler için SDK 3.0	SDK 3.0 for developers
+Geliştiricinin panel ve API erişimi durur; yayındaki oyunları etkilenmez.	The developer's panel and API access stop; their live games are not affected.
+Genel yapılandırma, özellik bayrakları ve servis ayarları. Ayarı değiştir, önizle ve gerekirse geri al; kritik değişiklikte onay, sürüm ve denetim kaydı tutulur.	General configuration, feature flags and service settings. Change, preview and roll back settings when needed; critical changes keep approval, versions and an audit record.
+Gerekçe	Reason
+Gerekçe *	Reason *
+Gerekçe yaz (en az	Write a reason (at least
+Gerekçe yaz (en az {0} karakter)	Write a reason (at least {0} characters)
+Geri dönüşte paket bütünlüğü ve oyuncu kayıtlarının bu sürümle uyumu kontrol edilir.	On rollback, package integrity and player save compatibility with this version are checked.
+Geri yükle	Restore
+Gerçek trafik	Real traffic
+Geçerli say	Mark valid
+Geçersiz IP:	Invalid IP:
+Geçersiz say	Mark invalid
+Geçici engel (24 sa)	Temporary block (24 h)
+Geçici kısıt	Temporary restriction
+Geçiş planı	Migration plan
+Geçiş planını yaz (en az 20 karakter)	Write the migration plan (at least 20 characters)
+Giriş	Login
+Giriş geçmişi	Login history
+Girişler, yetki değişiklikleri, saldırı sinyalleri ve olaylar. Güvenlik vakası aç ve incele; kayıtlar değiştirilemez, erişim sınırlıdır, alarm kuralları uygulanır.	Logins, permission changes, attack signals and incidents. Open and review security cases; records are immutable, access is limited and alarm rules apply.
+Gizli Laboratuvar	Secret Lab
+Gizli anahtar	Secret key
+Gizli bölge yap	Make region hidden
+Gizli görev zinciri	Secret quest chain
+Gizli veri (şifre / token) e-postada gönderilemez	Secrets (password / token) cannot be sent by email
+Gökyüzü Adası	Sky Island
+Gönderilecek test olayı sayısı	Number of test events to send
+Gönderim zamanı	Send time
+Gönderim zamanı geçmişte	Send time is in the past
+Görev Yönetimi	Quest Management
+Görev Yönetimi – Oyun Dünyası	Quest Management – Game World
+Görev Zinciri Yönetimi	Quest Chain Management
+Görev Zinciri Yönetimi – Oyun Dünyası	Quest Chain Management – Game World
+Görev adı	Task name
+Görev adı, zaman, son çalışma ve hata. Görevi zamanla veya yeniden çalıştır; tekil çalıştırma kilidi ve tekrar güvenliği uygulanır.	Task name, schedule, last run and errors. Schedule or rerun tasks; a single-run lock and retry safety apply.
+Görev düğümleri, sıra ve bağımlılıklar. Zincir tasarla ve test et; döngü ve erişilemeyen adım kontrolü yapılır.	Quest nodes, order and dependencies. Design and test chains; cycles and unreachable steps are checked.
+Görev türü, olay şartı, süre ve ödül. Görev oluştur, simüle et ve yayınla; ödül bütçesi ve geçerli olay şeması kontrol edilir.	Quest type, event condition, duration and reward. Create, simulate and publish quests; the reward budget and valid event schema are checked.
+Görev zaten çalışıyor (kilit)	The task is already running (lock)
+Görev zincirleri	Quest chains
+Görev ödülleri	Quest rewards
+Görsel (emoji)	Image (emoji)
+Görünür yap	Make visible
+Gövde	Body
+Günlük brüt gelir (bin ₺)	Daily gross revenue (thousand ₺)
+Günlük giriş hediyesi (coin)	Daily login gift (coins)
+Günlük görevleri yenile	Refresh daily quests
+Günlük net arz	Daily net supply
+Günlük sınır	Daily limit
+Günlük sınır (coin, 0 = yok)	Daily limit (coins, 0 = none)
+Günlük sınır tek olay XP’sinden az olamaz	The daily limit cannot be lower than one event's XP
+Günlük üst sınır (XP)	Daily cap (XP)
+Güvenli oyun için 5 öneri	5 tips for safe play
+Güvenlik Kayıtları	Security Logs
+Güvenlik Kayıtları – Oyun Dünyası	Security Logs – Game World
+Güvenlik olayları	Security events
+Güvenlik vakası aç	Open a security case
+Güvensiz bağlantı (https değil):	Insecure link (not https):
+Güzel ama biraz kısa.	Nice but a bit short.
+Haftada 10 oyun bitir	Finish 10 games a week
+Hak sahipliği belgesi olmadan onaya gönderilemez	Cannot be sent for approval without a rights ownership document
+Hak sahipliği belgesi yok	No rights ownership document
+Hak sahipliği beyanı ve varlık lisansları yüklendi	Rights declaration and asset licences uploaded
+Hakaret veya nefret söylemi	Insults or hate speech
+Hakkında:	About:
+Hakkında: {0}	About: {0}
+Harcama bütçeyi aşmış; fazla tutar reklamverene iade edilmeden yayına dönülemez	Spend exceeded the budget; it cannot go live again until the excess is refunded to the advertiser
+Harika grafikler, kontroller çok rahat!	Great graphics, the controls feel great!
+Hata (son 1 sa)	Errors (last 1 h)
+Hata oranı (24 sa)	Error rate (24 h)
+Hedef etiket	Target tag
+Hedef kitle	Audience
+Hedef rol	Target role
+Henüz işlem yok.	No actions yet.
+Henüz yeni sürüm yayınlanmadı.	No new version published yet.
+Henüz yetki değişikliği yok.	No permission changes yet.
+Henüz yönetici işlemi yok.	No admin actions yet.
+Her kayıt yeni bir sürüm oluşturur. Yayındaki makalede değişiklik yeniden onaya gider; SEO alanları sürümlerde korunur.	Each save creates a new version. Changes to a published article go back for approval; SEO fields are kept across versions.
+Her parçanın en az bir yayındaki oyundan düşebildiği ve ödülün başka bir sette kullanılmadığı kontrol edilir.	Checks that every piece can drop from at least one live game and that the reward isn't used by another set.
+Herkese aç	Open to everyone
+Herkese açık durum sayfası ›	Public status page ›
+Hesaba özel sayfalar arama motorlarına açılamaz	Account-only pages cannot be opened to search engines
+Hesabı kısıtla	Restrict account
+Hesabım çalındı galiba	I think my account was stolen
+Hesap aç	Open account
+Hesap açma	Sign-ups
+Hesap kısıtlandı	Account restricted
+Hesap profili, oturumlar, XP, coin ve yaptırım geçmişi. Olayları incele, yetkili düzeltme başlat; finans düzeltmesi ayrı onay ister.	Account profile, sessions, XP, coins and sanction history. Review events and start authorised corrections; finance corrections need a separate approval.
+Hesap satışı	Account selling
+Hesap çalma iddiası	Account theft claim
+Hesaplandı:	Calculated:
+Hile Tespit	Cheat Detection
+Hile Tespit Merkezi	Cheat Detection Centre
+Hile Tespit Merkezi – Oyun Dünyası	Cheat Detection Centre – Game World
+Hile incelemesi	Cheat review
+Hile incelemesi tamamlanmadı	Cheat review not completed
+Hile incelemesini tamamla	Complete cheat review
+Hile sinyali	Cheat signal
+Hile vakaları	Cheat cases
+Hile vakası HV-401 ile ilişkili	Linked to cheat case HV-401
+Hiçbir oyuncunun seviyesi düşürülmez (yalnız yukarı yuvarlanır)	No player's level is lowered (only rounded up)
+Hız Efsaneleri	Speed Legends
+Hız Kanyonu	Speed Canyon
+Hız sınırı	Rate limit
+Hız sınırı (dakikada 60 istek)	Rate limit (60 requests per minute)
+Hız sınırına yaklaşıldı	Approaching the rate limit
+Hızlı Parmaklar	Fast Fingers
+Kaldır ve kullanıcıyı kısıtla	Remove and restrict the user
+Kalıcı	Permanent
+Kampanya kreatifi, hedefleme, bütçe ve durum. Onayla, durdur veya ihlal incele; yaş politikası ve harcama sınırları kontrol edilir.	Campaign creative, targeting, budget and status. Approve, stop or review violations; the age policy and spend limits are checked.
+Kanal	Channel
+Kapanmamış değişken parantezi	Unclosed variable brace
+Kapanış tekrar çalıştırılsa bile her oyuncu ödülünü bir kez alır (tekil ödül anahtarı: sezon + oyuncu).	Even if closing is rerun, each player gets the reward once (unique reward key: season + player).
+Karanlık tema olsa güzel olur	A dark theme would be nice
+Karar ver	Decide
+Karar veren	Decided by
+Kararla kapat	Close with decision
+Kategori Yönetimi	Category Management
+Kategori Yönetimi – Oyun Dünyası	Category Management – Game World
+Kategori adı	Category name
+Kategori ağacı, sıra ve görünürlük. Kategori ekle, taşı veya birleştir; döngüsel hiyerarşi engellenir, oyun ilişkileri korunur.	Category tree, order and visibility. Add, move or merge categories; circular hierarchies are blocked and game relations are kept.
+Kategori kendi altına taşınamaz	A category cannot be moved under itself
+Kategori kendisiyle birleştirilemez	A category cannot be merged into itself
+Kategorilere göre ücretsiz HTML5 oyunlarını keşfet.	Discover free HTML5 games by category.
+Katkı veren	Contributors
+Kaydın durumu talepten sonra değişti; talep uygulanamaz	The record's status changed after the request; the request cannot be applied
+Kaynak oyun “{0}” bulunamadı	Source game “{0}” not found
+Kaynak oyunlar (kimlik, virgülle)	Source games (IDs, comma-separated)
+Kaynak oyunlardan biri yayında değil; parçalar düşmez	One of the source games is not live; pieces won't drop
+Kaynak, cihaz, ziyaret ve dönüşüm grafikleri. Kanal ve dönem filtrele; bot trafiği ayrılır, izleme tercihleri uygulanır.	Source, device, visit and conversion charts. Filter by channel and period; bot traffic is separated and tracking preferences apply.
+Kayıt artık yok	The record no longer exists
+Kayıt bulunamadı	Record not found
+Kazanım koşulu	Earning condition
+Kazanım şartı	Earning condition
+Kazanıma kapat	Close to earning
+Kaç yaşındasın? Bana özelden numaranı yazar mısın	How old are you? Can you DM me your number
+Kelime Avcıları	Word Hunters
+Kendi rolünü değiştiremezsin	You cannot change your own role
+Kendi rolünün izinlerini değiştiremezsin (ayrıcalık yükseltme denetimi)	You cannot change your own role's permissions (privilege escalation check)
+Kimlik / vergi belgeleri doğrulanmadan onaylanamaz	Cannot be approved before ID / tax documents are verified
+Kimlik doğrulama	Authentication
+Kimlik doğrulaması istendi	Identity verification requested
+Kişi	People
+Kişi başı günde en fazla 3 bildirim	At most 3 notifications per person per day
+Kişisel bilgi	Personal information
+Kişisel veri görüntülendi	Personal data viewed
+Klan adı	Clan name
+Klan liderliği	Clan leadership
+Klan listesi, üyeler, roller ve ihlaller. Takımı incele ve yetkili yaptırım uygula; üye geçmişi ve karar gerekçesi korunur.	Clan list, members, roles and violations. Review teams and apply authorised sanctions; member history and decision reasons are kept.
+Klanı kapat	Close clan
+Kod gönder	Send code
+Koleksiyon Yönetimi	Collection Management
+Koleksiyon Yönetimi – Oyun Dünyası	Collection Management – Game World
+Koleksiyon setleri	Collection sets
+Koşul	Condition
+Koşul değişikliği yeni sürüm olarak kaydedilir; mevcut damgalar oyuncuların pasaportunda kalır.	A condition change is saved as a new version; existing stamps stay in players' passports.
+Koşul motoru, eşiğin bir eksiğinde tetiklenmemeli, eşikte bir kez tetiklenmelidir.	The condition engine must not trigger one below the threshold and must trigger once at the threshold.
+Kullanıcı Davranış Raporları	User Behaviour Reports
+Kullanıcı Davranış Raporları – Oyun Dünyası	User Behaviour Reports – Game World
+Kullanıcı Davranışı	User Behaviour
+Kullanıcılara gösterilecek mesaj	Message shown to users
+Kullanıcılara gösterilecek mesajı yaz (en az 10 karakter)	Write the message shown to users (at least 10 characters)
+Kullanım	Usage
+Kullanıma al	Put into use
+Kupa Yönetimi	Trophy Management
+Kupa Yönetimi – Oyun Dünyası	Trophy Management – Game World
+Kupa adı	Trophy name
+Kupa türü, derece ve turnuva bağlantısı. Kupa tanımla ve sonuçla eşleştir; kesinleşmemiş sonuçtan kupa verilmez.	Trophy type, rank and tournament link. Define trophies and match them to results; no trophy is given from an unfinalised result.
+Kuralı yayınla	Publish rule
+Kutucuğa tıkla; değişiklik 2FA ister	Click the box; the change needs 2FA
+Kuyruk / iş	Queue / job
+Kuzey Stüdyo	North Studio
+Kötü amaçlı yazılım taraması temiz	Malware scan clean
+Küfür	Profanity
+Kürsü	Podium
+Kürsü (1., 2., 3. takım; virgülle)	Podium (1st, 2nd, 3rd team; comma-separated)
+Kısa bir moladayız	We're taking a short break
+Kısa sürede 30 arkadaşlık isteği	30 friend requests in a short time
+Kısıtla	Restrict
+Kısıtla (sohbet ve turnuva)	Restrict (chat and tournaments)
+Kısıtlı üye sohbet, yorum ve turnuvaya katılamaz; oynamaya devam eder.	A restricted member cannot chat, comment or join tournaments; they can keep playing.
+Kısıtı kaldır	Lift restriction
+Kış Olimpiyatı	Winter Olympics
+Kış etkinliği başladı!	The winter event has started!
+Kış etkinliği başladı! 50 bölüm bitir, özel rozet kazan.	The winter event has started! Finish 50 levels and earn a special badge.
+Kış etkinliği rehberi	Winter event guide
+Kış etkinliği: 50 bölüm	Winter event: 50 levels
+Kış etkinliğinde neler var?	What's in the winter event?
+Kış etkinliğinin görevleri, ödülleri ve ipuçları.	Quests, rewards and tips for the winter event.
+Kış sporları	Winter sports
+Liderlik Tabloları	Leaderboards
+Liderlik Tablosu Yönetimi	Leaderboard Management
+Liderlik Tablosu Yönetimi – Oyun Dünyası	Leaderboard Management – Game World
+Lig Yönetimi	League Management
+Lig Yönetimi – Oyun Dünyası	League Management – Game World
+Lig basamakları	League tiers
+Lig basamakları, puanlar ve yükselme / düşme koşulları. Lig kuralını yayınla; sezon içi kural değişiklikleri sürümlenir ve gelecek hafta yürürlüğe girer.	League tiers, points and promotion / relegation rules. Publish league rules; mid-season rule changes are versioned and take effect next week.
+Lig puanlarını hesapla	Calculate league points
+Lig ödül bonusu	League reward bonus
+Lig ödülleri + sezon çerçevesi	League rewards + season frame
+Limit bir seferde en fazla iki katına çıkarılabilir	The limit can at most be doubled at once
+Lisans / hak sahipliği belgesi alındı	Licence / rights document received
+Lisans belgesi	Licence document
+Lisans belgesi eksik; düzeltme iste	Licence document missing; request changes
+Logo ve marka kullanım izni belgesi alındı	Logo and brand usage permission received
+Madalya kazananlara hediye çeki	Gift vouchers for medal winners
+Makale, yazar, kategori ve yayın tarihi. Taslak yaz, onayla ve yayınla; sürüm geçmişi ve SEO alanları korunur.	Article, author, category and publish date. Write drafts, approve and publish; version history and SEO fields are kept.
+Marka hakları	Brand rights
+Marka kullanım izni belgesi olmadan sözleşme doğrulanamaz	The contract cannot be verified without a brand usage permission
+Masaüstü ✅ · Telefon ✅ · Tablet ✅ · Konsol hatası yok	Desktop ✅ · Phone ✅ · Tablet ✅ · No console errors
+Mağaza alışverişi	Shop purchase
+Mağaza Ürün Yönetimi	Shop Product Management
+Mağaza Ürün Yönetimi – Oyun Dünyası	Shop Product Management – Game World
+Mağaza Ürünleri	Shop Products
+Mağaza ürünleri	Shop products
+Merhaba {{ad}}, Hesabını etkinleştirmek için kodun: {{kod}} Ya da bağlantıya tıkla: https://oyundunyasi.com/dogrula?k={{kod}} Oyun Dünyası	Hi {{ad}}, your code to activate your account: {{kod}} Or click the link: https://oyundunyasi.com/dogrula?k={{kod}} Game World
+Merhaba {{ad}}, {{tutar}} tutarındaki faturana panelden ulaşabilirsin: http://oyundunyasi.com/fatura	Hi {{ad}}, your invoice for {{tutar}} is in your panel: http://oyundunyasi.com/fatura
+Merhaba {{ad}}, Şifreni sıfırlamak için: {{link}} Bu isteği sen yapmadıysan bu e-postayı yok say.	Hi {{ad}}, to reset your password: {{link}} If you didn't request this, ignore this email.
+Mesajı kaldır	Remove message
+Meta açıklama (50–160)	Meta description (50–160)
+Meta açıklama gerekli	Meta description required
+Meta başlık	Meta title
+Meta başlık (en fazla 60)	Meta title (max 60)
+Meta başlık, açıklama, canonical ve site haritası. SEO alanlarını düzenle, tarama hatalarını incele; yalnız herkese açık sayfalar indekslenir.	Meta title, description, canonical and sitemap. Edit SEO fields and review crawl errors; only public pages are indexed.
+Mevcut aboneler sürelerinin sonuna kadar haklarını kullanır.	Current subscribers keep their perks until their term ends.
+Mevcut abonelikler kendi koşullarıyla devam eder. Fiyat artışı, mevcut abonelere ancak yenilemeden önce açık onay vermeleri hâlinde uygulanır.	Current subscriptions continue on their own terms. A price increase applies to current subscribers only if they explicitly consent before renewal.
+Meşru olumsuz yorumlar, puanı düşürdüğü için kaldırılmaz.	Legitimate negative reviews are not removed for lowering the rating.
+Moderatör	Moderator
+Mutabakat yap	Reconcile
+Müzik ve karakter varlıkları için lisans belgesi eksik	Licence document missing for music and character assets
+Nakit ödül taahhüdü kabul edilmez	Cash prize pledges are not accepted
+Not (ret için zorunlu)	Note (required to reject)
+Olay kaydı aç	Open incident
+Olay türü, XP miktarı, günlük sınır ve kural sürümü. Kural tasarla, test et ve etkinleştir; geçmiş kazanımlar geriye dönük değiştirilmez.	Event type, XP amount, daily limit and rule version. Design, test and activate rules; past earnings are not changed retroactively.
+Olay şartı	Event condition
+Olayı kapat	Close incident
+Olimpiyat Yönetimi	Olympics Management
+Olimpiyat Yönetimi – Oyun Dünyası	Olympics Management – Game World
+Olimpiyat branşları	Olympic events
+Olumsuz eleştiri veya düşük puan gizleme gerekçesi olamaz; yorum görünür kalmalı	Negative criticism or a low rating is not a reason to hide; the review must stay visible
+Oluşturuldu	Created
+Onay Merkezi	Approval Centre
+Onay bekleyen talep bulunamadı	No request awaiting approval found
+Onaya gönder	Send for approval
+Onayla ve yayınla	Approve and publish
+Onayını bekleyen talep yok.	No requests awaiting your approval.
+Operasyon nöbetçisi (çağrı + e-posta)	Ops on-call (page + email)
+Organik arama	Organic search
+Ort. süre (dk)	Avg. time (min)
+Ortalama CPU	Average CPU
+Ortalama bellek	Average memory
+Ortalama hata oranı	Average error rate
+Ortalama oyuncu başına günlük (coin)	Daily per average player (coins)
+Ortalama p95	Average p95
+Ortalama tamamlama	Average completion
+Ortalama yüklenme	Average load time
+Oturum açıldı user=U-•••	Session opened user=U-•••
+Oturum başına oyun	Games per session
+Oturum hunisi, geri dönüş ve kategori davranışı. Dönem seç, toplu rapor çıkar; kişisel veri azaltılır, izin ve saklama sınırı uygulanır.	Session funnel, retention and category behaviour. Pick a period and export aggregate reports; personal data is minimised and consent and retention limits apply.
+Oturum örüntüsü, hız ve otomasyon sinyalleri. Şüpheli trafiği incele ve sınırla; yanlış pozitifler izlenir, risk bazlı doğrulama uygulanır.	Session patterns, speed and automation signals. Review and limit suspicious traffic; false positives are tracked and risk-based verification applies.
+Oyun API	Game API
+Oyun Dünyası Stüdyo	Game World Studio
+Oyun Dünyası – Ücretsiz HTML5 Oyunları	Game World – Free HTML5 Games
+Oyun Ekleme ve Düzenleme	Add and Edit Games
+Oyun Ekleme ve Düzenleme – Oyun Dünyası	Add and Edit Games – Game World
+Oyun Onay Merkezi	Game Approval Centre
+Oyun Onay Merkezi – Oyun Dünyası	Game Approval Centre – Game World
+Oyun Pasaportu Yönetimi	Game Passport Management
+Oyun Pasaportu Yönetimi – Oyun Dünyası	Game Passport Management – Game World
+Oyun Performansı	Game Performance
+Oyun Sürüm Yönetimi	Game Version Management
+Oyun Sürüm Yönetimi – Oyun Dünyası	Game Version Management – Game World
+Oyun Yönetimi	Game Management
+Oyun Yönetimi – Oyun Dünyası	Game Management – Game World
+Oyun başlatma	Game start
+Oyun editörü	Game editor
+Oyun hata oranı, yüklenme süresi ve sürüm karşılaştırması. Sorunlu oyunu tespit et ve incelemeye gönder; test ve gerçek trafik ayrılır, ölçüm zamanı gösterilir.	Game error rate, load time and version comparison. Spot problem games and send them to review; test and real traffic are separated and the measurement time is shown.
+Oyun hatası	Game error
+Oyun ilişkileri hedefe taşınır, bu etiket hedefin eş anlamlısı olur ve arama indeksi güncellenir.	Game relations move to the target, this tag becomes the target's synonym and the search index is updated.
+Oyun listesi, yayın durumu, kategori ve sürüm. Yayına al, askıya al veya düzenle; hak sahipliği ve onay durumu kontrol edilir.	Game list, publish status, category and version. Publish, suspend or edit; rights ownership and approval status are checked.
+Oyun onay merkezinden onay almamış	Not approved by the Game Approval Centre
+Oyun onayı bekliyor	Game awaiting approval
+Oyun paketi (.zip, en fazla 50 MB)	Game package (.zip, max 50 MB)
+Oyun sayfası	Game page
+Oyun “{0}” bulunamadı	Game “{0}” not found
+Oyuncak Dünyası Ltd.	Toy World Ltd.
+Oyuncu başına / gün	Per player / day
+Oyuncu kayıtları bu sürümle uyumsuz; geri dönüş veri kaybına yol açar	Player saves are incompatible with this version; rolling back would lose data
+Oyuncularda en yüksek	Highest among players
+Oyuncuların açtığı bölgeler korunur	Regions players unlocked are kept
+Oyuncuların dünyasında seviye	Players' worlds have level
+Oyuncuların dünyasında seviye {0} bina var; en yüksek seviye bunun altına inemez	Players' worlds have level {0} buildings; the max level cannot go below that
+Oyunla ilgisiz	Off-topic
+Oyunlar (kimlik, virgülle)	Games (IDs, comma-separated)
+Oyunlar ve alt kategoriler hedef kategoriye taşınır; eski adres hedefe yönlendirilir.	Games and subcategories move to the target category; the old URL redirects to the target.
+Oyunlaştırma	Gamification
+Paket adı	Plan name
+Paket bütünlüğü	Package integrity
+Paket bütünlüğü bozuk; bu pakete dönülemez	Package integrity failed; cannot roll back to this package
+Paket bütünlüğü doğrulanamadı	Package integrity could not be verified
+Paket dosyası	Package file
+Paket seçilmedi	No package selected
+Paket, meta veri, kapak, kontroller ve yaş etiketi. Oyun ekle veya değişiklik kaydet; dosya taraması ve zorunlu alan doğrulaması yapılır.	Package, metadata, cover, controls and age rating. Add a game or save changes; a file scan and required-field validation are run.
+Paketler, haklar, süre ve abonelik durumu. Paket düzenle ve hakları incele; mevcut abonelik koşulları ve yenileme onayı korunur.	Plans, perks, duration and subscription status. Edit plans and review perks; current subscription terms and renewal consent are kept.
+Para tüketimi	Currency sinks
+Para tüketimi (harcama)	Currency sinks (spending)
+Para üretimi	Currency creation
+Para üretimi (kaynak)	Currency creation (sources)
+Parça sayısı	Piece count
+Pasaport damgaları	Passport stamps
+Pay oranı sözleşmeyle uyuşmuyor	Share rate doesn't match the contract
+Performans nedeniyle incelemeye gönderildi	Sent to review for performance
+Piksel Atölyesi	Pixel Workshop
+Pist Canavarı	Track Beast
+Pist Ustası	Track Master
+Planlı bakım: 24 Aralık 03:00–04:00	Scheduled maintenance: 24 December 03:00–04:00
+Platform kaydı	Platform record
+Premium abonelik	Premium subscription
+Premium aldım ama hesabıma geçmedi	I bought Premium but it didn't reach my account
+Premium paketler	Premium plans
+Premium Üyelik Yönetimi	Premium Membership Management
+Premium Üyelik Yönetimi – Oyun Dünyası	Premium Membership Management – Game World
+Puan katsayısı	Point multiplier
+Puan tablosu	Points table
+Rapor dışa aktarıldı:	Report exported:
+Raporlar ›	Reports ›
+Reklam Kampanyaları	Ad Campaigns
+Reklam Kampanyası Yönetimi	Ad Campaign Management
+Reklam Kampanyası Yönetimi – Oyun Dünyası	Ad Campaign Management – Game World
+Reklam geliri	Ad revenue
+Reklam izleme ödülü	Ad watch reward
+Reklam kampanyaları	Ad campaigns
+Reklam onayı	Ad approval
+Reklam çok fazla ve oyun sürekli donuyor.	Too many ads and the game keeps freezing.
+Reklamsız, aylık 1.000 coin, özel çerçeve	Ad-free, 1,000 coins a month, special frame
+Reklamveren Yönetimi	Advertiser Management
+Reklamveren Yönetimi – Oyun Dünyası	Advertiser Management – Game World
+Reklamveren firmaları	Advertiser companies
+Ret gerekçesi yaz (en az	Write a rejection reason (at least
+Ret gerekçesi yaz (en az {0} karakter)	Write a rejection reason (at least {0} characters)
+Risk bazlı doğrulama (bulmaca)	Risk-based verification (puzzle)
+Risk işaretleri	Risk flags
+Risk işaretleri, ilişkili olaylar ve inceleme durumu. Vakayı ata, incele ve kapat; veri minimizasyonu ve gerekçeli karar uygulanır.	Risk flags, related events and review status. Assign, review and close cases; data minimisation and reasoned decisions apply.
+Risk puanı 80’in altında; geçici engel yerine doğrulama veya hız sınırı uygula	Risk score is below 80; use verification or a rate limit instead of a temporary block
+Risk vakaları	Risk cases
+Risk yok	No risk
+Robot Fabrikası	Robot Factory
+Robot Haftası	Robot Week
+Rol adı en az 3 karakter	Role name must be at least 3 characters
+Rol değişikliği: Can Bulut → Destek uzmanı	Role change: Can Bulut → Support agent
+Rol değişti:	Role changed:
+Rol değişti: {0} → {1}	Role changed: {0} → {1}
+Rol oluşturuldu:	Role created:
+Rolün için gösterge yok	No metrics for your role
+Rolüne düşen bekleyen iş yok.	No pending work for your role.
+Rozet Yönetimi	Badge Management
+Rozet Yönetimi – Oyun Dünyası	Badge Management – Game World
+Rozet adı	Badge name
+Rozet görseli, nadirlik ve kazanım şartı. Rozet ekle ve yayınla; sahiplik kayıtları ve kural sürümü korunur.	Badge image, rarity and earning condition. Add and publish badges; ownership records and rule versions are kept.
+Rozet koleksiyonlarda kalır; yeni oyuncular kazanamaz.	The badge stays in collections; new players can't earn it.
+S1 – hizmet kesintisi	S1 – service outage
+S2 – ciddi yavaşlama	S2 – severe slowdown
+S3 – sınırlı etki	S3 – limited impact
+SDK 3.0 yenilikleri	What's new in SDK 3.0
+SEO Yönetimi	SEO Management
+SEO Yönetimi – Oyun Dünyası	SEO Management – Game World
+SEO açıklaması (en fazla 160)	SEO description (max 160)
+SEO başlığı (en fazla 60)	SEO title (max 60)
+SEO başlığı ve açıklaması doldurulmadan onaya gönderilemez	Cannot be sent for approval without an SEO title and description
+SFTP bağlantısı reddedildi	SFTP connection refused
+SQL enjeksiyonu kalıbı WAF tarafından engellendi	SQL injection pattern blocked by the WAF
+Sabit 100 ms tıklama aralığı	Constant 100 ms click interval
+Sahte katkıyı düş	Remove fake contribution
+Sanal Ekonomi	Virtual Economy
+Sanal Ekonomi Yönetimi	Virtual Economy Management
+Sanal Ekonomi Yönetimi – Oyun Dünyası	Virtual Economy Management – Game World
+Sanal Para İşlem Kayıtları	Virtual Currency Transactions
+Sanal Para İşlem Kayıtları – Oyun Dünyası	Virtual Currency Transactions – Game World
+Satranç (deneme)	Chess (trial)
+Satın almış oyuncuların ürünü envanterlerinde kalır.	Players who bought it keep the product in their inventory.
+Satır biçimi hatalı: “	Bad line format: “
+Satışa aç	Put on sale
+Satıştan çek	Take off sale
+Sayfa SEO alanları	Page SEO fields
+Sağlayıcı	Provider
+Sağlayıcı bildirimi imzası doğrulanamadı; sağlayıcı panelinden işlem kimliğini kontrol et	Provider notification signature could not be verified; check the transaction ID in the provider panel
+Sağlayıcı farkı	Provider difference
+Sağlayıcıdan imzalı ödeme bildirimi alındı olarak işaretlenir.	Marked as having received a signed payment notification from the provider.
+Sen hiçbir şey bilmiyorsun	You know nothing
+Seni oyunda bulacağım, görürsün	I'll find you in the game, you'll see
+Seri Oyuncu	Streak Player
+Servis, seviye, zaman ve istek kimliği. Log ara ve olay zincirini incele; gizli bilgiler maskelenir, saklama süresi uygulanır.	Service, level, time and request ID. Search logs and follow the event chain; secrets are masked and the retention period applies.
+Set adı	Set name
+Set ödülü	Set reward
+Setler, parçalar, kaynak oyunlar ve ödüller. Koleksiyon oluştur ve parçaları bağla; parça dağıtımı ve ödül tekilliği test edilir.	Sets, pieces, source games and rewards. Create collections and link pieces; piece distribution and reward uniqueness are tested.
+Setten çıkar	Remove from set
+Seviye 1 eşiği 0 olmalı	Level 1 threshold must be 0
+Seviye 1 maliyeti (coin)	Level 1 cost (coins)
+Seviye 1 süresi (dk)	Level 1 time (min)
+Seviye 15 + 3 rozet	Level 15 + 3 badges
+Seviye 25	Level 25
+Seviye 5	Level 5
+Seviye Yönetimi	Level Management
+Seviye Yönetimi – Oyun Dünyası	Level Management – Game World
+Seviye başına maliyet çarpanı	Cost multiplier per level
+Seviye eşikleri yayınlandı v	Level thresholds published v
+Seviye eşikleri, unvanlar ve açılan haklar. Eşikleri düzenle ve etkisini önizle; eşikler artan sırada olmalı, yayın için geçiş planı gerekir.	Level thresholds, titles and unlocked perks. Edit thresholds and preview the impact; thresholds must be ascending and publishing needs a migration plan.
+Seviye {0} eşiği ({1}) bir öncekinden ({2}) büyük olmalı	Level {0} threshold ({1}) must be greater than the previous one ({2})
+Seviye {0} unvanı boş	Level {0} title is empty
+Seviyeler çok zor, eğlenceli değil.	The levels are too hard, not fun.
+Seviyesi düşecek	Will level down
+Seviyesi yükselecek	Will level up
+Sezon 5 · Kış	Season 5 · Winter
+Sezon Yönetimi	Season Management
+Sezon Yönetimi – Oyun Dünyası	Season Management – Game World
+Sezon adı	Season name
+Sezon kapanışı	Season closing
+Sezon tarihi, ödül, lig ve kapanış durumu. Sezon oluştur, kapat ve arşivle; kapanış tekrarlanabilir ve ödüller her oyuncuya bir kez verilir.	Season dates, rewards, league and closing status. Create, close and archive seasons; closing can be rerun and each player gets rewards once.
+Sezonu kapat ve ödül dağıt	Close season and give rewards
+Simülasyonda net para üretimi oyuncu başına günde +	In the simulation, net currency creation per player per day is +
+Simülasyonda net para üretimi oyuncu başına günde +{0} coin; enflasyon sınırı (+40) aşılıyor	In the simulation, net currency creation is +{0} coins per player per day; this exceeds the inflation limit (+40)
+Simüle et	Simulate
+Sipariş, sağlayıcı işlem kimliği, iade ve durum. Mutabakat yap, yetkili iade başlat; imzalı sağlayıcı bildirimi ve çift ödeme kontrolü uygulanır.	Order, provider transaction ID, refund and status. Reconcile and start authorised refunds; signed provider notifications and double-charge checks apply.
+Siparişler	Orders
+Sistem Ayarları	System Settings
+Sistem Ayarları – Oyun Dünyası	System Settings – Game World
+Sistem Logları	System Logs
+Sistem Logları – Oyun Dünyası	System Logs – Game World
+Sistem ayarı değişti	System setting changed
+Sistem logları	System logs
+Skor dağılımının 6σ üstü	6σ above the score distribution
+Skor ekran görüntüsü + tekrar kaydı	Score screenshot + replay
+Skor servisi	Score service
+Skor tablodan çıkarılır, oyuncuya bildirilir; 14 gün içinde itiraz edebilir.	The score is removed from the table and the player is notified; they can appeal within 14 days.
+Skor tablolarda görünmez; oyuncunun hesabı etkilenmez.	The score is hidden from tables; the player's account is not affected.
+Skoru karantinaya al	Quarantine score
+Sohbet (WebSocket)	Chat (WebSocket)
+Sohbet Moderasyonu	Chat Moderation
+Sohbet Moderasyonu – Oyun Dünyası	Chat Moderation – Game World
+Sohbet kaydı	Chat log
+Sohbet kısıtı (saat)	Chat restriction (hours)
+Sohbet raporları	Chat reports
+Sohbet raporları, bağlam ve moderasyon kuyruğu. İçeriği incele, kaldır veya kısıtla; erişim sınırlıdır, çocuk güvenliği ve itirazlar önceliklidir.	Chat reports, context and the moderation queue. Review, remove or restrict content; access is limited and child safety and appeals come first.
+Sohbet raporu	Chat report
+Son 30 günün olay dağılımıyla kaç oyuncunun tamamlayacağı ve toplam ödül maliyeti hesaplanır. Aylık görev ödül bütçesi 2.000.000 coin.	Using the last 30 days of events, it estimates how many players will complete it and the total reward cost. The monthly quest reward budget is 2,000,000 coins.
+Son aktif süper yöneticinin erişimi kapatılamaz	The last active super admin's access cannot be turned off
+Son erişim	Last access
+Son giriş	Last login
+Son seviye maliyeti {0} coin; ekonomi dengesi için 500.000 coin sınırını aşıyor	The last level costs {0} coins; this exceeds the 500,000-coin economy limit
+Son süper yöneticinin rolü değiştirilemez	The last super admin's role cannot be changed
+Son çalışma	Last run
+Sonucu onayla	Approve result
+Sonuçla eşleştir ve ver	Match to result and award
+Sonuçları kesinleştir	Finalise results
+Sosyal medya	Social media
+Spam / reklam	Spam / advertising
+Sponsor Yönetimi	Sponsor Management
+Sponsor Yönetimi – Oyun Dünyası	Sponsor Management – Game World
+Sponsor, sözleşme, etkinlik ve teslimat. Sponsorluk kaydı oluştur ve takip et; marka hakları ve ödül taahhütleri doğrulanır.	Sponsor, contract, event and delivery. Create and track sponsorships; brand rights and prize pledges are verified.
+Stok (0 = sınırsız)	Stock (0 = unlimited)
+Sunucu Performansı	Server Performance
+Sunucu Performansı – Oyun Dünyası	Server Performance – Game World
+Sunucu ve CDN	Servers and CDN
+Sözleşmeyi doğrula	Verify contract
+Süper yönetici	Super admin
+Süper yönetici rolü değiştirilemez	The super admin role cannot be changed
+Süper yönetici rolünü yalnız süper yönetici verebilir	Only a super admin can grant the super admin role
+Süre (ay)	Duration (months)
+Süre (gün)	Duration (days)
+Süre (gün, 0 = kalıcı)	Duration (days, 0 = permanent)
+Süren bir yedekleme var	A backup is in progress
+Süren turnuvalar duraklatıldı veya bitti	Running tournaments are paused or finished
+Süresi dolanı kaldır	Remove expired
+Sürüm geçmişi, test durumu ve aktif paket. Yeni sürüm yayınla veya geri al; geri dönüşte kayıt uyumu ve paket bütünlüğü kontrol edilir.	Version history, test status and active package. Publish or roll back versions; rollback checks save compatibility and package integrity.
+Sıfırdan farklı bir değer gir	Enter a non-zero value
+Sınıra takılan	Hit the limit
+Sınırla	Limit
+Sınırlanan	Limited
+Sıralama türü, skor kaynağı ve şüpheli kayıtlar. Tabloyu yeniden hesapla, geçersiz skoru incele; düzeltmeler denetim izi ve itiraz mekanizmasıyla yapılır.	Ranking type, score source and suspicious entries. Recalculate tables and review invalid scores; corrections use the audit trail and the appeal process.
+Tablolar her 15 dakikada otomatik hesaplanır; geçersiz sayılan skorlar hariç tutulur.	Tables are recalculated automatically every 15 minutes; invalid scores are excluded.
+Tahmini bitiş	Estimated completion
+Tahmini dönüş:	Estimated back:
+Tahmini dönüş: {0}	Estimated back: {0}
+Takım A,Takım B,Takım C	Team A,Team B,Team C
+Takım Ruhu	Team Spirit
+Takım Sohbeti	Team Chat
+Takım kurma	Team creation
+Takım ve Klan Yönetimi	Team and Clan Management
+Takım ve Klan Yönetimi – Oyun Dünyası	Team and Clan Management – Game World
+Takım ve Klanlar	Teams and Clans
+Takım ve klanlar	Teams and clans
+Talep kuyruğu, öncelik, atanan kişi ve süre. Ata, yanıtla ve kapat; rol erişimi ve tüm durum geçişleri kaydedilir.	Ticket queue, priority, assignee and time. Assign, reply and close; role access and every status change are logged.
+Tam	Full
+Tam olarak 3 takım gir	Enter exactly 3 teams
+Tanımsız değişken: {{	Undefined variable: {{
+Tanımsız değişken: {{{0}}}	Undefined variable: {{{0}}}
+Tarayıcıda yüzlerce ücretsiz oyun: yarış, bulmaca, aksiyon.	Hundreds of free games in your browser: racing, puzzles, action.
+Tarihler başka bir sezonla çakışıyor	The dates overlap with another season
+Taslağa çek	Move to draft
+Tek Kişilik Ordu	One-Person Army
+Tekrar oynama	Replays
+Tekrarlayan hile	Repeated cheating
+Telefon ✖ (dokunmatik kontroller yanıt vermiyor) · Konsolda 3 hata	Phone ✖ (touch controls not responding) · 3 console errors
+Temiz (yanlış alarm)	Clean (false alarm)
+Ters kayıt başlat	Start reversing entry
+Test başarısız olan oyun onaylanamaz; düzeltme iste	A game that failed testing cannot be approved; request changes
+Test başarısız sürüm yayınlanamaz	A version that failed testing cannot be published
+Test e-postası gönder	Send test email
+Test et	Test
+Test olayları	Test events
+Test olaylarıyla doğrula	Verify with test events
+Test ortamına geri yükle	Restore to test environment
+Test raporu	Test report
+Test trafiği	Test traffic
+Test trafiği gerçek ortalamalara katılmaz.	Test traffic is not included in real averages.
+Test ve bot trafiği hariç.	Excluding test and bot traffic.
+Toplam değer (₺)	Total value (₺)
+Trafik Analizleri	Traffic Analytics
+Trafik Analizleri – Oyun Dünyası	Traffic Analytics – Game World
+Turbo Takım	Turbo Team
+Turnuva Kralı	Tournament King
+Turnuva Yönetimi	Tournament Management
+Turnuva Yönetimi – Oyun Dünyası	Tournament Management – Game World
+Turnuva bulunamadı	Tournament not found
+Turnuva formatı, kayıt, eşleşme ve ödül. Turnuvayı yayınla ve sonucu onayla; kural sürümü, itirazlar ve hile incelemesi tamamlanmadan sonuç kesinleşmez.	Tournament format, registration, matchmaking and prizes. Publish tournaments and approve results; a result isn't final until the rule version, appeals and cheat review are done.
+Turnuva giriş ücreti	Tournament entry fee
+Turnuva sonucu incelemede	Tournament result under review
+Turnuva sonucu kesinleşmemiş (itiraz ve hile incelemesi sürüyor); kupa verilemez	The tournament result is not final (appeal and cheat review ongoing); no trophy can be given
+Turnuva ödülleri	Tournament prizes
+Turnuvaya katıl	Join tournament
+Turnuvaya katılım	Tournament entry
+Tüketim / oyuncu / gün	Sinks / player / day
+Tüm haklar + yıllık rozet	All perks + yearly badge
+Tüm kanallar	All channels
+Türkçe (varsayılan)	Turkish (default)
+Ulaşan	Reached
+Usta Çırak	Master Apprentice
+Uyarı yok.	No alerts.
+Uygulama içi	In-app
+Uygunsuz kullanıcı adı	Inappropriate username
+Uzay Bahçıvanı	Space Gardener
+Uzay Kâşifi	Space Explorer
+Uç	Endpoint
+Vakayı kapat	Close case
+Varsayılan eşikler (v1) kullanılıyor.	Using the default thresholds (v1).
+Varsayılan yapılandırma (v1) kullanılıyor.	Using the default configuration (v1).
+Varsayılan ödeme sağlayıcısı	Default payment provider
+Vergi numarası doğrulanamadı	Tax number could not be verified
+Veri geri yükleme çalışması yapılıyor.	A data restore is in progress.
+Verilen XP	XP given
+Veriler örnektir ve yalnız bu tarayıcıda saklanır. Çift onay ve rol kısıtlarını denemek için üstteki “Oturum” listesinden başka bir yöneticiye geçebilirsin.	The data is sample data and is stored only in this browser. To try dual approval and role limits, switch to another admin from the “Session” list above.
+Veritabanı (birincil)	Database (primary)
+Vitrin sırası	Showcase order
+Web (statik)	Web (static)
+XP Kural Yönetimi	XP Rule Management
+XP Kural Yönetimi – Oyun Dünyası	XP Rule Management – Game World
+XP Kuralları	XP Rules
+XP düzeltme	XP adjustment
+XP düzeltmesi yeni bir kayıt olarak eklenir; geçmiş kazanımlar değiştirilmez.	An XP adjustment is added as a new entry; past earnings are not changed.
+XP eşiği	XP threshold
+XP kuralları	XP rules
+Yalnız Premium	Premium only
+Yalnız karantinadaki ve insan incelemesinden geçen vakada ihlal doğrulanabilir.	A violation can only be confirmed for a quarantined case that passed human review.
+Yalnız takılı kalmış kilitler için; görev tekrar güvenli olduğu için veri bozulmaz.	Only for stuck locks; the task is retry-safe so data isn't corrupted.
+Yalnız test ortamında başarıyla geri yüklenmiş yedek canlıya dönebilir. Bakım modu otomatik açılır.	Only a backup restored successfully in the test environment can go to production. Maintenance mode turns on automatically.
+Yanlış anlaşıldığımı düşünüyorum	I think I was misunderstood
+Yanlış pozitif	False positive
+Yanlış pozitif oranı	False positive rate
+Yanlış pozitifler kural ayarı için sayılır.	False positives are counted for rule tuning.
+Yanıtla	Reply
+Yaptırım veya düzeltme kaydı yok.	No sanctions or corrections.
+Yarış Odası	Race Room
+Yasak nedeni, süre, karar ve itiraz. Yasağı incele, süresi dolanı kaldır; yaptırım süresi ve yetkili onayı kaydedilir.	Ban reason, duration, decision and appeal. Review bans and lift expired ones; sanction length and authorised approval are logged.
+Yasak süresi dolmamış	The ban has not expired
+Yasak önerisi	Ban proposal
+Yasaklı Hesaplar	Banned Accounts
+Yasaklı Hesaplar – Oyun Dünyası	Banned Accounts – Game World
+Yasaklı hesaplar	Banned accounts
+Yavaş sorgu 812 ms	Slow query 812 ms
+Yayın aralığı	Publish window
+Yayına al	Publish
+Yayında olmayan oyun içeren bölge:	Region with an unpublished game:
+Yayındaki oyun	Live games
+Yayındaki oyunun hak sahipliği belgesi kaldırılamaz; önce askıya al	The rights document of a live game cannot be removed; suspend it first
+Yayından al	Unpublish
+Yayından kaldır	Take down
+Yayınla (kayıt aç)	Publish (open registration)
+Yazar kendi makalesini onaylayamaz; başka bir editöre geç	An author cannot approve their own article; switch to another editor
+Yaş	Age
+Yaş politikası: 13 yaş altına ödüllü video veya oyun arası reklam gösterilemez	Age policy: rewarded video or interstitial ads cannot be shown to under-13s
+Yedek al	Take backup
+Yedek tarihi, kapsam, bütünlük ve geri yükleme testi. Yedek başlat, test ortamına geri yükle; şifreleme, ayrı depolama ve geri dönüş onayı gerekir.	Backup date, scope, integrity and restore test. Start backups and restore to the test environment; encryption, separate storage and rollback approval are required.
+Yedekleme Yönetimi	Backup Management
+Yedekleme Yönetimi – Oyun Dünyası	Backup Management – Game World
+Yedekler AES-256 ile şifrelenir ve ayrı bölgede saklanır. Saklama: günlük 30 gün, haftalık tam 12 hafta.	Backups are encrypted with AES-256 and stored in a separate region. Retention: daily for 30 days, weekly full for 12 weeks.
+Yeni XP ve skor uçları, sandbox iyileştirmeleri.	New XP and score endpoints, sandbox improvements.
+Yeni cihazdan giriş + şifre değişikliği + coin transferi	Login from a new device + password change + coin transfer
+Yeni kampanya açamaz; yayındaki kampanyaları durur.	Cannot open new campaigns; live campaigns stop.
+Yeni kural yeni sürüm olarak oluşturulur. Etkinleştirildiği andan sonraki olaylara uygulanır; geçmiş kazanımlar geriye dönük değiştirilmez.	A new rule is created as a new version. It applies to events after activation; past earnings are not changed retroactively.
+Yeni robot seti	New robot set
+Yeni rol	New role
+Yeni rol adı	New role name
+Yeni satışa kapat	Close to new sales
+Yeni ülkeden yönetici girişi engellendi	Admin login from a new country blocked
+Yeni üye kaydı açık	New sign-ups open
+Yeniden aç	Reopen
+Yeniden etkinleştir	Reactivate
+Yetki yönetimi iznini yalnız süper yönetici verebilir	Only a super admin can grant the permission management permission
+Yorum Yönetimi	Review Management
+Yorum Yönetimi – Oyun Dünyası	Review Management – Game World
+Yorum listesi, puan, raporlar ve durum. Yorumu incele, gizle veya geri yükle; meşru olumsuz yorum sırf puanı düşürdüğü için kaldırılmaz.	Review list, rating, reports and status. Review, hide or restore reviews; a legitimate negative review is not removed just for lowering the rating.
+Yorum yazma	Writing reviews
+Yönetici	Admin
+Yönetici düzeltmesi	Admin correction
+Yönetici erişimi açıldı	Admin access enabled
+Yönetici erişimi kapatıldı	Admin access disabled
+Yönetici girişi: Burak Şen (2FA)	Admin login: Burak Şen (2FA)
+Yönetici girişi: Deniz Kaya (2FA)	Admin login: Deniz Kaya (2FA)
+Yönetici kararı	Admin decision
+Yönetici oturumu	Admin session
+Yönetici oturumu açıldı	Admin session opened
+Yönetici rolleri, izin matrisi ve erişim geçmişi. Rol oluştur, yetki ata veya kaldır; en az yetki, iki adımlı doğrulama ve ayrıcalık yükseltme denetimi uygulanır.	Admin roles, permission matrix and access history. Create roles and grant or revoke permissions; least privilege, two-step verification and privilege escalation checks apply.
+Yönetici ve Yetki Yönetimi	Admin and Permission Management
+Yönetici ve Yetki Yönetimi – Oyun Dünyası	Admin and Permission Management – Game World
+Yönetici zaten bu rolde	The admin already has this role
+Yöneticiler ve Yetkiler	Admins and Permissions
+Yönetim Paneli	Admin Panel
+Yönetim Paneli – Oyun Dünyası	Admin Panel – Game World
+Yönetim menüsü	Admin menu
+Yönlendirme	Referral
+Yükselme (ilk %)	Promotion (top %)
+Yükselme ve düşme oranlarının toplamı %60’ı geçemez	Promotion and relegation rates together cannot exceed 60%
+Yürürlükte: v	In force: v
+Yürürlükteki kuralı düzenlemek yeni bir sürüm taslağı oluşturur. Sezon içindeki değişiklikler gelecek haftanın başında yürürlüğe girer.	Editing the rule in force creates a new version draft. Mid-season changes take effect at the start of next week.
+Yürürlükteki sürüm: v	Version in force: v
+Yürürlüğe al	Put into force
+Yılbaşı indirimi	New Year discount
+ZIP paketi	ZIP package
+Zaman (cron)	Schedule (cron)
+Zaman aşımı: skor servisi 3000 ms	Timeout: score service 3000 ms
+Zamanla / yayınla	Schedule / publish
+Zamanlanmış Görevler	Scheduled Tasks
+Zamanlanmış Görevler – Oyun Dünyası	Scheduled Tasks – Game World
+Zamanlanmış görevler	Scheduled tasks
+Zincir adı	Chain name
+Zincir en az 2 adım olmalı	A chain needs at least 2 steps
+Zinciri test et	Test chain
+aboneye yeni fiyat bildirildi. Onay vermeyenlerin aboneliği yenileme tarihinde eski fiyatla biter, otomatik zam uygulanmaz.	subscribers were told the new price. Subscriptions without consent end at renewal at the old price; no automatic increase is applied.
+adımının önkoşulu “	step's prerequisite “
+aralık dışında:	out of range:
+aşılıyor, kural yürürlüğe alınamaz	exceeded, the rule cannot be put into force
+başvuru	applications
+beyin oyunu	brain game
+beyin oyunu, mantık	brain game, logic
+bina var; en yüksek seviye bunun altına inemez	buildings; the max level cannot go below that
+branş	events
+branş × 3 madalya =	events × 3 medals =
+bölge	regions
+coin; ekonomi dengesi için 500.000 coin sınırını aşıyor	coins; this exceeds the 500,000-coin economy limit
+coin; enflasyon sınırı (+40) aşılıyor	coins; this exceeds the inflation limit (+40)
+düzenle	edit
+düzenleniyor (	being edited (
+düzenleniyor ({0}). Kaydedilen değişiklikler denetim izine yazılır.	being edited ({0}). Saved changes are written to the audit trail.
+eski üye kaydı.	old member records.
+eval() / gizli anahtar bulunmadı	No eval() / secret keys found
+eşiği (	threshold (
+geliştirici	developers
+geçersiz skor hariç tutuldu	invalid scores excluded
+geçersiz skor hariç)	invalid scores excluded)
+geçersiz:	invalid:
+görev	quests
+hakkında ayrıntılı yazı. Oyun Dünyası ekibi olarak bu hafta…	in detail. This week at Game World…
+harf, rakam ve _	letters, digits and _
+hata %{0}, yüklenme {1} sn	error {0}%, load {1} s
+hesabında iki adımlı doğrulama kapalı; önce açılmalı	has two-step verification off; turn it on first
+hızlı	fast
+ilk %	top %
+index.html kökte bulundu	index.html found at the root
+işlem	transactions
+işlem (ertesi gün kapanır)	transactions (settled next day)
+karakter olmalı	characters
+kayıt dışa aktarıldı	records exported
+kayıt gösteriliyor. Aramayı daralt.	records shown. Narrow your search.
+kayıt)	records)
+küçük harf ve _	lowercase letters and _
+küçük harf, rakam ve boşluk	lowercase letters, digits and spaces
+lig kuralı	league rule
+mobil uyumlu	mobile friendly
+olmalı	must be
+oyun · ödül tekil ✅	games · reward unique ✅
+oyuncunun sahiplik kaydı korunur; şart değişikliği yalnız yeni kazanımlara uygulanır.	players' ownership records are kept; a condition change applies only to new earnings.
+oyunda kullanılıyor; önce birleştir veya oyunlardan çıkar	games use it; merge it or remove it from the games first
+oyunu bitir	finish games
+parça için en az	pieces need at least
+sa aşıldı	h exceeded
+sipariş	orders
+siparişiyle 40 saniye içinde aynı tutarı ödedi. Biri iade edilmeli.	order within 40 seconds for the same amount. One must be refunded.
+son %	bottom %
+son çalışmada hata verdi	failed on the last run
+sürüm	version
+sınırın içinde	within the limit
+tablosu yeniden hesaplandı	table recalculated
+tarayıcıda oynanan HTML5 oyunu.	an HTML5 game played in the browser.
+tek elle	one-handed
+tetiklenmedi (eşik	not triggered (threshold
+unvanı boş	title is empty
+uygulandı	applied
+v2.1 imzalı	v2.1 signed
+v{0} · {1} bölge	v{0} · {1} regions
+www.bedava-coin.example adresinden coin al	get coins at www.bedava-coin.example
+yalnız .zip kabul edilir	only .zip is accepted
+yedeğinde bütünlük hatası	backup integrity error
+yeni sürüm	new version
+{0} adımının önkoşulu “{1}” tanımlı değil	Step {0}'s prerequisite “{1}” is not defined
+{0} açık	{0} open
+{0} gün {1} saat kaldı	{0} d {1} h left
+{0} {1} branş × 3 madalya = {2} madalya	{0} {1} events × 3 medals = {2} medals
+{0} · 1 dk aralık	{0} · 1 min interval
+{0} · açan: {1} · {2}	{0} · opened by: {1} · {2}
+{0} · sürüm {1}{2}	{0} · version {1}{2}
+{0}: {1} ({2} geçersiz skor hariç)	{0}: {1} ({2} invalid scores excluded)
+{{tarih}} faturan hazır	Your {{tarih}} invoice is ready
+· 1 dk aralık	· 1 min interval
+· Eşikler: hata %3, yüklenme 5 sn ·	· Thresholds: error 3%, load 5 s ·
+· açan:	· opened by:
+· sen	· you
+· çift onay	· dual approval
+Çalışmayı bitmiş say	Mark run as finished
+Çift onay reddedildi:	Dual approval rejected:
+Çift onay: talebi açan yönetici kendi talebini onaylayamaz. Başka bir yetkili yöneticiye geç	Dual approval: the admin who opened the request cannot approve it. Switch to another authorised admin
+Çift onaya gönderildi:	Sent for dual approval:
+Çift ödeme şüphesi	Suspected double charge
+Çocuk güvenliği raporları yalnız güvenlik yetkisiyle “ihlal yok” kapatılabilir	Child safety reports can only be closed as “no violation” with the security permission
+Çok sayıda hesapla aynı ödeme kartı	Same payment card on many accounts
+Çubuklar: milyon coin cinsinden toplam arz. Enflasyon sınırı oyuncu başına günde +40 coin; şu an	Bars: total supply in millions of coins. The inflation limit is +40 coins per player per day; currently
+Çubuklar: milyon coin cinsinden toplam arz. Enflasyon sınırı oyuncu başına günde +40 coin; şu an {0}.	Bars: total supply in millions of coins. The inflation limit is +40 coins per player per day; currently {0}.
+Çıkış	Out
+Ödeme Yönetimi	Payment Management
+Ödeme Yönetimi – Oyun Dünyası	Payment Management – Game World
+Ödeme bildirimi imzası doğrulanamadı	Payment notification signature could not be verified
+Ödeme köprüsü	Payment bridge
+Ödeme sağlayıcı komisyonu	Payment provider fees
+Ödeme sağlayıcısına bilgi verildi	Payment provider informed
+Ödemeyi onayla	Approve payout
+Ödül (coin)	Reward (coins)
+Ödül XP	Reward XP
+Ödül havuzu	Prize pool
+Ödül havuzu (coin)	Prize pool (coins)
+Ödül taahhüdü	Prize pledge
+Ödül teslimini kaydet	Record prize delivery
+Ölçüm: {0} · Eşikler: hata %3, yüklenme 5 sn · {1}	Measured: {0} · Thresholds: error 3%, load 5 s · {1}
+Ön koşul bölge	Prerequisite region
+Ön koşul bölge “	Prerequisite region “
+Ön koşul bölge “{0}” yok	Prerequisite region “{0}” does not exist
+Ön koşul bölgeler (kimlik, virgülle; boş = başlangıç)	Prerequisite regions (IDs, comma-separated; empty = start)
+Ön koşullar döngü oluşturuyor:	The prerequisites form a cycle:
+Ön koşullarda döngü yok	No cycles in prerequisites
+Önce bağlantıyı kontrol et (geçerli bağlantı gerekli)	Check the link first (a valid link is required)
+Önce bir yöneticiye ata	Assign to an admin first
+Önce test e-postası gönder	Send a test email first
+Önce şablondaki sorunları düzelt	Fix the template's problems first
+Önceki sürüm	Previous version
+Önem	Severity
+Önlem	Measure
+Ör. Daha iyi bir deneyim için kısa bir bakım yapıyoruz. 04:00’te döneceğiz.	E.g. We're doing a short maintenance for a better experience. We'll be back at 04:00.
+Ör. Etkinlik editörü	E.g. Event editor
+Ör. Gökyüzü Adası eklendi	E.g. Added Sky Island
+Ör. Mevcut seviyeler korunur; yeni eşikler bir sonraki XP kazanımında uygulanır.	E.g. Current levels are kept; new thresholds apply on the next XP gain.
+Ör. moderasyon ekibine geçti	E.g. moved to the moderation team
+Örneklem	Sample
+Özel mesaj kaydı (3)	Private message log (3)
+Özel tema	Special theme
+Özel çerçeve	Special frame
+Üretim / oyuncu / gün	Creation / player / day
+Ürün adı	Product name
+Ürün, fiyat, stok, uygunluk ve yayın durumu. Ürün oluştur, fiyat güncelle veya yayından çek; satın alma anındaki fiyat ve sahiplik korunur.	Product, price, stock, eligibility and publish status. Create products, update prices or take them down; the price at purchase and ownership are kept.
+Üst kategori	Parent category
+Üye Detay ve İşlem Geçmişi	Member Details and Activity History
+Üye Detay ve İşlem Geçmişi – Oyun Dünyası	Member Details and Activity History – Game World
+Üye Detayı	Member Details
+Üye Yönetimi	Member Management
+Üye Yönetimi – Oyun Dünyası	Member Management – Game World
+Üye listesi, durum, rol ve kayıt tarihi. Ara, filtrele ve yetkili hesap işlemi yap; hassas alanlar maskelenir, yaptırım gerekçesi kaydedilir.	Member list, status, role and sign-up date. Search, filter and take authorised account actions; sensitive fields are masked and sanction reasons are logged.
+Üyeler	Members
+Üyeler klansız kalır; kişisel ilerlemeleri ve kupaları korunur.	Members are left without a clan; their personal progress and trophies are kept.
+Üyeliğe dönüşüm	Sign-up conversion
+çift onay bekliyor	awaiting dual approval
+çocuk dostu	kid friendly
+çok oyunculu	multiplayer
+önceki	previous
+önceki {0}	previous {0}
+ör. 1.0.0	e.g. 1.0.0
+ör. menu.home	e.g. menu.home
+örüntü	pattern
+ürün	products
+üç boyutlu	3D
+İade başlat	Start refund
+İade sağlayıcıya gönderilir; ikinci yetkili onaylayınca işlenir. Sipariş kaydı silinmez.	The refund is sent to the provider and processed after a second authorised approval. The order record is not deleted.
+İhlal incelemesi aç	Open violation review
+İhlal türü	Violation type
+İhlal yok	No violation
+İhlal yok, yayına dön	No violation, go live again
+İhlali doğrula	Confirm violation
+İlk	First
+İlk 10 oyuncuya ürün kolisi + 2.000 coin	Product box + 2,000 coins for the top 10 players
+İlk bölüm bitirme	First level completion
+İlk {0} kayıt gösteriliyor. Aramayı daralt.	Showing the first {0} records. Narrow your search.
+İmza	Signature
+İmza bekliyor	Awaiting signature
+İmzası doğrulanmamış sipariş iade edilemez	An order without a verified signature cannot be refunded
+İnceleme kuyruğu	Review queue
+İnceleme kuyruğu, test raporu ve lisans belgeleri. Onayla, reddet veya düzeltme iste; karar gerekçesi ve inceleyen kişi saklanır.	Review queue, test report and licence documents. Approve, reject or request changes; the decision reason and reviewer are kept.
+İncelemede şehir varken dönem sonucu onaylanamaz	The period result cannot be approved while a city is under review
+İnceleyen	Reviewer
+İndekse aç	Allow indexing
+İndeksten çıkar	Remove from index
+İngilizce boş bırakılırsa Türkçe metin gösterilir (varsayılan dile geri dönüş). {0}, {1} değişkenleri iki dilde aynı olmalıdır.	If English is left empty, the Turkish text is shown (fallback to the default language). The {0}, {1} variables must match in both languages.
+İngilizce kapsama	English coverage
+İnsan ziyareti	Human visits
+İptal et	Cancel
+İstemci hash uyuşmazlığı	Client hash mismatch
+İtiraz	Appeal
+İtiraz süresi (14 gün) doldu	The appeal period (14 days) has ended
+İtirazları sonuçlandır	Resolve appeals
+İtirazı kabul et ve kaldır	Accept appeal and lift
+İtirazı kaydet	Record appeal
+İtirazı reddet	Reject appeal
+İzin kaldırıldı:	Permission removed:
+İzin verildi:	Permission granted:
+İzinli IP adresleri (virgülle; ekip test için)	Allowed IP addresses (comma-separated; for team testing)
+İzleme reddi (sayılmadı)	Tracking declined (not counted)
+İzlenen örüntü	Observed pattern
+İçerik	Content
+İçerik taraması için paket Geliştirici panelindeki tarayıcıdan geçmelidir	For a content scan, the package must go through the scanner in the Developer Panel
+İçerik yöneticisi	Content manager
+İş Ortakları	Partners
+İşlem defteri	Transaction ledger
+İşlem kimliği, hesap, kaynak ve miktar. İşlem ara, mutabakat yap, ters kayıt başlat; defter silinmez, düzeltme gerekçesi ve çift onay tutulur.	Transaction ID, account, source and amount. Search transactions, reconcile and start reversing entries; the ledger is never deleted and correction reasons and dual approval are kept.
+Şablon	Template
+Şablon anahtarı	Template key
+Şablon, değişkenler, dil ve önizleme. Şablonu düzenle ve test gönder; değişkenler kaçışlanır, gizli veri ve bozuk bağlantı kontrol edilir.	Template, variables, language and preview. Edit templates and send tests; variables are escaped and secrets and broken links are checked.
+Şablonda sorun varken kullanıma alınamaz	Cannot be put into use while the template has problems
+Şart değişirse kural sürümü artar; rozeti önceki sürümle kazanmış oyuncuların sahipliği korunur.	If the condition changes the rule version goes up; players who earned the badge under the previous version keep it.
+Şehir (isteğe bağlı)	City (optional)
+Şehir Yarışı 3D telefonda donuyor	City Race 3D freezes on my phone
+Şehir katkıları	City contributions
+Şehir listesi, dönem, katkı ve puan kuralları. Şehir ligini başlat, sonuçları onayla; şehir bilgisi isteğe bağlıdır, sahte katkı kontrol edilir.	City list, period, contributions and points rules. Start the city league and approve results; city info is optional and fake contributions are checked.
+Şehirler Ligi Yönetimi	City League Management
+Şehirler Ligi Yönetimi – Oyun Dünyası	City League Management – Game World
+Şifre sıfırlama	Password reset
+Şifreleme	Encryption
+Şikayet Yönetimi	Report Management
+Şikayet Yönetimi – Oyun Dünyası	Report Management – Game World
+Şikayet bekliyor	Reports waiting
+Şikayet kuyruğu	Report queue
+Şikayet kuyruğu, kanıt, öncelik ve karar. İncele, ata ve karar ver; gerekçe, kanıt erişimi ve itiraz süreci kayıtlıdır.	Report queue, evidence, priority and decision. Review, assign and decide; reasons, evidence access and the appeal process are logged.
+Şikayetler	Reports
+Şimdi gönder	Send now
+Şimdi çalıştır	Run now
+Şirket	Company
+Şüpheli Hesap Yönetimi	Suspicious Account Management
+Şüpheli Hesap Yönetimi – Oyun Dünyası	Suspicious Account Management – Game World
+Şüpheli Hesaplar	Suspicious Accounts
+Şüpheli hesap	Suspicious account
+Şüpheli katkı	Suspicious contribution
+Şüpheli katkı oranı yüksek; önce düş	Suspicious contribution rate is high; remove it first
+Şüpheli skorlar	Suspicious scores
+Şüpheli trafik	Suspicious traffic
+şablon	templates
+şikayet	reports
+– haftalık etkinliklere katılan aktif bir takım.	– an active team that joins weekly events.
+– onay merkezinden yayına alındı.	– published from the approval centre.
+— (başlangıç)	— (start)
+— (kök)	— (root)
+“{0}” başka bir etikette zaten var; birleştirmeyi kullan	“{0}” already exists on another tag; use merge
+“{0}” biçimi geçersiz{1}	“{0}” format is invalid{1}
+“{0}” en az 1 olmalı	“{0}” must be at least 1
+“{0}” en az {1} karakter olmalı	“{0}” must be at least {1} characters
+“{0}” en az {1} olmalı	“{0}” must be at least {1}
+“{0}” en fazla {1} karakter olmalı	“{0}” must be at most {1} characters
+“{0}” en fazla {1} olmalı	“{0}” must be at most {1}
+“{0}” için geçerli bir seçenek seç	Pick a valid option for “{0}”
+“{0}” sayı olmalı	“{0}” must be a number
+“{0}” sektörü reklam politikasına göre reklam veremez	The “{0}” sector cannot advertise under the ad policy
+“{0}” yayında değil; bölgeye yayındaki oyunlar eklenebilir	“{0}” is not live; only live games can be added to a region
+” başka bir etikette zaten var; birleştirmeyi kullan	” already exists on another tag; use merge
+” biçimi geçersiz	” format is invalid
+” bulunamadı	” not found
+” en az 1 olmalı	” must be at least 1
+” için geçerli bir seçenek seç	” needs a valid option
+” sayı olmalı	” must be a number
+” sektörü reklam politikasına göre reklam veremez	” sector cannot advertise under the ad policy
+” tanımlı değil	” is not defined
+” yayında değil; bölgeye yayındaki oyunlar eklenebilir	” is not live; only live games can be added to a region
+” yetkisi gerekli. Rolün:	” permission is required. Your role:
+…önceki mesaj: “iyi oyundu”	…previous message: “good game”
+…önceki mesaj: “tekrar yarışalım mı?”	…previous message: “race again?”
+↩ geri dönüş:	↩ fallback:
+↩ geri dönüş: {0}	↩ fallback: {0}
+↩️ Ters kayıtla düzeltildi	↩️ Corrected with reversing entry
+↩️ Yanlış pozitif	↩️ False positive
+↺ Formu sıfırla	↺ Reset form
+⏪ Bu sürüme dön	⏪ Roll back to this version
+⏪ Eski sürüm forma yüklendi; gerekçe yazıp uygula	⏪ Old version loaded into the form; write a reason and apply
+⏰ SLA {0} sa aşıldı	⏰ SLA {0} h exceeded
+⏳ Onay bekliyor	⏳ Awaiting approval
+⏳ Onayda	⏳ In approval
+⏳ Sağlayıcı bildirimi bekleniyor	⏳ Waiting for provider notification
+⏳ Sonuç incelemesi	⏳ Result review
+⏳ Sürüyor	⏳ Running
+⏳ Talep çift onaya gönderildi. İşlemi başka bir yetkili yönetici onaylayınca uygulanır	⏳ Request sent for dual approval. It is applied when another authorised admin approves it
+⏳ Çift Onay Bekleyenler	⏳ Awaiting Dual Approval
+⏳ İkinci onay bekliyor	⏳ Awaiting second approval
+⏳ İncelenecek	⏳ To review
+⏸️ Askıda	⏸️ Suspended
+⏸️ Durduruldu	⏸️ Stopped
+⏸️ Erişimi kapat	⏸️ Disable access
+⏸️ Kullanıcı kısıtlandı	⏸️ User restricted
+⏸️ Kısıtlı	⏸️ Restricted
+⏹️ Kaldırıldı	⏹️ Removed
+⏹️ Satıştan çekildi	⏹️ Off sale
+⏹️ Yeni satışa kapalı	⏹️ Closed to new sales
+▶️ Aktif	▶️ Active
+▶️ Aktif paket	▶️ Active package
+▶️ Dönem sürüyor	▶️ Period running
+▶️ Etkinleştir	▶️ Activate
+▶️ Satışta	▶️ On sale
+▶️ Sürüyor	▶️ Running
+▶️ Yürürlükte	▶️ In force
+☁️ Bulut	☁️ Cloud
+⚖️ Dönem Mutabakatı	⚖️ Period Reconciliation
+⚖️ Mutabakat	⚖️ Reconciliation
+⚖️ Mutabık	⚖️ Reconciled
+⚖️ Yaptırım ve Düzeltme Geçmişi	⚖️ Sanction and Correction History
+⚖️ İtiraz edildi	⚖️ Appealed
+⚖️ İtirazda	⚖️ Under appeal
+⚙️ Ayarlar uygulandı, yeni sürüm kaydedildi	⚙️ Settings applied, new version saved
+⚙️ Yapılandırma ve Özellik Bayrakları	⚙️ Configuration and Feature Flags
+⚠️ 2FA kapalı	⚠️ 2FA off
+⚠️ Aynı hesap	⚠️ The same account
+⚠️ Aynı hesap {0} siparişiyle 40 saniye içinde aynı tutarı ödedi. Biri iade edilmeli.	⚠️ The same account paid the same amount within 40 seconds with order {0}. One must be refunded.
+⚠️ Hash uyuşmuyor	⚠️ Hash mismatch
+⚠️ Sahte katkı şüphesi	⚠️ Suspected fake contribution
+⚠️ Tarama hatası	⚠️ Crawl error
+⚠️ Tarama hatası: 404 – sayfa bulunamadı. Site haritasından çıkar veya 301 yönlendirme ekle.	⚠️ Crawl error: 404 – page not found. Remove it from the sitemap or add a 301 redirect.
+Tehdit	Threat
+Uyarıldı	Warned
+⚠️ Yönetim verileri başka bir sekmede değişti. Güncel hali yüklendi, tekrar dene.	⚠️ Admin data changed in another tab. The latest version was loaded, try again.
+Çeviri eksik	Translation missing
+İhlal incelemesi	Violation review
+Şüpheli	Suspicious
+XP Takviyesi (1 sa)	XP Boost (1 h)
+Erişilemeyen adım:	Unreachable step:
+⛔ Erişilemeyen adım: {0}	⛔ Unreachable step: {0}
+Yasak:	Ban:
+Yasaklı	Banned
+⛔ Yürürlükte	⛔ In force
+İhlal doğrulandı	Violation confirmed
+Bakımı kapat	Turn off maintenance
+Dış bağlantı (https) biçimi geçerli	External link (https) format is valid
+Eşikler artan sırada.	Thresholds are ascending.
+Gönderildi	Sent
+Kaldırıldı	Removed
+Sayfa bulundu:	Page found:
+Sağlıklı	Healthy
+Sonuç onaylandı	Result approved
+Sözleşme doğrulandı	Contract verified
+Talep onaylandı ve uygulandı	Request approved and applied
+Tamam	OK
+Temiz	Clean
+Tutarlı	Consistent
+Uyumlu	Compatible
+Çevrildi	Translated
+Rol Ata / Yeni Rol	Assign Role / New Role
+Paket ve meta verisiyle düzenle	Edit with package and metadata
+Kapandı	Closed
+Uygula	Apply
+Bütünlük hatası	Integrity error
+Değişken uyumsuz	Variable mismatch
+En fazla 30 seviye	At most 30 levels
+Eski kayıtlar okunamaz	Existing saves unreadable
+Fark var	Mismatch
+✖ Geçersiz bağlantı: site içi .html sayfası veya https adresi olmalı	✖ Invalid link: must be an on-site .html page or an https address
+Geçersiz imza	Invalid signature
+Geçersiz sayıldı	Marked invalid
+Kaldı	Failed
+Paket taramadan geçmedi	Package failed the scan
+✖ Sayfa bulunamadı (	✖ Page not found (
+✖ Sayfaya ulaşılamadı:	✖ Page unreachable:
+Son çalışma hatalı	Last run failed
+Talep reddedildi	Request rejected
+Test başarısız	Test failed
+Yeni oyun için taramadan geçmiş bir paket gerekli	A new game needs a package that passed the scan
+belge yok	no documents
+Kış Etkinliği Başladı	Winter Event Has Started
+Elle Yedek	Manual Backup
+Kayıt oluşturuldu	Record created
+Rol oluştur (yetkisiz başlar)	Create role (starts with no permissions)
+➕ Rol oluşturuldu. İzinleri matristen ver	➕ Role created. Grant permissions from the matrix
+Seviye ekle	Add level
+➕ Yeni oyun taslak olarak eklenir; yayına çıkması için onay merkezinden geçmesi gerekir.	➕ A new game is added as a draft; it must pass the approval centre to go live.
+Rapor dışa aktarıldı	Report exported
+Toplu raporu dışa aktar	Export aggregate report
+Geliştirici tarafı: Yayın başvuruları	Developer side: Publishing applications
+Oyunlaştırma kuralları	Gamification rules
+Premium’a %20 indirim	20% off Premium
+İndekslenir	Indexed
+Çayır	Meadow
+Kategori Ağacı	Category Tree
+Neon Tema	Neon Theme
+Kategori Davranışı	Category Behaviour
+Oyun kolu	Gamepad
+Oyun ve katalog	Games and catalogue
+Oyun ödülü	Game reward
+🏅 Madalya Tablosu (kesinleşmiş branşlardan)	🏅 Medal Table (from finalised events)
+Verildi	Awarded
+Turbo Kask	Turbo Helmet
+🏙️ Şehir bilgisi isteğe bağlıdır; şehir seçmeyen oyuncular ligde sayılmaz ama oynamaya devam eder.	🏙️ City info is optional; players without a city aren't counted in the league but can keep playing.
+Çöl	Desert
+Ejder Evcil	Dragon Pet
+Değişiklik Önizlemesi	Change Preview
+Görünür	Visible
+Kapak Önizleme	Cover Preview
+Oyuncu Görünümü	Player View
+👁️ Önizleme (örnek veriyle, değişkenler kaçışlanmış)	👁️ Preview (with sample data, variables escaped)
+İzleniyor	Monitoring
+Altın Çerçeve	Gold Frame
+Atandı	Assigned
+Üye geçmişi korunur:	Member history is kept:
+👥 Üye geçmişi korunur: {0} aktif üye, {1} eski üye kaydı.	👥 Member history is kept: {0} active members, {1} old member records.
+Üye yönetimi	Member management
+Mağara	Cave
+Finans ve ödemeler	Finance and payments
+Giderler	Costs
+💾 Değişiklik kaydedildi ve denetim izine yazıldı	💾 Change saved and written to the audit trail
+Yedek alındı ve bütünlüğü doğrulandı	Backup taken and integrity verified
+Yedek başlat	Start backup
+Belgeli	Documented
+📄 Pay oranı imzalı sözleşmeden okunur (%70 geliştirici). Kesintiler: iade, geçersiz trafik ve ödeme sağlayıcı ücreti.	📄 The share rate is read from the signed contract (70% developer). Deductions: refunds, invalid traffic and payment provider fees.
+Var	Present
+Gelecek hafta	Next week
+Zamanlandı	Scheduled
+Kişisel bilgi paylaşımı	Sharing personal info
+30 Günlük Para Arzı Simülasyonu	30-Day Currency Supply Simulation
+Günlük Ziyaret	Daily Visits
+Son 14 Gün Aktif Oyuncu	Active Players, Last 14 Days
+Son 24 Saat p95 Gecikme (Oyun API)	p95 Latency, Last 24 Hours (Game API)
+Gelir Kalemleri	Revenue Items
+Kontrol Listesi	Checklist
+Yönetici Denetim İzi (değiştirilemez)	Admin Audit Trail (immutable)
+Tanımlı	Defined
+Duyuru oluştur	Create announcement
+Spam	Spam
+Bildirim ve içerik	Notifications and content
+Reklamveren	Advertiser
+Çift onaya gönder	Send for dual approval
+Artık kazanılamaz	No longer earnable
+Arşiv	Archive
+Paket ve Dosya Taraması	Package and File Scan
+Yayına hazır	Ready to publish
+Ödüller teslim edildi	Prizes delivered
+Örnek paketle dene	Try with a sample package
+📨 {0} aboneye yeni fiyat bildirildi. Onay vermeyenlerin aboneliği yenileme tarihinde eski fiyatla biter, otomatik zam uygulanmaz.	📨 {0} subscribers were told the new price. Subscriptions without consent end at renewal at the old price; no automatic increase is applied.
+Anlık	Push
+Doğrulama uygulamandaki kod:	Code in your authenticator app:
+İki adımlı doğrulama kodu	Two-step verification code
+Reklam ödülü	Ad reward
+Birleştirildi	Merged
+🔁 Döngü: {0}	🔁 Cycle: {0}
+Geri Dönüş (kohort)	Retention (cohort)
+Yönetici oturumu değişti	Admin session changed
+İtirazda	Under appeal
+Seçili tabloyu yeniden hesapla	Recalculate selected table
+Tablo yeniden hesaplandı	Table recalculated
+Yeniden Hesaplama	Recalculation
+Geliştirici XP entegrasyonu	Developer XP integration
+Arama indeksi güncellendi:	Search index updated:
+🔎 Arama indeksi güncellendi: {0}	🔎 Search index updated: {0}
+Vaka açık	Case open
+Üye detayı ve işlem geçmişi	Member details and activity history
+2FA açık	2FA on
+🔐 Kritik ayarlar (🔒) iki adımlı doğrulama ister. Her uygulama yeni bir sürüm oluşturur; geçmiş sürüme tek tıkla dönülebilir.	🔐 Critical settings (🔒) need two-step verification. Each apply creates a new version; you can roll back to a past version in one click.
+🔐 Raporlar yalnız toplu veriden üretilir: 10 kişiden küçük gruplar gösterilmez, analitik izni olmayan oyuncular dahil edilmez, ham olaylar 13 ay sonra silinir.	🔐 Reports use aggregate data only: groups under 10 people are hidden, players without analytics consent are excluded, and raw events are deleted after 13 months.
+🔐 Veri minimizasyonu: vakada yalnız risk işaretleri ve ilgili olaylar görünür; kişisel veriler maskelidir.	🔐 Data minimisation: a case shows only risk flags and related events; personal data is masked.
+Erişim güncellendi	Access updated
+Rol atandı	Role assigned
+Rolü ata	Assign role
+Yönetici ve yetki	Admins and permissions
+İzin matrisi güncellendi	Permission matrix updated
+10 kişiden az; gizlendi	Fewer than 10 people; hidden
+🔒 Anahtar, şifre ve kişisel veriler loglara maskelenerek yazılır. Saklama süresi: 30 gün (güvenlik logları 1 yıl).	🔒 Keys, passwords and personal data are masked in logs. Retention: 30 days (security logs 1 year).
+🔒 Bağlam yalnız moderasyon yetkisi olanlara gösterilir ve görüntüleme denetim izine yazılır.	🔒 Context is shown only to people with the moderation permission, and each view is written to the audit trail.
+🔒 Bu sayfa salt okunur bir denetim izidir. Düzeltmeler yeni kayıt olarak eklenir; geçmiş değiştirilmez.	🔒 This page is a read-only audit trail. Corrections are added as new entries; history is never changed.
+🔒 Defter kayıtları silinmez veya değiştirilmez. Hata, ters kayıtla düzeltilir.	🔒 Ledger entries are never deleted or changed. Mistakes are fixed with a reversing entry.
+🔒 E-posta ve telefon maskelidir. Açık görmek “Kişisel veriyi açık görme” yetkisi ister ve her görüntüleme denetim izine yazılır.	🔒 Email and phone are masked. Seeing them needs the “View personal data” permission, and each view is written to the audit trail.
+Gizli bölge	Hidden region
+🔒 Güvenlik kayıtları değiştirilemez ve silinemez; yalnız güvenlik yetkisi olanlar görebilir.	🔒 Security logs cannot be changed or deleted; only people with the security permission can see them.
+🔒 Hesaba özel sayfa: indekslenemez, site haritasına girmez.	🔒 Account-only page: not indexable and not in the sitemap.
+SHA-256 eşleşiyor	SHA-256 matches
+🔒 Tekil çalıştırma kilidi: görev çalışırken ikinci kopyası başlatılmaz. Görevler tekrar güvenlidir; aynı dönem iki kez işlense de sonuç değişmez.	🔒 Single-run lock: a second copy won't start while the task runs. Tasks are retry-safe; processing the same period twice gives the same result.
+🔒 {0} oyuncunun sahiplik kaydı korunur; şart değişikliği yalnız yeni kazanımlara uygulanır.	🔒 {0} players' ownership records are kept; a condition change applies only to new earnings.
+Kişisel veriyi açık görme	View personal data
+Otomatik sinyal	Automatic signal
+Bağlantıyı kontrol et	Check link
+Etki Önizlemesi	Impact Preview
+Kritik	Critical
+Denetim izi	Audit trail
+Erişim ve Yetki Geçmişi	Access and Permission History
+Eski	Old
+Eski sürüm	Old version
+Son İşlemler	Recent Actions
+Sistem ve altyapı	System and infrastructure
+Sürüm Geçmişi	Version History
+Sürüm geçmişi	Version history
+Yayın Geçmişi	Publish History
+Silme talebi	Deletion request
+Bağlantı Grafiği (önizleme)	Connection Graph (preview)
+Bağlantı grafiğini gör	View connection graph
+Harita yayınlandı	Map published
+Oyun dünyası	Game world
+Site Haritası (sitemap.xml önizleme)	Sitemap (sitemap.xml preview)
+Gizlendi	Hidden
+Harita Sürümü	Map Version
+Haritayı yayınla	Publish map
+Yeni eşikleri yayınla	Publish new thresholds
+Yeni seviye eşikleri yayınlandı	New level thresholds published
+Bekleyen İşler	Pending Work
+Sınırlandı	Limited
+Risk vakası:	Risk case:
+Uyarılar	Alerts
+İndekslenmez	Not indexed
+AÇIK	ON
+Bakım modu ayarlandı	Maintenance mode set
+Bakımı aç / planla	Start / schedule maintenance
+Hile ve güvenlik	Cheating and security
+🛡️ Kurallar: kimse kendi rolünü değiştiremez · süper yönetici rolünü yalnız süper yönetici verir · son süper yönetici kaldırılamaz · 2FA kapalı hesaba yetki verilemez · her değişiklik güvenlik kayıtlarına yazılır.	🛡️ Rules: no one can change their own role · only a super admin grants the super admin role · the last super admin cannot be removed · accounts with 2FA off cannot get permissions · every change is written to the security logs.
+Küfür / hakaret	Profanity / insults
+Skor karantinada	Score quarantined
+Moderasyon	Moderation
+🧑‍⚖️ Otomatik sinyal kesin ihlal sayılmaz. Skor önce karantinaya alınır, bir yönetici kayıtları inceledikten sonra karar verilir.	🧑‍⚖️ An automatic signal is not proof of a violation. The score is quarantined first, and a decision is made after an admin reviews the records.
+Yöneticiler	Admins
+Çocuk güvenliği	Child safety
+Erişebildiğin Modüller	Modules You Can Access
+Geri yükleme testi geçti	Restore test passed
+Oyun onay merkezine gönderildi	Sent to the game approval centre
+Simüle edildi	Simulated
+Test edildi	Tested
+Test geçti	Test passed
+Yeni oyun: Uzay Bahçıvanı	New game: Space Gardener
+İncelemeye gönder	Send to review
+Hesaplandı	Calculated
+İzin Matrisi	Permission Matrix
+Olay açık	Incident open
+Bağlam	Context
+Coin Hareketleri	Coin Movements
+Sanal ekonomi ve mağaza	Virtual economy and shop
+İncelenecek	To review
+Mobil Safari	Mobile Safari
+Yeni anahtar	New key
+Yeni başarı	New achievement
+Yeni başvuru	New application
+Yeni bildirim	New notification
+Yeni bina	New building
+Yeni blok	New block
+Yeni branş	New event
+Yeni bölge	New region
+Yeni damga	New stamp
+Yeni duyuru	New announcement
+Yeni dönem	New period
+Yeni etiket	New tag
+Yeni firma	New company
+Yeni geliştirici	New developer
+Yeni görev	New quest
+Yeni işlem	New transaction
+Yeni kampanya	New campaign
+Yeni kategori	New category
+Yeni kayıt	New record
+Yeni klan	New clan
+Yeni kupa	New trophy
+Yeni kural	New rule
+Yeni lig kuralı	New league rule
+Yeni log	New log
+Yeni makale	New article
+Yeni olay	New incident
+Yeni oyun	New game
+Yeni paket	New plan
+Yeni rapor	New report
+Yeni rozet	New badge
+Yeni sayfa	New page
+Yeni servis	New service
+Yeni set	New set
+Yeni sezon	New season
+Yeni sipariş	New order
+Yeni sponsorluk	New sponsorship
+Yeni sürüm	New version
+Yeni talep	New ticket
+Yeni turnuva	New tournament
+Yeni vaka	New case
+Yeni yasak	New ban
+Yeni yedek	New backup
+Yeni yorum	New review
+Yeni zincir	New chain
+Yeni örüntü	New pattern
+Yeni ürün	New product
+Yeni üye	New member
+Yeni şablon	New template
+Yeni şehir	New city
+Yeni şikayet	New report
+Operasyon	Operations
+kritik eşik aşıldı	critical threshold exceeded
+bütçe aşımı	budget overrun
+{0} yedeğinde bütünlük hatası	Integrity error in backup {0}
+Geliştirici ödeme dosyası son çalışmada hata verdi	Developer payout file failed on the last run
+Kişisel veriyi göster	Show personal data
+çift onay	dual approval
+Bu kayıtta henüz işlem yok.	No actions on this record yet.
+Karar gerekçesi denetim izine yazılır (en az 10 karakter)	The decision reason is written to the audit trail (at least 10 characters)
+Karar gerekçesi denetim izine yazılır (en az {0} karakter)	The decision reason is written to the audit trail (at least {0} characters)
+{0} tarayıcıda oynanan HTML5 oyunu.	{0} is an HTML5 game played in the browser.
+✅ {0} uygulandı	✅ {0} applied
+({0} oyun)	({0} games)
+Sezon adı *	Season name *
+Türkçe *	Turkish *
+3 bölüm bitir	Finish 3 levels
+Zincir	Chain
+Adımlar (her satır: KİMLİK: ad < önkoşullar)	Steps (each line: ID: name < prerequisites)
+Adımlar (her satır: KİMLİK: ad < önkoşullar) *	Steps (each line: ID: name < prerequisites) *
+İlk yarışını bitir	Finish your first race
+3 yarış kazan	Win 3 races
+Drift pistinde rekor	Record on the drift track
+Pist Ustası rozeti	Track Master badge
+✅ Döngü yok, bütün adımlara erişilebiliyor.	✅ No cycles, every step is reachable.
+3 farklı {0} oyunu bitir	Finish 3 different {0} games
+{0} Gezgini	{0} Explorer
+Yarış Gezgini	Racing Explorer
+{0} dk → {1} dk	{0} min → {1} min
+haftalık etkinliklere katılan aktif bir takım.	an active team that joins weekly events.
+aşım	overrun
+{0} hakkında ayrıntılı yazı. Oyun Dünyası ekibi olarak bu hafta…	A detailed post about {0}. This week at Game World…
+Kohort (hafta)	Cohort (week)
+{0} istek/dk	{0} req/min
+skor	score
+Olay zinciri	Event chain
+Yürürlükte	In force
+Yürürlükteki sürüm	Version in force
+✏️ {0} düzenle	✏️ Edit {0}
+zeka	brain
+✏️ Paket ve meta verisiyle düzenle	✏️ Edit with package and metadata
+simülasyon	simulation
+✅ Değişkenler tanımlı, gizli veri yok, bağlantılar https ve alan içi.	✅ Variables defined, no secrets, links are https and on-domain.

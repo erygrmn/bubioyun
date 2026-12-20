@@ -190,6 +190,7 @@ const NAV = [
   ['oyun-editoru.html','🛠️','Oyun Editörü','oyunedit'],
   ['gelistirici-paneli.html','⭐','Oyun Geliştirici Paneli','gelistirici'],
   ['reklamveren-paneli.html','📣','Reklamveren Paneli','reklamveren'],
+  ['yonetim-paneli.html','🧭','Yönetim Paneli','yonetim'],
   ['istatistiklerim.html','📈','İstatistiklerim','istatistik'],
   ['title','HESABIM'],
   ['panel.html','🧭','Kontrol Paneli','panel'],

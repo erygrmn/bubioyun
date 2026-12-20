@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Member Details and Activity History – Game World</title>
+<meta name="description" content="Account profile, sessions, XP, coins and sanction history. Review events and start authorised corrections; finance corrections need a separate approval.">
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="yonetim" data-ym="uyedetay">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span><a href="yonetim-paneli.html" data-orig="Yönetim Paneli">Admin Panel</a><span class="sep">›</span>Member Details and Activity History</div>
+        <h1><span class="hi">🔎</span>Member Details and Activity History</h1>
+        <p class="lead" data-orig="Hesap profili, oturumlar, XP, coin ve yaptırım geçmişi. Olayları incele, yetkili düzeltme başlat; finans düzeltmesi ayrı onay ister.">Account profile, sessions, XP, coins and sanction history. Review events and start authorised corrections; finance corrections need a separate approval.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🔎</span></div>
+      </section>
+      <nav class="panel acct-nav" id="yNav" aria-label="Admin menu"></nav>
+
+      <section class="panel"><div class="grid cols-2" style="align-items:end"><div class="field"><label for="pick" data-orig="Üye">Member</label><select class="select" id="pick"></select></div><div class="note" style="margin:0" data-orig="🔒 Bu sayfa salt okunur bir denetim izidir. Düzeltmeler yeni kayıt olarak eklenir; geçmiş değiştirilmez.">🔒 This page is a read-only audit trail. Corrections are added as new entries; history is never changed.</div></div></section>
+      <div id="lock"></div>
+      <div id="main">
+      <div class="grid cols-4" id="stats"></div>
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:18px;align-items:start">
+        <section class="panel"><div class="panel-head"><h2 data-orig="💻 Oturumlar">💻 Sessions</h2></div><div class="tbl-wrap" id="ses"></div></section>
+        <section class="panel"><div class="panel-head"><h2 data-orig="⚖️ Yaptırım ve Düzeltme Geçmişi">⚖️ Sanction and Correction History</h2></div><div class="timeline" id="san"></div></section>
+        <section class="panel"><div class="panel-head"><h2 data-orig="⭐ XP Geçmişi">⭐ XP History</h2></div><div class="tbl-wrap" id="xp"></div></section>
+        <section class="panel"><div class="panel-head"><h2 data-orig="🪙 Coin Hareketleri">🪙 Coin Movements</h2><a class="more" id="txl" href="islem-kayitlari.html" data-orig="Defter ›">Ledger ›</a></div><div class="tbl-wrap" id="coin"></div></section>
+      </div>
+      <div id="yr"></div>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/account.js"></script>
+<script src="../assets/js/world.js"></script>
+<script src="../assets/js/quests.js"></script>
+<script src="../assets/js/leaders.js"></script>
+<script src="../assets/js/social.js"></script>
+<script src="../assets/js/admin.js"></script>
+<script src="../assets/js/admin-data.js"></script>
+<script>
+let UID = ynQ('id') || 'U-10012';
+function draw() {
+  const ok = ynCan('uye');
+  document.getElementById('lock').innerHTML = ok ? '' : `<section class="panel"><div class="empty-state"><span class="e">🔒</span>Bu modül için “${YN_PERMS['uye']}” yetkisi gerekli. Rolün: <b>${ynRole().name}</b>.</div></section>`;
+  document.getElementById('main').hidden = !ok;
+  if (!ok) return;
+  const P = document.getElementById('pick'); if (!P.options.length) { P.innerHTML = ynRes(YN, 'uye').map(u => `<option value="${u.id}">${esc(u.nick)} · ${u.id}</option>`).join(''); }
+  P.value = UID; const u = ynRow1('uye', UID); if (!u) return;
+  YUI.uye = Object.assign(YUI.uye || {q: '', f: 'hepsi', x: {}}, {sel: UID, form: (YUI.uye || {}).form || null, q: UID});
+  ynPage('uye', 'yr');
+  const r = ynRng('ud' + UID), X = Array.from({length: 8}, (_, i) => ({at: u.last - i * 0.9 * DAY, src: ynPick(r, ['Bölüm tamamlama', 'Görev', 'Günlük giriş', 'Rekor']), amt: Math.round(10 + r() * 120)})).concat((u.fix || []).filter(f => f.k === 'XP').map(f => ({at: f.at, src: '🛠️ Yönetici düzeltmesi', amt: f.amt}))).sort((a, b) => b.at - a.at);
+  const T = ynRes(YN, 'islem').filter(t => t.acct === UID).slice(0, 10);
+  document.getElementById('stats').innerHTML = statsHTML([['🎖️', 'Sv. ' + u.lvl, 'Seviye'], ['🪙', fmt(u.coin), 'Coin'], ['⚠️', u.warn || 0, 'Uyarı'], ['🕘', ago(u.last), 'Son giriş']]);
+  document.getElementById('ses').innerHTML = `<table class="table"><thead><tr><th>Başlangıç</th><th>Cihaz</th><th>Konum</th><th>Süre</th></tr></thead><tbody>${Array.from({length: 6}, (_, i) => `<tr><td>${fmtDT(u.last - i * 0.7 * DAY)}</td><td>${ynPick(r, ['🖥️ Chrome / Windows', '📱 Safari / iOS', '📱 Chrome / Android'])}</td><td>${esc(u.city)} <small class="muted">(IP maskeli)</small></td><td>${Math.round(5 + r() * 80)} dk</td></tr>`).join('')}</tbody></table>`;
+  document.getElementById('xp').innerHTML = `<table class="table"><thead><tr><th>Zaman</th><th>Kaynak</th><th>XP</th></tr></thead><tbody>${X.map(x => `<tr><td>${fmtDT(x.at)}</td><td>${x.src}</td><td><b>${x.amt > 0 ? '+' : ''}${x.amt}</b></td></tr>`).join('')}</tbody></table>`;
+  document.getElementById('coin').innerHTML = T.length ? `<table class="table"><thead><tr><th>Zaman</th><th>Kaynak</th><th>Miktar</th></tr></thead><tbody>${T.map(t => `<tr><td>${fmtDT(t.at)}</td><td>${YN_SRC[t.src]}</td><td><b>${t.amt > 0 ? '+' : ''}${fmt(t.amt)}</b></td></tr>`).join('')}</tbody></table>` : '<p class="muted" style="font-weight:700">Defterde bu hesaba ait son işlem yok.</p>';
+  document.getElementById('txl').href = 'islem-kayitlari.html';
+  const S = ynRes(YN, 'yasak').filter(b => b.uid === UID).map(b => ({at: b.at, t: '⛔ Yasak: ' + b.why + ' · ' + YR.yasak.st[b.st][0], by: b.by})).concat(YN.audit.filter(a => a.res === 'uye' && a.id === UID).map(a => ({at: a.at, t: a.act + (a.reason ? ' · ' + a.reason : ''), by: a.wn}))).concat(ynRes(YN, 'supheli').filter(v => v.uid === UID).map(v => ({at: v.at, t: '🚨 Risk vakası: ' + v.flags, by: 'Sistem'}))).sort((a, b) => b.at - a.at);
+  document.getElementById('san').innerHTML = S.map(x => `<div class="tl-item"><b>${esc(x.t)}</b><small>${fmtDT(x.at)} · ${esc(x.by)}</small></div>`).join('') || '<p class="muted" style="font-weight:700">Yaptırım veya düzeltme kaydı yok.</p>';
+}
+document.getElementById('pick').onchange = e => { UID = e.target.value; history.replaceState(null, '', '?id=' + UID); draw(); };
+ynRefresh();
+</script>
+</body>
+</html>

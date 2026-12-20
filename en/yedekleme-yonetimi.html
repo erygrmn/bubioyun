@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Backup Management – Game World</title>
+<meta name="description" content="Backup date, scope, integrity and restore test. Start backups and restore to the test environment; encryption, separate storage and rollback approval are required.">
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="yonetim" data-ym="yedek">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span><a href="yonetim-paneli.html" data-orig="Yönetim Paneli">Admin Panel</a><span class="sep">›</span>Backup Management</div>
+        <h1><span class="hi">💾</span>Backup Management</h1>
+        <p class="lead" data-orig="Yedek tarihi, kapsam, bütünlük ve geri yükleme testi. Yedek başlat, test ortamına geri yükle; şifreleme, ayrı depolama ve geri dönüş onayı gerekir.">Backup date, scope, integrity and restore test. Start backups and restore to the test environment; encryption, separate storage and rollback approval are required.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">💾</span></div>
+      </section>
+      <nav class="panel acct-nav" id="yNav" aria-label="Admin menu"></nav>
+
+      <section class="panel"><div class="panel-head"><h2 data-orig="➕ Elle Yedek">➕ Manual Backup</h2></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select class="select" id="bs" style="width:auto" aria-label="Scope"><option data-orig="Artımlı" value="Artımlı">Incremental</option><option data-orig="Tam" value="Tam">Full</option></select><button type="button" class="btn btn-primary btn-sm" id="bk" data-orig="💾 Yedek başlat">💾 Start backup</button><span class="muted" style="font-weight:700" data-orig="Yedekler AES-256 ile şifrelenir ve ayrı bölgede saklanır. Saklama: günlük 30 gün, haftalık tam 12 hafta.">Backups are encrypted with AES-256 and stored in a separate region. Retention: daily for 30 days, weekly full for 12 weeks.</span></div></section>
+      <div id="yr"></div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/account.js"></script>
+<script src="../assets/js/world.js"></script>
+<script src="../assets/js/quests.js"></script>
+<script src="../assets/js/leaders.js"></script>
+<script src="../assets/js/social.js"></script>
+<script src="../assets/js/admin.js"></script>
+<script src="../assets/js/admin-data.js"></script>
+<script>
+document.addEventListener('click', e => { if (e.target.id !== 'bk') return; const sc = document.getElementById('bs').value;
+  ynTx(s => { ynNeed(s, 'sistem'); if (ynRes(s, 'yedek').some(y => y.st === 'suruyor')) throw new Error('Süren bir yedekleme var'); const id = 'YD-' + dKey(Date.now()).replace(/-/g, '') + '-' + new Date().getHours() + pad2(new Date().getMinutes()); if (ynHas(s, 'yedek', id)) throw new Error('Bu dakika içinde zaten yedek alındı'); ynRes(s, 'yedek').unshift({id, scope: sc, size: sc === 'Tam' ? 184 : 7, enc: true, loc: 'Ayrı bölge (Frankfurt)', hash: true, at: Date.now(), st: 'tamam'}); ynLog(s, 'Elle yedek alındı (' + sc + ')', 'yedek', id, ''); }, '💾 Yedek alındı ve bütünlüğü doğrulandı'); });
+
+function draw() {
+  ynPage('yedek', 'yr', {});
+}
+ynRefresh();
+</script>
+</body>
+</html>

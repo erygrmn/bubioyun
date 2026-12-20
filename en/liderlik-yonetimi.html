@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leaderboard Management – Game World</title>
+<meta name="description" content="Ranking type, score source and suspicious entries. Recalculate tables and review invalid scores; corrections use the audit trail and the appeal process.">
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="yonetim" data-ym="liderlik">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span><a href="yonetim-paneli.html" data-orig="Yönetim Paneli">Admin Panel</a><span class="sep">›</span>Leaderboard Management</div>
+        <h1><span class="hi">📈</span>Leaderboard Management</h1>
+        <p class="lead" data-orig="Sıralama türü, skor kaynağı ve şüpheli kayıtlar. Tabloyu yeniden hesapla, geçersiz skoru incele; düzeltmeler denetim izi ve itiraz mekanizmasıyla yapılır.">Ranking type, score source and suspicious entries. Recalculate tables and review invalid scores; corrections use the audit trail and the appeal process.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">📈</span></div>
+      </section>
+      <nav class="panel acct-nav" id="yNav" aria-label="Admin menu"></nav>
+
+      <section class="panel"><div class="panel-head"><h2 data-orig="🔄 Yeniden Hesaplama">🔄 Recalculation</h2></div><div class="grid cols-2" style="align-items:end"><div class="field"><label for="bd" data-orig="Sıralama">Ranking</label><select class="select" id="bd"><option data-orig="Genel" value="Genel">General</option><option data-orig="Haftalık" value="Haftalık">Weekly</option><option data-orig="Oyun" value="Oyun">Game</option></select></div><button type="button" class="btn btn-ghost" id="rc" data-orig="🔄 Seçili tabloyu yeniden hesapla">🔄 Recalculate selected table</button></div><p class="muted" style="font-weight:700" id="rcn"></p></section>
+      <div id="yr"></div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/account.js"></script>
+<script src="../assets/js/world.js"></script>
+<script src="../assets/js/quests.js"></script>
+<script src="../assets/js/leaders.js"></script>
+<script src="../assets/js/social.js"></script>
+<script src="../assets/js/admin.js"></script>
+<script src="../assets/js/admin-data.js"></script>
+<script>
+document.addEventListener('click', e => { if (e.target.id !== 'rc') return; const b = document.getElementById('bd').value;
+  ynTx(s => { ynNeed(s, 'guvenlik'); const bad = ynRes(s, 'liderlik').filter(x => x.board === b && x.st === 'gecersiz').length; s.cfg.rc = Object.assign(s.cfg.rc || {}, {[b]: {at: Date.now(), bad}}); ynLog(s, b + ' tablosu yeniden hesaplandı', 'liderlik', '', bad + ' geçersiz skor hariç tutuldu'); }, '🔄 Tablo yeniden hesaplandı'); });
+
+function draw() {
+  ynPage('liderlik', 'yr', {});
+  document.getElementById('rcn').textContent = Object.entries(YN.cfg.rc || {}).map(([b, x]) => `${b}: ${fmtDT(x.at)} (${x.bad} geçersiz skor hariç)`).join(' · ') || 'Tablolar her 15 dakikada otomatik hesaplanır; geçersiz sayılan skorlar hariç tutulur.';
+}
+ynRefresh();
+</script>
+</body>
+</html>

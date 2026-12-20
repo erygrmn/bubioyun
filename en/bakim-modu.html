@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maintenance Mode Management – Game World</title>
+<meta name="description" content="Turn maintenance mode on, schedule it or turn it off. Set the message users see and the allowed IP addresses; turning it on needs two-step verification and is logged.">
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="yonetim" data-ym="bakim">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span><a href="yonetim-paneli.html" data-orig="Yönetim Paneli">Admin Panel</a><span class="sep">›</span>Maintenance Mode Management</div>
+        <h1><span class="hi">🛠️</span>Maintenance Mode Management</h1>
+        <p class="lead" data-orig="Bakım modunu aç, planla veya kapat. Kullanıcılara gösterilecek mesajı ve izinli IP adreslerini belirle; açma işlemi iki adımlı doğrulama ister ve kayda geçer.">Turn maintenance mode on, schedule it or turn it off. Set the message users see and the allowed IP addresses; turning it on needs two-step verification and is logged.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🛠️</span></div>
+      </section>
+      <nav class="panel acct-nav" id="yNav" aria-label="Admin menu"></nav>
+
+      <div id="lock"></div>
+      <div id="main">
+      <div class="grid" style="grid-template-columns:1.3fr 1fr;gap:18px;align-items:start">
+        <section class="panel glow"><div class="panel-head"><h2 data-orig="🛠️ Bakım Modu">🛠️ Maintenance Mode</h2><span id="st"></span></div>
+          <div class="grid cols-2"><div class="field"><label for="start" data-orig="Başlangıç (boş = hemen)">Start (empty = now)</label><input class="input" id="start" type="datetime-local"></div><div class="field"><label for="end" data-orig="Tahmini bitiş">Estimated completion</label><input class="input" id="end" type="datetime-local"></div></div>
+          <div class="field"><label for="msg" data-orig="Kullanıcılara gösterilecek mesaj">Message shown to users</label><textarea class="textarea" id="msg" rows="3" maxlength="300" placeholder="E.g. We're doing a short maintenance for a better experience. We'll be back at 04:00."></textarea></div>
+          <div class="field"><label for="wl" data-orig="İzinli IP adresleri (virgülle; ekip test için)">Allowed IP addresses (comma-separated; for team testing)</label><input class="input" id="wl" placeholder="10.0.0.0/8, 85.10.20.30"></div>
+          <div id="tfaBox"></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn btn-red btn-sm" id="on" data-orig="🛠️ Bakımı aç / planla">🛠️ Start / schedule maintenance</button><button type="button" class="btn btn-primary btn-sm" id="off" data-orig="✅ Bakımı kapat">✅ Turn off maintenance</button></div></section>
+        <div>
+          <section class="panel"><div class="panel-head"><h2 data-orig="👁️ Oyuncu Görünümü">👁️ Player View</h2></div><div id="prev"></div></section>
+          <section class="panel"><div class="panel-head"><h2 data-orig="📋 Kontrol Listesi">📋 Checklist</h2></div><ul class="check-list"><li data-orig="Duyuru en az 24 saat önce yayınlandı">The announcement was published at least 24 hours ago</li><li data-orig="Süren turnuvalar duraklatıldı veya bitti">Running tournaments are paused or finished</li><li data-orig="Ödeme sağlayıcısına bilgi verildi">Payment provider informed</li><li data-orig="Bakım öncesi tam yedek alındı">Full backup taken before maintenance</li><li data-orig="Durum sayfası güncellendi">Status page updated</li></ul>
+            <a class="btn btn-ghost btn-sm" href="duyuru-yonetimi.html" data-orig="📢 Duyuru oluştur">📢 Create announcement</a> <a class="btn btn-ghost btn-sm" href="yedekleme-yonetimi.html" data-orig="💾 Yedek al">💾 Take backup</a></section>
+        </div>
+      </div>
+      <section class="panel"><div class="panel-head"><h2 data-orig="🕘 Geçmiş">🕘 History</h2></div><div class="timeline" id="hist"></div></section>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/account.js"></script>
+<script src="../assets/js/world.js"></script>
+<script src="../assets/js/quests.js"></script>
+<script src="../assets/js/leaders.js"></script>
+<script src="../assets/js/social.js"></script>
+<script src="../assets/js/admin.js"></script>
+<script src="../assets/js/admin-data.js"></script>
+<script>
+let INIT = false;
+function draw() {
+  const ok = ynCan('sistem');
+  document.getElementById('lock').innerHTML = ok ? '' : `<section class="panel"><div class="empty-state"><span class="e">🔒</span>Bu modül için “${YN_PERMS['sistem']}” yetkisi gerekli. Rolün: <b>${ynRole().name}</b>.</div></section>`;
+  document.getElementById('main').hidden = !ok;
+  if (!ok) return;
+  const b = YN.cfg.bakim || {};
+  if (!INIT) { INIT = true; document.getElementById('msg').value = b.msg || ''; document.getElementById('wl').value = (b.wl || []).join(', '); document.getElementById('tfaBox').innerHTML = ynTfaHTML(); }
+  document.getElementById('st').innerHTML = b.on ? '<span class="status down">🛠️ AÇIK</span>' : b.plan ? `<span class="status wait">📅 Planlandı · ${b.start.replace('T', ' ')}</span>` : '<span class="status done">✅ Kapalı</span>';
+  const m = document.getElementById('msg').value || 'Bakım mesajı burada görünür.';
+  document.getElementById('prev').innerHTML = `<div style="text-align:center;padding:18px;border:1px dashed var(--line2);border-radius:14px"><div style="font-size:48px">🛠️</div><h3>Kısa bir moladayız</h3><p style="font-weight:600">${esc(m)}</p>${document.getElementById('end').value ? `<small class="muted">Tahmini dönüş: ${esc(document.getElementById('end').value.replace('T', ' '))}</small>` : ''}</div>`;
+  document.getElementById('hist').innerHTML = YN.audit.filter(a => a.res === 'bakim').slice(0, 10).map(a => `<div class="tl-item"><b>${esc(a.act)}</b><small>${fmtDT(a.at)} · ${esc(a.wn)}${a.reason ? ' · ' + esc(a.reason) : ''}</small></div>`).join('') || '<p class="muted" style="font-weight:700">Bakım kaydı yok.</p>';
+}
+const v = id => document.getElementById(id).value;
+document.getElementById('msg').oninput = draw; document.getElementById('end').oninput = draw;
+document.getElementById('main').onclick = e => { if (e.target.closest('[data-tfa]')) { const c = ynTfaSend(); if (c) toast('📱 Doğrulama uygulamandaki kod: ' + c); } };
+document.getElementById('on').onclick = () => ynBakim(true, {start: v('start'), end: v('end'), msg: v('msg'), wl: v('wl'), code: v('a_code')});
+document.getElementById('off').onclick = e => { if (!ynArm(e.target)) return; ynBakim(false, {reason: 'Bakım tamamlandı'}); };
+ynRefresh();
+</script>
+</body>
+</html>

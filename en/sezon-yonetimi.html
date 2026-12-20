@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Season Management – Game World</title>
+<meta name="description" content="Season dates, rewards, league and closing status. Create, close and archive seasons; closing can be rerun and each player gets rewards once.">
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="yonetim" data-ym="sezon">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span><a href="yonetim-paneli.html" data-orig="Yönetim Paneli">Admin Panel</a><span class="sep">›</span>Season Management</div>
+        <h1><span class="hi">📅</span>Season Management</h1>
+        <p class="lead" data-orig="Sezon tarihi, ödül, lig ve kapanış durumu. Sezon oluştur, kapat ve arşivle; kapanış tekrarlanabilir ve ödüller her oyuncuya bir kez verilir.">Season dates, rewards, league and closing status. Create, close and archive seasons; closing can be rerun and each player gets rewards once.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">📅</span></div>
+      </section>
+      <nav class="panel acct-nav" id="yNav" aria-label="Admin menu"></nav>
+
+      <div id="yr"></div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/account.js"></script>
+<script src="../assets/js/world.js"></script>
+<script src="../assets/js/quests.js"></script>
+<script src="../assets/js/leaders.js"></script>
+<script src="../assets/js/social.js"></script>
+<script src="../assets/js/admin.js"></script>
+<script src="../assets/js/admin-data.js"></script>
+<script>
+function draw() {
+  ynPage('sezon', 'yr', {});
+}
+ynRefresh();
+</script>
+</body>
+</html>

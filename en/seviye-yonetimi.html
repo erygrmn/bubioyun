@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Level Management – Game World</title>
+<meta name="description" content="Level thresholds, titles and unlocked perks. Edit thresholds and preview the impact; thresholds must be ascending and publishing needs a migration plan.">
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="yonetim" data-ym="seviye">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span><a href="yonetim-paneli.html" data-orig="Yönetim Paneli">Admin Panel</a><span class="sep">›</span>Level Management</div>
+        <h1><span class="hi">🎖️</span>Level Management</h1>
+        <p class="lead" data-orig="Seviye eşikleri, unvanlar ve açılan haklar. Eşikleri düzenle ve etkisini önizle; eşikler artan sırada olmalı, yayın için geçiş planı gerekir.">Level thresholds, titles and unlocked perks. Edit thresholds and preview the impact; thresholds must be ascending and publishing needs a migration plan.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🎖️</span></div>
+      </section>
+      <nav class="panel acct-nav" id="yNav" aria-label="Admin menu"></nav>
+
+      <div id="lock"></div>
+      <div id="main">
+      <div class="grid" style="grid-template-columns:1.4fr 1fr;gap:18px;align-items:start">
+        <section class="panel glow"><div class="panel-head"><h2 data-orig="📏 Eşikler">📏 Thresholds</h2><small class="muted" id="ver"></small></div><div class="tbl-wrap" id="tbl"></div>
+          <button type="button" class="btn btn-ghost btn-sm" id="add" data-orig="➕ Seviye ekle">➕ Add level</button></section>
+        <div>
+          <section class="panel"><div class="panel-head"><h2 data-orig="🔮 Etki Önizlemesi">🔮 Impact Preview</h2></div><div id="imp"></div></section>
+          <section class="panel"><div class="panel-head"><h2 data-orig="🚀 Yayınla">🚀 Publish</h2></div>
+            <div class="field"><label for="plan" data-orig="Geçiş planı">Migration plan</label><textarea class="textarea" id="plan" rows="3" maxlength="500" placeholder="E.g. Current levels are kept; new thresholds apply on the next XP gain."></textarea></div>
+            <label class="check" style="display:flex;gap:8px;font-weight:700"><input type="checkbox" id="keep" checked> No player's level is lowered (only rounded up)</label>
+            <button type="button" class="btn btn-primary btn-sm" id="pub" style="margin-top:8px" data-orig="🚀 Yeni eşikleri yayınla">🚀 Publish new thresholds</button></section>
+        </div>
+      </div>
+      <section class="panel"><div class="panel-head"><h2 data-orig="🗂️ Sürüm Geçmişi">🗂️ Version History</h2></div><div id="hist"></div></section>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/account.js"></script>
+<script src="../assets/js/world.js"></script>
+<script src="../assets/js/quests.js"></script>
+<script src="../assets/js/leaders.js"></script>
+<script src="../assets/js/social.js"></script>
+<script src="../assets/js/admin.js"></script>
+<script src="../assets/js/admin-data.js"></script>
+<script>
+const L0 = () => (YN.cfg.lv || [])[0] ? YN.cfg.lv[0].t : Array.from({length: 12}, (_, i) => ({xp: i === 0 ? 0 : Math.round(150 * Math.pow(i, 1.6)) * 5, title: ['Yeni', 'Çaylak', 'Acemi', 'Oyuncu', 'Deneyimli', 'Usta Çırak', 'Uzman', 'Usta', 'Büyük Usta', 'Efsane', 'Mitik', 'Ölümsüz'][i], perk: ['—', 'Sohbet', 'Arkadaş daveti', 'Turnuvalar', 'Takım kurma', 'Oyun editörü', 'Özel çerçeve', 'Klan liderliği', 'Lig ödül bonusu', 'Efsane rozeti', 'Özel tema', 'Altın isim'][i]}));
+let T = null;
+const PL = Array.from({length: 400}, (_, i) => Math.round(Math.pow(lRng('pl' + i)(), 2.2) * 60000));
+const lvl = (t, xp) => { let l = 0; t.forEach((x, i) => { if (xp >= x.xp) l = i; }); return l; };
+function check(t) { const E = []; t.forEach((x, i) => { if (i === 0 && x.xp !== 0) E.push('Seviye 1 eşiği 0 olmalı'); if (i && !(x.xp > t[i - 1].xp)) E.push(`Seviye ${i + 1} eşiği (${x.xp}) bir öncekinden (${t[i - 1].xp}) büyük olmalı`); if (!String(x.title).trim()) E.push(`Seviye ${i + 1} unvanı boş`); }); return E; }
+function draw() {
+  const ok = ynCan('oyunlas');
+  document.getElementById('lock').innerHTML = ok ? '' : `<section class="panel"><div class="empty-state"><span class="e">🔒</span>Bu modül için “${YN_PERMS['oyunlas']}” yetkisi gerekli. Rolün: <b>${ynRole().name}</b>.</div></section>`;
+  document.getElementById('main').hidden = !ok;
+  if (!ok) return;
+  if (!T) T = JSON.parse(JSON.stringify(L0()));
+  document.getElementById('ver').textContent = 'Yürürlükteki sürüm: v' + ((YN.cfg.lv || [])[0] ? YN.cfg.lv[0].n : 1);
+  document.getElementById('tbl').innerHTML = `<table class="table"><thead><tr><th>Seviye</th><th>XP eşiği</th><th>Unvan</th><th>Açılan hak</th><th></th></tr></thead><tbody>${T.map((x, i) => `<tr><td><b>${i + 1}</b></td><td><input class="input" type="number" data-i="${i}" data-k="xp" value="${x.xp}" style="width:110px"${i === 0 ? ' disabled' : ''} aria-label="Seviye ${i + 1} XP"></td><td><input class="input" data-i="${i}" data-k="title" value="${esc(x.title)}" maxlength="20" aria-label="Seviye ${i + 1} unvan"></td><td><input class="input" data-i="${i}" data-k="perk" value="${esc(x.perk)}" maxlength="30" aria-label="Seviye ${i + 1} hak"></td><td>${i === T.length - 1 && i > 4 ? `<button type="button" class="btn btn-ghost btn-sm" data-del="${i}">🗑️</button>` : ''}</td></tr>`).join('')}</tbody></table>`;
+  imp();
+  document.getElementById('hist').innerHTML = (YN.cfg.lv || []).map(v => `<div class="list-row"><div class="grow"><h4>v${v.n} · ${v.t.length} seviye</h4><p>${esc(v.plan)}</p></div><small class="muted">${esc(v.by)} · ${fmtDT(v.at)}</small></div>`).join('') || '<p class="muted" style="font-weight:700">Varsayılan eşikler (v1) kullanılıyor.</p>';
+}
+function imp() { const E = check(T), cur = L0(); let up = 0, down = 0; PL.forEach(xp => { const a = lvl(cur, xp), b = lvl(T, xp); if (b > a) up++; if (b < a) down++; });
+  document.getElementById('imp').innerHTML = (E.length ? `<div class="note">${E.map(e => '✖ ' + esc(e)).join('<br>')}</div>` : '<p class="muted" style="font-weight:700">✅ Eşikler artan sırada.</p>') + `<div class="kv-list"><div><span>Örneklem</span><b>${PL.length} oyuncu</b></div><div><span>Seviyesi yükselecek</span><b style="color:var(--green)">${up}</b></div><div><span>Seviyesi düşecek</span><b style="color:${down ? 'var(--red)' : 'inherit'}">${down}</b></div></div>${down ? '<p class="muted" style="font-weight:700">“Seviye düşürülmez” seçiliyse bu oyuncular mevcut seviyelerinde kalır.</p>' : ''}`; }
+document.getElementById('tbl').oninput = e => { const x = e.target.closest('[data-i]'); if (!x) return; T[x.dataset.i][x.dataset.k] = x.dataset.k === 'xp' ? Number(x.value) : x.value; imp(); };
+document.getElementById('tbl').onclick = e => { const d = e.target.closest('[data-del]'); if (d) { T.splice(Number(d.dataset.del), 1); draw(); } };
+document.getElementById('add').onclick = () => { const l = T[T.length - 1]; if (T.length >= 30) { toast('✖ En fazla 30 seviye'); return; } T.push({xp: Math.round(l.xp * 1.3) + 1000, title: 'Seviye ' + (T.length + 1), perk: '—'}); draw(); };
+document.getElementById('pub').onclick = () => { const plan = document.getElementById('plan').value.trim(), keep = document.getElementById('keep').checked;
+  ynTx(s => { ynNeed(s, 'oyunlas'); const E = check(T); if (E.length) throw new Error(E[0]); if (plan.length < 20) throw new Error('Geçiş planını yaz (en az 20 karakter)'); if (!keep) { const cur = (s.cfg.lv || [])[0] ? s.cfg.lv[0].t : L0(); if (PL.some(xp => lvl(T, xp) < lvl(cur, xp))) throw new Error('Bu eşiklerle bazı oyuncuların seviyesi düşer; “seviye düşürülmez” seçeneğini işaretle'); }
+    s.cfg.lv = [{n: ((s.cfg.lv || [])[0] || {n: 1}).n + 1, t: JSON.parse(JSON.stringify(T)), plan, keep, at: Date.now(), by: ynMe(s).name}].concat(s.cfg.lv || []).slice(0, 10); ynLog(s, 'Seviye eşikleri yayınlandı v' + s.cfg.lv[0].n, 'seviye', '', plan); }, '🚀 Yeni seviye eşikleri yayınlandı'); };
+ynRefresh();
+</script>
+</body>
+</html>

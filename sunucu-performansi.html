@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunucu Performansı – Oyun Dünyası</title>
+<meta name="description" content="CPU, bellek, disk, gecikme ve servis sağlığı. Alarmı incele ve olay kaydı aç; eşikler ve izleme verileri operasyon ekibine yönlendirilir.">
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="yonetim" data-ym="sunucu">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="yonetim-paneli.html">Yönetim Paneli</a><span class="sep">›</span>Sunucu Performansı</div>
+        <h1><span class="hi">🖥️</span>Sunucu Performansı</h1>
+        <p class="lead">CPU, bellek, disk, gecikme ve servis sağlığı. Alarmı incele ve olay kaydı aç; eşikler ve izleme verileri operasyon ekibine yönlendirilir.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🖥️</span></div>
+      </section>
+      <nav class="panel acct-nav" id="yNav" aria-label="Yönetim menüsü"></nav>
+
+      <div class="grid cols-4" id="stats"></div>
+      <section class="panel"><div class="panel-head"><h2>📈 Son 24 Saat p95 Gecikme (Oyun API)</h2><a class="more" href="sistem-durumu.html">Herkese açık durum sayfası ›</a></div><div id="chart"></div></section>
+      <div id="yr"></div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script src="assets/js/quests.js"></script>
+<script src="assets/js/leaders.js"></script>
+<script src="assets/js/social.js"></script>
+<script src="assets/js/admin.js"></script>
+<script src="assets/js/admin-data.js"></script>
+<script>
+function draw() {
+  ynPage('sunucu', 'yr', {});
+  const S = ynRes(YN, 'sunucu'), avg = k => Math.round(S.reduce((a, s) => a + s[k], 0) / S.length);
+  document.getElementById('stats').innerHTML = statsHTML([['🧠', '%' + avg('cpu'), 'Ortalama CPU'], ['💾', '%' + avg('mem'), 'Ortalama bellek'], ['⏱️', avg('lat') + ' ms', 'Ortalama p95'], ['🚦', S.filter(s => s.st !== 'saglikli').length, 'Alarm / olay']]);
+  const v = Array.from({length: 24}, (_, i) => Math.round(90 + lRng('lat' + i)() * 60 + (i > 19 ? 30 : 0)));
+  document.getElementById('chart').innerHTML = barChart(v, v.map((_, i) => i % 3 ? '' : new Date(NOW - (23 - i) * 36e5).getHours() + ''), 'var(--cyan)', 130);
+}
+ynRefresh();
+</script>
+</body>
+</html>

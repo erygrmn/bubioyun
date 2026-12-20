@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Map Management – Game World</title>
+<meta name="description" content="World map, regions and connection graph. Edit, preview and publish the map; unreachable regions and version migration are checked.">
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="yonetim" data-ym="harita">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span><a href="yonetim-paneli.html" data-orig="Yönetim Paneli">Admin Panel</a><span class="sep">›</span>World Map Management</div>
+        <h1><span class="hi">🗺️</span>World Map Management</h1>
+        <p class="lead" data-orig="Dünya haritası, bölgeler ve bağlantı grafiği. Haritayı düzenle, önizle ve yayınla; erişilemeyen bölge ve sürüm geçişi kontrol edilir.">World map, regions and connection graph. Edit, preview and publish the map; unreachable regions and version migration are checked.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🗺️</span></div>
+      </section>
+      <nav class="panel acct-nav" id="yNav" aria-label="Admin menu"></nav>
+
+      <div id="lock"></div>
+      <div id="main">
+      <div class="grid" style="grid-template-columns:1.5fr 1fr;gap:18px;align-items:start">
+        <section class="panel glow"><div class="panel-head"><h2 data-orig="🗺️ Bağlantı Grafiği (önizleme)">🗺️ Connection Graph (preview)</h2><a class="more" href="bolge-yonetimi.html" data-orig="Bölgeleri düzenle ›">Edit regions ›</a></div><div id="svg"></div></section>
+        <div>
+          <section class="panel"><div class="panel-head"><h2 data-orig="🔍 Kontroller">🔍 Controls</h2></div><div id="chk"></div></section>
+          <section class="panel"><div class="panel-head"><h2 data-orig="🚀 Harita Sürümü">🚀 Map Version</h2></div><div class="kv-list" id="ver"></div>
+            <div class="field" style="margin-top:8px"><label for="note" data-orig="Sürüm notu">Version notu</label><input class="input" id="note" maxlength="120" placeholder="E.g. Added Sky Island"></div>
+            <button type="button" class="btn btn-primary btn-sm" id="pub" data-orig="🚀 Haritayı yayınla">🚀 Publish map</button></section>
+        </div>
+      </div>
+      <section class="panel"><div class="panel-head"><h2 data-orig="🗂️ Yayın Geçmişi">🗂️ Publish History</h2></div><div id="hist"></div></section>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/account.js"></script>
+<script src="../assets/js/world.js"></script>
+<script src="../assets/js/quests.js"></script>
+<script src="../assets/js/leaders.js"></script>
+<script src="../assets/js/social.js"></script>
+<script src="../assets/js/admin.js"></script>
+<script src="../assets/js/admin-data.js"></script>
+<script>
+function G() { const B = ynRes(YN, 'bolge'), E = B.flatMap(b => String(b.pre || '').split(',').map(x => x.trim()).filter(Boolean).map(p => [p, b.id])); return {B, E, g: ynGraph(B.map(b => b.id), E, B.filter(b => !b.pre).map(b => b.id))}; }
+function draw() {
+  const ok = ynCan('dunya');
+  document.getElementById('lock').innerHTML = ok ? '' : `<section class="panel"><div class="empty-state"><span class="e">🔒</span>Bu modül için “${YN_PERMS['dunya']}” yetkisi gerekli. Rolün: <b>${ynRole().name}</b>.</div></section>`;
+  document.getElementById('main').hidden = !ok;
+  if (!ok) return;
+  const {B, E, g} = G(), depth = {}; const d = id => depth[id] != null ? depth[id] : (depth[id] = 0, depth[id] = Math.max(0, ...E.filter(e => e[1] === id).map(e => d(e[0]) + 1)));
+  B.forEach(b => d(b.id)); const cols = {}; B.forEach(b => { (cols[depth[b.id]] = cols[depth[b.id]] || []).push(b); });
+  const pos = {}; Object.entries(cols).forEach(([c, L]) => L.forEach((b, i) => pos[b.id] = [70 + c * 150, 50 + i * 90 + (c % 2) * 20]));
+  const W = 70 + Object.keys(cols).length * 150, H = 40 + Math.max(...Object.values(cols).map(L => L.length)) * 90 + 20;
+  document.getElementById('svg').innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-height:420px">${E.filter(e => pos[e[0]] && pos[e[1]]).map(([a, b]) => `<line x1="${pos[a][0]}" y1="${pos[a][1]}" x2="${pos[b][0]}" y2="${pos[b][1]}" stroke="rgba(34,227,255,.6)" stroke-width="3"/>`).join('')}${B.map(b => { const [x, y] = pos[b.id], bad = g.unreachable.includes(b.id); return `<g><circle cx="${x}" cy="${y}" r="26" fill="${bad ? '#5a1d2c' : b.st === 'gizli' ? '#3a2f8a' : b.st === 'taslak' ? '#333' : '#1d4a5a'}" stroke="${bad ? '#ff4d6d' : '#22e3ff'}" stroke-width="2"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-size="20">${esc(b.theme.split(' ')[0])}</text><text x="${x}" y="${y + 44}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${esc(b.name)}</text></g>`; }).join('')}</svg>`;
+  const off = B.filter(b => b.games.split(',').some(x => { const o = ynRow1('oyun', x.trim()); return !o || o.st !== 'yayinda'; }));
+  document.getElementById('chk').innerHTML = `<ul class="check-list">${[[!g.cycles.length, g.cycles.length ? 'Döngü: ' + g.cycles[0] : 'Ön koşullarda döngü yok'], [!g.unreachable.length, g.unreachable.length ? 'Erişilemeyen bölge: ' + g.unreachable.map(id => ynRow1('bolge', id).name).join(', ') : 'Bütün bölgelere başlangıçtan erişilebiliyor'], [!off.length, off.length ? 'Yayında olmayan oyun içeren bölge: ' + off.map(b => b.name).join(', ') : 'Bütün bölge oyunları yayında']].map(x => `<li style="${x[0] ? '' : 'color:var(--red)'}">${x[0] ? '' : '✖ '}${esc(x[1])}</li>`).join('')}</ul>`;
+  const H2 = YN.cfg.map || [], cur = H2[0];
+  document.getElementById('ver').innerHTML = `<div><span>Yayındaki sürüm</span><b>v${cur ? cur.n : 1}</b></div><div><span>Bölge</span><b>${B.length}</b></div><div><span>Bağlantı</span><b>${E.length}</b></div><div><span>Eski kayıtlar</span><b>Oyuncuların açtığı bölgeler korunur</b></div>`;
+  document.getElementById('hist').innerHTML = H2.map(v => `<div class="list-row"><div class="grow"><h4>v${v.n} · ${v.b} bölge</h4><p>${esc(v.note)}</p></div><small class="muted">${esc(v.by)} · ${fmtDT(v.at)}</small></div>`).join('') || '<p class="muted" style="font-weight:700">Henüz yeni sürüm yayınlanmadı.</p>';
+}
+document.getElementById('pub').onclick = () => { const note = document.getElementById('note').value.trim();
+  if (ynTx(s => { ynNeed(s, 'dunya'); const {B, g} = G(); if (g.cycles.length) throw new Error('Döngü var: ' + g.cycles[0]); if (g.unreachable.length) throw new Error('Erişilemeyen bölge varken harita yayınlanamaz'); if (note.length < 5) throw new Error('Sürüm notu yaz');
+    s.cfg.map = [{n: ((s.cfg.map || [])[0] || {n: 1}).n + 1, b: B.length, note, at: Date.now(), by: ynMe(s).name}].concat(s.cfg.map || []).slice(0, 10); ynLog(s, 'Dünya haritası yayınlandı v' + s.cfg.map[0].n, 'harita', '', note); }, '🗺️ Harita yayınlandı')) document.getElementById('note').value = ''; };
+ynRefresh();
+</script>
+</body>
+</html>
