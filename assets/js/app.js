@@ -187,6 +187,7 @@ const NAV = [
   ['arkadaslarim.html','👥','Arkadaşlar','sosyal', '<span class="pill blue">12</span>'],
   ['takimlar.html','🧑‍🤝‍🧑','Takımlar & Klanlar','takim'],
   ['oyun-kayitlarim.html','☁️','Oyun Kayıtlarım','kayit'],
+  ['oyun-editoru.html','🛠️','Oyun Editörü','oyunedit'],
   ['#','⭐','Oyun Geliştirici Paneli'],
   ['istatistiklerim.html','📈','İstatistiklerim','istatistik'],
   ['title','HESABIM'],

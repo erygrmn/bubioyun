@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topluluk Bölüm Detay – Oyun Dünyası</title>
+<meta name="description" content="Bölüm açıklaması, yazarı, puanı ve yorumları. Oyna, değerlendir ya da uygunsuz içeriği bildir.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="oyunedit" data-ed="detay">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="oyun-editoru.html">Oyun Editörü</a><span class="sep">›</span>Topluluk Bölüm Detay</div>
+        <h1><span class="hi">🔎</span>Topluluk Bölüm Detay</h1>
+        <p class="lead">Bölüm açıklaması, yazarı, puanı ve yorumları. Oyna, değerlendir ya da uygunsuz içeriği bildir.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🔎</span></div>
+      </section>
+      <nav class="panel acct-nav" id="eNav" aria-label="Editör menüsü"></nav>
+
+      <div id="root"></div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script src="assets/js/quests.js"></script>
+<script src="assets/js/leaders.js"></script>
+<script src="assets/js/social.js"></script>
+<script src="assets/js/editor.js"></script>
+<script>
+const ID = qs('id');
+let RATE = 0, repOpen = false;
+function draw() {
+  const l = lvById(ID), root = document.getElementById('root');
+  if (!l || l.st === 'inceleme') { root.innerHTML = '<section class="panel"><div class="empty-state"><span class="e">🔎</span>Bölüm bulunamadı. <a href="topluluk-bolumleri.html" style="color:var(--cyan)">Topluluk bölümleri ›</a></div></section>'; return; }
+  if (l.st !== 'yayinda') { root.innerHTML = '<section class="panel"><div class="empty-state"><span class="e">⏸️</span>Bu bölüm yazarı tarafından yayından kaldırıldı veya moderasyonla gizlendi.</div></section>'; return; }
+  const p = ED.plays[l.id], my = ED.ratings[l.id], C = levelComments(l), dist = [5, 4, 3, 2, 1].map(s => Math.round(l.votes * Math.max(0, 1 - Math.abs(avgOf(l) - s) / 2.2) / 2.2)), rep = ED.reports.find(r => r.lv === l.id);
+  root.innerHTML = `<div class="grid" style="grid-template-columns:1.5fr 1fr;gap:18px;align-items:start"><div>
+    <section class="panel glow"><div class="panel-head"><h2>${CATS[l.cat][0]} ${esc(l.n)}</h2><span class="pill purple">${AGES[l.age]}</span></div>
+      <div style="display:flex;justify-content:center;padding:10px 0">${miniMap(l.t, 22)}</div>
+      <p style="font-weight:600">${esc(l.desc || 'Açıklama yok.')}</p>
+      <div class="kv-list" style="margin-top:10px"><div><span>Yazar</span><b>${l.mine ? '🧑 Sen' : `<a href="profil.html?u=${encodeURIComponent(l.a)}" style="color:var(--cyan)">${esc(l.a)}</a>`}</b></div><div><span>Tür</span><b>${CATS[l.cat][1]}</b></div><div><span>Sürüm</span><b>${l.v}</b></div><div><span>Yayın tarihi</span><b>${fmtD(l.at)}</b></div><div><span>Kurallar</span><b>❤️ ${l.lives} can · ${l.time ? '⏱️ ' + l.time + ' sn' : '⏱️ süresiz'}${l.allStars ? ' · ⭐ tüm yıldızlar' : ''}</b></div><div><span>Durum</span><b>✅ Onaylı ve yayında</b></div></div>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><a class="btn btn-primary btn-lg" href="bolum-test.html?l=${l.id}">▶️ Oyna</a>${p ? `<span class="tag">${p.done ? '✔ Bitirdin · en iyi ' + (p.best / 1000).toFixed(1) + ' sn' : p.n + ' deneme'}</span>` : ''}</div></section>
+    <section class="panel"><div class="panel-head"><h2>💬 Yorumlar (${C.length})</h2></div>${C.slice().reverse().map(c => `<div class="list-row"><div class="grow"><h4>${esc(c.a)} <small class="muted">· ${ago(c.at)} · sürüm ${c.v}</small></h4><p>${esc(c.t)}</p></div></div>`).join('') || '<p class="muted" style="font-weight:700">Henüz yorum yok.</p>'}
+      <div style="display:flex;gap:6px;margin-top:10px"><input class="input" id="ct" maxlength="200" placeholder="Yorum yaz…" aria-label="Yorum"><button type="button" class="btn btn-primary" id="cs">Gönder</button></div></section></div>
+    <div><section class="panel"><div class="panel-head"><h2>⭐ Değerlendirme</h2></div><div style="text-align:center"><b style="font-size:34px">${l.votes ? avgOf(l).toFixed(1) : '—'}</b><div style="color:var(--gold);font-size:20px">${stars(avgOf(l))}</div><p class="muted" style="font-weight:700">${l.votes} oy · ▶️ ${fmt(l.plays)} oynanma</p></div>
+      ${dist.map((n, i) => `<div style="display:flex;gap:8px;align-items:center;font-weight:800;font-size:12px"><span>${5 - i}★</span><div class="bar" style="flex:1"><i style="width:${l.votes ? Math.min(100, Math.round(n / Math.max(1, l.votes) * 100)) : 0}%"></i></div></div>`).join('')}
+      ${l.mine ? '<p class="muted" style="font-weight:700;margin-top:8px">Kendi bölümünü puanlayamazsın.</p>' : !p ? '<p class="muted" style="font-weight:700;margin-top:8px">Puan vermek için önce bölümü oyna.</p>' : `<div id="rate" style="font-size:28px;text-align:center;margin-top:8px;cursor:pointer">${[1, 2, 3, 4, 5].map(s => `<span data-r="${s}" role="button" aria-label="${s} yıldız">${s <= (RATE || my || 0) ? '★' : '☆'}</span>`).join('')}</div><p class="muted" style="font-weight:700;text-align:center">${my ? `Puanın: ${my}★ (değiştirebilirsin)` : 'Puanını seç'}</p>`}</section>
+    <section class="panel"><div class="panel-head"><h2>🚩 Bildir</h2></div>${rep ? `<p style="font-weight:700">Bildirimin alındı: <code>${rep.id}</code> · ${rep.why} · ${rep.st}</p>` : repOpen ? `<select class="select" id="rw">${LREASONS.map(r => `<option>${r}</option>`).join('')}</select><textarea class="textarea" id="rn" maxlength="200" placeholder="Ayrıntı (isteğe bağlı)" style="margin-top:6px"></textarea><button type="button" class="btn btn-red btn-block" id="rs" style="margin-top:6px">🚩 Bildirimi gönder</button>` : '<p class="muted" style="font-weight:700">Uygunsuz içerik, hatalı bölüm veya kopya tasarım gördüysen bildir.</p><button type="button" class="btn btn-ghost btn-block" id="ro" style="margin-top:6px">🚩 Bu bölümü bildir</button>'}
+      ${l.mine ? '' : `<a class="btn btn-ghost btn-block" style="margin-top:8px" href="oyuncu-sikayetleri.html?u=${encodeURIComponent(l.a)}">👤 Yazarı şikayet et</a>`}</section></div></div>`;
+}
+document.getElementById('root').onclick = e => { const r = e.target.closest('[data-r]');
+  if (r) { RATE = +r.dataset.r; rateLevel(ID, RATE); }
+  if (e.target.id === 'cs') { if (commentLevel(ID, document.getElementById('ct').value)) document.getElementById('ct').value = ''; }
+  if (e.target.id === 'ro') { repOpen = true; draw(); }
+  if (e.target.id === 'rs') { if (reportLevel(ID, document.getElementById('rw').value, document.getElementById('rn').value)) repOpen = false; } };
+edRefresh();
+</script>
+</body>
+</html>

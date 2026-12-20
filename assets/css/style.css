@@ -695,3 +695,18 @@ h1,h2,h3,h4,.display{font-family:'Baloo 2','Nunito',sans-serif;line-height:1.15}
 .cal .cd{min-height:74px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:inherit;font:inherit;text-align:left;padding:6px;cursor:pointer;display:flex;flex-wrap:wrap;align-content:flex-start;gap:2px}
 .cal .cd b{width:100%;font-size:13px}.cal .cd i{font-style:normal;font-size:15px}.cal .cd i.mine{filter:drop-shadow(0 0 4px #27e07a)}.cal .cd small{font-size:10px;color:var(--muted);font-weight:800}
 .cal .cd.today{border-color:#22e3ff}.cal .cd.on{background:rgba(160,77,255,.25);border-color:#c54dff}
+/* ---- Oyun editörü (173–183) ---- */
+.lgrid{display:grid;grid-template-columns:repeat(var(--w),1fr);gap:3px;padding:8px;border-radius:14px;background:linear-gradient(160deg,#141046,#1d1660);border:1px solid var(--line2);user-select:none}
+.lgrid .lc{aspect-ratio:1;border-radius:6px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-size:clamp(12px,2.2vw,24px);line-height:1;min-width:0;border:1px solid transparent;color:#fff;padding:0}
+.lgrid .lc.w{background:#4a3a8a;border-color:#6a5ab0}
+.lgrid button.lc{cursor:pointer}
+.lgrid button.lc:hover{border-color:var(--cyan)}
+.lgrid .lc.err{outline:2px solid var(--red);outline-offset:-2px}
+.lgrid.mini{gap:1px;padding:3px;border-radius:6px;width:calc(var(--w) * (var(--s) + 1px) + 6px)}
+.lgrid.mini i{display:block;width:var(--s);height:var(--s);border-radius:2px;background:rgba(255,255,255,.07)}
+.lgrid.mini i.mw{background:#6a5ab0}.lgrid.mini i.ms{background:#ffd84a}.lgrid.mini i.mt{background:#ff5a3d}.lgrid.mini i.mg{background:#27e07a}.lgrid.mini i.mp{background:#22e3ff}.lgrid.mini i.mk{background:#c54dff}
+.ped-pal{display:flex;flex-wrap:wrap;gap:6px}
+.ped-pal button{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;border:1px solid var(--line2);background:rgba(10,8,40,.5);color:#fff;font-weight:800;font-size:13px;cursor:pointer}
+.ped-pal button.on{background:var(--grad);border-color:#e0a0ff}
+.ped-hud{display:flex;gap:12px;flex-wrap:wrap;font-weight:800;margin-bottom:8px}
+.ped-pad{display:grid;grid-template-columns:repeat(3,52px);gap:6px;justify-content:center;margin-top:10px}

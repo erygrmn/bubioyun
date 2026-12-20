@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Best Community Designs – Game World</title>
+<meta name="description" content="Popular, highly rated community levels. Pick a period and genre; rankings use valid votes and a minimum sample.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="oyunedit" data-ed="eniyi">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span><a href="oyun-editoru.html" data-orig="Oyun Editörü">Game Editor</a><span class="sep">›</span>Best Community Designs</div>
+        <h1><span class="hi">🏆</span>Best Community Designs</h1>
+        <p class="lead" data-orig="Popüler ve yüksek puanlı topluluk bölümleri. Dönem ve tür seç; sıralama geçerli oylar ve asgari örneklemle hesaplanır.">Popular, highly rated community levels. Pick a period and genre; rankings use valid votes and a minimum sample.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🏆</span></div>
+      </section>
+      <nav class="panel acct-nav" id="eNav" aria-label="Editor menu"></nav>
+
+      <section class="panel"><div class="toolbar"><div class="seg" id="per"></div><div class="seg" id="cat"></div></div></section>
+      <div class="grid" style="grid-template-columns:1.6fr 1fr;gap:18px;align-items:start">
+        <section class="panel glow"><div class="panel-head"><h2 data-orig="🏆 Sıralama">🏆 Standings</h2><span class="more" id="cnt"></span></div><div id="list"></div></section>
+        <div>
+          <section class="panel"><div class="panel-head"><h2 data-orig="📐 Nasıl Hesaplanır?">📐 How Is It Calculated?</h2></div><ul class="check-list"><li data-orig="Yalnız bölümü oynamış oyuncuların puanı geçerlidir">Only ratings from players who played the level count</li><li data-orig="Az oy alan bölümler genel ortalamaya (3,5) doğru çekilir">Levels with few votes are pulled toward the overall average (3.5)</li><li data-orig="Sıralamaya girmek için en az 10 oy gerekir">At least 10 votes are needed to be ranked</li><li data-orig="Yayından kalkan bölümler listeden çıkar">Unpublished levels are removed from the list</li></ul></section>
+          <section class="panel"><div class="panel-head"><h2 data-orig="🔥 En Çok Oynanan">🔥 Most Played</h2></div><div id="pop"></div></section>
+        </div>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/account.js"></script>
+<script src="../assets/js/world.js"></script>
+<script src="../assets/js/quests.js"></script>
+<script src="../assets/js/leaders.js"></script>
+<script src="../assets/js/social.js"></script>
+<script src="../assets/js/editor.js"></script>
+<script>
+let PRD = 'all', CAT = 'all';
+const PRDS = {hafta: 7, ay: 30, all: 0};
+function draw() {
+  const base = visibleLv().filter(l => (CAT === 'all' || l.cat === CAT) && (!PRDS[PRD] || Date.now() - l.at <= PRDS[PRD] * DAY));
+  const ok = base.filter(l => l.votes >= MIN_VOTES).sort((a, b) => bayes(b) - bayes(a)), out = base.length - ok.length;
+  document.getElementById('cnt').textContent = `${ok.length} bölüm${out ? ` · ${out} bölüm yetersiz oy` : ''}`;
+  document.getElementById('list').innerHTML = ok.slice(0, 20).map((l, i) => `<div class="list-row"><span class="rank-num" style="min-width:28px;font-weight:800">${i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1}</span>${miniMap(l.t, 6)}<div class="grow"><h4><a href="topluluk-bolum-detay.html?id=${l.id}">${esc(l.n)}</a></h4><p>${CATS[l.cat][0]} ${CATS[l.cat][1]} · ✍️ ${esc(l.a)} · ${l.votes} oy · ▶️ ${fmt(l.plays)}</p></div><div style="text-align:right"><b style="color:var(--gold)">${bayes(l).toFixed(2)}</b><br><small class="muted">ort. ${avgOf(l).toFixed(1)}</small></div></div>`).join('') || '<div class="empty-state"><span class="e">🏆</span>Bu dönemde yeterli oy alan bölüm yok.</div>';
+  document.getElementById('pop').innerHTML = base.slice().sort((a, b) => b.plays - a.plays).slice(0, 5).map(l => `<div class="list-row"><div class="grow"><h4><a href="topluluk-bolum-detay.html?id=${l.id}">${esc(l.n)}</a></h4><p>▶️ ${fmt(l.plays)} oynanma</p></div></div>`).join('') || '<p class="muted">—</p>';
+}
+seg(document.getElementById('per'), PRD, [['hafta', 'Bu hafta'], ['ay', 'Bu ay'], ['all', 'Tüm zamanlar']], v => { PRD = v; draw(); });
+seg(document.getElementById('cat'), CAT, [['all', 'Tümü']].concat(Object.entries(CATS).map(([k, c]) => [k, c[0] + ' ' + c[1]])), v => { CAT = v; draw(); });
+edRefresh();
+</script>
+</body>
+</html>

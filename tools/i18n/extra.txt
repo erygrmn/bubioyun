@@ -4223,3 +4223,463 @@ Son üyelik iade edildi	Last membership refunded
 Günlük giriş	Daily login
 Ödeme:	Payment:
 Reklam yarıda kaldı: {0}	Ad interrupted: {0}
+# Oyun editörü (173–183)
+1. Bölümünü ızgara üzerinde tasarla	1. Design your level on the grid
+13 yaş altı hesaplar ebeveyn kontrolü açıkken yayın başvurusu yapabilir	Accounts under 13 can submit for publishing only with parental controls on
+1️⃣ Motor	1️⃣ Engine
+2. Test ekranında baştan sona oyna	2. Play it start to finish on the test screen
+2️⃣ Şablon	2️⃣ Template
+3. Testi geçen sürümü incelemeye gönder	3. Send the version that passed the test for review
+3D Yarış Motoru	3D Racing Engine
+4. Onaylanınca topluluk bölümlerinde yayınlanır	4. Once approved, it is published in community levels
+Henüz yorum yok.	No comments yet.
+Uygunsuz içerik, hatalı bölüm veya kopya tasarım gördüysen bildir.	If you see inappropriate content, a broken level or a copied design, report it.
+🚩 Bu bölümü bildir	🚩 Report this level
+Kendi bölümünü puanlayamazsın.	You can't rate your own level.
+Puan vermek için önce bölümü oyna.	Play the level first to rate it.
+Güncel	Current
+Ad en az 3 karakter olmalı	Name must be at least 3 characters
+Aday fikir	Candidate idea
+Altın Yol	Golden Path
+Anahtar Avcısı	Key Hunter
+Anahtar Bulmacası	Key Puzzle
+Anahtarı bul, kapıyı aç.	Find the key, open the door.
+Anahtarı bulmam uzun sürdü 😅	Took me a while to find the key 😅
+Asteroitler arasında kargo taşıyıp teslim süresine karşı yarıştığımız bir oyun.	A game where we haul cargo between asteroids and race against the delivery clock.
+Ateş Çemberi	Ring of Fire
+Ayrıntı (isteğe bağlı)	Details (optional)
+Az oy alan bölümler genel ortalamaya (3,5) doğru çekilir	Levels with few votes are pulled toward the overall average (3.5)
+Açık bir proje yok.	No open projects.
+Açıklama yok.	No description.
+Aşağı	Down
+Başkasının tasarımının kopyası	Copy of someone else's design
+Başlangıç noktası yok	No start point
+Başlık	Title
+Başlık en az 3 karakter olmalı	Title must be at least 3 characters
+Başlık en az 4 karakter olmalı	Title must be at least 4 characters
+Başlık ve açıklama	Title and description
+Bekleyen inceleme	Pending review
+Benzer bir fikir varsa yenisi açılmaz; mevcut fikri destekle	If a similar idea exists, no new one is opened; support the existing idea
+Benzer bir fikir zaten var: “{0}”. Onu destekleyebilir veya yorum yazabilirsin	A similar idea already exists: “{0}”. You can support it or comment on it
+Bildirimin alındı:	Your report was received:
+Bir fikre yalnız bir oy verilebilir; oyunu geri alabilirsin	You can give only one vote per idea; you can take your vote back
+Bir neden seç	Choose a reason
+Bir sonraki geliştirilecek oyunu birlikte seçelim. Aday fikirlere oy ver, sonuçları incele. Her üyenin dönem başına 3 oyu vardır.	Let's pick the next game to build together. Vote for candidate ideas and check the results. Each member has 3 votes per period.
+Bitirme oranı	Completion rate
+Boş Izgara	Empty Grid
+Bu bölüm için açık bir bildirimin var	You already have an open report for this level
+Bu bölüm yazarı tarafından yayından kaldırıldı veya moderasyonla gizlendi.	This level was unpublished by its author or hidden by moderation.
+Bu bölüm şu an yayında değil.	This level is not published right now.
+Bu bölümü ben tasarladım; başkasının içeriğini kopyalamadım.	I designed this level myself; I did not copy anyone else's content.
+Bu bölümün bir sürümü zaten incelemede	A version of this level is already in review
+Bu dönem en fazla	This period you can give at most
+Bu dönem en fazla {0} oy verebilirsin. Önce bir oyunu geri al	You can give at most {0} votes this period. Take back a vote first
+Bu dönemde yeterli oy alan bölüm yok.	No level has enough votes in this period.
+Bu fikir bu dönemin adayları arasında değil	This idea is not among this period's candidates
+Bu filtrede bölüm yok.	No levels for this filter.
+Bu filtrede fikir yok.	No ideas for this filter.
+Bu hafta	This week
+Bu motor henüz desteklenmiyor	This engine is not supported yet
+Bu sürüm henüz bitirilmedi	This version hasn't been completed yet
+Bu sürüm henüz test edilip bitirilmedi	This version hasn't been tested and completed yet
+Bu sürüm zaten yayında	This version is already published
+Buz Koridoru	Ice Corridor
+Bölüm Oluşturucu	Level Builder
+Bölüm Oluşturucu – Oyun Dünyası	Level Builder – Game World
+Bölüm Test Ekranı	Level Test Screen
+Bölüm Test Ekranı – Oyun Dünyası	Level Test Screen – Game World
+Bölüm Yayınlama	Publish Level
+Bölüm Yayınlama – Oyun Dünyası	Publish Level – Game World
+Bölüm adı	Level name
+Bölüm açıklaması, yazarı, puanı ve yorumları. Oyna, değerlendir ya da uygunsuz içeriği bildir.	The level's description, author, rating and comments. Play, rate or report inappropriate content.
+Bölüm bulunamadı	Level not found
+Bölüm bulunamadı.	Level not found.
+Bölüm veya yazar ara…	Search levels or authors…
+Bölüm yayında değil	Level is not published
+Bölüm yayınla ›	Publish level ›
+Bölüm şeması bozuk	Level layout is corrupted
+Bölümde hata var. Önce hata listesindeki sorunları düzelt.	The level has errors. Fix the issues in the error list first.
+Bölümde hata var:	The level has errors:
+Bölümde hiç yıldız yok	The level has no stars
+Bölümde tam 1 tane	Exactly 1 per level
+Bölümlerim	My Levels
+Bölümün adı	Level name
+Bölümünü baştan sona oyna, hataları düzelt. Bitirilen test sonucu bu sürümün yayın başvurusuna bağlanır.	Play your level from start to finish and fix mistakes. A completed test is attached to this version's publishing request.
+Bölümünü topluluğa gönder. Başlık, açıklama, tür ve yaş etiketi gir; içerik ve oynanabilirlik onayından sonra yayınlanır.	Send your level to the community. Enter a title, description, genre and age rating; it is published after content and playability approval.
+Can sayısı	Lives
+Can sayısı 1–5 arasında olmalı	Lives must be between 1 and 5
+Canların bitti	You ran out of lives
+Denizaltıyla derinlere inip canlıları keşfettiğimiz eğitici macera.	An educational adventure where we dive deep in a submarine and discover sea life.
+Dolambaç	Winding Way
+Doğru kelimeleri bularak binalar diktiğin bir şehir kurma oyunu.	A city-building game where you put up buildings by finding the right words.
+Duvarlarla dolambaçlı yol	A winding path of walls
+Editör menüsü	Editor menu
+Editör seviye	The editor unlocks at level
+Editör seviye {0}’te açılır (şu an {1})	The editor unlocks at level {0} (you are {1})
+Editöre git ›	Go to editor ›
+Ejder İni	Dragon's Lair
+En fazla 20 taslağın olabilir	You can have at most 20 drafts
+En fazla 20 taslağın olabilir. Önce birini sil	You can have at most 20 drafts. Delete one first
+En iyi süre	Best time
+En iyi tasarımlar ›	Best designs ›
+En yüksek puan	Highest rated
+En çok 2 dakikada bir otomatik sürüm oluşur	An automatic version is made at most every 2 minutes
+En çok oynanan	Most played
+En İyi Topluluk Tasarımları	Best Community Designs
+En İyi Topluluk Tasarımları – Oyun Dünyası	Best Community Designs – Game World
+En İyiler	Top Picks
+Engel Koşusu	Obstacle Run
+Eğitici bir yanı da olabilir.	It could have an educational side too.
+Fikir yoruma açık değil	This idea is not open for comments
+Fikirler yayınlanmadan önce içerik denetiminden geçer	Ideas go through a content check before they are published
+Gece Bahçesi	Night Garden
+Geçersiz puan	Invalid rating
+Geçilemez blok	Impassable block
+Geçmişe ve geleceğe gidip aynı odayı farklı zamanlarda çözdüğümüz bulmacalar.	Puzzles where we travel to the past and future and solve the same room in different times.
+Gizli Kapı	Hidden Door
+Grafikleri renkli olursa süper olur.	Colourful graphics would be great.
+Günde en fazla 3 fikir	At most 3 ideas per day
+Günde en fazla 3 fikir gönderebilirsin	You can send at most 3 ideas per day
+Harika fikir, kesin oynarım!	Great idea, I'd definitely play it!
+Hata yok	No errors
+Hazine Mağarası	Treasure Cave
+Hedef için tüm yıldızlar gerekli	All stars needed to finish
+Hedef noktası yok	No goal point
+Hedefe başlangıçtan ulaşılamıyor	The goal can't be reached from the start
+Hedefe ulaşınca sonucun kaydedilir.	Your result is saved when you reach the goal.
+Henüz başvurun yok.	You have no submissions yet.
+Henüz projen yok.	You have no projects yet.
+Henüz puan yok	No ratings yet
+Henüz test yok	No test yet
+Her kapı için bir anahtar gerekir	Each door needs a key
+Her üye dönem başına en fazla 3 oy verir	Each member gives at most 3 votes per period
+Hesap yetkisi	Account permission
+Izgara Motoru 1.2	Grid Engine 1.2
+Izgaraya nesne yerleştirerek bölümünü tasarla. Başlangıç ve hedef noktasını koy, kuralları ayarla; şema ve limitler anında denetlenir.	Design your level by placing objects on the grid. Set the start and goal, adjust the rules; layout and limits are checked instantly.
+Kalan oy hakkın	Votes left
+Kalan süre	Time left
+Kapı	Door
+Kapıyı açacak anahtarı bul	Find the key that opens the door
+Kareye tıkla veya sürükle. Aynı nesneye tekrar tıklamak siler. Başlangıç ve hedef taşınır.	Click or drag over squares. Clicking the same object again erases it. Start and goal are moved.
+Kategori seç	Choose a category
+Kategori seç…	Choose a category…
+Kayıp Koridor	Lost Corridor
+Kelime Şehri	Word City
+Kendi bölümünü puanlayamazsın	You can't rate your own level
+Kendi fikrine oy veremezsin	You can't vote for your own idea
+Kendi oyun bölümlerini tasarla. Editör araçları, şablonlar ve projelerin burada; yeni bir bölüm projesi aç.	Design your own game levels. Editor tools, templates and your projects are here; start a new level project.
+Kristal Mağara	Crystal Cave
+Kristal Oda	Crystal Room
+Kule Kaçışı	Tower Escape
+Kum Saati	Hourglass
+Kıvılcım Yolu	Spark Road
+Lav Nehri	Lava River
+Mini Futbol Menajeri	Mini Football Manager
+Motor desteklenmiyor	Engine not supported
+Müziğin ritmine göre zıplayıp kaydığımız koşu oyunu.	A runner where we jump and slide to the beat of the music.
+Neon Yol	Neon Road
+Nesne sınırı aşıldı (	Object limit exceeded (
+Nesne sınırı aşıldı ({0}/{1})	Object limit exceeded ({0}/{1})
+Ok tuşları / WASD ya da alttaki düğmelerle hareket et.	Move with the arrow keys / WASD or the buttons below.
+Okyanus Keşfi	Ocean Discovery
+Oluşturduğum Bölümler	Levels I Created
+Oluşturduğum Bölümler – Oyun Dünyası	Levels I Created – Game World
+Oluşturucuda her değişiklik otomatik kaydedilir	Every change in the builder is saved automatically
+Ortalama puan	Average rating
+Oylama dönemi bitti	The voting period is over
+Oylama her ayın sonunda kapanır, kazanan geliştirme listesine alınır	Voting closes at the end of each month; the winner goes on the development list
+Oylama {0} tarihinde kapanır	Voting closes on {0}
+Oylamaya çıkan adaylar	Candidates up for vote are on the
+Oynanamıyor / hatalı	Unplayable / broken
+Oyun Editörü	Game Editor
+Oyun Editörü – Oyun Dünyası	Game Editor – Game World
+Oyun Fikirleri	Game Ideas
+Oyun Fikirleri – Oyun Dünyası	Game Ideas – Game World
+Oyun Oylama	Game Vote
+Oyun Oylama – Oyun Dünyası	Game Vote – Game World
+Oyun geri alındı	Vote taken back
+Oyunculara bölümünü anlat (en fazla 200 karakter)	Tell players about your level (max 200 characters)
+Oyuncuların tasarladığı bölümler. Türe göre filtrele, puana göre sırala ve oyna. Yalnız onaylanmış içerik görünür.	Levels designed by players. Filter by genre, sort by rating and play. Only approved content is shown.
+Oyunun nasıl oynanacağını anlat (en az 20 karakter)	Describe how the game would be played (at least 20 characters)
+Parça birleştirip robot yapan, sonra pistte yarıştıran oyun.	A game where you build robots from parts, then race them on a track.
+Pist tasarımı (yakında)	Track design (coming soon)
+Platform Motoru	Platform Engine
+Platforma gelmesini istediğin oyunları öner. Fikrini gönder, başkalarının fikirlerine yorum yaz; en iyi fikirler oylamaya çıkar.	Suggest games you'd like on the platform. Send your idea and comment on others'; the best ideas go to a vote.
+Popüler ve yüksek puanlı topluluk bölümleri. Dönem ve tür seç; sıralama geçerli oylar ve asgari örneklemle hesaplanır.	Popular, highly rated community levels. Pick a period and genre; rankings use valid votes and a minimum sample.
+Puan vermek için önce bölümü oyna	Play the level first to rate it
+Puanın:	Your rating:
+Puanın: {0}★ (değiştirebilirsin)	Your rating: {0}★ (you can change it)
+Puanını seç	Choose your rating
+Raporunu görmek için bir bölüm seç.	Select a level to see its report.
+Ritim Koşucusu	Rhythm Runner
+Rüzgâr Geçidi	Wind Pass
+Sağ	Right
+Sessiz Oda	Silent Room
+Sihirli Kapı	Magic Door
+Sol	Left
+Son 10 sürüm saklanır; eski sürüme dönmek yeni sürüm oluşturur	The last 10 versions are kept; restoring an old version creates a new one
+Son Adım	Final Step
+Son kısım biraz zor ama güzel.	The last part is a bit hard but nice.
+Sonuç	Result
+Süre 15–300 saniye arasında olmalı	Time must be between 15 and 300 seconds
+Süre doldu	Time's up
+Süre sınırı (sn, 0 = yok)	Time limit (s, 0 = none)
+Sürüm bulunamadı	Version not found
+Sürüm {0} bitirildi	Version {0} completed
+Sürüm {0} · {1}	Version {0} · {1}
+Sürüm {0} · {1} · {2}	Version {0} · {1} · {2}
+Sürüm {0}{1}	Version {0}{1}
+Sürümlerini görmek için bir taslak seç.	Select a draft to see its versions.
+Sıralamaya girmek için en az 10 oy gerekir	At least 10 votes are needed to be ranked
+Takımını kur, antrenman yap, kısa maçlarda taktik seç.	Build your team, train, and pick tactics in short matches.
+Tasarım harika, devamı gelsin.	Great design, make more!
+Taslak	Draft
+Taslak ara	Search drafts
+Taslak ara…	Search drafts…
+Taslak bulunamadı	Draft not found
+Taslak yok	No drafts
+Taslak yok.	No drafts.
+Taslaklarım	My Drafts
+Taslaklarım – Oyun Dünyası	My Drafts – Game World
+Taslakların yalnız sana aittir, başkası göremez	Your drafts are yours alone; no one else can see them
+Taslağın ve yayındaki sürüm ayrı tutulur. Taslağı düzenlemek yayındaki bölümü değiştirmez; yeni sürümü test edip yeniden göndermen gerekir.	Your draft and the published version are kept separate. Editing the draft doesn't change the live level; you need to test the new version and submit it again.
+Taş Labirent	Stone Maze
+Test (sandbox)	Test (sandbox)
+Test edilecek bölüm yok.	No level to test.
+Test edilen sürüm	Tested version
+Toplam oy	Total votes
+Toplam oynanma	Total plays
+Topluluk Bölüm Detay	Community Level Details
+Topluluk Bölüm Detay – Oyun Dünyası	Community Level Details – Game World
+Topluluk Bölümleri	Community Levels
+Topluluk Bölümleri – Oyun Dünyası	Community Levels – Game World
+Topluluk bölümleri ›	Community levels ›
+Topluluk bölümü	Community level
+Tuzaklar arasında yol bul	Find a way between the traps
+Tuzaklar çok sıkışık olmuş.	The traps are packed too tightly.
+Tuzaklara dikkat!	Watch out for traps!
+Tüm taslaklar ›	All drafts ›
+Tüm yıldızlar gerekli seçili ama bölümde yıldız yok	"All stars required" is on but the level has no stars
+Tür seç	Choose a genre
+Uygunsuz başlık veya açıklama	Inappropriate title or description
+Uzay Kargo Pilotu	Space Cargo Pilot
+Yalnız başlangıç ve hedef	Start and goal only
+Yalnız bir başlangıç noktası olabilir	There can be only one start point
+Yalnız bir hedef olabilir	There can be only one goal
+Yalnız bölümü oynamış oyuncuların puanı geçerlidir	Only ratings from players who played the level count
+Yan bakışlı zıplama oyunları (yakında)	Side-view jumping games (coming soon)
+Yayın başvurusu için bölümü bu sürümde baştan sona bitirmelisin. Taslak değişirse test yenilenmelidir.	To submit for publishing you must finish this version from start to end. If the draft changes, the test must be redone.
+Yayın başvurusu yapabilirsin	You can submit for publishing
+Yayın onaylarını işaretle	Tick the publishing confirmations
+Yayına gönderdiğin bölümler, durumları ve sürümleri. Düzenle, yayından çek veya oynanma raporunu incele.	Levels you submitted, their status and versions. Edit, unpublish or check the play report.
+Yayına uygun	Ready to publish
+Yayında	Live
+Yayında bölüm bulunamadı	No live level found
+Yayında veya incelemede olan bölümün taslağı silinemez	The draft of a live or in-review level can't be deleted
+Yayındaki sürüm	Live version
+Yayındaki sürüm {0} → yeni sürüm {1} gönderilecek	Live version {0} → new version {1} will be submitted
+Yayından kalkan bölümler listeden çıkar	Unpublished levels are removed from the list
+Yayınla	Publish
+Yayınlanmamış tasarımların. Taslak adı, sürüm ve son değişiklik; taslağı aç, çoğalt, sil ya da eski bir sürüme dön.	Your unpublished designs. Draft name, version and last change; open, duplicate or delete a draft, or go back to an older version.
+Yaş etiketi	Age rating
+Yaş etiketi seç	Choose an age rating
+Yaş etiketi yanlış	Wrong age rating
+Yeni bölüm	New level
+Yeni proje aç ›	Start new project ›
+Yeniden adlandır	Rename
+Yorum en fazla 200 karakter	Comments can be at most 200 characters
+Yorum çok kısa	Comment too short
+Yukarı	Up
+Yukarıdan bakışlı, kare kare ilerlenen bölümler	Top-down levels you move through square by square
+Yılan Patika	Snake Trail
+Yıldız	Star
+Yıldız Yağmuru	Star Shower
+Yıldızlar, anahtar ve kapı	Stars, key and door
+Yıldızları topla ve hedefe ulaş.	Collect the stars and reach the goal.
+Zaman Yolcusu Bulmacaları	Time Traveller Puzzles
+bir bölüm.	level.
+bölüm yetersiz oy	levels with too few votes
+gönderilecek	will be submitted
+gösteriliyor. Tasarımların yalnız bu tarayıcıda saklanır.	is shown. Your designs are saved only in this browser.
+kısa	short
+orta uzunlukta	medium-length
+oy hakkı	votes
+oy verebilirsin. Önce bir oyunu geri al	votes. Take back a vote first
+oyla kazandı · geliştirme tamamlandı	votes won · development complete
+sayfasında	page
+sn kaldı	s left
+sınırı aşıldı (	limit exceeded (
+tarihinde kapanır	closes on
+türünde,	genre,
+uygun.	suitable.
+yayında	live
+yıldıza ulaşılamıyor	stars can't be reached
+yıldıza ulaşılamıyor (tüm yıldızlar gerekli)	stars can't be reached (all stars required)
+{0} bölüm{1}	{0} levels{1}
+{0} oyla kazandı · geliştirme tamamlandı	Won with {0} votes · development complete
+{0} sınırı aşıldı ({1}/{2})	{0} limit exceeded ({1}/{2})
+{0} türünde, {1} bir bölüm. {2}	A {1} {0} level. {2}
+{0} yıldıza ulaşılamıyor	{0} stars can't be reached
+{0} yıldıza ulaşılamıyor (tüm yıldızlar gerekli)	{0} stars can't be reached (all stars required)
+{0} · Sürüm {1}	{0} · Version {1}
+Taslakta yeni sürüm var	Draft has a newer version
+· Son değişiklik	· Last change
+· Sürüm	· Version
+· moderasyon inceliyor	· under moderation review
+· taslak sürümü	· draft version
+· yayın sürümü	· published version
+· yayın sürümü {0}{1}	· published version {0}{1}
+· {0} bölüm yetersiz oy	· {0} levels with too few votes
+· ⭐ tüm yıldızlar	· ⭐ all stars
+Çekilen	Withdrawn
+Çifte Kilit	Double Lock
+Çiftlik Ticareti	Farm Trade
+Çok eğlenceliydi!	So much fun!
+Çok hızlı yorum yapıyorsun, biraz bekle	You're commenting too fast, wait a bit
+Çok oyunculu modu da olsun.	It should have multiplayer too.
+Çok tuzak ve tek can: bölüm çok zor olabilir	Many traps and one life: the level may be too hard
+Örn: Kristal Mağara	E.g. Crystal Cave
+Örn: Uzay Kargo Pilotu	E.g. Space Cargo Pilot
+Ürünlerini pazarda satıp çiftliğini büyüttüğün strateji.	A strategy game where you sell your produce at the market and grow your farm.
+Üç denemede bitirdim.	Finished it in three tries.
+örnek bir oyuncunun editörü	a sample player's editor
+İlk Labirentim	My First Maze
+İlk tasarımım, kolay bir labirent.	My first design, an easy maze.
+İlk yayın	First release
+İncelemedeki Bölüm	Level in Review
+İçerik denetimi:	Content check:
+Şablon bulunamadı	Template not found
+Şema ve limitler	Layout and limits
+’te açılır (şu an	(you are
+ℹ️ Sürümler	ℹ️ Versions
+→ yeni sürüm	→ new version
+↩️ Bu sürüme dön	↩️ Go back to this version
+↩️ Geri yüklendi	↩️ Restored
+↩️ Sürüm geri yüklendi (yeni sürüm olarak)	↩️ Version restored (as a new version)
+↶ Geri al	↶ Undo
+⏱️ süresiz	⏱️ no time limit
+⏳ İncelemede	⏳ In review
+⏸️ Bölüm yayından çekildi	⏸️ Level unpublished
+⏸️ Yayından çek	⏸️ Unpublish
+⏸️ Yayından çekildi	⏸️ Unpublished
+▶️ Bölüm	▶️ Level
+● Kaydediliyor…	● Saving…
+★ (değiştirebilirsin)	★ (you can change it)
+⚠️ Benzer fikir var:	⚠️ Similar idea exists:
+⚠️ Editör verilerin başka bir sekmede değişti. Güncel hali yüklendi, tekrar dene.	⚠️ Your editor data changed in another tab. The latest version was loaded, try again.
+⚠️ Kaydedilemedi	⚠️ Couldn't save
+✅ Bitirildi	✅ Completed
+✅ Bölümü bitirdin (	✅ You finished the level (
+✅ Bölümü bitirdin ({0} sn).	✅ You finished the level ({0} s).
+✅ Onaylı ve yayında	✅ Approved and live
+✅ Test geçti	✅ Test passed
+✅ Test geçti. Bu sürüm yayına gönderilebilir	✅ Test passed. This version can be submitted for publishing
+✅ Yayında	✅ Live
+✅ bu sürüm test edildi	✅ this version was tested
+✅ Ön Kontrol	✅ Pre-check
+✋ Elle kaydedildi	✋ Saved manually
+✍️ Fikir Gönder	✍️ Send an Idea
+✏️ Ad güncellendi	✏️ Name updated
+✏️ Aç	✏️ Open
+✏️ Oluşturucuda düzelt	✏️ Fix in builder
+✔ Bitirdin · en iyi	✔ Completed · best
+✔ Bölüm geçerli: başlangıçtan hedefe ulaşılabiliyor.	✔ Level is valid: the goal can be reached from the start.
+✔ Evet	✔ Yes
+✔ Hesabın editörü kullanabilir (seviye	✔ Your account can use the editor (level
+✔ Hesabın editörü kullanabilir (seviye {0}). En fazla 20 taslak tutulur.	✔ Your account can use the editor (level {0}). Up to 20 drafts are kept.
+✔ Otomatik kaydedildi	✔ Autosaved
+✔ Oy verdin (geri al)	✔ Voted (take back)
+✔ Şema ve limit hatası yok.	✔ No layout or limit errors.
+✖ Bitirilemedi:	✖ Not completed:
+✖ Bu motor henüz desteklenmiyor	✖ This engine is not supported yet
+✖ Bu sürüm bitirilmeli	✖ This version must be completed
+✨ Yeni oyunlar	✨ New games
+⭐ Değerlendir	⭐ Rate
+⭐ Değerlendirme	⭐ Rating
+⭐ Puanın kaydedildi	⭐ Your rating was saved
+⭐ Önce tüm yıldızları topla (	⭐ Collect all the stars first (
+⭐ Önce tüm yıldızları topla ({0}/{1})	⭐ Collect all the stars first ({0}/{1})
+🆕 Yeni Bölüm Projesi	🆕 New Level Project
+🆕 Yeni bölüm projesi açıldı	🆕 New level project started
+🆕 Yeni proje	🆕 New project
+🌍 Topluluk sayfası	🌍 Community page
+🏁 Bitirme Kontrolü	🏁 Completion Check
+🏆 Geçen Dönemin Kazananı	🏆 Last Period's Winner
+🐞 Hata Listesi	🐞 Error List
+👤 Yazarı şikayet et	👤 Report the author
+💡 Fikir gönder	💡 Send an idea
+💡 Fikirler	💡 Ideas
+💡 Fikri gönder	💡 Submit idea
+💡 Fikrin alındı. İçerik denetiminden sonra yayınlanır	💡 Your idea was received. It will be published after a content check
+💬 Yoruma açık	💬 Open for comments
+💬 Yorumlar	💬 Comments
+💬 Yorumun eklendi	💬 Your comment was added
+💾 Otomatik	💾 Auto
+💾 Otomatik Kayıt	💾 Autosave
+💾 Sürüm kaydedildi	💾 Version saved
+💾 Sürüm olarak kaydet	💾 Save as version
+📄 Taslak çoğaltıldı	📄 Draft duplicated
+📄 Çoğalt	📄 Duplicate
+📊 Rapor	📊 Report
+📐 Nasıl Hesaplanır?	📐 How Is It Calculated?
+📜 Oylama Kuralları	📜 Voting Rules
+📝 Son Projelerin	📝 Your Recent Projects
+📝 Taslaklar	📝 Drafts
+📝 Taslaklarım	📝 My Drafts
+📤 Bölüm incelemeye gönderildi. İçerik ve oynanabilirlik onayından sonra yayınlanır	📤 Level sent for review. It will be published after content and playability approval
+📤 Bölüm yeniden incelemeye gönderildi	📤 Level resubmitted for review
+📤 Yayın Başvurusu	📤 Publishing Request
+📤 Yayına gönder	📤 Submit for publishing
+📤 Yeni sürümü gönder	📤 Submit new version
+📤 Yeniden yayınla	📤 Republish
+📤 İncelemeye gönder	📤 Send for review
+📬 Başvurularım	📬 My Submissions
+📬 İnceleme sonucu geldi	📬 Review result is in
+📮 Öneri ve geri bildirim	📮 Suggestions and feedback
+🔁 Baştan başla	🔁 Start over
+🔥 En Çok Oynanan	🔥 Most Played
+🔥 Tuzak! Bir can kaybettin	🔥 Trap! You lost a life
+🕘 Sürüm Geçmişi	🕘 Version History
+🗂️ Bölümlerim	🗂️ My Levels
+🗂️ Eski sürüm	🗂️ Old version
+🗑️ Taslak silindi	🗑️ Draft deleted
+🗳️ Adaylar	🗳️ Candidates
+🗳️ Oy ver	🗳️ Vote
+🗳️ Oylamada	🗳️ In voting
+🗳️ Oyun kaydedildi	🗳️ Your vote was saved
+🗺️ Nasıl Çalışır?	🗺️ How It Works
+🚩 Bildirimi gönder	🚩 Send report
+🚩 Bildirimin alındı. Moderasyon ekibi inceleyecek	🚩 Your report was received. The moderation team will review it
+🚪 Kapı kilitli. Önce bir anahtar bul	🚪 The door is locked. Find a key first
+🛠️ Projeyi aç	🛠️ Open project
+🛡️ Kurallar	🛡️ Rules
+🛡️ Topluluk bölümleri yayınlanmadan önce içerik ve oynanabilirlik denetiminden geçer. Yaş etiketin uygun değilse veya yazarı engellediysen bölüm listede görünmez.	🛡️ Community levels pass content and playability checks before they are published. If the age rating doesn't suit you or you blocked the author, the level is not listed.
+🧑 Sen	🧑 You
+🧪 Test	🧪 Test
+🧪 Test bekliyor	🧪 Awaiting test
+🧪 Test edilmedi	🧪 Not tested
+🧪 Test et	🧪 Test
+🧪 test bekliyor	🧪 awaiting test
+🧰 Editör Araçları	🧰 Editor Tools
+zorlu	challenging
+{0} oy	{0} votes
+{0} oy · %{1}	{0} votes · {1}%
+{0} can	{0} lives
+⭐ tüm yıldızlar	⭐ all stars
+▶️ Oyna	▶️ Play
+yayın sürümü {0}	published version {0}
+· yayın sürümü {0}	· published version {0}
+taslak sürümü {0}	draft version {0}
+{0} oynanma	{0} plays
+{0} deneme	{0} tries
+{0} yıldız	{0} stars
+{0},{1} Boş	{0},{1} Empty
+{0},{1} Duvar	{0},{1} Wall
+{0},{1} Başlangıç	{0},{1} Start
+{0},{1} Hedef	{0},{1} Goal
+{0},{1} Yıldız	{0},{1} Star
+{0},{1} Tuzak	{0},{1} Trap
+{0},{1} Anahtar	{0},{1} Key
+{0},{1} Kapı	{0},{1} Door
+Son değişiklik {0}	Last change {0}
+Labirent	Maze

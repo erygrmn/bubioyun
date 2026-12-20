@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bölüm Oluşturucu – Oyun Dünyası</title>
+<meta name="description" content="Izgaraya nesne yerleştirerek bölümünü tasarla. Başlangıç ve hedef noktasını koy, kuralları ayarla; şema ve limitler anında denetlenir.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="oyunedit" data-ed="olustur">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="oyun-editoru.html">Oyun Editörü</a><span class="sep">›</span>Bölüm Oluşturucu</div>
+        <h1><span class="hi">🧱</span>Bölüm Oluşturucu</h1>
+        <p class="lead">Izgaraya nesne yerleştirerek bölümünü tasarla. Başlangıç ve hedef noktasını koy, kuralları ayarla; şema ve limitler anında denetlenir.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🧱</span></div>
+      </section>
+      <nav class="panel acct-nav" id="eNav" aria-label="Editör menüsü"></nav>
+
+      <div id="root"></div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script src="assets/js/quests.js"></script>
+<script src="assets/js/leaders.js"></script>
+<script src="assets/js/social.js"></script>
+<script src="assets/js/editor.js"></script>
+<script>
+const D0R = draftOf(qs('id')) || ED.drafts[0];
+let L = D0R ? JSON.parse(JSON.stringify(D0R.data)) : null, TOOL = '#', drag = false, tmr = null, undo = [];
+function autosave() { clearTimeout(tmr); tmr = setTimeout(() => { saveDraft(D0R.id, L, 'oto'); }, 1200); document.getElementById('sv').textContent = '● Kaydediliyor…'; }
+function put(i) {
+  const c = L.t[i]; let ch = TOOL;
+  if (c === ch) ch = '.';
+  if ((ch === 'S' || ch === 'G') && L.t.includes(ch)) { const j = L.t.indexOf(ch); L.t = L.t.slice(0, j) + '.' + L.t.slice(j + 1); }
+  undo.push(L.t); undo = undo.slice(-30);
+  L.t = L.t.slice(0, i) + ch + L.t.slice(i + 1); autosave(); paint();
+}
+function paint() {
+  const v = validate(L);
+  document.getElementById('grid').innerHTML = [...L.t].map((c, i) => `<button type="button" class="lc${c === '#' ? ' w' : ''}" data-i="${i}" aria-label="${i % LW + 1},${Math.floor(i / LW) + 1} ${TILES[c][1]}">${TILES[c][0]}</button>`).join('');
+  document.getElementById('chk').innerHTML = (v.E.map(e => `<div class="list-row"><span>❌</span><div class="grow"><h4>${e}</h4></div></div>`).join('') + v.W.map(e => `<div class="list-row"><span>⚠️</span><div class="grow"><h4>${e}</h4></div></div>`).join('')) || '<p style="font-weight:800;color:var(--green)">✔ Bölüm geçerli: başlangıçtan hedefe ulaşılabiliyor.</p>';
+  const obj = L.t.length - cnt(L.t, '.');
+  document.getElementById('cnt').innerHTML = Object.entries(TILES).filter(([c]) => c !== '.').map(([c, t]) => `<span class="tag">${t[0]} ${cnt(L.t, c)}${t[2] ? '/' + t[2] : ''}</span>`).join(' ') + ` <span class="tag">Σ ${obj}/${MAX_OBJ}</span>`;
+  const d = draftOf(D0R.id);
+  document.getElementById('test').className = 'btn btn-' + (v.ok ? 'primary' : 'ghost');
+  document.getElementById('ver').textContent = `Sürüm ${d.v} · ${testOk(d) ? '✅ bu sürüm test edildi' : '🧪 test bekliyor'}`;
+}
+function draw() {
+  const root = document.getElementById('root');
+  if (!D0R) { root.innerHTML = '<section class="panel"><div class="empty-state"><span class="e">🧱</span>Açık bir proje yok. <a href="oyun-editoru.html" style="color:var(--cyan)">Yeni proje aç ›</a></div></section>'; return; }
+  if (document.getElementById('grid')) { paint(); return; }
+  root.innerHTML = `<div class="grid" style="grid-template-columns:1.7fr 1fr;gap:18px;align-items:start"><div>
+    <section class="panel glow"><div class="panel-head"><h2>✏️ ${esc(D0R.name)}</h2><span class="more" id="ver"></span></div>
+      <div class="ped-pal" id="pal">${Object.entries(TILES).map(([c, t]) => `<button type="button" data-tool="${c}" class="${c === TOOL ? 'on' : ''}">${t[0] || '🧽'} ${c === '.' ? 'Silgi' : t[1]}</button>`).join('')}</div>
+      <div class="lgrid" id="grid" style="--w:${LW};margin-top:10px"></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px" id="cnt"></div>
+      <p class="muted" style="font-weight:700;margin-top:6px">Kareye tıkla veya sürükle. Aynı nesneye tekrar tıklamak siler. Başlangıç ve hedef taşınır.</p></section></div>
+    <div><section class="panel"><div class="panel-head"><h2>⚙️ Kurallar</h2></div>
+      <div class="field"><label for="time">Süre sınırı (sn, 0 = yok)</label><input class="input" type="number" id="time" min="0" max="300" step="5" value="${L.time}"></div>
+      <div class="field"><label for="lives">Can sayısı</label><input class="input" type="number" id="lives" min="1" max="5" value="${L.lives}"></div>
+      <label class="check" style="display:flex;gap:8px;font-weight:700;margin-top:6px"><input type="checkbox" id="all" ${L.allStars ? 'checked' : ''}> Hedef için tüm yıldızlar gerekli</label></section>
+    <section class="panel"><div class="panel-head"><h2>🔍 Denetim</h2></div><div id="chk"></div></section>
+    <section class="panel"><div style="display:grid;gap:8px"><span class="muted" style="font-weight:800" id="sv">✔ Kaydedildi</span><button type="button" class="btn btn-ghost" id="undo">↶ Geri al</button><button type="button" class="btn btn-ghost" id="save">💾 Sürüm olarak kaydet</button><a class="btn btn-primary" id="test" href="bolum-test.html?id=${D0R.id}">🧪 Test et</a><a class="btn btn-ghost" href="taslaklarim.html">📝 Taslaklarım</a></div></section></div></div>`;
+  const g = document.getElementById('grid');
+  g.onpointerdown = e => { const b = e.target.closest('[data-i]'); if (!b) return; drag = true; put(+b.dataset.i); };
+  g.onpointerover = e => { if (!drag || TOOL === 'S' || TOOL === 'G') return; const b = e.target.closest('[data-i]'); if (b && L.t[+b.dataset.i] !== TOOL) put(+b.dataset.i); };
+  addEventListener('pointerup', () => drag = false);
+  document.getElementById('pal').onclick = e => { const b = e.target.closest('[data-tool]'); if (!b) return; TOOL = b.dataset.tool; document.querySelectorAll('#pal button').forEach(x => x.classList.toggle('on', x === b)); };
+  ['time', 'lives'].forEach(k => document.getElementById(k).onchange = e => { L[k] = Math.round(+e.target.value || 0); autosave(); paint(); });
+  document.getElementById('all').onchange = e => { L.allStars = e.target.checked; autosave(); paint(); };
+  document.getElementById('undo').onclick = () => { if (!undo.length) return toast('Geri alınacak adım yok'); L.t = undo.pop(); autosave(); paint(); };
+  document.getElementById('save').onclick = () => { clearTimeout(tmr); saveDraft(D0R.id, L, 'elle'); };
+  paint();
+}
+const _sd = saveDraft; saveDraft = (...a) => { const r = _sd(...a); const s = document.getElementById('sv'); if (s) s.textContent = r ? '✔ Otomatik kaydedildi ' + new Date().toLocaleTimeString('tr-TR', {hour: '2-digit', minute: '2-digit'}) : '⚠️ Kaydedilemedi'; return r; };
+edRefresh();
+</script>
+</body>
+</html>

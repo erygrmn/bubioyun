@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bölüm Test Ekranı – Oyun Dünyası</title>
+<meta name="description" content="Bölümünü baştan sona oyna, hataları düzelt. Bitirilen test sonucu bu sürümün yayın başvurusuna bağlanır.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="oyunedit" data-ed="test">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="oyun-editoru.html">Oyun Editörü</a><span class="sep">›</span>Bölüm Test Ekranı</div>
+        <h1><span class="hi">🧪</span>Bölüm Test Ekranı</h1>
+        <p class="lead">Bölümünü baştan sona oyna, hataları düzelt. Bitirilen test sonucu bu sürümün yayın başvurusuna bağlanır.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🧪</span></div>
+      </section>
+      <nav class="panel acct-nav" id="eNav" aria-label="Editör menüsü"></nav>
+
+      <div class="grid" style="grid-template-columns:1.6fr 1fr;gap:18px;align-items:start">
+        <section class="panel glow"><div class="panel-head"><h2 id="h"></h2><button type="button" class="btn btn-ghost btn-sm" id="re">🔁 Baştan başla</button></div><div id="play"></div><p class="muted" style="font-weight:700;margin-top:8px">Ok tuşları / WASD ya da alttaki düğmelerle hareket et.</p></section>
+        <div>
+          <section class="panel"><div class="panel-head"><h2>🐞 Hata Listesi</h2></div><div id="errs"></div></section>
+          <section class="panel"><div class="panel-head"><h2>🏁 Bitirme Kontrolü</h2></div><div id="res"></div></section>
+        </div>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script src="assets/js/quests.js"></script>
+<script src="assets/js/leaders.js"></script>
+<script src="assets/js/social.js"></script>
+<script src="assets/js/editor.js"></script>
+<script>
+const PLAY = qs('l'), DR = PLAY ? null : (draftOf(qs('id')) || ED.drafts[0]);
+const LV0 = PLAY ? lvById(PLAY) : DR ? DR.data : null;
+let P = null, LAST = null;
+function start() {
+  if (P) P.stop(); LAST = null;
+  const el = document.getElementById('play');
+  if (!LV0) { el.innerHTML = '<div class="empty-state"><span class="e">🧪</span>Test edilecek bölüm yok. <a href="oyun-editoru.html" style="color:var(--cyan)">Editöre git ›</a></div>'; return; }
+  if (PLAY && LV0.st !== 'yayinda') { el.innerHTML = '<div class="empty-state"><span class="e">⏸️</span>Bu bölüm şu an yayında değil.</div>'; return; }
+  if (!PLAY && !validate(LV0).ok) { el.innerHTML = '<div class="empty-state"><span class="e">🐞</span>Bölümde hata var. Önce hata listesindeki sorunları düzelt.</div>'; return; }
+  P = playLevel(el, LV0, r => { LAST = r; if (PLAY) recordPlay(PLAY, r); else recordTest(DR.id, {ok: r.ok, ms: r.ms, why: r.why || '', stars: r.stars}); draw(); });
+}
+function draw() {
+  document.getElementById('h').textContent = PLAY ? (LV0 ? '▶️ ' + LV0.n : '▶️ Bölüm') : (DR ? '🧪 ' + DR.name + ' · Sürüm ' + DR.v : '🧪 Test');
+  const v = LV0 ? validate(LV0) : {E: [], W: []};
+  document.getElementById('errs').innerHTML = (v.E.map(e => `<div class="list-row"><span>❌</span><div class="grow"><h4>${e}</h4></div></div>`).join('') + v.W.map(e => `<div class="list-row"><span>⚠️</span><div class="grow"><h4>${e}</h4></div></div>`).join('')) || '<p style="font-weight:800;color:var(--green)">✔ Şema ve limit hatası yok.</p>'
+    + (!PLAY && DR ? `<a class="btn btn-ghost btn-block" style="margin-top:8px" href="bolum-olusturucu.html?id=${DR.id}">✏️ Oluşturucuda düzelt</a>` : '');
+  const d = DR && draftOf(DR.id), box = document.getElementById('res');
+  if (PLAY) { const p = ED.plays[PLAY];
+    box.innerHTML = (LAST ? `<p style="font-weight:800;color:${LAST.ok ? 'var(--green)' : 'var(--gold)'}">${LAST.ok ? `🏆 Bitirdin! ${(LAST.ms / 1000).toFixed(1)} sn · ⭐ ${LAST.stars}/${LAST.total}` : '✖ ' + LAST.why}</p>` : '<p class="muted" style="font-weight:700">Hedefe ulaşınca sonucun kaydedilir.</p>')
+      + (p ? `<div class="kv-list"><div><span>Deneme</span><b>${p.n}</b></div><div><span>En iyi süre</span><b>${p.best ? (p.best / 1000).toFixed(1) + ' sn' : '—'}</b></div></div>` : '') + `<a class="btn btn-primary btn-block" style="margin-top:8px" href="topluluk-bolum-detay.html?id=${PLAY}">⭐ Değerlendir</a>`; return; }
+  if (!d) { box.innerHTML = ''; return; }
+  box.innerHTML = (LAST ? `<p style="font-weight:800;color:${LAST.ok ? 'var(--green)' : 'var(--gold)'}">${LAST.ok ? `✅ Bölümü bitirdin (${(LAST.ms / 1000).toFixed(1)} sn).` : '✖ Bitirilemedi: ' + LAST.why}</p>` : '')
+    + `<div class="kv-list"><div><span>Test edilen sürüm</span><b>${d.test ? 'Sürüm ' + d.test.v : '—'}</b></div><div><span>Sonuç</span><b>${d.test ? (d.test.ok ? '✅ Bitirildi' : '✖ ' + d.test.why) : 'Henüz test yok'}</b></div><div><span>Yayına uygun</span><b>${testOk(d) ? '✔ Evet' : '✖ Bu sürüm bitirilmeli'}</b></div></div>`
+    + (testOk(d) ? `<a class="btn btn-primary btn-block" style="margin-top:8px" href="bolum-yayinla.html?id=${d.id}">📤 Yayına gönder</a>` : '<p class="muted" style="font-weight:700;margin-top:8px">Yayın başvurusu için bölümü bu sürümde baştan sona bitirmelisin. Taslak değişirse test yenilenmelidir.</p>');
+}
+document.getElementById('re').onclick = () => { start(); draw(); };
+start();
+edRefresh();
+</script>
+</body>
+</html>

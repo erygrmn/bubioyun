@@ -122,10 +122,11 @@
   }
   function walk(root) {
     if (root.nodeType === 3) return textNode(root);
-    if (root.nodeType !== 1 || SKIP.has(root.nodeName)) return;
-    attrs(root);
+    if (root.nodeType !== 1) return;
+    attrs(root);   // placeholder/title of a TEXTAREA are translated too, its content is not
+    if (SKIP.has(root.nodeName)) return;
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
-    let n; while ((n = w.nextNode())) { if (n.nodeType === 3) textNode(n); else if (!SKIP.has(n.nodeName)) attrs(n); }
+    let n; while ((n = w.nextNode())) { if (n.nodeType === 3) textNode(n); else attrs(n); }
   }
   window.trWalk = walk;
 
