@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geliştirici Paneli – Oyun Dünyası</title>
+<meta name="description" content="Oyunlarının yayın durumu, performansı ve gelir özeti tek ekranda. Yeni oyun yükle veya raporlara geç.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="gelistirici" data-dv="ana">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span>Geliştirici Paneli</div>
+        <h1><span class="hi">🧭</span>Geliştirici Paneli</h1>
+        <p class="lead">Oyunlarının yayın durumu, performansı ve gelir özeti tek ekranda. Yeni oyun yükle veya raporlara geç.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🧭</span></div>
+      </section>
+      <nav class="panel acct-nav" id="dNav" aria-label="Geliştirici menüsü"></nav>
+
+      <div id="lock"></div>
+      <div id="main">
+      <div class="grid cols-4" id="stats"></div>
+      <div class="grid" style="grid-template-columns:1.5fr 1fr;gap:18px;align-items:start">
+        <div>
+          <section class="panel glow"><div class="panel-head"><h2>🎮 Oyunlarım</h2><a class="more" href="gelistirici-oyunlarim.html">Tümü ›</a></div><div class="tbl-wrap" id="games"></div></section>
+          <section class="panel"><div class="panel-head"><h2>📈 Son 14 Gün Oturum</h2><a class="more" href="oyun-istatistikleri.html">İstatistikler ›</a></div><div id="chart"></div></section>
+        </div>
+        <div>
+          <section class="panel"><div class="panel-head"><h2>💰 Gelir Özeti</h2><a class="more" href="gelir-raporlari.html">Gelir raporu ›</a></div><div class="kv-list" id="rev"></div></section>
+          <section class="panel"><div class="panel-head"><h2>📬 Son Gelişmeler</h2><a class="more" href="yayin-basvurulari.html">Başvurular ›</a></div><div class="timeline" id="feed"></div></section>
+          <section class="panel"><div class="panel-head"><h2>⚡ Hızlı İşlemler</h2></div>
+            <a class="btn btn-primary btn-block" href="oyun-yukle.html">📦 Oyun yükle</a>
+            <a class="btn btn-ghost btn-block" style="margin-top:6px" href="performans-raporlari.html">📊 Performans raporu</a>
+            <a class="btn btn-ghost btn-block" style="margin-top:6px" href="api-anahtarlari.html">🔑 API anahtarları</a>
+            <a class="btn btn-ghost btn-block" style="margin-top:6px" href="gelistirici-destek.html">🛟 Geliştirici desteği</a></section>
+        </div>
+      </div>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script src="assets/js/quests.js"></script>
+<script src="assets/js/leaders.js"></script>
+<script src="assets/js/social.js"></script>
+<script src="assets/js/dev.js"></script>
+<script>
+function draw() {
+  const ok = dvApproved();
+  document.getElementById('lock').innerHTML = ok ? '' : dvLock();
+  document.getElementById('main').hidden = !ok;
+  if (!ok) return;
+  const live = dvLive(), d30 = live.map(g => dvSum(dvDaily(g, 30), 'ses')).reduce((a, b) => a + b, 0);
+  document.getElementById('stats').innerHTML = statsHTML([['🎮', DV.games.length, 'Oyun'], ['✅', live.length, 'Yayında'], ['⏳', DV.subs.filter(x => x.st === 'inceleme').length, 'İncelemede'], ['▶️', fmt(d30), 'Oturum (30 gün)']]);
+  document.getElementById('games').innerHTML = DV.games.length ? `<table class="table"><thead><tr><th>Oyun</th><th>Sürüm</th><th>Durum</th><th>Oturum (30 gün)</th><th>Yüklenme</th><th>Hata oranı</th></tr></thead><tbody>${DV.games.map(g => { const p = g.active ? dvPerf(g, g.active, 'masaustu') : null;
+    return `<tr><td><a href="oyun-surumleri.html?id=${g.id}" style="color:var(--cyan);font-weight:800">${g.ic} ${esc(g.name)}</a></td><td>${g.active || dvLatest(g).v}</td><td>${dvPill(DV_GST, dvGameSt(g))}</td><td>${g.active ? fmt(dvSum(dvDaily(g, 30), 'ses')) : '—'}</td><td>${p ? p.p50.toFixed(1) + ' sn' : '—'}</td><td>${p ? '%' + p.err.toFixed(1) : '—'}</td></tr>`; }).join('')}</tbody></table>`
+    : '<div class="empty-state"><span class="e">🎮</span>Henüz oyunun yok. İlk HTML5 oyununu yükle.</div>';
+  const days = 14, sums = Array(days).fill(0);
+  live.forEach(g => dvDaily(g, days).forEach((x, i) => { if (x) sums[i] += x.ses; }));
+  document.getElementById('chart').innerHTML = live.length ? barChart(sums, sums.map((_, i) => new Date(D0(NOW) - (days - 1 - i) * DAY).getDate() + ''), 'var(--cyan)', 150) : '<div class="empty-state"><span class="e">📈</span>Yayında oyunun olunca oturumlar burada görünür.</div>';
+  const M = dvMonths(2).map(dvMonth), P = dvPayouts(), nx = P.find(x => x.st === 'islemde') || P[0];
+  document.getElementById('rev').innerHTML = `<div><span>Bu ay (net, sürüyor)</span><b style="color:var(--gold)">${dvMoney(M[0].net)}</b></div><div><span>Geçen ay (net)</span><b>${dvMoney(M[1].net)}</b></div><div><span>Sıradaki ödeme</span><b>${nx ? dvMoney(nx.amt) + ' · ' + DV_PST[nx.st][0] : '—'}</b></div>`;
+  const F = DV.subs.flatMap(x => x.hist.map(h => ({at: h.at, t: `${DV_KIND[x.kind]} · ${(dvGame(x.game) || {}).name || x.game} ${x.v}`, s: DV_SST[h.st] ? DV_SST[h.st][0] : h.st, n: h.note}))).sort((a, b) => b.at - a.at).slice(0, 5);
+  document.getElementById('feed').innerHTML = F.map(f => `<div class="tl-item"><b>${f.s} · ${esc(f.t)}</b><small>${ago(f.at)} · ${esc(f.n)}</small></div>`).join('') || '<p class="muted">Henüz bir gelişme yok.</p>';
+}
+dvRefresh();
+</script>
+</body>
+</html>

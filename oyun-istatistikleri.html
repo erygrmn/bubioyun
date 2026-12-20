@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oyun İstatistikleri – Oyun Dünyası</title>
+<meta name="description" content="Oturum, tekil oyuncu, tamamlanma ve geri dönüş oranları. Dönem ve oyun seç; bot ve test oturumları rapordan ayrılır.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="gelistirici" data-dv="ist">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="gelistirici-paneli.html">Geliştirici Paneli</a><span class="sep">›</span>Oyun İstatistikleri</div>
+        <h1><span class="hi">📊</span>Oyun İstatistikleri</h1>
+        <p class="lead">Oturum, tekil oyuncu, tamamlanma ve geri dönüş oranları. Dönem ve oyun seç; bot ve test oturumları rapordan ayrılır.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">📊</span></div>
+      </section>
+      <nav class="panel acct-nav" id="dNav" aria-label="Geliştirici menüsü"></nav>
+
+      <div id="lock"></div>
+      <div id="main">
+      <div class="toolbar"><span class="lbl">🎮 Oyun</span><select class="select" id="gs" style="max-width:260px"></select><div class="seg" id="per"></div></div>
+      <div class="grid cols-3" id="stats" style="margin-top:12px"></div>
+      <section class="panel glow"><div class="panel-head"><h2>📈 Oturumlar</h2><small class="muted" id="unit"></small></div><div id="chart"></div></section>
+      <div class="grid cols-2" style="gap:18px">
+        <section class="panel"><div class="panel-head"><h2>🎮 Oyun Bazında</h2></div><div class="tbl-wrap" id="tbl"></div></section>
+        <section class="panel"><div class="panel-head"><h2>🧹 Rapordan Ayrılanlar</h2></div><div class="kv-list" id="ex"></div><p class="muted" style="font-weight:700;margin-top:8px">Bot trafiği ve test ortamı oturumları hiçbir metriğe ve gelire dahil edilmez.</p></section>
+      </div>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script src="assets/js/quests.js"></script>
+<script src="assets/js/leaders.js"></script>
+<script src="assets/js/social.js"></script>
+<script src="assets/js/dev.js"></script>
+<script>
+let SPER = 30;
+function draw() {
+  const L = dvLive(), ok = dvApproved() && L.length;
+  document.getElementById('lock').innerHTML = !dvApproved() ? dvLock() : !L.length ? '<div class="empty-state"><span class="e">📊</span>Rapor için yayında bir oyunun olmalı.</div>' : '';
+  document.getElementById('main').hidden = !ok;
+  if (!ok) return;
+  const gid = dvQ('id') || '', G = L.filter(g => !gid || g.id === gid);
+  document.getElementById('gs').innerHTML = '<option value="">Tüm oyunlar</option>' + dvGameOpts(L, gid);
+  document.getElementById('per').innerHTML = [7, 30, 90].map(p => `<button type="button" data-p="${p}" class="${p === SPER ? 'on' : ''}">${p} gün</button>`).join('');
+  const D = G.map(g => dvDaily(g, SPER)), all = D.flat().filter(Boolean), ses = dvSum(all, 'ses'), w = k => ses ? all.reduce((a, x) => a + x[k] * x.ses, 0) / ses : 0;
+  document.getElementById('stats').innerHTML = statsHTML([['▶️', fmt(ses), 'Oturum'], ['👤', fmt(Math.round(dvSum(all, 'uniq') * 0.6)), 'Tekil oyuncu'], ['🏁', '%' + (w('fin') * 100).toFixed(1), 'Tamamlanma'], ['🔁', '%' + (w('d1') * 100).toFixed(1), '1. gün geri dönüş'], ['📅', '%' + (w('d7') * 100).toFixed(1), '7. gün geri dönüş'], ['⏱️', w('len').toFixed(1) + ' dk', 'Ort. oturum süresi']]);
+  const days = Array(SPER).fill(0); D.forEach(a => a.forEach((x, i) => { if (x) days[i] += x.ses; }));
+  let vals = days, lab = days.map((_, i) => new Date(D0(NOW) - (SPER - 1 - i) * DAY).getDate() + '');
+  if (SPER === 90) { vals = []; lab = []; for (let i = 0; i < 90; i += 7) { vals.push(days.slice(i, i + 7).reduce((a, b) => a + b, 0)); lab.push((i / 7 + 1) + '. hf'); } }
+  document.getElementById('unit').textContent = SPER === 90 ? 'haftalık' : 'günlük';
+  document.getElementById('chart').innerHTML = barChart(vals, lab, 'var(--cyan)', 170);
+  document.getElementById('tbl').innerHTML = `<table class="table"><thead><tr><th>Oyun</th><th>Oturum</th><th>Tamamlanma</th><th>7. gün</th></tr></thead><tbody>${G.map((g, i) => { const a = D[i].filter(Boolean), s = dvSum(a, 'ses'); return `<tr><td>${g.ic} ${esc(g.name)}</td><td>${fmt(s)}</td><td>%${(dvAvg(a, 'fin') * 100).toFixed(1)}</td><td>%${(dvAvg(a, 'd7') * 100).toFixed(1)}</td></tr>`; }).join('')}</tbody></table>`;
+  const tests = DV.games.reduce((a, g) => a + g.vers.reduce((b, v) => b + Object.keys(v.tests || {}).length, 0), 0);
+  document.getElementById('ex').innerHTML = `<div><span>🤖 Bot oturumu</span><b>${fmt(dvSum(all, 'bot'))}</b></div><div><span>🧪 Test ortamı oturumu</span><b>${fmt(tests)}</b></div><div><span>📊 Rapora giren oturum</span><b>${fmt(ses)}</b></div>`;
+}
+document.getElementById('gs').onchange = e => { location.href = 'oyun-istatistikleri.html' + (e.target.value ? '?id=' + e.target.value : ''); };
+document.getElementById('per').onclick = e => { const b = e.target.closest('[data-p]'); if (b) { SPER = +b.dataset.p; draw(); } };
+dvRefresh();
+</script>
+</body>
+</html>

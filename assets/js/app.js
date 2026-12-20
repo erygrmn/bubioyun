@@ -188,7 +188,7 @@ const NAV = [
   ['takimlar.html','🧑‍🤝‍🧑','Takımlar & Klanlar','takim'],
   ['oyun-kayitlarim.html','☁️','Oyun Kayıtlarım','kayit'],
   ['oyun-editoru.html','🛠️','Oyun Editörü','oyunedit'],
-  ['#','⭐','Oyun Geliştirici Paneli'],
+  ['gelistirici-paneli.html','⭐','Oyun Geliştirici Paneli','gelistirici'],
   ['istatistiklerim.html','📈','İstatistiklerim','istatistik'],
   ['title','HESABIM'],
   ['panel.html','🧭','Kontrol Paneli','panel'],
@@ -244,7 +244,7 @@ function buildShell() {
   if (top) {
     top.innerHTML = `
       <form class="search" action="arama.html" role="search">🔍<input type="search" name="q" placeholder="Oyun, kategori veya oyuncu ara..." value="${page === 'arama' ? (qs('q') || '') : ''}"></form>
-      <a href="#" class="top-btn">🎮 <span>Oyun Yükle</span></a>
+      <a href="oyun-yukle.html" class="top-btn">🎮 <span>Oyun Yükle</span></a>
       <a class="icon-btn lang-sw notranslate" href="${langUrl(SITE_LANG === 'en' ? 'tr' : 'en')}" hreflang="${SITE_LANG === 'en' ? 'tr' : 'en'}" title="${SITE_LANG === 'en' ? 'Türkçe' : 'English'}">${SITE_LANG === 'en' ? 'TR' : 'EN'}</a>
       <button class="icon-btn gift" aria-label="Hediyeler">🎁</button>
       <a class="icon-btn" href="bildirimler.html" aria-label="Bildirimler">🔔${unread ? `<span class="dot">${unread}</span>` : ''}</a>

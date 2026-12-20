@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hata Raporları – Oyun Dünyası</title>
+<meta name="description" content="Oyunlarından gelen hatalar; hata kodu, sürüm, cihaz ve tekrar adımlarıyla gruplanır. Durumu güncelle; hassas veriler raporlardan temizlenir.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="gelistirici" data-dv="hata">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="gelistirici-paneli.html">Geliştirici Paneli</a><span class="sep">›</span>Hata Raporları</div>
+        <h1><span class="hi">🐞</span>Hata Raporları</h1>
+        <p class="lead">Oyunlarından gelen hatalar; hata kodu, sürüm, cihaz ve tekrar adımlarıyla gruplanır. Durumu güncelle; hassas veriler raporlardan temizlenir.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🐞</span></div>
+      </section>
+      <nav class="panel acct-nav" id="dNav" aria-label="Geliştirici menüsü"></nav>
+
+      <div id="lock"></div>
+      <div id="main">
+      <div class="toolbar"><span class="lbl">🎮</span><select class="select" id="gm" style="max-width:220px" aria-label="Oyun"></select><select class="select" id="dv" style="max-width:160px" aria-label="Cihaz"></select><div class="seg" id="sf"></div></div>
+      <section class="panel glow" style="margin-top:12px"><div class="panel-head"><h2>🐞 Hata Grupları</h2><small class="muted" id="cnt"></small></div><div id="list"></div></section>
+      <div class="note">🧹 Aynı hata ve sürüm tek grupta toplanır. E-posta adresleri, oturum jetonları ve API anahtarları rapora yazılmadan önce maskelenir.</div>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script src="assets/js/quests.js"></script>
+<script src="assets/js/leaders.js"></script>
+<script src="assets/js/social.js"></script>
+<script src="assets/js/dev.js"></script>
+<script>
+let GF = dvQ('id') || '', DF = '', SF = 'acik', OPEN = '';
+function draw() {
+  const ok = dvApproved();
+  document.getElementById('lock').innerHTML = ok ? '' : dvLock();
+  document.getElementById('main').hidden = !ok;
+  if (!ok) return;
+  document.getElementById('gm').innerHTML = '<option value="">Tüm oyunlar</option>' + dvGameOpts(DV.games, GF);
+  document.getElementById('dv').innerHTML = '<option value="">Tüm cihazlar</option>' + Object.entries(DV_DEV).map(([k, d]) => `<option value="${k}"${k === DF ? ' selected' : ''}>${d[0]} ${d[1]}</option>`).join('');
+  document.getElementById('sf').innerHTML = [['acik', 'Açık'], ['hepsi', 'Tümü'], ['cozuldu', 'Çözülen']].map(([k, n]) => `<button type="button" data-s="${k}" class="${k === SF ? 'on' : ''}">${n}</button>`).join('');
+  const B = dvBugs().filter(b => (!GF || b.game === GF) && (!DF || b.dev === DF) && (SF === 'hepsi' || (SF === 'acik' ? ['yeni', 'inceleniyor'].includes(b.st) : b.st === 'cozuldu')));
+  document.getElementById('cnt').textContent = `${B.length} grup`;
+  document.getElementById('list').innerHTML = B.map(b => { const g = dvGame(b.game);
+    return `<div class="list-row" style="align-items:flex-start;flex-wrap:wrap"><span style="font-size:24px">${g.ic}</span><div class="grow" style="min-width:240px"><h4 data-o="${b.id}" style="cursor:pointer"><code class="k">${b.id}</code> ${esc(b.msg)}</h4><p>${esc(g.name)} ${b.v} · ${DV_DEV[b.dev][0]} ${DV_DEV[b.dev][1]} · ${b.where} · ${b.n} kez · ilk görülme ${fmtD(b.first)} · son görülme ${ago(b.at)}${b.src === 'test' ? ' · 🧪 test ortamı' : ''}</p>${OPEN === b.id ? `<p style="font-weight:700;margin-top:6px">🔁 Tekrar adımları: ${esc(b.steps)}</p><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><a class="btn btn-ghost btn-sm" href="oyun-test-ortami.html?id=${b.game}&v=${b.v}">🧪 Test ortamında aç</a><a class="btn btn-ghost btn-sm" href="gelistirici-destek.html?konu=yukleme&oyun=${b.game}&ref=${b.id}">🛟 Destek aç</a></div>` : ''}</div>
+      <select class="select" data-bs="${b.id}" style="max-width:170px" aria-label="Durum">${Object.entries(DV_BST).map(([k, s]) => `<option value="${k}"${k === b.st ? ' selected' : ''}>${s[0]}</option>`).join('')}</select></div>`; }).join('') || '<div class="empty-state"><span class="e">🎉</span>Bu filtrede hata yok.</div>';
+}
+document.getElementById('gm').onchange = e => { GF = e.target.value; draw(); };
+document.getElementById('dv').onchange = e => { DF = e.target.value; draw(); };
+document.getElementById('sf').onclick = e => { const b = e.target.closest('[data-s]'); if (b) { SF = b.dataset.s; draw(); } };
+document.getElementById('list').onclick = e => { const o = e.target.closest('[data-o]'); if (o) { OPEN = OPEN === o.dataset.o ? '' : o.dataset.o; draw(); } };
+document.getElementById('list').onchange = e => { const s = e.target.closest('[data-bs]'); if (s) dvBugSet(s.dataset.bs, s.value); };
+dvRefresh();
+</script>
+</body>
+</html>

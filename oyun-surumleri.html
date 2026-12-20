@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oyun Sürümleri – Oyun Dünyası</title>
+<meta name="description" content="Oyununun tüm sürümleri, değişiklik notları ve yayın durumları. Paketler değiştirilemez saklanır; aktif sürüm işaretlidir.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="gelistirici" data-dv="surum">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="gelistirici-paneli.html">Geliştirici Paneli</a><span class="sep">›</span>Oyun Sürümleri</div>
+        <h1><span class="hi">🗂️</span>Oyun Sürümleri</h1>
+        <p class="lead">Oyununun tüm sürümleri, değişiklik notları ve yayın durumları. Paketler değiştirilemez saklanır; aktif sürüm işaretlidir.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🗂️</span></div>
+      </section>
+      <nav class="panel acct-nav" id="dNav" aria-label="Geliştirici menüsü"></nav>
+
+      <div id="lock"></div>
+      <div id="main">
+      <div class="toolbar"><span class="lbl">🎮 Oyun</span><select class="select" id="gs" style="max-width:280px"></select><div class="end"><a class="btn btn-primary btn-sm" id="nv">📦 Yeni sürüm yükle</a></div></div>
+      <section class="panel glow" style="margin-top:12px"><div class="panel-head"><h2>🗂️ Sürümler</h2><small class="muted" id="act"></small></div><div class="tbl-wrap" id="list"></div></section>
+      <div class="note">🔒 Yüklenen paketler değiştirilemez; her paketin SHA-256 özeti saklanır. Hatalı bir sürümü düzeltmek için yeni sürüm numarasıyla yükle. Daha önce yayınlanmış bir sürüme dönmek için geri dönüş talebi aç; talep incelemeden sonra uygulanır.</div>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script src="assets/js/quests.js"></script>
+<script src="assets/js/leaders.js"></script>
+<script src="assets/js/social.js"></script>
+<script src="assets/js/dev.js"></script>
+<script>
+function draw() {
+  const ok = dvApproved() && DV.games.length;
+  document.getElementById('lock').innerHTML = !dvApproved() ? dvLock() : !DV.games.length ? '<div class="empty-state"><span class="e">🗂️</span>Henüz oyunun yok. <a href="oyun-yukle.html" style="color:var(--cyan)">Oyun yükle</a></div>' : '';
+  document.getElementById('main').hidden = !ok;
+  if (!ok) return;
+  const G = dvGame(dvQ('id')) || DV.games[0], pendRb = DV.subs.find(x => x.game === G.id && x.kind === 'geri' && x.st === 'inceleme');
+  document.getElementById('gs').innerHTML = dvGameOpts(DV.games, G.id);
+  document.getElementById('nv').href = 'oyun-yukle.html?oyun=' + G.id;
+  document.getElementById('act').textContent = G.active ? `⭐ Aktif sürüm: ${G.active}${pendRb ? ` · ↩️ ${pendRb.v} sürümüne dönüş incelemede` : ''}` : 'Yayında sürüm yok';
+  document.getElementById('list').innerHTML = `<table class="table"><thead><tr><th>Sürüm</th><th>Değişiklik notu</th><th>Tarih</th><th>Paket</th><th>Testler</th><th>Durum</th><th></th></tr></thead><tbody>${G.vers.slice().reverse().map(x => {
+    const T = Object.entries(x.tests || {}).map(([d, t]) => `<span title="${DV_DEV[d][1]}">${DV_DEV[d][0]}${t.ok ? '✅' : '❌'}</span>`).join(' ') || '—';
+    const act = x.st === 'test' ? (dvTestOk(x) ? `<button type="button" class="btn btn-primary btn-sm" data-sub="${x.v}">📤 Başvur</button>` : `<a class="btn btn-ghost btn-sm" href="oyun-test-ortami.html?id=${G.id}&v=${x.v}">🧪 Test et</a>`)
+      : x.st === 'yayinlandi' && !pendRb ? `<button type="button" class="btn btn-ghost btn-sm" data-rb="${x.v}">↩️ Bu sürüme dön</button>` : '';
+    return `<tr class="${x.st === 'aktif' ? 'me' : ''}"><td><b>${x.v}</b></td><td>${esc(x.note)}</td><td>${fmtD(x.at)}</td><td><span title="SHA-256 ${x.hash}">${dvMB(x.size)} · ${x.files} dosya · <code class="k">${x.hash.slice(0, 10)}</code></span></td><td>${T}</td><td>${dvPill(DV_VST, x.st)}</td><td>${act}</td></tr>`; }).join('')}</tbody></table>`;
+}
+document.getElementById('gs').onchange = e => { location.href = 'oyun-surumleri.html?id=' + e.target.value; };
+document.getElementById('list').onclick = e => { const G = dvGame(dvQ('id')) || DV.games[0], s = e.target.closest('[data-sub]'), r = e.target.closest('[data-rb]');
+  if (s) dvSubmit(G.id, s.dataset.sub);
+  if (r && dvArm(r)) dvRollback(G.id, r.dataset.rb); };
+dvRefresh();
+</script>
+</body>
+</html>

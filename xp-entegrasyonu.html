@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XP Entegrasyonu – Oyun Dünyası</title>
+<meta name="description" content="Oyunundan oyunculara XP kazandır. Olay şemasını incele ve sandbox’ta XP olayını test et; sunucu kuralı, oturum ve tekil olay doğrulanır.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="gelistirici" data-dv="xp">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="gelistirici-paneli.html">Geliştirici Paneli</a><span class="sep">›</span>XP Entegrasyonu</div>
+        <h1><span class="hi">⚡</span>XP Entegrasyonu</h1>
+        <p class="lead">Oyunundan oyunculara XP kazandır. Olay şemasını incele ve sandbox’ta XP olayını test et; sunucu kuralı, oturum ve tekil olay doğrulanır.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">⚡</span></div>
+      </section>
+      <nav class="panel acct-nav" id="dNav" aria-label="Geliştirici menüsü"></nav>
+
+      <div id="lock"></div>
+      <div class="grid" id="main" style="grid-template-columns:1fr 1.1fr;gap:18px;align-items:start">
+        <div>
+          <section class="panel"><div class="panel-head"><h2>🧾 XP Olay Şeması</h2><a class="more" href="api-dokumantasyonu.html#sema">API ›</a></div>
+            <pre class="code notranslate">POST /v2/events/xp
+{
+  "session_id": "ses_…",      // POST /v2/sessions ile açılır
+  "event_id":   "evt-…",      // benzersiz, tekrar gönderilemez
+  "amount":     120,          // 1–500
+  "reason":     "level_complete"
+}</pre></section>
+          <section class="panel"><div class="panel-head"><h2>🛡️ Sunucu Kuralları</h2></div><ul class="check-list"><li>Olay başına en fazla 500 XP</li><li>Oturum başına en fazla 2.000 XP</li><li>Oturum 30 dakika geçerlidir</li><li>Aynı event_id ikinci kez işlenmez (409)</li><li>Sandbox olayları gerçek XP vermez</li></ul></section>
+        </div>
+        <div>
+          <section class="panel glow"><div class="panel-head"><h2>🧪 XP Olayını Test Et</h2><span class="tag">Sandbox</span></div>
+            <div class="grid cols-2"><div class="field"><label for="gm">Oyun</label><select class="select" id="gm"></select></div><div class="field"><label for="ky">Anahtar</label><select class="select" id="ky"></select></div></div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button type="button" class="btn btn-ghost btn-sm" id="ses">🔓 Oturum aç</button><button type="button" class="btn btn-ghost btn-sm" id="exp">⏰ Oturumu süresi dolmuş say</button><small class="muted" id="sid" style="font-weight:700"></small></div>
+            <div class="grid cols-2" style="margin-top:8px"><div class="field"><label for="amt">XP miktarı</label><input class="input" id="amt" type="number" value="120"></div><div class="field"><label for="why">Neden</label><select class="select" id="why"><option>level_complete</option><option>achievement</option><option>daily_bonus</option></select></div></div>
+            <label class="check" style="display:flex;gap:8px;font-weight:700"><input type="checkbox" id="dup"> Son event_id’yi tekrar gönder</label>
+            <button type="button" class="btn btn-primary btn-block" id="send" style="margin-top:8px">📤 XP olayını gönder</button>
+            <div id="out" style="margin-top:10px"></div>
+            <p class="muted" style="font-weight:700" id="real"></p></section>
+        </div>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script src="assets/js/quests.js"></script>
+<script src="assets/js/leaders.js"></script>
+<script src="assets/js/social.js"></script>
+<script src="assets/js/dev.js"></script>
+<script>
+let GM = dvQ('id') || '', KY = '', SID = '', LAST = null, LEID = '';
+const evid = () => 'evt-' + dvRand(8).toLowerCase();
+function sessDraw(scope) {
+  const G = DV.games.find(g => g.id === GM) || DV.games[0]; GM = G ? G.id : '';
+  document.getElementById('gm').innerHTML = dvGameOpts(DV.games, GM);
+  const K = DV.keys.filter(dvKeyLive); if (!K.some(k => k.id === KY)) { const t = K.find(k => k.env === 'test' && k.scopes.includes(scope)); KY = t ? t.id : (K[0] || {}).id || ''; }
+  document.getElementById('ky').innerHTML = K.map(k => `<option value="${k.id}"${k.id === KY ? ' selected' : ''}>${esc(k.name)} · ${k.env === 'canli' ? 'canlı' : 'test'} ••${k.last4}</option>`).join('') || '<option value="">Anahtar yok</option>';
+  const S = DV.sbx.sess[SID];
+  document.getElementById('sid').innerHTML = S ? `Oturum <code class="k">${SID}</code> · ${S.exp > Date.now() ? Math.ceil((S.exp - Date.now()) / 6e4) + ' dk kaldı' : 'süresi doldu'}` : 'Açık oturum yok';
+  document.getElementById('out').innerHTML = LAST ? `<p style="font-weight:800" class="${LAST.status < 300 ? 'green' : 'red'}">${LAST.status < 300 ? '✔' : '✖'} ${LAST.status} ${LAST.code || (LAST.status === 202 ? 'İncelemeye alındı' : 'Başarılı')}</p>${dvJSON(LAST.data)}` : '<p class="muted" style="font-weight:700">Henüz istek gönderilmedi.</p>';
+}
+document.getElementById('gm').onchange = e => { GM = e.target.value; SID = ''; draw(); };
+document.getElementById('ky').onchange = e => { KY = e.target.value; draw(); };
+document.getElementById('ses').onclick = () => { LAST = dvCall('POST', '/v2/sessions', {game_id: GM}, KY, GM); if (LAST && LAST.status === 201) SID = LAST.data.session_id; draw(); };
+document.getElementById('exp').onclick = () => { if (!DV.sbx.sess[SID]) return toast('Önce oturum aç'); dvTx(s => { s.sbx.sess[SID].exp = Date.now() - 1000; }, '⏰ Oturumun süresi doldu (sandbox)'); };
+
+function draw() {
+  const ok = dvApproved() && DV.games.length;
+  document.getElementById('lock').innerHTML = !dvApproved() ? dvLock() : !DV.games.length ? '<div class="empty-state"><span class="e">⚡</span>Önce bir oyun yükle.</div>' : '';
+  document.getElementById('main').hidden = !ok;
+  if (!ok) return;
+  sessDraw('events:write');
+  const S = DV.sbx.sess[SID];
+  document.getElementById('real').textContent = `Sandbox oturum toplamı: ${S ? S.xp : 0} XP · Gerçek hesabındaki XP değişmez (${fmt(PROFILE.xp)} XP).`;
+}
+document.getElementById('send').onclick = () => {
+  const dup = document.getElementById('dup').checked && LEID, id = dup ? LEID : evid();
+  LAST = dvCall('POST', '/v2/events/xp', {session_id: SID, event_id: id, amount: Number(document.getElementById('amt').value), reason: document.getElementById('why').value}, KY, GM);
+  if (LAST && LAST.status < 300) LEID = id; else if (!LEID) LEID = id;
+  draw();
+};
+dvRefresh();
+</script>
+</body>
+</html>

@@ -4683,3 +4683,832 @@ taslak sürümü {0}	draft version {0}
 {0},{1} Kapı	{0},{1} Door
 Son değişiklik {0}	Last change {0}
 Labirent	Maze
+# Geliştirici paneli (184–205)
+(sürüyor)	(in progress)
+({0} uyarı)	({0} warnings)
+uyarı)	warnings)
+) yalnız sandbox’ta çalışır ve gerçek ödül üretmez.	) only work in the sandbox and never produce real rewards.
+, sınır	, limit
+1. 10. dalgaya ulaş 2. Boss ortaya çıkınca duraklat 3. Devam et	1. Reach wave 10 2. Pause when the boss appears 3. Resume
+1. Paket denetimi (yüklemede)	1. Package check (on upload)
+1. Test ortamında cihazlarda dene	1. Try it on devices in the test environment
+1. gün geri dönüş	Day-1 retention
+1️⃣ ZIP Paketi	1️⃣ ZIP Package
+2. Hatasız sürümü yayın başvurusuna gönder	2. Submit the error-free version for publishing
+2. Test ortamında hatasız test	2. An error-free run in the test environment
+2️⃣ Oyun Bilgileri	2️⃣ Game Details
+2️⃣ Sürüm	2️⃣ Version
+3. İnceleme ekibi: içerik, yaş etiketi, oynanabilirlik	3. Review team: content, age rating, playability
+3. İnceleme sonucunu Yayın Başvuruları’nda izle	3. Follow the review result in Publishing Requests
+3️⃣ Sürüm	3️⃣ Version
+4. Karar: onay, düzeltme veya ret	4. Decision: approve, request a fix or reject
+500 ₺ altındaki tutar sonraki aya devreder	Amounts under ₺500 carry over to the next month
+7. gün	Day 7
+7. gün geri dönüş	Day-7 retention
+⚠️ v1 kullanımdan kalkıyor: 30 Haziran 2027’den sonra yanıt vermeyecek. Yeni entegrasyonlarda v2 kullan.	⚠️ v1 is being retired: it will stop responding after 30 June 2027. Use v2 for new integrations.
+✔ Paket denetimden geçti	✔ Package passed the check
+Bu talep kapatıldı.	This request is closed.
+İnceleme genellikle 1–2 iş günü sürer.	Review usually takes 1–2 business days.
+↩️ Başvuruyu geri çek	↩️ Withdraw application
+Yayında oyun yok.	No live games.
+▶️ Testi başlatmak için “Testi çalıştır”a bas	▶️ Press “Run test” to start
+Doğrulanmadı	Not verified
+🔍 İncelemede	🔍 Under review
+🧭 Geliştirici paneline git	🧭 Go to the developer panel
+API Anahtarları	API Keys
+API Anahtarları – Oyun Dünyası	API Keys – Game World
+API Dokümantasyonu	API Documentation
+API Dokümantasyonu – Oyun Dünyası	API Documentation – Game World
+API anahtarı oluştur ›	Create an API key ›
+API İşlem Kayıtları	API Request Logs
+API İşlem Kayıtları – Oyun Dünyası	API Request Logs – Game World
+API ›	API ›
+Ad ve soyadını tam yaz	Write your full name
+Adres	Address
+Aktif sürüm	Active version
+Aktif sürüm {0} olarak değiştirildi	Active version changed to {0}
+Alıcı adı geliştirici başvurusundaki ad/unvan ile aynı olmalı	The payee name must match the name/company name on your developer application
+Alıcı hesabını değiştir	Change payee account
+Anahtar	Key
+Anahtar adı	Key name
+Anahtar adı 3–40 karakter olmalı	Key name must be 3–40 characters
+Anahtar başına istek	Requests per key
+Anahtar geçersiz, iptal edilmiş veya süresi dolmuş	Key is invalid, revoked or expired
+Anahtar yok	No keys
+Anahtar zaten geçersiz	Key is already invalid
+Anahtarın bu işlem için kapsamı yok	The key has no scope for this action
+Anlamı	Meaning
+Aralık dışı skor reddedilir (422)	Out-of-range scores are rejected (422)
+Aramana uygun bölüm bulunamadı.	No section matches your search.
+Arşiv boş	Archive is empty
+Arşiv çok büyük (	Archive too large (
+Arşiv çok büyük ({0} MB, sınır 50 MB)	Archive too large ({0} MB, limit 50 MB)
+MB, sınır 50 MB)	MB, limit 50 MB)
+Asteroitler arasında kargo taşı, teslim süresine karşı yarış.	Haul cargo between asteroids and race the delivery clock.
+AudioContext kullanıcı etkileşimi olmadan başlatılamadı	AudioContext could not start without a user gesture
+Ay sonu mutabakatıyla kesinleşir	Finalised by the month-end reconciliation
+Aynı anda iki balonu patlat	Pop two balloons at the same time
+Aynı event_id daha önce işlendi	The same event_id was already processed
+Aynı event_id ikinci kez işlenmez (409)	The same event_id is not processed twice (409)
+Aynı event_id tekrar işlenmez (409)	A repeated event_id is not processed (409)
+Ayrıntı için bir satıra tıkla.	Click a row for details.
+Açık kaynak lisanslı	Open-source licensed
+Açık oturum yok	No open session
+Açıklama en az 10 karakter olmalı	Explanation must be at least 10 characters
+Açıklama en fazla 500 karakter	Description can be at most 500 characters
+Açıklama, etiket, görsel ve kontroller hemen güncellenir	Description, tags, images and controls update immediately
+Balon Patlat Pro	Balloon Pop Pro
+Başarılı	Success
+Başarısız	Failed
+Başlıklar	Headers
+Başvuru	Application
+Başvuru alındı	Application received
+Başvuru bulunamadı	Request not found
+Başvuru geri çekildi	Application withdrawn
+Başvuru gönderildi	Request submitted
+Başvuru no	Application no.
+Başvuru türü	Application type
+Başvurular ›	Requests ›
+Başvurun zaten inceleniyor	Your application is already being reviewed
+Başvuruya hazır sürüm yok.	No versions ready to submit.
+Bearer ••••	Bearer ••••
+Beklenen üst değer (p99)	Expected upper value (p99)
+Beklenen üst değer aralığın içinde olmalı	Expected upper value must be inside the range
+Beklenenin 2 katını aşan skor incelemeye alınır (202)	Scores above 2× the expected value are sent to review (202)
+Bekleyen bir bilgi değişikliği var; sonucu bekle	A details change is pending; wait for the result
+Belge no	Document no.
+Belgede ara	Search the docs
+Belgede ara…	Search the docs…
+Bilgi değişikliği onaylandı	Details change approved
+Bir kategori seç	Choose a category
+Bir konu seç	Choose a topic
+Boss dalgaları eklendi	Boss waves added
+Bot trafiği ve test ortamı oturumları hiçbir metriğe ve gelire dahil edilmez.	Bot traffic and test-environment sessions are excluded from all metrics and revenue.
+Bot ve tekrar gösterimler geçersiz sayılır	Bot and repeated impressions count as invalid
+Brüt	Gross
+Bu adda bir oyunun zaten var	You already have a game with this name
+Bu ay (net, sürüyor)	This month (net, in progress)
+Bu başvuruya yanıt gerekmiyor	This request needs no reply
+Bu filtrede başvuru yok.	No requests for this filter.
+Bu filtrede hata yok.	No errors for this filter.
+Bu oyun senin projelerin arasında değil	This game is not one of your projects
+Bu oyunun bekleyen bir başvurusu var	This game has a pending request
+Bu oyunun incelemede bir sürümü var; sonucu bekle	This game has a version in review; wait for the result
+Bu sürüm başvuruya gönderilemez; yeni bir sürüm yükle	This version can't be submitted; upload a new version
+Bu sürüm numarası zaten kullanıldı. Paketler değiştirilemez; yeni bir numara ver	This version number is already used. Packages can't be changed; use a new number
+Bu sürüm zaten incelemede	This version is already in review
+Bu sürüm zaten onaylandı	This version is already approved
+Bölüm 1 başladı	Level 1 started
+Bölüm 1 tamamlandı	Level 1 completed
+Bölüm Entegrasyonu	Level Integration
+Bölüm Entegrasyonu – Oyun Dünyası	Level Integration – Game World
+Bölüm ilerlemesini kaydeder. Kayıt en fazla 64 KB; şema sürümü oyunla aynı olmalı.	Saves level progress. A save is at most 64 KB; its schema version must match the game.
+Bölüm kaydı okuma/yazma	Read/write level saves
+Bölüm sayısı 3–30 arasında olmalı	Number of levels must be 3–30
+Bölüm tamamla	Complete a level
+Bölümler sırayla açılır; ön koşul tamamlanmadan sonraki kaydedilemez	Levels unlock in order; the next can't be saved before its prerequisite
+Cihaz seç	Choose a device
+Destek Merkezi	Support Centre
+Değer	Value
+Değişiklik bulunamadı	No changes found
+Değişiklik notu	Change note
+Değişiklik notu en az 5 karakter olmalı	Change note must be at least 5 characters
+Dokunmatik destekli oyunlar telefonda da hatasız test edilmeli	Touch-enabled games must also pass a phone test without errors
+Dokunmatik destekli oyunlar telefonda da test edilmelidir.	Touch-enabled games must also be tested on a phone.
+Dokunmatik giriş desteklenmiyor: kontroller yanıt vermedi	Touch input not supported: controls did not respond
+Dosya geçerli bir ZIP arşivi değil	The file is not a valid ZIP archive
+Dosya sayısı	Number of files
+Döndürüldü	Rotated
+Döndürüldü ·	Rotated ·
+Döndürüldü · {0} sa kaldı	Rotated · {0} h left
+{0} sa kaldı	{0} h left
+Düzeltme	Fix
+Düzeltme {0} sürümüyle gönderildi	Fix sent with version {0}
+Düzeltmeyi açıkla (en az 10 karakter)	Explain the fix (at least 10 characters)
+Düzenlenecek oyun yok.	No game to edit.
+Düşük skor önde	Lowest score first
+Ekran görüntüleri (PNG/JPG, en fazla 5, her biri 2 MB)	Screenshots (PNG/JPG, up to 5, 2 MB each)
+Ekran görüntüsü yok.	No screenshots.
+En az bir kapsam seç	Choose at least one scope
+En az bir kontrol yöntemi seç	Choose at least one control method
+En düşük	Minimum
+En düşük değer en yüksekten küçük olmalı	Minimum must be less than maximum
+En fazla 3 dosya eklenebilir	You can attach up to 3 files
+En fazla 5 açık talebin olabilir	You can have at most 5 open requests
+En fazla 5 ekran görüntüsü	At most 5 screenshots
+En fazla 6 etiket	At most 6 tags
+En fazla {0} etkin anahtarın olabilir	You can have at most {0} active keys
+En fazla {0} oyun projen olabilir	You can have at most {0} game projects
+Entegrasyon anahtarlarını üret, döndür ve iptal et. Gizli anahtarlar yalnız sunucuda kullanılır; her anahtarın kapsamı ve ortamı sınırlıdır.	Create, rotate and revoke integration keys. Secret keys are used only on servers; each key is limited by scope and environment.
+Eski istemci yeni şemalı kaydı yükleyemez (409)	An old client can't load a save with a newer schema (409)
+Etiketler (virgülle, en fazla 6)	Tags (comma-separated, up to 6)
+Gelir Raporları	Revenue Reports
+Gelir Raporları – Oyun Dünyası	Revenue Reports – Game World
+Gelir raporu ›	Revenue report ›
+Gelir ve ödeme	Revenue and payouts
+Gelir ve ödeme okuma	Read revenue and payouts
+Geliştirici Başvurusu – Oyun Dünyası	Developer Application – Game World
+Geliştirici Destek Merkezi	Developer Support Centre
+Geliştirici Destek Merkezi – Oyun Dünyası	Developer Support Centre – Game World
+Geliştirici Paneli – Oyun Dünyası	Developer Panel – Game World
+Geliştirici Profili	Developer Profile
+Geliştirici Profili – Oyun Dünyası	Developer Profile – Game World
+Geliştirici Sözleşmesi ›	Developer Agreement ›
+Geliştirici adı	Developer name
+Geliştirici adı 3–40 karakter olmalı	Developer name must be 3–40 characters
+Geliştirici başvurun inceleniyor	Your developer application is being reviewed
+Geliştirici başvurun reddedildi	Your developer application was rejected
+Geliştirici desteği için önce geliştirici başvurusu yap	Apply as a developer first to get developer support
+Geliştirici hesabı	Developer account
+Geliştirici hesabın zaten onaylı	Your developer account is already approved
+Geliştirici menüsü	Developer menu
+Geliştirici payı: reklam %70, satış %70	Developer share: ads 70%, sales 70%
+Geliştirici sözleşmesini kabul etmelisin	You must accept the developer agreement
+Geliştirici ödemelerin: dönem, tutar, durum ve belge. Ödemeler mutabakat sonrası doğrulanmış alıcı hesabına gönderilir.	Your developer payouts: period, amount, status and document. Payouts go to your verified payee account after reconciliation.
+Genel (projeye bağlı değil)	General (no project)
+Geri çekilecek başvuru yok	No application to withdraw
+Geçen ay (net)	Last month (net)
+Geçerli / geçersiz gösterim	Valid / invalid impressions
+Geçerli bir e-posta adresi yaz	Enter a valid email address
+Geçerli bir iletişim e-postası yaz	Enter a valid contact email
+Geçerli brüt	Valid gross
+Geçersiz durum	Invalid status
+Geçersiz olaylar	Invalid events
+Giriş dosyası	Entry file
+Giriş dosyası (index.html) bulunamadı	Entry file (index.html) not found
+Giriş dosyası kök dizinde olmalı (bulunan:	The entry file must be in the root folder (found:
+Giriş dosyası kök dizinde olmalı (bulunan: {0})	The entry file must be in the root folder (found: {0})
+Gizli (od_sk_) API anahtarı pakete konamaz	Secret (od_sk_) API keys may not be put in a package
+Gizli API anahtarı pakete gömülmüş:	Secret API key embedded in the package:
+Gizli API anahtarı pakete gömülmüş: {0}. Gizli anahtarlar yalnız sunucuda kullanılır	Secret API key embedded in the package: {0}. Secret keys are used only on servers
+Gizli anahtar (od_sk_)	Secret key (od_sk_)
+Gövde (maskelenmiş)	Body (masked)
+Gövde olay şemasına uymuyor	Body does not match the event schema
+Günlük görevler	Daily quests
+Günlük oturum ve oyuncu sayıları (yalnız sunucu anahtarı).	Daily session and player counts (server key only).
+Güvensiz (http) betik bağlantısı:	Insecure (http) script link:
+Güvensiz (http) betik bağlantısı: {0}	Insecure (http) script link: {0}
+HMAC-SHA256 imzası taşır.	HMAC-SHA256 signature.
+HTML5 oyununu ZIP paketi olarak yükle. Arşiv boyutu, giriş dosyası, yasaklı dosyalar, izinler ve gömülü anahtarlar otomatik denetlenir.	Upload your HTML5 game as a ZIP package. Archive size, entry file, forbidden files, permissions and embedded keys are checked automatically.
+Harflerden kelime kur, kuleni göğe yükselt.	Build words from letters and raise your tower to the sky.
+Hata Raporları	Error Reports
+Hata Raporları – Oyun Dünyası	Error Reports – Game World
+Hata düzeltmeleri	Bug fixes
+Hata oranı	Error rate
+Hatasız bir testten sonra yayın başvurusu gönderebilirsin.	After an error-free test you can submit for publishing.
+Henüz anahtarın yok.	You have no keys yet.
+Henüz başvurun yok. Formu doldurup gönder.	You haven't applied yet. Fill in the form and send it.
+Henüz bir gelişme yok.	No updates yet.
+Henüz destek talebin yok.	You have no support requests yet.
+Henüz istek gönderilmedi.	No request sent yet.
+Henüz oyunun yok.	You have no games yet.
+Henüz oyunun yok. İlk HTML5 oyununu yükle.	You have no games yet. Upload your first HTML5 game.
+Henüz sandbox skoru yok.	No sandbox scores yet.
+Her istek	Every request carries an
+Her yanıt	Every response carries an
+Hesap sahibi	Account holder
+Hesap sahibi, başvurudaki ad/unvanla aynı olmalı	The account holder must match the name/company on the application
+Hesap talebini aldık. Kimlik ve sözleşme bilgilerini doğrulayıp sana döneceğiz.	We received your account request. We'll verify your identity and agreement details and get back to you.
+Hiç	Never
+IBAN geçersiz (TR ile başlayan 26 karakter)	Invalid IBAN (26 characters starting with TR)
+JavaScript SDK	JavaScript SDK
+Kapak görseli (isteğe bağlı, PNG/JPG, en fazla 2 MB)	Cover image (optional, PNG/JPG, up to 2 MB)
+Kapak simgesi	Cover icon
+Kapalı talebe yazılamaz	You can't write to a closed request
+Kapsamlar	Scopes
+Kategori ve yaş etiketi seç	Choose a category and age rating
+Kaydın şema sürümü oyunla aynı olmalı	The save's schema version must match the game
+Kayıt boyutu	Save size
+Kayıt boyutu sınırı aşıldı	Save size limit exceeded
+Kayıt en fazla 64 KB	A save is at most 64 KB
+Kayıt sıkıştırma, skor için 202 inceleme yanıtı	Save compression, 202 review response for scores
+Kayıt verisi (JSON)	Save data (JSON)
+Kayıt şeması oyun sürümüyle uyumsuz	Save schema is incompatible with the game version
+Kayıt şeması sürümü	Save schema version
+Kelime Kulesi	Word Tower
+Kimlik ve hak sahipliği doğrulandı	Identity and ownership verified
+Kimlik veya vergi numarası doğrulanır	Your ID or tax number is verified
+Kişisel alanlar (telefon, adres) hiçbir zaman herkese açık profilde gösterilmez.	Personal fields (phone, address) are never shown on the public profile.
+Kontroller	Controls
+Konu başlığı 5–80 karakter olmalı	Subject must be 5–80 characters
+Kritik alan değişikliği:	Critical field change:
+Kule Savunma istemci	Tower Defence client
+Kuleler kur, dalga dalga gelen canavarları durdur. Topluluk oylamasının kazananı.	Build towers and stop wave after wave of monsters. Winner of the community vote.
+Kök dizinde index.html giriş dosyası	index.html entry file in the root folder
+Lisans	Licence
+Lisans türünü seç	Choose a licence type
+Lisanslı varlıklar içerir	Contains licensed assets
+Mesaj en az 20 karakter olmalı	Message must be at least 20 characters
+Mesaj yaz	Write a message
+Metni seçip kopyala	Select the text and copy it
+Mutabakat her ayın 10’unda tamamlanır	Reconciliation completes on the 10th of each month
+Net kazanç	Net earnings
+Olay başına 500, oturum başına 2.000	500 per event, 2,000 per session
+Olay başına en fazla 500 XP	At most 500 XP per event
+Olay şemasını kontrol ettik. Her olayda benzersiz event_id gönderdiğinden ve oturumun süresinin dolmadığından emin ol.	We checked the event schema. Make sure every event has a unique event_id and the session hasn't expired.
+Onay bekleyen oyunların ve sürümlerin. İnceleme notlarını oku, düzeltme gönder veya yeniden başvur; her kararın geçmişi tutulur.	Your games and versions awaiting approval. Read review notes, send fixes or reapply; every decision is kept in history.
+Onaylanana kadar oyuncular eski bilgileri görür	Players see the old details until approval
+Onaylandı.	Approved.
+Onaylandı. Boss dalgaları dengeli.	Approved. Boss waves are balanced.
+Onaylandı. Oyun katalogda yayında	Approved. The game is live in the catalogue
+Onaylandı. {0} artık aktif sürüm	Approved. {0} is now the active version
+artık aktif sürüm	is now the active version
+Onaylanınca oyun yükleme ve API araçları açılır	Once approved, game upload and API tools unlock
+Onaylı	Approved
+Onaylı skorlar	Approved scores go into the
+Ort. kare hızı	Avg. frame rate
+Ort. oturum süresi	Avg. session length
+Ortam	Environment
+Oturum (30 gün)	Sessions (30 days)
+Oturum 30 dakika geçerlidir	A session is valid for 30 minutes
+Oturum açıldı · sandbox	Session opened · sandbox
+Oturum başına 10 saniyede 5	5 per 10 seconds per session
+Oturum başına 10 saniyede en fazla 5 skor (429)	At most 5 scores per 10 seconds per session (429)
+Oturum başına en fazla 2.000 XP	At most 2,000 XP per session
+Oturum bulunamadı	Session not found
+Oturum süresi	Session length
+Oturum yenileme düzeltmesi	Session refresh fix
+Oturum, tekil oyuncu, tamamlanma ve geri dönüş oranları. Dönem ve oyun seç; bot ve test oturumları rapordan ayrılır.	Sessions, unique players, completion and retention rates. Pick a period and game; bot and test sessions are excluded.
+Oturumun süresi doldu	Session expired
+Oyun Dünyası API’si için entegrasyon rehberi: uç noktalar, olay şemaları, hata kodları, kimlik doğrulama, limitler ve örnek kodlar.	Integration guide for the Game World API: endpoints, event schemas, error codes, authentication, limits and code samples.
+Oyun Dünyası SDK paketleri, sürüm notları ve uyumluluk bilgisi. İndirdiğin paketin bütünlüğünü SHA-256 özetiyle doğrula.	Game World SDK packages, release notes and compatibility. Verify your download with its SHA-256 digest.
+Oyun Dünyası Teknoloji A.Ş. · Bu belge bilgilendirme amaçlıdır.	Oyun Dünyası Teknoloji A.Ş. · This document is for information only.
+Oyun Düzenleme	Edit Game
+Oyun Düzenleme – Oyun Dünyası	Edit Game – Game World
+Oyun Performans Raporları	Game Performance Reports
+Oyun Performans Raporları – Oyun Dünyası	Game Performance Reports – Game World
+Oyun Sürümleri	Game Versions
+Oyun Sürümleri – Oyun Dünyası	Game Versions – Game World
+Oyun Test Ortamı	Game Test Environment
+Oyun Test Ortamı – Oyun Dünyası	Game Test Environment – Game World
+Oyun Yükleme	Upload Game
+Oyun Yükleme – Oyun Dünyası	Upload Game – Game World
+Oyun adı 3–40 karakter olmalı	Game name must be 3–40 characters
+Oyun başladı	Game started
+Oyun paketi burada değişmez; yeni sürüm yükle	The game package doesn't change here; upload a new version
+Oyun yükle	Upload game
+Oyun İstatistikleri	Game Statistics
+Oyun İstatistikleri – Oyun Dünyası	Game Statistics – Game World
+Oyuncu için oyun oturumu açar. Oturum 30 dakika geçerlidir.	Opens a game session for a player. The session is valid for 30 minutes.
+Oyuncular kayıtlarını	Players see their saves on the
+Oyuncuların göreceği geliştirici adı, tanıtım ve oyunların. Kişisel iletişim bilgilerin ayrı tutulur ve herkese açık profilde görünmez.	The developer name, intro and games players will see. Your personal contact details are kept separate and never appear on the public profile.
+Oyuncuya XP kazandıran olay. Sunucu kuralları: olay başına en fazla 500, oturum başına en fazla 2.000 XP.	An event that gives the player XP. Server rules: at most 500 per event and 2,000 XP per session.
+Oyunlarım – Oyun Dünyası	My Games – Game World
+Oyunlarından gelen hatalar; hata kodu, sürüm, cihaz ve tekrar adımlarıyla gruplanır. Durumu güncelle; hassas veriler raporlardan temizlenir.	Errors from your games, grouped by error code, version, device and repro steps. Update their status; sensitive data is stripped from reports.
+Oyunlarını Oyun Dünyası’nda yayınlamak için yayıncı kaydı oluştur. Kimlik/işletme bilgisi, portföy ve sözleşme onayı gerekir.	Register as a publisher to release your games on Game World. Identity/business details, a portfolio and agreement acceptance are required.
+Oyunlarının yayın durumu, performansı ve gelir özeti tek ekranda. Yeni oyun yükle veya raporlara geç.	Your games' publishing status, performance and revenue on one screen. Upload a new game or jump to reports.
+Oyunlarının yüklenme süresi, hata oranı ve kare hızı; sürüm ve cihaz bazında. Telemetri örneklenir ve kişisel veri tutulmaz.	Load time, error rate and frame rate of your games by version and device. Telemetry is sampled and no personal data is kept.
+Oyunu oyunculara anlat (en az 20 karakter)	Describe the game to players (at least 20 characters)
+Oyunundaki bölümleri ve ilerleme kaydı şemasını tanımla, kaydet/yükle akışını sandbox’ta test et. Ön koşullar ve şema uyumu doğrulanır.	Define your game's levels and save schema, and test the save/load flow in the sandbox. Prerequisites and schema compatibility are checked.
+Oyunundan oyunculara XP kazandır. Olay şemasını incele ve sandbox’ta XP olayını test et; sunucu kuralı, oturum ve tekil olay doğrulanır.	Give players XP from your game. Review the event schema and test an XP event in the sandbox; server rules, session and unique events are checked.
+Oyununu sandbox ortamında farklı cihazlarda çalıştır. SDK olaylarını ve hata konsolunu izle; test olayları gerçek ödül üretmez.	Run your game in the sandbox on different devices. Watch SDK events and the error console; test events never produce real rewards.
+Oyununun bilgilerini, görsellerini, kontrollerini ve yaş etiketini güncelle. Yayındaki oyunlarda ad, kategori, yaş etiketi ve kapak değişikliği yeniden onaya gider.	Update your game's details, images, controls and age rating. For live games, name, category, age rating and cover changes go back to review.
+Oyununun skor türünü, geçerli aralığını ve sıralama yönünü ayarla, sandbox’ta skor gönder. Anormal ve tekrar eden skorlar incelemeye alınır.	Set your game's score type, valid range and sort order, and send scores in the sandbox. Abnormal and repeated scores go to review.
+Oyununun tüm sürümleri, değişiklik notları ve yayın durumları. Paketler değiştirilemez saklanır; aktif sürüm işaretlidir.	All versions of your game with change notes and publishing status. Packages are stored unchanged; the active version is marked.
+Paket denetim raporunu inceledik. Giriş dosyasının kök dizinde olduğundan ve yasaklı dosya türü bulunmadığından emin olup yeni sürüm olarak yükleyebilirsin.	We reviewed the package check report. Make sure the entry file is in the root folder and there are no forbidden file types, then upload it as a new version.
+Paket denetimden geçmedi:	Package failed the check:
+Paket denetimi uyarısı: ayrıntılar yükleme ekranında	Package check warning: details on the upload screen
+Paket düzeltmesi için yeni bir sürüm yükleyip test etmelisin	To fix the package, upload and test a new version
+Paketler yüklendikten sonra değiştirilemez	Packages can't be changed after upload
+Paketteki tüm içeriğin kullanım hakkına sahip olduğunu onayla	Confirm that you have the rights to all content in the package
+Paketteki tüm kod, görsel ve seslerin kullanım hakkına sahibim.	I have the rights to use all code, images and sounds in the package.
+Paneli kullanmak için önce geliştirici başvurusu yapmalısın	You need to apply as a developer before using the panel
+Phaser eklentisi	Phaser plugin
+Piksel Atölye	Piksel Atölye
+Platform payı	Platform share
+Portföy bağlantısı	Portfolio link
+Portföy bağlantısı https:// ile başlayan geçerli bir adres olmalı	Portfolio link must be a valid address starting with https://
+Portföy ve hak sahipliği kontrol edilir	Portfolio and ownership are checked
+Proje	Project
+Puan	Points
+RangeError: Maximum call stack size exceeded (boss.js:88) · oyuncu: deniz.k@ornek.com	RangeError: Maximum call stack size exceeded (boss.js:88) · player: deniz.k@ornek.com
+Rapor bulunamadı	Report not found
+Rapor için yayında bir oyunun olmalı.	You need a live game for reports.
+Rapor sunucusu	Report server
+Referans (isteğe bağlı)	Reference (optional)
+Reklam ve oyun içi satış kazançların; brüt, geçersiz olay düşümü, platform payı ve net tutar. Sözleşme oranları ve geçerli reklam olayları esas alınır.	Your ad and in-game sales earnings: gross, invalid-event deductions, platform share and net. Based on agreement rates and valid ad events.
+Reklam: geçerli gösterim / 1000 × eCPM	Ads: valid impressions / 1000 × eCPM
+Renkli balonları patlat, kombo yap, rekorunu kır.	Pop colourful balloons, chain combos and beat your record.
+SDK başlatıldı (sandbox)	SDK initialised (sandbox)
+SDK ve API	SDK and API
+SDK İndirme	SDK Downloads
+SDK İndirme – Oyun Dünyası	SDK Downloads – Game World
+SDK’yı indir ›	Download the SDK ›
+Safari tablette oyunu aç, ilk kuleyi yerleştir	Open the game in Safari on a tablet and place the first tower
+Sahne geçişlerinde otomatik kayıt	Auto-save on scene changes
+Sandbox	Sandbox
+Sandbox olayları gerçek XP vermez	Sandbox events give no real XP
+Sandbox oturum toplamı:	Sandbox session total:
+Sandbox oturum toplamı: {0} XP · Gerçek hesabındaki XP değişmez ({1} XP).	Sandbox session total: {0} XP · Your real account XP doesn't change ({1} XP).
+XP · Gerçek hesabındaki XP değişmez (	XP · Your real account XP doesn't change (
+Sandbox testleri	Sandbox tests
+Sandbox · ödül yok	Sandbox · no rewards
+Ses dosyası yüklenemedi: assets/sfx/boom.ogg (404)	Sound file failed to load: assets/sfx/boom.ogg (404)
+Skor Entegrasyonu	Score Integration
+Skor Entegrasyonu – Oyun Dünyası	Score Integration – Game World
+Skor gönderimi	Score submissions
+Skor gönderme	Send scores
+Skor kaydı. Değer, oyunun skor aralığında olmalı; anormal skorlar incelemeye alınır (202).	Records a score. The value must be within the game's score range; abnormal scores go to review (202).
+Skor türü	Score type
+Son 7 günün API istekleri: istek kimliği, durum kodu, süre ve hata. Gizli veriler maskelenir; yalnız kendi projelerinin kayıtları görünür.	API requests from the last 7 days: request ID, status code, duration and error. Secret data is masked; only your own projects' logs are shown.
+Son event_id’yi tekrar gönder	Resend the last event_id
+Son kaydı döndürür. İstemci şeması kayıttan eskiyse 409 SCHEMA_MISMATCH döner.	Returns the latest save. If the client schema is older than the save, 409 SCHEMA_MISMATCH is returned.
+Son kullanım	Last used
+Son v1 sürümü	Last v1 release
+Sonuç yok.	No results.
+Sorunu, beklediğin davranışı ve tekrar adımlarını yaz (en az 20 karakter)	Describe the problem, what you expected and the repro steps (at least 20 characters)
+Stüdyonu veya kendini anlat (en fazla 300 karakter)	Tell players about your studio or yourself (max 300 characters)
+Sunucu hatası, tekrar dene	Server error, try again
+Sunucu kuralı ihlali (aralık, ön koşul, limit)	Server rule violation (range, prerequisite, limit)
+Sözleşme	Agreement
+Sözleşme sürümü	Agreement version
+Sözleşmenin güncel sürümü kabul edilmiş olmalı	The current agreement version must be accepted
+Süre (ms)	Time (ms)
+Sürüm durumu:	Version status:
+Sürüm durumu: {0}. {1}	Version status: {0}. {1}
+Sürüm numarası	Version number
+Sürüm numarası 1.0.0 biçiminde olmalı	Version number must look like 1.0.0
+Sürüm numarası {0} sürümünden büyük olmalı	Version number must be higher than {0}
+sürümünden büyük olmalı	must be higher than this
+Sürümler	Versions
+Sıkıştırma oranı şüpheli (zip bombası olabilir)	Suspicious compression ratio (possible zip bomb)
+Sınır	Limit
+Sınır aşıldığında	When a limit is exceeded,
+Sıradaki ödeme	Next payout
+T.C. Kimlik No	Turkish ID No.
+T.C. kimlik numarası geçersiz	Invalid Turkish ID number
+Talebini aldık, ilgili ekibe ilettik.	We received your request and passed it to the right team.
+Talebini aldık, inceliyoruz.	We received your request and are looking into it.
+Talep bulunamadı	Request not found
+Tanıtım	Intro
+Tanıtım en fazla 300 karakter	Intro can be at most 300 characters
+Tanıtım yok.	No intro.
+Tarayıcı (SDK)	Browser (SDK)
+Tekil event_id, oturum kuralları, 202 inceleme yanıtı	Unique event_id, session rules, 202 review response
+Tekil oyuncu	Unique players
+Telefon numarası geçersiz	Invalid phone number
+Telefonda yazı alanı ekran klavyesinin altında kalıyor. Mobil yerleşimi düzeltip yeni sürümle tekrar gönder.	On phones the text field is hidden under the on-screen keyboard. Fix the mobile layout and resubmit with a new version.
+Temel adres:	Base URL:
+Test Ortamı	Test Environment
+Test anahtarları (	Test keys (
+Test bitince hatalar burada görünür.	Errors appear here when the test ends.
+Test edilecek oyun yok.	No game to test.
+Test ortamında otomatik yakalandı (	Caught automatically in the test environment (
+Test ortamında otomatik yakalandı ({0})	Caught automatically in the test environment ({0})
+Test ortamında yalnız test anahtarları kullanılır	Only test keys work in the test environment
+Tüm anahtarlar	All keys
+Tüm cihazlar	All devices
+Tüm uç noktalar	All endpoints
+Unity WebGL köprüsü	Unity WebGL bridge
+Uzay Kargo	Space Cargo
+Uç nokta	Endpoint
+Vergi Kimlik No	Tax ID No.
+Vergi kimlik numarası 10 haneli olmalı	Tax ID number must be 10 digits
+Web sitesi	Website
+Web sitesi https:// ile başlamalı	Website must start with https://
+XP / skor / bölüm entegrasyonu	XP / score / level integration
+XP Entegrasyonu	XP Integration
+XP Entegrasyonu – Oyun Dünyası	XP Integration – Game World
+XP miktarı	XP amount
+XP ve oyun olayı gönderme	Send XP and game events
+XP ve skor çağrıları C#’tan	XP and score calls from C#
+Yalnız .zip uzantılı HTML5 paketleri yüklenebilir	Only .zip HTML5 packages can be uploaded
+Yalnız .zip, en fazla 50 MB ve 1.500 dosya	Only .zip, at most 50 MB and 1,500 files
+Yalnız daha önce yayınlanmış bir sürüme dönülebilir	You can only go back to a previously published version
+Yalnız etkin anahtar döndürülebilir	Only an active key can be rotated
+Yalnız kendi projelerin için talep açabilirsin	You can only open requests for your own projects
+Yalnız sen ve Oyun Dünyası ekibi görür	Only you and the Game World team can see this
+Yanıt	Response
+Yanıt yaz	Write a reply
+Yayın Başvuruları	Publishing Requests
+Yayın Başvuruları – Oyun Dünyası	Publishing Requests – Game World
+Yayında değil	Not live
+Yayında oyunun olunca oturumlar burada görünür.	Sessions appear here once you have a live game.
+Yayında sürüm yok	No live version
+Yayındaki oyunda ad, kategori, yaş etiketi ve kapak yeniden onaya gider	For a live game, name, category, age rating and cover go back to review
+Yayındaki oyunlarımı profilimde göster	Show my live games on my profile
+Yayınlanabilir anahtar (od_pk_)	Publishable key (od_pk_)
+Yazma isteklerinde	In write requests,
+Yaş etiketi seç…	Choose an age rating…
+Yeni haritalar ve kule yükseltmeleri	New maps and tower upgrades
+Yeni motor	New engine
+Yeni oyun yükle	Upload new game
+Yetki yok	Not authorised
+Yüklediğin ve yayınladığın oyunlar. Sürüm, durum ve performansı izle; bilgileri düzenle veya yeni sürüm yükle.	Games you uploaded and published. Track version, status and performance; edit details or upload a new version.
+Yükleme	Loading
+Yükleme ve paket	Upload and package
+Yükleme {0} sn	Loading {0} s
+Yükleme, SDK, API, entegrasyon ve ödeme konularında teknik destek al. Talebine proje ve dosya ekle, geçmiş taleplerini izle.	Get technical help with uploads, SDK, API, integrations and payouts. Attach a project and files, and follow your past requests.
+Yüklenme	Load time
+Yüklenme (p50)	Load time (p50)
+Yüklenme (p95)	Load time (p95)
+Yüklenme p50 / p95	Load time p50 / p95
+Yükleyeceğim oyunların ve içindeki tüm varlıkların hak sahibiyim veya kullanım lisansım var.	I own, or hold a licence for, the games I will upload and every asset in them.
+Yükleyeceğin oyunların hak sahibi olduğunu onaylamalısın	You must confirm that you own the games you will upload
+Yüksek skor önde	Highest score first
+ZIP dizini bozuk	ZIP directory is corrupted
+başlığı döner.	header is returned.
+başlığı taşır.	header.
+başlığı taşır; destek talebinde bu kimliği paylaş.	header; share this ID in support requests.
+canlı	live
+dk kaldı	min left
+{0} dk kaldı	{0} min left
+dönem	period
+dönem {0} + devir	period {0} + carry-over
+ekranında görür.	screen.
+etkin anahtarın olabilir	active keys
+eval() kullanımı:	eval() use:
+eval() kullanımı: {0}	eval() use: {0}
+event_id isteğe bağlı, skor incelemesi yok	event_id optional, no score review
+exe, php, sh gibi çalıştırılabilir dosyalar yasak	Executable files such as exe, php and sh are forbidden
+geliştirici başvurusu	developer application
+geri dönüş talebi	rollback request
+görüyor.	.
+günlük	daily
+haftalık	weekly
+hata bulundu. Hataları düzeltip yeni sürüm yükle.	errors found. Fix them and upload a new version.
+isteğe bağlıdır (v2’de zorunlu)	is optional (required in v2)
+için yeni sürüm yüklüyorsun. Son sürüm:	— you are uploading a new version. Latest version:
+masaüstü	desktop
+odgame.json okunamadı (geçersiz JSON)	Couldn't read odgame.json (invalid JSON)
+odgame.json yok; varsayılan izinler (fullscreen, audio, storage) kullanılır	No odgame.json; default permissions (fullscreen, audio, storage) are used
+olarak değiştirildi	changed to
+oyun bazlı liderlik	per-game leaderboard
+p95 süre	p95 time
+req_… ara	Search req_…
+req_…, PAY-…, HR-…	req_…, PAY-…, HR-…
+sa kaldı	h left
+sayfasından “Yeni sürüm”e tıkla.	page and click “New version”.
+süresi doldu	expired
+sürümüne dönüş incelemede	rollback in review
+sürümüyle gönderildi	sent with version
+tablosuna girer; işaretlenenler hile tespit ekibine gider.	; flagged ones go to the anti-cheat team.
+türkçe	turkish
+yapmalısın.	first.
+yaş etiketi	age rating
+zorunludur ve benzersiz olmalıdır; tekrar gönderimler 409 DUPLICATE_EVENT döner	is required and must be unique; repeats return 409 DUPLICATE_EVENT
+{0} · {1} · aktif sürüm {2} · son yüklenen {3} ({4})	{0} · {1} · active version {2} · latest upload {3} ({4})
+aktif sürüm {0}	active version {0}
+son yüklenen {0} (	latest upload {0} (
+{0} → {1} geri dönüş talebi	Rollback request {0} → {1}
+· aktif sürüm	· active version
+· açılmış	· unpacked
+açılmış {0}	unpacked {0}
+· onaya gider	· needs review
+onaya gider	needs review
+· son yüklenen	· latest upload
+· {0} · {1}. Oyuncular şu an	· {0} · {1}. Players currently see
+{0}. Oyuncular şu an	{0}. Players currently see
+Oyuncular şu an	Players currently see
+· ↩️ {0} sürümüne dönüş incelemede	· ↩️ rollback to {0} in review
+{0} sürümüne dönüş incelemede	rollback to {0} in review
+· ⏳ bilgi değişikliği onay bekliyor	· ⏳ details change awaiting approval
+bilgi değişikliği onay bekliyor	details change awaiting approval
+· 🧪 test ortamı	· 🧪 test environment
+test ortamı	test environment
+Çalıştırılabilir/sunucu dosyası yasak:	Executable/server file forbidden:
+Çalıştırılabilir/sunucu dosyası yasak: {0}	Executable/server file forbidden: {0}
+Çok fazla dosya (	Too many files (
+Çok fazla dosya ({0}, sınır {1})	Too many files ({0}, limit {1})
+Çökme	Crashes
+Çözülen	Resolved
+Ödeme Geçmişi	Payout History
+Ödeme Geçmişi – Oyun Dünyası	Payout History – Game World
+Ödeme dönemleri ve durumları (yalnız sunucu anahtarı).	Payout periods and statuses (server key only).
+Ödeme her ayın 15’inde gönderilir	Payouts are sent on the 15th of each month
+Ödeme kaydını inceledik. Mutabakat her ayın 10’unda tamamlanır; ödemeler 15’inde doğrulanmış alıcı hesabına gönderilir.	We checked the payout record. Reconciliation completes on the 10th of each month; payouts go to your verified payee account on the 15th.
+Ödeme tarihi	Payment date
+Ödemeler	Payouts
+Önce bir ZIP paketi seç ve denetimden geçir	Choose a ZIP package and run the check first
+Önce bir oyun yükle.	Upload a game first.
+Önce oturum aç	Open a session first
+Önce test ortamında hatasız bir test çalıştır	Run an error-free test in the test environment first
+Örn: Kule Savunma istemci	E.g. Tower Defence client
+Örnek	Sample
+Örnek oyun bağlantısı (isteğe bağlı)	Sample game link (optional)
+Örnek oyun bağlantısı geçersiz	Sample game link is invalid
+Özet farklıysa dosyayı kullanma ve destek talebi aç.	If the digest differs, don't use the file and open a support request.
+Özgün çalışma (tüm haklar bende)	Original work (I hold all rights)
+ödemesi hakkında	payout enquiry
+örnek bir stüdyonun geliştirici paneli	a sample studio's developer panel
+gösteriliyor. Veriler yalnız bu tarayıcıda saklanır.	is shown. Data is stored only in this browser.
+İlerleme kaydedildi (sandbox)	Progress saved (sandbox)
+İletişim e-postamı oyunculara göster	Show my contact email to players
+İletişim e-postası	Contact email
+İlk başvuru sürümü	First submitted version
+İlk sürüm	First version
+İlk test paketi	First test package
+İnceleme ekibi	Review team
+İncelemeye alındı	Sent to review
+İndirdiğin dosyanın SHA-256 özeti listedekiyle aynı olmalı:	The SHA-256 digest of your download must match the list:
+İstanbul’da küçük bir bağımsız oyun stüdyosu. Strateji ve beceri oyunları yapıyoruz.	A small indie game studio in Istanbul. We make strategy and skill games.
+İstatistik	Statistics
+İstatistik okuma	Read statistics
+İstatistikler ›	Statistics ›
+İstek	Request
+İstek (7 gün)	Requests (7 days)
+İstek kimliği	Request ID
+İstek kimliği (req_...) ile kayıtlarını inceledik. Test anahtarlarının yalnız sandbox’ta çalıştığını ve kapsamların doğru seçildiğini kontrol et.	We checked your logs by request ID (req_...). Remember that test keys only work in the sandbox and check that the right scopes are selected.
+İstek kimliği ara	Search request ID
+İstek sınırı aşıldı	Rate limit exceeded
+İstemci anahtarı istatistik veya ödeme kapsamı alamaz; gizli (sunucu) anahtar kullan	A client key can't have statistics or payout scopes; use a secret (server) key
+İstemci şeması	Client schema
+İzinler odgame.json içinde bildirilir; kamera, mikrofon ve konum verilmez	Permissions are declared in odgame.json; camera, microphone and location are never granted
+İşlem Kayıtları	Request Logs
+Şifreli arşivler kabul edilmez	Encrypted archives are not accepted
+Şirket unvanı	Company name
+Şirket unvanını tam yaz	Write the full company name
+’ni okudum ve kabul ediyorum.	— I have read and accept it.
+“{0}” 5 MB sınırını aşıyor	“{0}” exceeds the 5 MB limit
+“{0}” dosya türüne izin verilmiyor	“{0}” file type is not allowed
+“{0}” izni oyunlar için verilmez	The “{0}” permission is not granted to games
+” 5 MB sınırını aşıyor	” exceeds the 5 MB limit
+” dosya türüne izin verilmiyor	” file type is not allowed
+” izni oyunlar için verilmez	” permission is not granted to games
+↩️ Başvuru geri çekildi	↩️ Application withdrawn
+↩️ Geri dönüş talebi incelemeye gönderildi	↩️ Rollback request sent for review
+↩️ Geri çekildi	↩️ Withdrawn
+↩️ Sürüme geri dönüş	↩️ Version rollback
+↪️ Eşik altı, devredildi	↪️ Below threshold, carried over
+⌨️ Klavye	⌨️ Keyboard
+⏰ Oturumu süresi dolmuş say	⏰ Treat the session as expired
+⏰ Oturumun süresi doldu (sandbox)	⏰ Session expired (sandbox)
+⏱️ Limitler	⏱️ Limits
+⏳ Açıklama ve kontroller güncellendi. Ad, kategori, yaş etiketi veya kapak değişikliği onaya gönderildi	⏳ Description and controls updated. The name, category, age rating or cover change was sent for review
+⏳ Başvuru incelemede	⏳ Application in review
+⏳ Bilgi değişikliğin onay bekliyor:	⏳ Your details change is awaiting approval:
+⏳ Çalışıyor…	⏳ Running…
+⏳ İşlemde	⏳ Processing
+▶️ Testi çalıştır	▶️ Run test
+▶️ {0} oturum (30 gün) · ⏱️ {1} sn yüklenme · 🐞 %{2} hata	▶️ {0} sessions (30 days) · ⏱️ {1} s load · 🐞 {2}% errors
+{0} oturum (30 gün)	{0} sessions (30 days)
+{0} sn yüklenme	{0} s load
+%{0} hata	{0}% errors
+⚙️ Bölüm Tanımı	⚙️ Level Definition
+⚙️ Skor Ayarları	⚙️ Score Settings
+⚠️ Bu sürüm API v1 kullanır ve kullanımdan kalkıyor	⚠️ This version uses API v1, which is being retired
+⚠️ Emin misin? Tekrar tıkla	⚠️ Are you sure? Click again
+⚠️ Geliştirici verilerin başka bir sekmede değişti. Güncel hali yüklendi, tekrar dene.	⚠️ Your developer data changed in another tab. The latest version was loaded, try again.
+⚠️ Kullanımdan kalkıyor	⚠️ Being retired
+⛔ Alıcı doğrulanmadı	⛔ Payee not verified
+⛔ Anahtar iptal edildi	⛔ Key revoked
+⛔ Doğrulanmış alıcı hesabın yok. Ödemeler hesap doğrulanana kadar bekletilir.	⛔ You have no verified payee account. Payouts are held until it is verified.
+⛔ İptal et	⛔ Revoke
+✅ Alıcı hesabı doğrulandı	✅ Payee account verified
+✅ Doğrula ve kaydet	✅ Verify and save
+✅ Geçti	✅ Passed
+✅ Güncel	✅ Current
+✅ Onaylandı	✅ Approved
+✅ Onaylı geliştirici	✅ Approved developer
+✅ Test hatasız tamamlandı	✅ Test completed without errors
+✅ Test hatasız tamamlandı{0}. XP ve skor olayları sandbox’ta kaldı; hesabına ödül yazılmadı.	✅ Test completed without errors{0}. XP and score events stayed in the sandbox; no reward was added to your account.
+✅ Test tamamlandı	✅ Test completed
+✅ Çözüldü	✅ Resolved
+✅ Ödendi	✅ Paid
+✏️ Bilgi değişikliği	✏️ Details change
+✔ Kapatıldı	✔ Closed
+✔ Konsol temiz	✔ Console clean
+✔ Talebi kapat	✔ Close request
+✔ Talep kapatıldı	✔ Request closed
+✔ temiz	✔ clean
+✖ Başvuru reddedildi	✖ Application rejected
+✖ Ekran görüntüleri PNG/JPG ve en fazla 2 MB olmalı	✖ Screenshots must be PNG/JPG and at most 2 MB
+✖ En fazla 5 ekran görüntüsü	✖ At most 5 screenshots
+✖ Kapak görseli PNG/JPG ve en fazla 2 MB olmalı	✖ Cover image must be PNG/JPG and at most 2 MB
+✖ Paket reddedildi	✖ Package rejected
+❌ Hata ile bitti	❌ Finished with errors
+❌ {0} hata bulundu. Hataları düzeltip yeni sürüm yükle.	❌ {0} errors found. Fix them and upload a new version.
+➕ Yeni Anahtar	➕ New Key
+➡️ Sonraki Adımlar	➡️ Next Steps
+⬇️ İndir	⬇️ Download
+⭐ Aktif	⭐ Active
+⭐ Aktif sürüm:	⭐ Active version:
+⭐ Aktif sürüm: {0}{1}	⭐ Active version: {0}{1}
+⭐ Aktif sürüm: {0}	⭐ Active version: {0}
+🆕 Yeni	🆕 New
+🆕 Yeni bir oyun yüklüyorsun. Var olan bir oyunun yeni sürümü için	🆕 You are uploading a new game. For a new version of an existing game, go to the
+🆕 Yeni oyun	🆕 New game
+🌍 Herkese Açık Bilgiler	🌍 Public Details
+🌐 Yayınlanabilir	🌐 Publishable
+🌐 Yayınlanabilir (istemci)	🌐 Publishable (client)
+🎧 Genel destek talebi	🎧 General support request
+🎮 Gamepad	🎮 Gamepad
+🎮 Kontroller	🎮 Controls
+🎮 Oyun	🎮 Game
+🎮 Oyun Bazında	🎮 By Game
+🎮 Oyun Projelerim	🎮 My Game Projects
+🎮 Oyunları	🎮 Games
+🎮 Oyunlarım	🎮 My Games
+🏁 Sonuç	🏁 Result
+🏆 Sandbox Sıralaması	🏆 Sandbox Ranking
+🏢 Şirket	🏢 Company
+🏦 Alıcı Hesabı	🏦 Payee Account
+🐞 Hata Grupları	🐞 Error Groups
+🐞 Hata Konsolu	🐞 Error Console
+🐞 Hata durumu güncellendi	🐞 Error status updated
+🐞 Hata raporları	🐞 Error reports
+👁️ Oyuncuların Gördüğü	👁️ What Players See
+👆 Dokunmatik	👆 Touch
+👤 Bireysel	👤 Individual
+💬 Gönder	💬 Send
+💬 Mesajın eklendi	💬 Message added
+💬 Yanıtlandı	💬 Answered
+💰 Gelir Özeti	💰 Revenue Summary
+💳 Ödeme geçmişi	💳 Payout history
+💳 Ödemeler	💳 Payouts
+💻 Örnek Kod	💻 Sample Code
+💾 Ayarları kaydet	💾 Save settings
+💾 Bilgiler güncellendi	💾 Details updated
+💾 Bilgileri güncelle	💾 Update details
+💾 Bölüm tanımı kaydedildi	💾 Level definition saved
+💾 Kaydet (PUT)	💾 Save (PUT)
+💾 Profil kaydedildi	💾 Profile saved
+💾 Profili kaydet	💾 Save profile
+💾 Skor ayarları kaydedildi	💾 Score settings saved
+💾 Tanımı kaydet	💾 Save definition
+📄 Ödeme Belgesi	📄 Payout Document
+📈 Dönem sürüyor	📈 Period in progress
+📈 Oturumlar	📈 Sessions
+📈 Son 14 Gün Oturum	📈 Sessions, Last 14 Days
+📈 Son 6 Ay (net)	📈 Last 6 Months (net)
+📉 Telemetri oturumların %10’undan örneklenir. IP adresi ve oyuncu kimliği saklanmaz; yalnız cihaz sınıfı, tarayıcı ailesi ve süreler tutulur. Hata ayrıntıları için	📉 Telemetry is sampled from 10% of sessions. No IP address or player ID is stored; only device class, browser family and timings. For error details, see
+📊 Performans raporu	📊 Performance report
+📊 Rapora giren oturum	📊 Sessions in report
+📋 Başvuru Durumu	📋 Application Status
+📋 Bu Sürümün Testleri	📋 Tests of This Version
+📋 Kopyalandı	📋 Copied
+📌 Ödeme Kuralları	📌 Payout Rules
+📎 Dosya ekle (PNG, JPG, TXT, LOG, JSON, ZIP · en fazla 3 dosya, her biri 5 MB)	📎 Attach files (PNG, JPG, TXT, LOG, JSON, ZIP · up to 3 files, 5 MB each)
+📎 ZIP dosyası seç veya sürükle bırak (en fazla 50 MB)	📎 Choose or drag and drop a ZIP file (up to 50 MB)
+📘 API dokümantasyonu	📘 API documentation
+📚 Önce Bunlara Bak	📚 Check These First
+📜 API işlem kayıtları	📜 API request logs
+📝 Başvuru Formu	📝 Application Form
+📝 Başvuru yapılmadı	📝 Not applied
+📝 Başvurun alındı. Kimlik ve hak sahipliği kontrolünden sonra sonuçlanır	📝 Application received. It will be decided after identity and ownership checks
+📝 Değişiklik Notları	📝 Release Notes
+📝 Geliştirici başvurusu	📝 Developer application
+📝 Meta Veri	📝 Metadata
+📡 SDK Olayları	📡 SDK Events
+📤 Başvur	📤 Submit
+📤 Başvuruyu gönder	📤 Send application
+📤 Düzeltme gönder	📤 Send fix
+📤 Düzeltme gönderildi	📤 Fix sent
+📤 XP olayını gönder	📤 Send XP event
+📤 Yayın başvurusu gönder	📤 Submit for publishing
+📤 Yayın başvurusu gönderildi. İnceleme sonucu burada görünecek	📤 Publishing request sent. The review result will appear here
+📥 Yükle (GET)	📥 Load (GET)
+📦 Düzeltilmiş sürüm yükle	📦 Upload fixed version
+📦 Oyun yükle	📦 Upload game
+📦 Paket yüklendi. Şimdi test ortamında dene	📦 Package uploaded. Now try it in the test environment
+📦 Paketler	📦 Packages
+📦 Sürüm	📦 Version
+📦 Yeni oyun yükle	📦 Upload new game
+📦 Yeni sürüm	📦 New version
+📦 Yeni sürüm yükle	📦 Upload new version
+📦 Yükle ve teste geç	📦 Upload and go to testing
+📨 Destek talebin oluşturuldu	📨 Support request created
+📨 Talep oluştur	📨 Create request
+📨 Yeni Destek Talebi	📨 New Support Request
+📬 Son Gelişmeler	📬 Latest Updates
+📱 Cihaz Bazında	📱 By Device
+🔁 Onay Akışı	🔁 Approval Flow
+🔁 Tekrar adımları:	🔁 Repro steps:
+🔁 Tekrar adımları: {0}	🔁 Repro steps: {0}
+🔄 Anahtar döndürüldü. Eski değer 24 saat daha geçerli	🔄 Key rotated. The old value works for 24 more hours
+🔄 Döndür	🔄 Rotate
+🔌 Uç Noktalar	🔌 Endpoints
+🔍 Paket denetleniyor…	🔍 Checking package…
+🔍 virüs taramasında	🔍 virus scan pending
+🔍 İnceleniyor	🔍 Investigating
+🔍 İstek Ayrıntısı	🔍 Request Details
+🔎 Nasıl İncelenir?	🔎 How Is It Reviewed?
+🔐 Bütünlük Kontrolü	🔐 Integrity Check
+🔐 Gizli anahtarlar istemci koduna veya oyun paketine gömülmez; paket denetimi bunu reddeder. Anahtar değeri yalnız oluşturulduğunda bir kez gösterilir. Döndürülen eski anahtar 24 saat daha çalışır.	🔐 Secret keys are never embedded in client code or game packages; the package check rejects them. A key's value is shown only once, when it is created. A rotated old key keeps working for 24 hours.
+🔐 Kimlik Doğrulama	🔐 Authentication
+🔑 API anahtarları	🔑 API keys
+🔑 Anahtar oluşturuldu. Gizli değeri şimdi kopyala; bir daha gösterilmez	🔑 Key created. Copy the secret value now; it won't be shown again
+🔑 Anahtar üret	🔑 Create key
+🔑 Yeni anahtar (bir daha gösterilmez):	🔑 New key (won't be shown again):
+🔒 Geliştirici desteği için önce	🔒 For developer support, first submit a
+🔒 Gizli	🔒 Secret
+🔒 Gizli (sunucu)	🔒 Secret (server)
+🔒 Kişisel Bilgiler	🔒 Personal Details
+🔒 Yüklenen paketler değiştirilemez; her paketin SHA-256 özeti saklanır. Hatalı bir sürümü düzeltmek için yeni sürüm numarasıyla yükle. Daha önce yayınlanmış bir sürüme dönmek için geri dönüş talebi aç; talep incelemeden sonra uygulanır.	🔒 Uploaded packages can't be changed; each package's SHA-256 digest is stored. To fix a broken version, upload it with a new version number. To go back to a previously published version, open a rollback request; it is applied after review.
+🔓 Oturum aç	🔓 Open session
+🕘 Karar geçmişi	🕘 Decision history
+🖥️ Sandbox	🖥️ Sandbox
+🖱️ Fare	🖱️ Mouse
+🖼️ Görseller	🖼️ Images
+🗂️ Kullanılmadı	🗂️ Unused
+🗂️ Sürüm Karşılaştırması	🗂️ Version Comparison
+🗂️ Sürümler	🗂️ Versions
+🗂️ Taleplerim	🗂️ My Requests
+🗂️ Önceki sürüm	🗂️ Previous version
+🗝️ Anahtarlarım	🗝️ My Keys
+🙈 Yok sayıldı	🙈 Ignored
+🚀 Canlı	🚀 Live
+🚨 Hata Kodları	🚨 Error Codes
+🛟 Bu istek için destek aç	🛟 Get support for this request
+🛟 Destek aç	🛟 Open support request
+🛟 Destek ekibi	🛟 Support team
+🛟 Geliştirici desteği	🛟 Developer support
+🛠️ Destekleniyor	🛠️ Supported
+🛠️ Düzeltme istendi	🛠️ Fix requested
+🛡️ Değişiklik Kuralları	🛡️ Change Rules
+🛡️ Paket Kuralları	🛡️ Package Rules
+🛡️ Sunucu Kuralları	🛡️ Server Rules
+🟢 Açık	🟢 Open
+🤖 Bot oturumu	🤖 Bot sessions
+🧑‍💻 Sen	🧑‍💻 You
+🧩 Uyumluluk	🧩 Compatibility
+🧪 Başvuruya Hazır Sürümler	🧪 Versions Ready to Submit
+🧪 Beta	🧪 Beta
+🧪 Kaydet / Yükle Testi	🧪 Save / Load Test
+🧪 Skor Gönder	🧪 Send a Score
+🧪 Test aşamasında	🧪 In testing
+🧪 Test ortamı oturumu	🧪 Test-environment sessions
+🧪 Test ortamında aç	🧪 Open in test environment
+🧪 XP Olayını Test Et	🧪 Test an XP Event
+🧪 Örnek geçerli paket	🧪 Sample valid package
+🧪 Örnek hatalı paket	🧪 Sample broken package
+🧭 Genel Bakış	🧭 Overview
+🧹 Aynı hata ve sürüm tek grupta toplanır. E-posta adresleri, oturum jetonları ve API anahtarları rapora yazılmadan önce maskelenir.	🧹 The same error and version are grouped together. Email addresses, session tokens and API keys are masked before they are written to a report.
+🧹 Rapordan Ayrılanlar	🧹 Excluded from Reports
+🧾 Hesap Dökümü	🧾 Account Statement
+🧾 Olay Şeması	🧾 Event Schema
+🧾 XP Olay Şeması	🧾 XP Event Schema
+: oyun içinde (tarayıcıda) kullanılır; yalnız olay, skor ve kayıt kapsamları alabilir.	: used inside the game (in the browser); can only have event, score and save scopes.
+: yalnız sunucuda kullanılır, istemciye veya oyun paketine gömülmez. İstekler	: used only on servers and never embedded in clients or game packages. Requests carry an
+Kule Savunma HD	Tower Defence HD
+ad	name
+{0} grup	{0} groups
+{0} kez	{0} times
+{0} adet	{0} units
+{0}/{1} etkin	{0}/{1} active
+{0} oyun	{0} games
+incelemede	in review
+Oturum {0}	Session {0}
+{0} hata	{0} errors
+{0} dosya	{0} files
+Düzeltme istendi	Fix requested
+Düzeltme istendi.	Fix requested.
+Onaylandı	Approved
+Sürüm durumu	Version status
+. Tüm istekler HTTPS ve JSON kullanır.	. All requests use HTTPS and JSON.
+{0} / dakika	{0} / minute
+zorunludur ve benzersiz olmalıdır; tekrar gönderimler 409 DUPLICATE_EVENT döner.	is required and must be unique; repeats return 409 DUPLICATE_EVENT.
+isteğe bağlıdır (v2’de zorunlu).	is optional (required in v2).
+Unity WebGL köprüsü {0}	Unity WebGL bridge {0}
+Phaser eklentisi {0}	Phaser plugin {0}
+Yayınlanabilir	Publishable
+Gizli	Secret
+canlı ••{0}	live ••{0}
+{0} (sürüyor)	{0} (in progress)
+{0} Başarılı	{0} Success
+{0} İncelemeye alındı	{0} Sent to review
++{0} XP (sandbox, ödül yok)	+{0} XP (sandbox, no reward)
+Skor {0} (sandbox)	Score {0} (sandbox)
+ilk görülme {0}	first seen {0}
+son görülme {0}	last seen {0}
+son yüklenen {0}	latest upload {0}

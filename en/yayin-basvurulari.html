@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Publishing Requests – Game World</title>
+<meta name="description" content="Your games and versions awaiting approval. Read review notes, send fixes or reapply; every decision is kept in history.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="gelistirici" data-dv="yayin">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span><a href="gelistirici-paneli.html" data-orig="Geliştirici Paneli">Developer Panel</a><span class="sep">›</span>Publishing Requests</div>
+        <h1><span class="hi">📤</span>Publishing Requests</h1>
+        <p class="lead" data-orig="Onay bekleyen oyunların ve sürümlerin. İnceleme notlarını oku, düzeltme gönder veya yeniden başvur; her kararın geçmişi tutulur.">Your games and versions awaiting approval. Read review notes, send fixes or reapply; every decision is kept in history.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">📤</span></div>
+      </section>
+      <nav class="panel acct-nav" id="dNav" aria-label="Developer menu"></nav>
+
+      <div id="lock"></div>
+      <div class="grid" id="main" style="grid-template-columns:1.5fr 1fr;gap:18px;align-items:start">
+        <div>
+          <section class="panel glow"><div class="panel-head"><h2 data-orig="📬 Başvurularım">📬 My Submissions</h2><div class="seg" id="flt"></div></div><div id="list"></div></section>
+        </div>
+        <div>
+          <section class="panel"><div class="panel-head"><h2 data-orig="🧪 Başvuruya Hazır Sürümler">🧪 Versions Ready to Submit</h2></div><div id="ready"></div></section>
+          <section class="panel"><div class="panel-head"><h2 data-orig="🔁 Onay Akışı">🔁 Approval Flow</h2></div><ol class="check-list" style="list-style:none"><li data-orig="1. Paket denetimi (yüklemede)">1. Package check (on upload)</li><li data-orig="2. Test ortamında hatasız test">2. An error-free run in the test environment</li><li data-orig="3. İnceleme ekibi: içerik, yaş etiketi, oynanabilirlik">3. Review team: content, age rating, playability</li><li data-orig="4. Karar: onay, düzeltme veya ret">4. Decision: approve, request a fix or reject</li></ol><p class="muted" style="font-weight:700" data-orig="Dokunmatik destekli oyunlar telefonda da test edilmelidir.">Touch-enabled games must also be tested on a phone.</p></section>
+        </div>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/account.js"></script>
+<script src="../assets/js/world.js"></script>
+<script src="../assets/js/quests.js"></script>
+<script src="../assets/js/leaders.js"></script>
+<script src="../assets/js/social.js"></script>
+<script src="../assets/js/dev.js"></script>
+<script>
+let FL = 'hepsi', OPEN = '';
+const FLS = [['hepsi', 'Tümü'], ['inceleme', 'İncelemede'], ['duzeltme', 'Düzeltme'], ['onay', 'Onaylı'], ['red', 'Reddedilen']];
+function draw() {
+  const ok = dvApproved();
+  document.getElementById('lock').innerHTML = ok ? '' : dvLock();
+  document.getElementById('main').hidden = !ok;
+  if (!ok) return;
+  if (!OPEN) { const d = DV.subs.find(x => x.st === 'duzeltme'); OPEN = d ? d.id : ''; }
+  document.getElementById('flt').innerHTML = FLS.map(([k, n]) => `<button type="button" data-f="${k}" class="${k === FL ? 'on' : ''}">${n}</button>`).join('');
+  const L = DV.subs.filter(x => FL === 'hepsi' || x.st === FL);
+  document.getElementById('list').innerHTML = L.map(x => { const g = dvGame(x.game) || {name: x.game, ic: '🎮'}, op = OPEN === x.id, pkg = x.kind === 'yeni' || x.kind === 'surum';
+    return `<div class="list-row" style="align-items:flex-start;flex-wrap:wrap"><span style="font-size:28px">${g.ic}</span><div class="grow"><h4 data-o="${x.id}" style="cursor:pointer">${esc(g.name)} · ${x.v} ${dvPill(DV_SST, x.st)}</h4><p>${DV_KIND[x.kind]} · ${x.id} · ${fmtDT(x.at)}${x.ch ? ' · ' + x.ch.map(k => DV_CRIT_N[k]).join(', ') : ''}</p>${x.note ? `<p style="font-weight:700">📝 ${esc(x.note)}</p>` : ''}
+      ${op ? `<div class="timeline" style="margin-top:8px">${x.hist.slice().reverse().map(h => `<div class="tl-item"><b>${DV_SST[h.st] ? DV_SST[h.st][0] : h.st} · ${esc(h.by)}</b><small>${fmtDT(h.at)} · ${esc(h.note)}</small></div>`).join('')}</div>
+        ${(x.st === 'duzeltme' || x.st === 'red') ? (pkg ? `<a class="btn btn-primary btn-sm" href="oyun-yukle.html?oyun=${x.game}">📦 Düzeltilmiş sürüm yükle</a>` : `<textarea class="textarea" id="rp" rows="2" maxlength="300" placeholder="Düzeltmeyi açıkla (en az 10 karakter)"></textarea><button type="button" class="btn btn-primary btn-sm" data-rp="${x.id}" style="margin-top:6px">📤 Düzeltme gönder</button>`) : ''}` : `<button type="button" class="btn btn-ghost btn-sm" data-o="${x.id}">🕘 Karar geçmişi</button>`}</div></div>`; }).join('')
+    || '<div class="empty-state"><span class="e">📬</span>Bu filtrede başvuru yok.</div>';
+  const R = DV.games.flatMap(g => g.vers.filter(v => v.st === 'test').map(v => [g, v]));
+  document.getElementById('ready').innerHTML = R.map(([g, v]) => `<div class="list-row"><span style="font-size:22px">${g.ic}</span><div class="grow"><h4>${esc(g.name)} ${v.v}</h4><p>${dvTestOk(v) ? '✅ Test geçti' : '🧪 Test bekliyor'}</p></div>${dvTestOk(v) ? `<button type="button" class="btn btn-primary btn-sm" data-s="${g.id}|${v.v}">📤 Başvur</button>` : `<a class="btn btn-ghost btn-sm" href="oyun-test-ortami.html?id=${g.id}&v=${v.v}">🧪 Test et</a>`}</div>`).join('') || '<p class="muted" style="font-weight:700">Başvuruya hazır sürüm yok.</p>';
+}
+document.getElementById('flt').onclick = e => { const b = e.target.closest('[data-f]'); if (b) { FL = b.dataset.f; draw(); } };
+document.getElementById('list').onclick = e => { const o = e.target.closest('[data-o]'), r = e.target.closest('[data-rp]');
+  if (o) { OPEN = OPEN === o.dataset.o ? '-' : o.dataset.o; draw(); }
+  if (r) dvReply(r.dataset.rp, document.getElementById('rp').value); };
+document.getElementById('ready').onclick = e => { const b = e.target.closest('[data-s]'); if (b) { const [g, v] = b.dataset.s.split('|'); dvSubmit(g, v); } };
+dvRefresh();
+</script>
+</body>
+</html>

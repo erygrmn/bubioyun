@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Developer Support Centre – Game World</title>
+<meta name="description" content="Get technical help with uploads, SDK, API, integrations and payouts. Attach a project and files, and follow your past requests.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="gelistirici" data-dv="destek">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span><a href="gelistirici-paneli.html" data-orig="Geliştirici Paneli">Developer Panel</a><span class="sep">›</span>Developer Support Centre</div>
+        <h1><span class="hi">🛟</span>Developer Support Centre</h1>
+        <p class="lead" data-orig="Yükleme, SDK, API, entegrasyon ve ödeme konularında teknik destek al. Talebine proje ve dosya ekle, geçmiş taleplerini izle.">Get technical help with uploads, SDK, API, integrations and payouts. Attach a project and files, and follow your past requests.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🛟</span></div>
+      </section>
+      <nav class="panel acct-nav" id="dNav" aria-label="Developer menu"></nav>
+
+      <div class="grid" style="grid-template-columns:1.2fr 1fr;gap:18px;align-items:start">
+        <div>
+          <section class="panel glow"><div class="panel-head"><h2 data-orig="📨 Yeni Destek Talebi">📨 New Support Request</h2></div>
+            <form id="f" novalidate>
+              <div class="field"><label data-orig="Konu">Subject</label><div class="chips" id="tp"></div></div>
+              <div class="grid cols-2"><div class="field"><label for="gm" data-orig="Proje">Project</label><select class="select" id="gm"></select></div><div class="field"><label for="ref" data-orig="Referans (isteğe bağlı)">Reference (optional)</label><input class="input" id="ref" maxlength="30" placeholder="req_…, PAY-…, HR-…"></div></div>
+              <div class="field"><label for="subj" data-orig="Başlık">Title</label><input class="input" id="subj" maxlength="80"></div>
+              <div class="field"><label for="msg" data-orig="Mesaj">Message</label><textarea class="textarea" id="msg" rows="5" maxlength="2000" placeholder="Describe the problem, what you expected and the repro steps (at least 20 characters)"></textarea></div>
+              <div class="field"><label class="dropzone" style="display:block">📎 Attach files (PNG, JPG, TXT, LOG, JSON, ZIP · up to 3 files, 5 MB each)<input type="file" id="att" multiple hidden></label><div id="atl" class="muted" style="font-weight:700;margin-top:6px"></div></div>
+              <button type="submit" class="btn btn-primary btn-lg" data-orig="📨 Talep oluştur">📨 Create request</button>
+            </form></section>
+        </div>
+        <div>
+          <section class="panel"><div class="panel-head"><h2 data-orig="🗂️ Taleplerim">🗂️ My Requests</h2></div><div id="list"></div></section>
+          <section class="panel" id="tkP" hidden><div class="panel-head"><h2 id="tkH"></h2></div><div id="tk"></div></section>
+          <section class="panel"><div class="panel-head"><h2 data-orig="📚 Önce Bunlara Bak">📚 Check These First</h2></div><a class="btn btn-ghost btn-block" href="api-dokumantasyonu.html" data-orig="📘 API dokümantasyonu">📘 API documentation</a><a class="btn btn-ghost btn-block" style="margin-top:6px" href="api-kayitlari.html" data-orig="📜 API işlem kayıtları">📜 API request logs</a><a class="btn btn-ghost btn-block" style="margin-top:6px" href="destek-talebi.html" data-orig="🎧 Genel destek talebi">🎧 General support request</a></section>
+        </div>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/account.js"></script>
+<script src="../assets/js/world.js"></script>
+<script src="../assets/js/quests.js"></script>
+<script src="../assets/js/leaders.js"></script>
+<script src="../assets/js/social.js"></script>
+<script src="../assets/js/dev.js"></script>
+<script>
+let TP = DV_TOPICS[dvQ('konu')] ? dvQ('konu') : 'yukleme', FILES = [], SEL = '';
+function draw() {
+  document.getElementById('tp').innerHTML = Object.entries(DV_TOPICS).map(([k, t]) => `<button type="button" class="chip${k === TP ? ' on' : ''}" data-t="${k}">${t[0]} ${t[1]}</button>`).join('');
+  const gm = document.getElementById('gm'), cur = gm.value || dvQ('oyun') || '';
+  gm.innerHTML = '<option value="">Genel (projeye bağlı değil)</option>' + dvGameOpts(DV.games, cur);
+  document.getElementById('atl').innerHTML = FILES.map(f => `📄 ${esc(f.name)} · ${(f.size / 1024).toFixed(0)} KB`).join('<br>');
+  const T = DV.tickets || [];
+  document.getElementById('list').innerHTML = !DV.app ? '<div class="note">🔒 Geliştirici desteği için önce <a href="gelistirici-basvurusu.html" style="color:var(--cyan)">geliştirici başvurusu</a> yapmalısın.</div>'
+    : T.map(t => `<div class="list-row" data-s="${t.id}" style="cursor:pointer${t.id === SEL ? ';outline:2px solid var(--cyan);border-radius:12px' : ''}"><span style="font-size:22px">${DV_TOPICS[t.topic][0]}</span><div class="grow"><h4>${t.id} · ${esc(t.subj)}</h4><p>${DV_TOPICS[t.topic][1]}${t.game && dvGame(t.game) ? ' · ' + esc(dvGame(t.game).name) : ''} · ${ago(t.at)}</p></div>${dvPill(DV_TST, t.st)}</div>`).join('') || '<div class="empty-state"><span class="e">🗂️</span>Henüz destek talebin yok.</div>';
+  const t = T.find(x => x.id === SEL);
+  document.getElementById('tkP').hidden = !t;
+  if (t) { document.getElementById('tkH').textContent = `💬 ${t.id}`;
+    document.getElementById('tk').innerHTML = `${t.ref ? `<p class="muted" style="font-weight:700">Referans: <code class="k">${esc(t.ref)}</code></p>` : ''}${t.msgs.map(m => `<div class="note" style="${m.by === 'destek' ? 'border-color:#27e07a' : ''}"><b>${m.by === 'destek' ? '🛟 Destek ekibi' : '🧑‍💻 Sen'}</b> <small class="muted">${fmtDT(m.at)}</small><p style="margin:4px 0 0;font-weight:600">${esc(m.txt)}</p>${(m.att || []).map(a => `<small class="muted">📎 ${esc(a.n)} · ${a.scan === 'taranacak' ? '🔍 virüs taramasında' : '✔ temiz'}</small>`).join('<br>')}</div>`).join('')}
+      ${t.st !== 'kapali' ? `<textarea class="textarea" id="rp" rows="2" maxlength="1000" placeholder="Yanıt yaz"></textarea><div style="display:flex;gap:6px;margin-top:6px"><button type="button" class="btn btn-primary btn-sm" id="snd">💬 Gönder</button><button type="button" class="btn btn-ghost btn-sm" id="cls">✔ Talebi kapat</button></div>` : '<p class="muted" style="font-weight:700">Bu talep kapatıldı.</p>'}`; }
+}
+document.getElementById('tp').onclick = e => { const b = e.target.closest('[data-t]'); if (b) { TP = b.dataset.t; draw(); } };
+document.getElementById('att').onchange = e => { const F = [...e.target.files]; try { dvAttCheck(F); FILES = F; } catch (er) { toast('✖ ' + er.message); FILES = []; e.target.value = ''; } draw(); };
+document.getElementById('f').onsubmit = e => { e.preventDefault(); const v = id => document.getElementById(id).value;
+  const id = dvTicket({topic: TP, game: v('gm'), ref: v('ref'), subj: v('subj'), msg: v('msg')}, FILES);
+  if (id) { SEL = id; FILES = []; ['subj', 'msg', 'ref'].forEach(k => document.getElementById(k).value = ''); document.getElementById('att').value = ''; draw(); } };
+document.getElementById('list').onclick = e => { const r = e.target.closest('[data-s]'); if (r) { SEL = r.dataset.s; draw(); } };
+document.getElementById('tk').onclick = e => { if (e.target.closest('#snd')) dvTicketMsg(SEL, document.getElementById('rp').value); const c = e.target.closest('#cls'); if (c && dvArm(c)) dvTicketMsg(SEL, '', true); };
+if (dvQ('ref')) document.getElementById('ref').value = dvQ('ref').slice(0, 30);
+if (dvQ('konu') === 'odeme' && dvQ('ref')) document.getElementById('subj').value = dvQ('ref').slice(0, 30) + ' ödemesi hakkında';
+dvRefresh();
+</script>
+</body>
+</html>

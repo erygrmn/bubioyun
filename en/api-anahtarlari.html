@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>API Keys – Game World</title>
+<meta name="description" content="Create, rotate and revoke integration keys. Secret keys are used only on servers; each key is limited by scope and environment.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="gelistirici" data-dv="anahtar">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span><a href="gelistirici-paneli.html" data-orig="Geliştirici Paneli">Developer Panel</a><span class="sep">›</span>API Keys</div>
+        <h1><span class="hi">🔑</span>API Keys</h1>
+        <p class="lead" data-orig="Entegrasyon anahtarlarını üret, döndür ve iptal et. Gizli anahtarlar yalnız sunucuda kullanılır; her anahtarın kapsamı ve ortamı sınırlıdır.">Create, rotate and revoke integration keys. Secret keys are used only on servers; each key is limited by scope and environment.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🔑</span></div>
+      </section>
+      <nav class="panel acct-nav" id="dNav" aria-label="Developer menu"></nav>
+
+      <div id="lock"></div>
+      <div id="main">
+      <div class="grid" style="grid-template-columns:1fr 1.5fr;gap:18px;align-items:start">
+        <section class="panel glow"><div class="panel-head"><h2 data-orig="➕ Yeni Anahtar">➕ New Key</h2></div>
+          <div class="field"><label for="kn" data-orig="Anahtar adı">Key name</label><input class="input" id="kn" maxlength="40" placeholder="E.g. Tower Defence client"></div>
+          <div class="field"><label data-orig="Tür">Genre</label><div class="seg" id="kind"><button type="button" data-k="pk" class="on" data-orig="🌐 Yayınlanabilir (istemci)">🌐 Publishable (client)</button><button type="button" data-k="sk" data-orig="🔒 Gizli (sunucu)">🔒 Secret (server)</button></div></div>
+          <div class="field"><label data-orig="Ortam">Environment</label><div class="seg" id="env"><button type="button" data-e="test" class="on">🧪 Test</button><button type="button" data-e="canli" data-orig="🚀 Canlı">🚀 Live</button></div></div>
+          <div class="field"><label data-orig="Kapsamlar">Scopes</label><div id="sc"></div></div>
+          <button type="button" class="btn btn-primary btn-block" id="mk" data-orig="🔑 Anahtar üret">🔑 Create key</button>
+          <div id="sec" style="margin-top:10px"></div></section>
+        <section class="panel"><div class="panel-head"><h2 data-orig="🗝️ Anahtarlarım">🗝️ My Keys</h2><small class="muted" id="cnt"></small></div><div class="tbl-wrap" id="list"></div>
+          <div class="note" style="margin-top:10px" data-orig="🔐 Gizli anahtarlar istemci koduna veya oyun paketine gömülmez; paket denetimi bunu reddeder. Anahtar değeri yalnız oluşturulduğunda bir kez gösterilir. Döndürülen eski anahtar 24 saat daha çalışır.">🔐 Secret keys are never embedded in client code or game packages; the package check rejects them. A key's value is shown only once, when it is created. A rotated old key keeps working for 24 hours.</div></section>
+      </div>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/account.js"></script>
+<script src="../assets/js/world.js"></script>
+<script src="../assets/js/quests.js"></script>
+<script src="../assets/js/leaders.js"></script>
+<script src="../assets/js/social.js"></script>
+<script src="../assets/js/dev.js"></script>
+<script>
+let KIND = 'pk', ENV = 'test', KSC = ['events:write', 'scores:write'];
+function draw() {
+  const ok = dvApproved();
+  document.getElementById('lock').innerHTML = ok ? '' : dvLock();
+  document.getElementById('main').hidden = !ok;
+  if (!ok) return;
+  if (KIND === 'pk') KSC = KSC.filter(s => DV_PK_SCOPES.includes(s));
+  document.querySelectorAll('#kind button').forEach(b => b.classList.toggle('on', b.dataset.k === KIND));
+  document.querySelectorAll('#env button').forEach(b => b.classList.toggle('on', b.dataset.e === ENV));
+  document.getElementById('sc').innerHTML = Object.entries(DV_SCOPES).map(([k, n]) => { const dis = KIND === 'pk' && !DV_PK_SCOPES.includes(k);
+    return `<label class="check" style="display:flex;gap:8px;font-weight:700;${dis ? 'opacity:.5' : ''}"><input type="checkbox" value="${k}"${KSC.includes(k) ? ' checked' : ''}${dis ? ' disabled' : ''}> <code class="k">${k}</code> ${n}${dis ? ' 🔒' : ''}</label>`; }).join('');
+  const L = DV.keys, live = L.filter(dvKeyLive).length;
+  document.getElementById('cnt').textContent = `${live}/${DV_KEY_MAX} etkin`;
+  document.getElementById('list').innerHTML = L.length ? `<table class="table"><thead><tr><th>Ad</th><th>Değer</th><th>Kapsam</th><th>Son kullanım</th><th>Durum</th><th></th></tr></thead><tbody>${L.map(k => {
+    const st = k.st === 'aktif' ? '<span class="status done">Etkin</span>' : k.st === 'eski' && k.exp > Date.now() ? `<span class="status wait">Döndürüldü · ${Math.max(1, Math.round((k.exp - Date.now()) / 3600e3))} sa kaldı</span>` : '<span class="status closed">İptal</span>';
+    return `<tr><td><b>${esc(k.name)}</b><br><small class="muted">${k.kind === 'sk' ? '🔒 Gizli' : '🌐 Yayınlanabilir'} · ${k.env === 'canli' ? '🚀 Canlı' : '🧪 Test'}</small></td><td><code class="k">${dvKeyPre(k)}••••${k.last4}</code></td><td>${k.scopes.map(s => `<code class="k">${s}</code>`).join(' ')}</td><td>${k.used ? ago(k.used) : 'Hiç'}</td><td>${st}</td><td>${dvKeyLive(k) ? `${k.st === 'aktif' ? `<button type="button" class="btn btn-ghost btn-sm" data-rot="${k.id}">🔄 Döndür</button>` : ''} <button type="button" class="btn btn-red btn-sm" data-rev="${k.id}">⛔ İptal et</button>` : ''}</td></tr>`; }).join('')}</tbody></table>` : '<div class="empty-state"><span class="e">🔑</span>Henüz anahtarın yok.</div>';
+}
+function showSecret(s) { if (!s) return; document.getElementById('sec').innerHTML = `<p style="font-weight:800">🔑 Yeni anahtar (bir daha gösterilmez):</p><div class="dv-secret notranslate" id="sv">${s}</div><button type="button" class="btn btn-ghost btn-sm" id="cp" style="margin-top:6px">📋 Kopyala</button>`; }
+document.getElementById('kind').onclick = e => { const b = e.target.closest('[data-k]'); if (b) { KIND = b.dataset.k; draw(); } };
+document.getElementById('env').onclick = e => { const b = e.target.closest('[data-e]'); if (b) { ENV = b.dataset.e; draw(); } };
+document.getElementById('sc').onchange = () => { KSC = [...document.querySelectorAll('#sc input:checked')].map(i => i.value); };
+document.getElementById('mk').onclick = () => showSecret(dvNewKey({name: document.getElementById('kn').value, kind: KIND, env: ENV, scopes: KSC}));
+document.getElementById('sec').onclick = e => { if (e.target.closest('#cp')) { const t = document.getElementById('sv').textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('📋 Kopyalandı'), () => toast('Metni seçip kopyala')); } };
+document.getElementById('list').onclick = e => { const r = e.target.closest('[data-rot]'), v = e.target.closest('[data-rev]');
+  if (r && dvArm(r)) showSecret(dvRotate(r.dataset.rot));
+  if (v && dvArm(v)) dvRevoke(v.dataset.rev); };
+dvRefresh();
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>API İşlem Kayıtları – Oyun Dünyası</title>
+<meta name="description" content="Son 7 günün API istekleri: istek kimliği, durum kodu, süre ve hata. Gizli veriler maskelenir; yalnız kendi projelerinin kayıtları görünür.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="gelistirici" data-dv="log">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="gelistirici-paneli.html">Geliştirici Paneli</a><span class="sep">›</span>API İşlem Kayıtları</div>
+        <h1><span class="hi">📜</span>API İşlem Kayıtları</h1>
+        <p class="lead">Son 7 günün API istekleri: istek kimliği, durum kodu, süre ve hata. Gizli veriler maskelenir; yalnız kendi projelerinin kayıtları görünür.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">📜</span></div>
+      </section>
+      <nav class="panel acct-nav" id="dNav" aria-label="Geliştirici menüsü"></nav>
+
+      <div id="lock"></div>
+      <div id="main">
+      <div class="grid cols-4" id="stats"></div>
+      <div class="toolbar" style="margin-top:12px"><div class="seg" id="sf"></div><select class="select" id="ep" style="max-width:200px" aria-label="Uç nokta"></select><select class="select" id="ky" style="max-width:200px" aria-label="Anahtar"></select><select class="select" id="gm" style="max-width:180px" aria-label="Oyun"></select><input class="input" id="q" placeholder="req_… ara" style="max-width:160px" aria-label="İstek kimliği ara"></div>
+      <div class="grid" style="grid-template-columns:1.6fr 1fr;gap:18px;align-items:start;margin-top:12px">
+        <section class="panel"><div class="tbl-wrap" id="list"></div><button type="button" class="btn btn-ghost btn-block" id="more" style="margin-top:8px">Daha fazla göster</button></section>
+        <section class="panel"><div class="panel-head"><h2>🔍 İstek Ayrıntısı</h2></div><div id="det"><p class="muted" style="font-weight:700">Ayrıntı için bir satıra tıkla.</p></div></section>
+      </div>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script src="assets/js/quests.js"></script>
+<script src="assets/js/leaders.js"></script>
+<script src="assets/js/social.js"></script>
+<script src="assets/js/dev.js"></script>
+<script>
+let SF = 'hepsi', EPF = '', KF = '', GF = dvQ('id') || '', DQ = '', N = 25, SEL = '';
+function rows() {
+  return dvLogs().filter(l => (SF === 'hepsi' || String(l.status)[0] === SF[0]) && (!EPF || l.path === EPF) && (!KF || l.key === KF) && (!GF || l.game === GF) && (!DQ || l.id.includes(DQ.trim())));
+}
+function draw() {
+  const ok = dvApproved();
+  document.getElementById('lock').innerHTML = ok ? '' : dvLock();
+  document.getElementById('main').hidden = !ok;
+  if (!ok) return;
+  const all = dvLogs(), R = rows(), okN = all.filter(l => l.status < 400).length, ms = all.map(l => l.ms).sort((a, b) => a - b);
+  document.getElementById('stats').innerHTML = statsHTML([['📨', fmt(all.length), 'İstek (7 gün)'], ['✅', all.length ? '%' + (okN / all.length * 100).toFixed(1) : '—', 'Başarı oranı'], ['⏱️', ms.length ? ms[Math.floor(ms.length * 0.95)] + ' ms' : '—', 'p95 süre'], ['🚨', fmt(all.length - okN), 'Başarısız']]);
+  document.getElementById('sf').innerHTML = [['hepsi', 'Tümü'], ['2xx', '2xx'], ['4xx', '4xx'], ['5xx', '5xx']].map(([k, n]) => `<button type="button" data-s="${k}" class="${k === SF ? 'on' : ''}">${n}</button>`).join('');
+  document.getElementById('ep').innerHTML = '<option value="">Tüm uç noktalar</option>' + DV_PATHS.map(p => `<option${p[1] === EPF ? ' selected' : ''}>${p[1]}</option>`).join('');
+  document.getElementById('ky').innerHTML = '<option value="">Tüm anahtarlar</option>' + DV.keys.map(k => `<option value="${k.id}"${k.id === KF ? ' selected' : ''}>${esc(k.name)} ••${k.last4}</option>`).join('');
+  document.getElementById('gm').innerHTML = '<option value="">Tüm oyunlar</option>' + dvGameOpts(DV.games, GF);
+  document.getElementById('list').innerHTML = R.length ? `<table class="table"><thead><tr><th>İstek</th><th>Zaman</th><th>Uç nokta</th><th>Durum</th><th>Süre</th></tr></thead><tbody>${R.slice(0, N).map(l => `<tr class="link${l.id === SEL ? ' me' : ''}" data-r="${l.id}"><td><code class="k">${l.id}</code>${l.sbx ? ' <span class="tag">sandbox</span>' : ''}</td><td>${fmtDT(l.at)}</td><td><b>${l.m}</b> ${l.path}</td><td><span class="status ${l.status < 300 ? 'done' : l.status < 500 ? 'wait' : 'down'}">${l.status}${l.code ? ' ' + l.code : ''}</span></td><td>${l.ms} ms</td></tr>`).join('')}</tbody></table>` : '<div class="empty-state"><span class="e">📜</span>Bu filtrede kayıt yok.</div>';
+  document.getElementById('more').hidden = R.length <= N;
+  const l = all.find(x => x.id === SEL), k = l && DV.keys.find(x => x.id === l.key), g = l && dvGame(l.game), e = l && DV_ERRS.find(x => x[1] === l.code);
+  if (l) document.getElementById('det').innerHTML = `<div class="kv-list"><div><span>İstek kimliği</span><b><code class="k">${l.id}</code></b></div><div><span>Zaman</span><b>${fmtDT(l.at)}</b></div><div><span>Oyun</span><b>${g ? g.ic + ' ' + esc(g.name) : '—'}</b></div><div><span>Anahtar</span><b>${k ? esc(k.name) : '—'}</b></div><div><span>Durum</span><b>${l.status} ${l.code}</b></div><div><span>Süre</span><b>${l.ms} ms</b></div></div>
+    ${e ? `<p style="font-weight:700;margin-top:8px">🚨 ${e[2]}</p>` : ''}<p class="muted" style="font-weight:700;margin-top:8px">Başlıklar</p><pre class="code notranslate">${esc(`${l.m} ${l.path}\nAuthorization: Bearer ${k ? dvKeyPre(k) + '••••' + k.last4 : '••••'}\nX-Request-Id: ${l.id}`)}</pre>${l.body ? `<p class="muted" style="font-weight:700">Gövde (maskelenmiş)</p>${dvJSON(dvMaskBody(l.body))}` : ''}<a class="btn btn-ghost btn-sm" href="gelistirici-destek.html?konu=api&ref=${l.id}">🛟 Bu istek için destek aç</a>`;
+}
+document.getElementById('sf').onclick = e => { const b = e.target.closest('[data-s]'); if (b) { SF = b.dataset.s; N = 25; draw(); } };
+document.getElementById('ep').onchange = e => { EPF = e.target.value; draw(); };
+document.getElementById('ky').onchange = e => { KF = e.target.value; draw(); };
+document.getElementById('gm').onchange = e => { GF = e.target.value; draw(); };
+document.getElementById('q').oninput = e => { DQ = e.target.value; draw(); };
+document.getElementById('more').onclick = () => { N += 25; draw(); };
+document.getElementById('list').onclick = e => { const r = e.target.closest('[data-r]'); if (r) { SEL = r.dataset.r; draw(); } };
+dvRefresh();
+</script>
+</body>
+</html>

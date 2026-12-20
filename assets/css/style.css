@@ -710,3 +710,17 @@ h1,h2,h3,h4,.display{font-family:'Baloo 2','Nunito',sans-serif;line-height:1.15}
 .ped-pal button.on{background:var(--grad);border-color:#e0a0ff}
 .ped-hud{display:flex;gap:12px;flex-wrap:wrap;font-weight:800;margin-bottom:8px}
 .ped-pad{display:grid;grid-template-columns:repeat(3,52px);gap:6px;justify-content:center;margin-top:10px}
+/* Geliştirici paneli (184–205) */
+.page pre.code{background:rgba(5,4,25,.75);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe9ff;overflow-x:auto;white-space:pre;margin:6px 0 10px}
+.page code.k{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;background:rgba(255,255,255,.08);padding:1px 6px;border-radius:6px}
+.dv-frame{margin:10px auto;border:3px solid #3a2f8a;border-radius:16px;background:radial-gradient(circle at 50% 35%,#2a1f7a,#0b0828);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;font-weight:800;max-width:100%;overflow:hidden}
+.dv-frame .e{font-size:54px}
+.dv-log{max-height:260px;overflow:auto;font:12.5px/1.6 ui-monospace,Menlo,Consolas,monospace}
+.dv-log div{padding:3px 8px;border-bottom:1px solid var(--line)}
+.dv-log .er{color:#ff6b86}.dv-log .wr{color:#ffc21a}.dv-log .ok{color:#27e07a}
+.dv-covers{display:flex;gap:6px;flex-wrap:wrap}
+.dv-covers button{font-size:24px;width:44px;height:44px;border-radius:10px;border:1px solid var(--line2);background:rgba(10,8,40,.5)}
+.dv-covers button.on{border-color:#e0a0ff;box-shadow:0 0 12px rgba(197,77,255,.6);background:var(--grad)}
+.dv-checks{display:flex;gap:12px;flex-wrap:wrap;font-weight:700}
+.dv-checks label{display:flex;gap:6px;align-items:center}
+.dv-secret{word-break:break-all;font:14px ui-monospace,Menlo,Consolas,monospace;background:rgba(39,224,122,.1);border:1px dashed #27e07a;border-radius:10px;padding:10px}

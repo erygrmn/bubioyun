@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upload Game – Game World</title>
+<meta name="description" content="Upload your HTML5 game as a ZIP package. Archive size, entry file, forbidden files, permissions and embedded keys are checked automatically.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="gelistirici" data-dv="yukle">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span><a href="gelistirici-paneli.html" data-orig="Geliştirici Paneli">Developer Panel</a><span class="sep">›</span>Upload Game</div>
+        <h1><span class="hi">📦</span>Upload Game</h1>
+        <p class="lead" data-orig="HTML5 oyununu ZIP paketi olarak yükle. Arşiv boyutu, giriş dosyası, yasaklı dosyalar, izinler ve gömülü anahtarlar otomatik denetlenir.">Upload your HTML5 game as a ZIP package. Archive size, entry file, forbidden files, permissions and embedded keys are checked automatically.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">📦</span></div>
+      </section>
+      <nav class="panel acct-nav" id="dNav" aria-label="Developer menu"></nav>
+
+      <div id="lock"></div>
+      <div class="grid" id="main" style="grid-template-columns:1.4fr 1fr;gap:18px;align-items:start">
+        <div>
+          <div class="note" id="mode"></div>
+          <section class="panel glow"><div class="panel-head"><h2 data-orig="1️⃣ ZIP Paketi">1️⃣ ZIP Package</h2></div>
+            <label class="dropzone" id="dz" style="display:block">📎 Choose or drag and drop a ZIP file (up to 50 MB)<input type="file" id="zip" accept=".zip,application/zip" hidden></label>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn btn-ghost btn-sm" id="d1" data-orig="🧪 Örnek geçerli paket">🧪 Sample valid package</button><button type="button" class="btn btn-ghost btn-sm" id="d2" data-orig="🧪 Örnek hatalı paket">🧪 Sample broken package</button></div>
+            <div id="scan" style="margin-top:10px"></div></section>
+          <section class="panel" id="info"><div class="panel-head"><h2 data-orig="2️⃣ Oyun Bilgileri">2️⃣ Game Details</h2></div>
+            <div class="field"><label for="nm" data-orig="Oyun adı">Game name</label><input class="input" id="nm" maxlength="40"></div>
+            <div class="grid cols-2"><div class="field"><label for="cat" data-orig="Kategori">Category</label><select class="select" id="cat"></select></div><div class="field"><label for="age" data-orig="Yaş etiketi">Age rating</label><select class="select" id="age"></select></div></div>
+            <div class="field"><label data-orig="Kapak simgesi">Cover icon</label><div class="dv-covers" id="cov"></div></div>
+            <div class="field"><label for="img" data-orig="Kapak görseli (isteğe bağlı, PNG/JPG, en fazla 2 MB)">Cover image (optional, PNG/JPG, up to 2 MB)</label><input class="input" type="file" id="img" accept="image/png,image/jpeg"></div>
+            <div class="field"><label for="desc" data-orig="Açıklama">Description</label><textarea class="textarea" id="desc" rows="3" maxlength="500" placeholder="Describe the game to players (at least 20 characters)"></textarea></div>
+            <div class="field"><label data-orig="Kontroller">Controls</label><div class="dv-checks" id="ctrl"></div></div>
+            <div class="field"><label for="lic" data-orig="Lisans">Licence</label><select class="select" id="lic"></select></div>
+            <label class="check" style="display:flex;gap:8px;font-weight:700"><input type="checkbox" id="rights"> I have the rights to use all code, images and sounds in the package.</label></section>
+          <section class="panel"><div class="panel-head"><h2 id="h3" data-orig="3️⃣ Sürüm">3️⃣ Version</h2></div>
+            <div class="grid cols-2"><div class="field"><label for="v" data-orig="Sürüm numarası">Version number</label><input class="input" id="v" maxlength="11" placeholder="1.0.0"></div><div class="field"><label for="note" data-orig="Değişiklik notu">Change note</label><input class="input" id="note" maxlength="120"></div></div>
+            <button type="button" class="btn btn-primary btn-lg" id="go" data-orig="📦 Yükle ve teste geç">📦 Upload and go to testing</button></section>
+        </div>
+        <div>
+          <section class="panel"><div class="panel-head"><h2 data-orig="🛡️ Paket Kuralları">🛡️ Package Rules</h2></div><ul class="check-list"><li data-orig="Yalnız .zip, en fazla 50 MB ve 1.500 dosya">Only .zip, at most 50 MB and 1,500 files</li><li data-orig="Kök dizinde index.html giriş dosyası">index.html entry file in the root folder</li><li data-orig="exe, php, sh gibi çalıştırılabilir dosyalar yasak">Executable files such as exe, php and sh are forbidden</li><li data-orig="İzinler odgame.json içinde bildirilir; kamera, mikrofon ve konum verilmez">Permissions are declared in odgame.json; camera, microphone and location are never granted</li><li data-orig="Gizli (od_sk_) API anahtarı pakete konamaz">Secret (od_sk_) API keys may not be put in a package</li><li data-orig="Paketler yüklendikten sonra değiştirilemez">Packages can't be changed after upload</li></ul></section>
+          <section class="panel"><div class="panel-head"><h2 data-orig="➡️ Sonraki Adımlar">➡️ Next Steps</h2></div><ol class="check-list" style="list-style:none"><li data-orig="1. Test ortamında cihazlarda dene">1. Try it on devices in the test environment</li><li data-orig="2. Hatasız sürümü yayın başvurusuna gönder">2. Submit the error-free version for publishing</li><li data-orig="3. İnceleme sonucunu Yayın Başvuruları’nda izle">3. Follow the review result in Publishing Requests</li></ol></section>
+        </div>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/account.js"></script>
+<script src="../assets/js/world.js"></script>
+<script src="../assets/js/quests.js"></script>
+<script src="../assets/js/leaders.js"></script>
+<script src="../assets/js/social.js"></script>
+<script src="../assets/js/dev.js"></script>
+<script>
+let SCAN = null, IC = DV_COVERS[0], GAME = dvGame(dvQ('oyun')), CTRLS = ['klavye', 'fare'], FILLED = false;
+function scanHTML(R) {
+  if (!R) return '';
+  return `<div class="kv-list"><div><span>Dosya</span><b>${esc(R.name)}</b></div><div><span>Boyut</span><b>${dvMB(R.size)}${R.usize ? ' · açılmış ' + dvMB(R.usize) : ''}</b></div><div><span>Dosya sayısı</span><b>${R.files}</b></div><div><span>Giriş dosyası</span><b>${R.entry || '—'}</b></div>${R.hash ? `<div><span>SHA-256</span><b title="${R.hash}">${R.hash.slice(0, 16)}…</b></div>` : ''}</div>
+    ${R.E.length ? `<div class="note" style="border-color:#ff3b5c;margin-top:8px"><b>✖ Paket reddedildi</b><ul style="margin:4px 0 0 18px">${R.E.map(e => `<li>${esc(e)}</li>`).join('')}</ul></div>` : '<p class="green" style="font-weight:800;margin-top:8px">✔ Paket denetimden geçti</p>'}
+    ${R.W.length ? `<ul class="muted" style="font-weight:700">${R.W.map(w => `<li>⚠️ ${esc(w)}</li>`).join('')}</ul>` : ''}`;
+}
+async function scan(file) { document.getElementById('scan').innerHTML = '<p class="muted" style="font-weight:700">🔍 Paket denetleniyor…</p>'; SCAN = await dvScan(file); document.getElementById('scan').innerHTML = scanHTML(SCAN); }
+function draw() {
+  const ok = dvApproved();
+  document.getElementById('lock').innerHTML = ok ? '' : dvLock();
+  document.getElementById('main').hidden = !ok;
+  if (!ok) return;
+  GAME = dvGame(dvQ('oyun'));
+  document.getElementById('info').hidden = !!GAME;
+  document.getElementById('mode').innerHTML = GAME ? `📦 <b>${GAME.ic} ${esc(GAME.name)}</b> için yeni sürüm yüklüyorsun. Son sürüm: <b>${dvLatest(GAME).v}</b>. <a href="oyun-yukle.html" style="color:var(--cyan)">Yeni oyun yükle</a>` : `🆕 Yeni bir oyun yüklüyorsun. Var olan bir oyunun yeni sürümü için <a href="gelistirici-oyunlarim.html" style="color:var(--cyan)">Oyunlarım</a> sayfasından “Yeni sürüm”e tıkla.`;
+  document.getElementById('h3').textContent = GAME ? '2️⃣ Sürüm' : '3️⃣ Sürüm';
+  if (!FILLED) { FILLED = true;
+    document.getElementById('cat').innerHTML = '<option value="">Kategori seç…</option>' + DV_CATS.map(c => `<option>${c}</option>`).join('');
+    document.getElementById('age').innerHTML = '<option value="">Yaş etiketi seç…</option>' + Object.entries(DV_AGES).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+    document.getElementById('lic').innerHTML = Object.entries(DV_LICS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+    const l = GAME && dvLatest(GAME); if (l) { const [a, b] = semv(l.v); document.getElementById('v').value = `${a}.${b + 1}.0`; } else document.getElementById('v').value = '1.0.0';
+    document.getElementById('note').value = GAME ? '' : 'İlk sürüm';
+  }
+  document.getElementById('cov').innerHTML = DV_COVERS.map(c => `<button type="button" data-c="${c}" class="${c === IC ? 'on' : ''}" aria-label="Kapak ${c}">${c}</button>`).join('');
+  document.getElementById('ctrl').innerHTML = Object.entries(DV_CTRL).map(([k, v]) => `<label><input type="checkbox" value="${k}"${CTRLS.includes(k) ? ' checked' : ''}> ${v}</label>`).join('');
+}
+document.getElementById('zip').onchange = e => { const f = e.target.files[0]; if (f) scan(f); };
+const dz = document.getElementById('dz');
+dz.ondragover = e => e.preventDefault();
+dz.ondrop = e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) scan(f); };
+document.getElementById('d1').onclick = () => scan(DV_DEMO.iyi());
+document.getElementById('d2').onclick = () => scan(DV_DEMO.kotu());
+document.getElementById('cov').onclick = e => { const b = e.target.closest('[data-c]'); if (b) { IC = b.dataset.c; draw(); } };
+document.getElementById('ctrl').onchange = () => { CTRLS = [...document.querySelectorAll('#ctrl input:checked')].map(i => i.value); };
+document.getElementById('img').onchange = e => { const f = e.target.files[0]; if (f && (f.size > 2 * 1048576 || !/^image\/(png|jpeg)$/.test(f.type))) { toast('✖ Kapak görseli PNG/JPG ve en fazla 2 MB olmalı'); e.target.value = ''; } };
+document.getElementById('go').onclick = () => {
+  const v = id => document.getElementById(id).value, img = document.getElementById('img').files[0];
+  const ver = v('v').trim(), id = dvUpload({game: GAME ? GAME.id : '', name: v('nm'), cat: v('cat'), age: v('age'), ic: IC, cover: img ? img.name : '', desc: v('desc'), lic: v('lic'), ctrl: CTRLS, rights: document.getElementById('rights').checked, v: ver, note: v('note')}, SCAN);
+  if (id) location.href = `oyun-test-ortami.html?id=${id}&v=${encodeURIComponent(ver)}`;
+};
+dvRefresh();
+</script>
+</body>
+</html>
