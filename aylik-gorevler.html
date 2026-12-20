@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aylık Görevler – Oyun Dünyası</title>
+<meta name="description" content="Uzun soluklu hedefler. Bir odak hedefi seç, ödülünü 1,5 katına çıkar.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="gorev" data-q="aylik">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="gorev-merkezi.html">Görev Merkezi</a><span class="sep">›</span>Aylık Görevler</div>
+        <h1><span class="hi">📆</span>Aylık Görevler</h1>
+        <p class="lead">Uzun soluklu hedefler. Bir odak hedefi seç, ödülünü 1,5 katına çıkar.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">📆</span></div>
+      </section>
+      <nav class="panel acct-nav" id="qNav" aria-label="Görev menüsü"></nav>
+
+      <section class="panel glow" id="top" style="display:flex;align-items:center;gap:18px;flex-wrap:wrap"></section>
+      <section class="panel">
+        <div class="panel-head"><h2>🎯 Bu Ayın Odak Hedefi</h2><span class="more">Ayda bir kez seçilir</span></div>
+        <div id="focus"></div>
+      </section>
+      <div class="wcards" id="list"></div>
+      <div class="note">ℹ️ Aylık görevler yalnız bu aya ait doğrulanmış olayları sayar. Önceki aydan kalan ilerleme aktarılmaz. Bazı görevlerin ön koşulu vardır, kartın altında belirtilir.</div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script src="assets/js/quests.js"></script>
+<script>
+function draw() {
+  const L = qList('m'), k = L[0].k, tot = Math.round(L.reduce((a, i) => a + i.c / i.def.tgt, 0) / L.length * 100), done = L.filter(i => i.ok).length;
+  const elapsed = Math.round((Date.now() - L[0].from) / (L[0].to - L[0].from) * 100);
+  document.getElementById('top').innerHTML = `${ringHTML(tot, '%' + tot, 'toplam')}
+    <div style="flex:1;min-width:200px"><h2 style="font-size:22px">${PER.m.label(k)}</h2><p class="muted" style="font-weight:700">⏳ Ay bitimine ${qLeft(L[0].left)} · ayın %${elapsed}’i geçti</p><p class="muted" style="font-weight:700">${done}/${L.length} hedef tamamlandı</p></div>
+    ${tot < elapsed ? '<div class="note warn" style="max-width:320px">⚠️ Toplam ilerlemen ayın gerisinde. Odak hedefine yoğunlaşmak iyi bir fikir olabilir.</div>' : '<div class="note" style="max-width:320px">🚀 Ayın önündesin, böyle devam!</div>'}`;
+  const f = Q.focus[k];
+  document.getElementById('focus').innerHTML = f
+    ? `<div class="list-row"><span style="font-size:26px">${qdef(f).ic}</span><div class="grow"><h4>${qdef(f).n}</h4><p>Ödülü bu ay 1,5 katı: ${rwTxt(qInst(qdef(f)).rw)}</p></div><span class="tag">🔒 Bu ay değiştirilemez</span></div>`
+    : `<p class="muted" style="font-weight:700;margin-bottom:8px">Uzun vadeli bir hedef seç. Seçtiğin görevin ödülü bu ay 1,5 katına çıkar. Seçim ay sonuna kadar değiştirilemez.</p><div class="chips">${L.filter(i => !i.claim).map(i => `<button type="button" class="chip" data-focus="${i.def.id}">${i.def.ic} ${i.def.n}</button>`).join('')}</div>`;
+  document.getElementById('list').innerHTML = L.map(i => qCard(i)).join('');
+}
+document.getElementById('focus').addEventListener('click', e => { const b = e.target.closest('[data-focus]'); if (!b) return; const d = qdef(b.dataset.focus), k = PER.m.key(Date.now());
+  qTx(s => { if (s.focus[k]) throw new Error('Bu ayın odak hedefi zaten seçildi'); if (s.claims[`${d.id}@${k}`]) throw new Error('Ödülü alınmış görev odak yapılamaz'); s.focus[k] = d.id; }, `🎯 Odak hedefin: ${d.n}`); });
+qRefresh();
+</script>
+</body>
+</html>

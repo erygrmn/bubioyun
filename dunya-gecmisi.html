@@ -39,7 +39,7 @@ const Q = new URLSearchParams(location.search); let per = 'all';
 const KS = [...new Set(W.log.map(l => l.k))].sort();
 k.innerHTML = '<option value="">Tüm olaylar</option>' + KS.map(x => `<option ${Q.get('k') === x ? 'selected' : ''}>${x}</option>`).join('');
 b.innerHTML = '<option value="">Tüm binalar</option>' + Object.keys(BLD).map(t => `<option value="${t}" ${Q.get('b') === t ? 'selected' : ''}>${bIc(t)} ${bName(t)}</option>`).join('');
-const KIC = {'İnşaat': '🏗️', 'Yükseltme': '⬆️', 'Kaynak': '🧺', 'Parsel': '🟩', 'Envanter': '🎒', 'Aşama': '🏆', 'Bölge': '🗺️', 'Dekorasyon': '🌷', 'Taşıma': '↔️', 'Kaldırma': '🗑️', 'Hızlandırma': '⏩', 'Başarı': '🏅', 'Ziyaret': '👥'};
+const KIC = {'İnşaat': '🏗️', 'Yükseltme': '⬆️', 'Kaynak': '🧺', 'Parsel': '🟩', 'Envanter': '🎒', 'Aşama': '🏆', 'Bölge': '🗺️', 'Dekorasyon': '🌷', 'Taşıma': '↔️', 'Kaldırma': '🗑️', 'Hızlandırma': '⏩', 'Başarı': '🏅', 'Ziyaret': '👥', 'Görev': '🎯'};
 const rows = () => { const lim = {d7: 7, d30: 30, d90: 90}[per]; return W.log.filter(l => (!lim || l.t >= Date.now() - lim * DAY) && (!k.value || l.k === k.value) && (!b.value || l.b === b.value)).sort((x, y) => y.t - x.t); };
 const dTxt = d => Object.entries(d).filter(([, v]) => v).map(([r, v]) => `<span class="chip sm" style="color:${v > 0 ? 'var(--green)' : 'var(--red)'}">${RES[r][0]} ${v > 0 ? '+' : '−'}${fmt(Math.abs(v))}</span>`).join(' ');
 function draw() {

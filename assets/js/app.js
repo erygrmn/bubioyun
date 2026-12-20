@@ -178,7 +178,7 @@ const NAV = [
   ['editorun-secimi.html','🌟','Editörün Seçtikleri','editor'],
   ['yakinda.html','📅','Yakında Gelecekler','yakinda'],
   ['#','📶','Liderlik Sıralaması'],
-  ['#','✉️','Görevler'],
+  ['gorev-merkezi.html','✉️','Görevler','gorev'],
   ['#','🎖️','Başarılar & Rozetler'],
   ['#','🛒','Mağaza'],
   ['dunyam.html','🗺️','Oyun Dünyam','dunya', '<span class="pill purple">Yeni</span>'],
@@ -214,8 +214,8 @@ const NAV = [
   ['#','🏆','Oyun Olimpiyatları'],
   ['dunya-haritasi.html','🧩','Oyun Haritası','harita'],
   ['#','🏛️','Oyun Müzesi'],
-  ['#','🎯','Görev Zinciri'],
-  ['#','🎁','Gizemli Oyun']
+  ['gorev-zincirleri.html','🎯','Görev Zinciri','zincir'],
+  ['gizemli-oyun.html','🎁','Gizemli Oyun','gizemli']
 ];
 
 function buildShell() {

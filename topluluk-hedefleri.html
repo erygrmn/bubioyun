@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topluluk Hedefleri – Oyun Dünyası</title>
+<meta name="description" content="Tüm oyuncular aynı hedefe oynuyor. Katkı yap, ödül eşiklerine birlikte ulaşın.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="gorev" data-q="topluluk">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="gorev-merkezi.html">Görev Merkezi</a><span class="sep">›</span>Topluluk Hedefleri</div>
+        <h1><span class="hi">🤝</span>Topluluk Hedefleri</h1>
+        <p class="lead">Tüm oyuncular aynı hedefe oynuyor. Katkı yap, ödül eşiklerine birlikte ulaşın.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🤝</span></div>
+      </section>
+      <nav class="panel acct-nav" id="qNav" aria-label="Görev menüsü"></nav>
+
+      <div class="grid" id="goals"></div>
+      <div class="note">ℹ️ Katkılar tekil olay kimliğiyle sayılır, aynı oturum iki kez sayılmaz. Eşik ödülleri yalnız asgari katkıyı geçen uygun katılımcılara verilir. Ödüller için: <span id="lk"></span></div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script src="assets/js/quests.js"></script>
+<script>
+function draw() {
+  const now = Date.now();
+  document.getElementById('goals').innerHTML = commGoals(now).map(G => {
+    const days = [], lbl = [];
+    for (let n = 6; n >= 0; n--) { const f = addD(D0(now), -n); lbl.push(fmtDay(f)); days.push(f < G.from ? 0 : METRIC[G.m].f(evIn(f, addD(f, 1), e => !G.cat || byId(e.g).g === G.cat))); }
+    return `<section class="panel ${G.eligible ? 'glow' : ''}">
+      <div class="panel-head"><h2>${G.ic} ${G.n}</h2><span class="more">${G.ended ? 'Bitti' : '⏳ ' + qLeft(G.to - now)}</span></div>
+      <div class="grid" style="grid-template-columns:1.5fr 1fr">
+        <div>
+          <p style="font-weight:800;font-size:18px">${fmt(G.total)} / ${fmt(G.goal)} ${G.unit} <span class="muted" style="font-size:14px">(%${G.pct})</span></p>
+          <div class="qbar"><i style="width:${G.pct}%"></i>${G.tiers.map(t => `<span class="tk ${G.pct >= t[0] ? 'ok' : ''}" style="left:${t[0]}%">%${t[0]}</span>`).join('')}</div>
+          <div class="grid cols-2">${G.tiers.map(([p, rw]) => { const k = 'topluluk:' + G.id + ':' + p, ok = G.pct >= p;
+            return `<div class="list-row" style="padding:6px 8px"><b style="min-width:42px">%${p}</b><div class="grow"><p>${rwTxt(rw)}</p></div>${Q.claims[k] ? '<b class="green" style="font-size:12px">✔</b>' : ok && G.eligible ? `<button type="button" class="btn btn-primary btn-sm" data-tier="${G.id}|${p}">🎁 Al</button>` : `<span class="muted" style="font-size:12px;font-weight:800">${ok ? 'Katkı yetersiz' : '🔒'}</span>`}</div>`; }).join('')}</div>
+        </div>
+        <div>
+          <p style="font-weight:800">Senin katkın: ${fmt(G.mine)} ${G.unit}</p>
+          <p class="muted" style="font-weight:700;font-size:12.5px">${G.eligible ? '✔ Ödüllere uygunsun' : `Ödüllere uygun olmak için en az ${fmt(G.min)} ${G.unit} gerekli`}</p>
+          <div class="prog" style="margin:6px 0 10px"><i style="width:${Math.min(100, G.mine / G.min * 100)}%"></i></div>
+          ${barChart(days, lbl, 'var(--cyan)', 110)}
+          <a class="btn btn-orange btn-sm" style="margin-top:20px" href="${G.cat ? 'kategori.html?k=' + encodeURIComponent(G.cat) : 'oyunlar.html'}">▶ Oyna, katkı yap</a>
+        </div>
+      </div></section>`; }).join('');
+}
+document.getElementById('goals').addEventListener('click', e => { const b = e.target.closest('[data-tier]'); if (!b) return; const [id, p] = b.dataset.tier.split('|'), G = commGoals(Date.now()).find(x => x.id === id), rw = G.tiers.find(t => t[0] === +p)[1];
+  qGive('topluluk:' + id + ':' + p, {n: `${G.n} · %${p} eşiği`, ic: G.ic, type: 'Topluluk', rw, href: 'topluluk-hedefleri.html'}, () => { if (G.pct < +p) throw new Error('Eşiğe henüz ulaşılmadı'); if (!G.eligible) throw new Error('Asgari katkı sağlanmadı'); }); });
+document.getElementById('lk').innerHTML = `<a href="gorev-merkezi.html" style="color:var(--cyan);font-weight:800">Görev Merkezi</a> · ${soon('165', 'Ödül merkezi')}`;
+qRefresh();
+</script>
+</body>
+</html>

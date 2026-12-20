@@ -152,6 +152,9 @@ if (race && race.id === g.id) {
   const key = 'awarded_' + g.id + '_' + race.time;
   if (sessionStorage.getItem(key)) setTimeout(() => toast('Bu yarışın ödülleri zaten hesabına işlendi'), 600);
   else sessionStorage.setItem(key, '1');
+  // Sonuç, görev motoruna doğrulanmış olay olarak iletilir (aynı yarış ikinci kez sayılmaz)
+  const qe = store.get('qEvents', []);
+  if (!qe.some(e => e.id === key)) { qe.push({id: key, t: Date.now(), g: g.id, min: Math.max(1, Math.round(race.time / 60000)), lv: 1, fin: 1, top3: pos <= 3 ? 1 : 0, rec: d >= 0 ? 1 : 0, score, time: Math.round(race.time), ok: true, src: 'Yarış sonucu'}); store.set('qEvents', qe.slice(-300)); }
 }
 
 /* Sonuç paylaşma: cihaz paylaşım menüsü varsa onu, yoksa panoya kopyalama */

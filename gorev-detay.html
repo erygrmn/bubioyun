@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Görev Detayı – Oyun Dünyası</title>
+<meta name="description" content="Görevin şartları, uygun oyunlar, ödül ve sayılan olaylar.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="gorev" data-q="detay">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="gorev-merkezi.html">Görev Merkezi</a><span class="sep">›</span>Görev Detayı</div>
+        <h1><span class="hi">📄</span>Görev Detayı</h1>
+        <p class="lead">Görevin şartları, uygun oyunlar, ödül ve sayılan olaylar.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">📄</span></div>
+      </section>
+      <nav class="panel acct-nav" id="qNav" aria-label="Görev menüsü"></nav>
+
+      <div id="main"></div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script src="assets/js/quests.js"></script>
+<script>
+const iKey = qs('i'), cId = qs('c');
+function row(b, v) { return `<div><b>${b}</b><span>${v}</span></div>`; }
+function draw() {
+  const el = document.getElementById('main');
+  if (cId) return drawCustom(el);
+  const I = iKey && qInstByKey(iKey);
+  if (!I) { el.innerHTML = '<section class="panel"><div class="empty-state"><span class="e">🔍</span>Görev bulunamadı. <a href="gorev-merkezi.html" style="color:var(--cyan)">Görev Merkezi’ne dön</a></div></section>'; return; }
+  const d = I.def, pct = Math.round(I.c / d.tgt * 100), tracked = Q.track.includes(d.id), now = Date.now();
+  document.querySelector('.hero h1').lastChild.textContent = d.n; document.title = d.n + ' – Oyun Dünyası';
+  const counted = evIn(I.from, Math.min(I.to, now), defFilter(d)).slice(-12).reverse();
+  const games = catGames(d.cat).slice(0, 6);
+  const other = [1, 2, 3, 4].map(n => { const t = d.per === 'd' ? addD(I.from, -n) : d.per === 'w' ? addD(I.from, -7 * n) : d.per === 'm' ? +new Date(new Date(I.from).getFullYear(), new Date(I.from).getMonth() - n, 1) : seasonByNo(+I.k.slice(1) - n).from; return qInst(d, PER[d.per].key(t)); });
+  const pre = d.pre ? (d.pre.lv ? `Seviye ${d.pre.lv} (sen ${LV.level})` : `“${qdef(d.pre.q).n}” ödülü alınmış olmalı`) + (I.lock ? ' ✖' : ' ✔') : 'Yok';
+  el.innerHTML = `<div class="grid" style="grid-template-columns:1.4fr 1fr">
+    <div class="grid">
+      <section class="panel glow">
+        <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span style="font-size:54px">${d.ic}</span><div style="flex:1;min-width:180px"><span class="tag">${PER[d.per].ic} ${PER[d.per].n} · ${PER[d.per].label(I.k)}</span><h2 style="font-size:24px;margin-top:6px">${d.n}</h2>
+          <p class="muted" style="font-weight:700">${I.claim ? '✔ Ödül alındı · ' + fmtDT(I.claim.at) : I.claimable ? '🎁 Tamamlandı, ödül seni bekliyor' : I.expired ? '⌛ Süresi doldu' : I.active ? '⏳ ' + qLeft(I.left) + ' kaldı' : 'Dönem bitti'}</p></div>
+          ${ringHTML(pct, '%' + pct, 'ilerleme', 90)}</div>
+        <div class="prog" style="margin:12px 0 6px;height:12px"><i style="width:${pct}%"></i></div>
+        <p style="font-weight:800">${fmt(I.c)}/${fmt(d.tgt)} ${METRIC[d.m].u}</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          ${I.claimable ? `<button type="button" class="btn btn-primary" data-claim="${I.key}">🎁 Ödülü al</button>` : ''}
+          ${!I.claim && !I.ended ? `<a class="btn btn-orange" href="${goHref(d)}">▶ Göreve git</a>` : ''}
+          <button type="button" class="btn btn-ghost" data-track="${d.id}">${tracked ? '★ Takipten çıkar' : '☆ Takip et'}</button>
+        </div>
+      </section>
+      <section class="panel"><div class="panel-head"><h2>📋 Görev Şartı</h2></div><div class="qrule">
+        ${row('Şart', d.n)}${row('Ölçüt', `${fmt(d.tgt)} ${METRIC[d.m].u}${d.cat ? ' · yalnız ' + d.cat + ' oyunları' : ' · tüm oyunlar'}`)}
+        ${row('Dönem', `${fmtDT(I.from)} – ${fmtDT(I.to - 6e4)}`)}${row('Ön koşul', pre)}
+        ${row('Görev sürümü', 'v' + I.ver + (d.per === 'w' ? ' (hafta başında sabitlendi)' : ''))}
+        ${row('Ödül', rwTxt(I.rw) + (I.focus ? ' (odak ×1,5)' : ''))}
+        ${row('Kural', 'Yalnız doğrulanmış oyun olayları sayılır. Ödül bu dönem için tek seferliktir.' + (d.per === 's' ? ' Sezon kapanınca 7 gün içinde alınmalıdır.' : ' Dönem bitince alınmayan ödül geçersiz olur.'))}
+      </div></section>
+      <section class="panel"><div class="panel-head"><h2>🛰️ Sayılan Olaylar</h2><span class="more">son ${counted.length}</span></div>
+        ${counted.map(e => { const g = byId(e.g); return `<div class="list-row" style="padding:6px 8px"><span style="font-size:22px">${g.e}</span><div class="grow"><b style="font-size:13px">${g.n}</b><p>${evTxt(e)} · ${fmtDT(e.t)}</p></div><b class="green" style="font-size:12.5px">✔</b></div>`; }).join('') || '<div class="empty-state"><span class="e">🛰️</span>Bu dönemde sayılan olay yok.</div>'}
+      </section>
+    </div>
+    <div class="grid" style="align-content:start">
+      <section class="panel"><div class="panel-head"><h2>🎮 Uygun Oyunlar</h2><a class="more" href="${goHref(d)}">Tümü ›</a></div>
+        ${games.map(g => `<a class="list-row" href="oyun-detay.html?id=${g.id}">${thumbS(g)}<div class="grow"><h4 style="font-size:14px">${g.n}</h4><p>${g.g} · ★ ${rating(g.r)}</p></div><span class="btn btn-orange btn-sm">▶</span></a>`).join('')}
+      </section>
+      <section class="panel"><div class="panel-head"><h2>🎁 Ödül</h2></div><p style="font-size:18px;font-weight:800">${rwTxt(I.rw)}</p><p class="muted" style="font-size:12.5px;font-weight:600;margin-top:6px">Alınan ödüller XP geçmişine ve dünya cüzdanına işlenir. ${soon('165', 'Ödül merkezi')}</p>
+        <a class="btn btn-ghost btn-sm" style="margin-top:8px" href="xp-gecmisi.html">XP geçmişi ›</a></section>
+      <section class="panel"><div class="panel-head"><h2>📆 Önceki Dönemler</h2></div>
+        ${other.map(o => `<a class="list-row" style="padding:6px 8px" href="gorev-detay.html?i=${encodeURIComponent(o.key)}"><div class="grow"><b style="font-size:13px">${PER[d.per].label(o.k)}</b><p>${fmt(o.c)}/${fmt(d.tgt)}</p></div><b style="font-size:12.5px" class="${o.ok ? 'green' : 'muted'}">${o.claim ? '✔ Alındı' : o.ok ? 'Tamamlandı' : 'Tamamlanmadı'}</b></a>`).join('')}
+      </section>
+    </div></div>`;
+}
+function drawCustom(el) {
+  const c = Q.custom.find(x => x.id === cId);
+  if (!c) { el.innerHTML = '<section class="panel"><div class="empty-state"><span class="e">🔍</span>Arkadaş görevi bulunamadı ya da süresi dolup silindi. <a href="gorev-olustur.html" style="color:var(--cyan)">Yeni görev oluştur</a></div></section>'; return; }
+  const g = byId(c.g), now = Date.now(), mine = evIn(c.at, Math.min(c.to, now), e => e.g === c.g && e.score), best = mine.reduce((a, e) => Math.max(a, e.score), 0);
+  document.querySelector('.hero h1').lastChild.textContent = 'Arkadaş Görevi'; document.title = 'Arkadaş Görevi – Oyun Dünyası';
+  const st = n => { const r = rng(n.length * 31 + c.at % 1000)(); return r < .35 ? ['✔ Tamamladı', 'green'] : r < .75 ? ['▶ Kabul etti', ''] : ['⏳ Bekliyor', 'muted']; };
+  el.innerHTML = `<div class="grid" style="grid-template-columns:1.4fr 1fr">
+    <section class="panel glow"><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">${thumbS(g)}<div style="flex:1"><span class="tag">✍️ Arkadaş görevi · ${c.id}</span><h2 style="font-size:22px;margin-top:6px">${g.n}: ${fmt(c.tgt)} skoru geç</h2>
+      <p class="muted" style="font-weight:700">${now < c.to ? '⏳ ' + qLeft(c.to - now) + ' kaldı' : '⌛ Süresi doldu'} · ${fmtDT(c.at)} tarihinde oluşturuldu</p></div></div>
+      ${c.msg ? `<p class="note" style="margin-top:12px">💬 ${esc(c.msg)}</p>` : ''}
+      <div class="qrule" style="margin-top:12px"><div><b>En iyi skorun</b><span>${best ? fmt(best) : 'Henüz yok'} ${best >= c.tgt ? '✔' : ''}</span></div><div><b>Ödül</b><span>Sistem ödülü verilmez. Arkadaş görevleri onur ve eğlence içindir.</span></div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><a class="btn btn-orange" href="oyun-oyna.html?id=${g.id}">▶ Göreve git</a><button type="button" class="btn btn-ghost" id="share">🔗 Bağlantıyı kopyala</button></div></section>
+    <section class="panel"><div class="panel-head"><h2>👥 Davetliler</h2></div>${c.inv.map(n => { const s = st(n), f = QFRIENDS.find(x => x[0] === n) || [n, '', '👤']; return `<div class="list-row" style="padding:6px 8px"><span class="avatar sm">${f[2]}</span><div class="grow"><b style="font-size:13px">${esc(n)}</b></div><b class="${s[1]}" style="font-size:12.5px">${s[0]}</b></div>`; }).join('')}</section></div>`;
+  document.getElementById('share').onclick = () => navigator.clipboard.writeText(location.href).then(() => toast('Bağlantı panoya kopyalandı'), () => toast('Kopyalanamadı'));
+}
+qRefresh();
+</script>
+</body>
+</html>

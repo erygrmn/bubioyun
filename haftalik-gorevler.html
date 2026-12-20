@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haftalık Görevler – Oyun Dünyası</title>
+<meta name="description" content="Hafta boyunca farklı kategorileri dene, büyük ödülleri topla. Görev sürümü hafta başında sabitlenir.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="gorev" data-q="haftalik">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="gorev-merkezi.html">Görev Merkezi</a><span class="sep">›</span>Haftalık Görevler</div>
+        <h1><span class="hi">🗓️</span>Haftalık Görevler</h1>
+        <p class="lead">Hafta boyunca farklı kategorileri dene, büyük ödülleri topla. Görev sürümü hafta başında sabitlenir.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🗓️</span></div>
+      </section>
+      <nav class="panel acct-nav" id="qNav" aria-label="Görev menüsü"></nav>
+
+      <section class="panel glow" id="top" style="display:flex;align-items:center;gap:18px;flex-wrap:wrap"></section>
+      <div class="wcards" id="list"></div>
+      <div class="grid" style="grid-template-columns:1fr 1fr">
+        <section class="panel">
+          <div class="panel-head"><h2>🌈 Kategori Çeşitliliği</h2><span class="more" id="catCount"></span></div>
+          <div class="chips" id="cats"></div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>📌 Sabitlenen Görev Sürümleri</h2></div>
+          <div id="pins"></div>
+        </section>
+      </div>
+      <section class="panel">
+        <div class="panel-head"><h2>📆 Geçmiş Haftalar</h2></div>
+        <div id="hist"></div>
+      </section>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script src="assets/js/quests.js"></script>
+<script>
+function draw() {
+  const L = qList('w'); qPin(L);
+  const done = L.filter(i => i.ok).length, wait = L.filter(i => i.claimable).length;
+  document.getElementById('top').innerHTML = `${ringHTML(Math.round(done / L.length * 100), done + '/' + L.length, 'tamam')}
+    <div style="flex:1;min-width:200px"><h2 style="font-size:22px">${PER.w.label(L[0].k)}</h2><p class="muted" style="font-weight:700">⏳ Hafta bitimine ${qLeft(L[0].left)} · Pazartesi 00:00’da yenilenir</p></div>
+    ${wait ? `<button type="button" class="btn btn-primary" id="allBtn">🎁 ${wait} ödülü al</button>` : ''}`;
+  if (wait) document.getElementById('allBtn').onclick = qClaimAll;
+  document.getElementById('list').innerHTML = L.map(i => qCard(i)).join('');
+  const played = new Set(evIn(L[0].from, L[0].to).map(e => byId(e.g).g));
+  document.getElementById('catCount').textContent = `${played.size}/${Object.keys(GENRE).length} kategori`;
+  document.getElementById('cats').innerHTML = Object.keys(GENRE).map(k => `<a class="chip sm ${played.has(k) ? 'on' : ''}" href="kategori.html?k=${encodeURIComponent(k)}">${GENRE[k].ic} ${k}${played.has(k) ? ' ✓' : ''}</a>`).join('');
+  document.getElementById('pins').innerHTML = L.map(i => `<div class="list-row" style="padding:6px 8px"><span>${i.def.ic}</span><div class="grow"><b style="font-size:13px">${i.def.n}</b><p>${i.def.v > 1 ? 'Bu hafta güncellenen kural' : 'Standart kural'}</p></div><span class="tag">v${i.ver}</span></div>`).join('')
+    + '<p class="muted" style="font-size:12px;font-weight:600;margin-top:8px">Hafta içinde bir görevin kuralı değişse bile bu haftanın hedefi değişmez. Yeni sürüm gelecek hafta geçerli olur.</p>';
+  const rows = [];
+  for (let n = 1; n <= 4; n++) { const k = dKey(addD(wStart(Date.now()), -7 * n)), D = qList('w', k);
+    rows.push(`<div class="list-row"><b style="min-width:120px">${PER.w.label(k)}</b><div class="qdots grow">${D.map(i => `<span class="${i.claim ? 'c' : i.ok ? 'r' : ''}" title="${i.def.n}">${i.claim ? '✅' : i.ok ? '🟡' : '⬜'}</span>`).join('')}</div><b class="muted" style="font-size:12.5px">${D.filter(i => i.ok).length}/${D.length} tamam</b></div>`); }
+  document.getElementById('hist').innerHTML = rows.join('');
+}
+qRefresh();
+</script>
+</body>
+</html>

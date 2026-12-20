@@ -909,3 +909,513 @@ aşamasındasın. Dünyan {0}×{1} parsel.	stage. Your world is {0}×{1} plots.
 {0} kayıt	{0} records
 {0} · {1}×{2}	{0} · {1}×{2}
 kilitli	locked
+# Görev ve meydan okuma (066–080)
+(ebeveyn kontrolü)	(parental controls)
+(hafta başında sabitlendi)	(pinned at the start of the week)
+(herkes için aynı)	(same for everyone)
+(odak ×1,5)	(focus ×1.5)
+(tek seferlik)	(one-time)
+(yakında)	(coming soon)
+{0} {1} (yakında)	{0} {1} (coming soon)
+1 gün	1 day
+3 gün	3 days
+45 dakika oyun oyna	Play for 45 minutes
+5 farklı kategoride oyun oyna	Play games in 5 different categories
+40 bölüm tamamla	Complete 40 levels
+3 oyunu sonuna kadar bitir	Finish 3 games to the end
+Yarış oyunlarında 3 kez ilk 3’e gir	Finish top 3 in racing games 3 times
+45 dakika bulmaca oyna	Play puzzle games for 45 minutes
+20 farklı oyun keşfet	Discover 20 different games
+150 bölüm tamamla	Complete 150 levels
+10 oyunu bitir	Finish 10 games
+600 dakika oyun oyna	Play for 600 minutes
+8 kişisel rekor kır	Set 8 personal records
+25 farklı oyun oyna	Play 25 different games
+10 farklı kategoride oyna	Play in 10 different categories
+300 bölüm tamamla	Complete 300 levels
+Yarışlarda 15 kez ilk 3’e gir	Finish top 3 in races 15 times
+20 kişisel rekor kır	Set 20 personal records
+40 oyunu bitir	Finish 40 games
+10.000 ile 999.999 arası	Between 10,000 and 999,999
+5 oyunluk haftalık maraton	Weekly 5-game marathon
+{0}+ yaş oyunları{1}	{0}+ games{1}
+{0}+ yaş oyunları	{0}+ games
+{0}/5 tamamlandı	{0}/5 completed
+{0}/5 oyun bitti	{0}/5 games finished
+İpucunu takip et ›	Follow the clue ›
+✔ Gönderildi	✔ Submitted
+✔ Keşif ödülü alındı	✔ Discovery reward claimed
+🏆 Maraton tamamlandı, ödül alındı	🏆 Marathon complete, reward claimed
+🏆 Zincir tamamlandı, ödül alındı	🏆 Chain complete, reward claimed
+🏴‍☠️ Hazine açıldı!	🏴‍☠️ Treasure unlocked!
+🏆 Maraton ödülünü al	🏆 Claim marathon reward
+🏴‍☠️ Hazineyi aç	🏴‍☠️ Open the treasure
+🏃 Maratona katıl	🏃 Join the marathon
+🎁 Keşif ödülünü al	🎁 Claim discovery reward
+Bu dönemde sayılan olay yok.	No events counted in this period.
+⚠️ Toplam ilerlemen ayın gerisinde. Odak hedefine yoğunlaşmak iyi bir fikir olabilir.	⚠️ Your overall progress is behind the month. Concentrating on your focus goal might be a good idea.
+🚀 Ayın önündesin, böyle devam!	🚀 You're ahead of the month, keep it up!
+Önceki adım bitince açılır	Unlocks when the previous step is done
+✔ Avlandı	✔ Hunted
+✔ Ödül alındı	✔ Reward claimed
+Hak kalmadı	No attempts left
+Ada Hayatta Kalma’da 20 dakika dayan	Survive 20 minutes in Island Survival
+Adım	Step
+Adım {0}	Step {0}
+Adım henüz doğrulanmadı	Step not verified yet
+Aktif görev	Active quests
+Aktif görevlerin, ilerlemen, ödüllerin ve kalan süreler tek yerde. Görev motoru yalnız doğrulanmış oyun olaylarını sayar.	Your active quests, progress, rewards and time left in one place. The quest engine only counts verified game events.
+Aktif hedef	Active targets
+Altın Çapa	Golden Anchor
+Alınan ödül	Rewards claimed
+Alınan ödüller XP geçmişine ve dünya cüzdanına işlenir.	Claimed rewards are recorded in your XP history and world wallet.
+Alınan ödüller XP geçmişine ve dünya cüzdanına işlenir. {0}	Claimed rewards are recorded in your XP history and world wallet. {0}
+Alınmayı bekleyen ödül yok	No rewards waiting to be claimed
+Arkadaş Görevi	Friend Quest
+Arkadaş Görevi – Oyun Dünyası	Friend Quest – Oyun Dünyası
+Arkadaş görevi bulunamadı ya da süresi dolup silindi.	Friend quest not found, or it expired and was removed.
+Arkadaş listen:	Your friends list:
+Arkadaşlarım	My friends
+Arkadaşlarına kısa bir not (isteğe bağlı)	A short note to your friends (optional)
+Arkadaşlarına meydan oku	Challenge your friends
+Asgari katkı sağlanmadı	Minimum contribution not reached
+Avlanan rekor	Records hunted
+Ay Taşı	Moonstone
+Ayda bir kez seçilir	Chosen once a month
+Aylık Görevler	Monthly Quests
+Aylık Görevler – Oyun Dünyası	Monthly Quests – Oyun Dünyası
+Aynı anda en fazla 5 aktif görev oluşturabilirsin	You can have at most 5 active quests at a time
+Aç ve keşfet	Open and discover
+Ağaç dikme kampanyası: 1 milyon dakika oyun	Tree-planting drive: 1 million minutes played
+Kış Kupası	Winter Cup
+Bahar Şenliği	Spring Festival
+Hız Festivali	Speed Festival
+Bulmaca Ayı	Puzzle Month
+Macera Sezonu	Adventure Season
+Bağlantı panoya kopyalandı	Link copied to clipboard
+Başlamadı	Not started
+Başlamadın	Not started
+Başlangıç: {0}	Started: {0}
+Bekleyen ödül yok. Görevleri tamamladıkça burada toplanır.	No rewards waiting. They collect here as you complete quests.
+Bir oyun, hedef skor ve süre seç, arkadaşlarına meydan oku. Bağlantıyı paylaş.	Pick a game, a target score and a duration, and challenge your friends. Share the link.
+Bitirdiğin görevler, aldığın ödüller, tarih ve durum. Filtrele, ayrıntıya git.	Quests you finished, rewards you claimed, dates and status. Filter and open the details.
+Bitirme sonucu bu ekranda doğrulanır	Finish results are verified on this screen
+Bu ayın odak hedefi zaten seçildi	This month's focus goal has already been chosen
+Bu cihaz ve yaş ayarı için uygun oyun bulunamadı.	No suitable game found for this device and age setting.
+Bu dönem ödülü alınan	Claimed this period
+Bu ekran sonraki modüllerde gelecek	This screen is coming in a later module
+Bu filtrede rekor yok.	No records in this filter.
+Bu filtreye uyan tamamlanmış görev yok.	No completed quests match this filter.
+Bu görevin ödülü zaten alındı	This quest's reward has already been claimed
+Bu hafta güncellenen kural	Rule updated this week
+Bu haftanın 5 oyununu sırayla bitir. Her oyun için geçerli bir bitirme sonucu aranır.	Finish this week's 5 games in order. Each game needs a valid finish result.
+Bu haftanın maratonuna zaten katıldın	You've already joined this week's marathon
+Bu oyun için hedef zaten seçili	A target is already set for this game
+Bu parça zaten toplandı	This piece has already been collected
+Bu skoru geçen akşam yemeğini ısmarlar 😄	Whoever beats this score buys dinner 😄
+Bu sonuç bugünkü meydan okumaya ait değil	This result doesn't belong to today's challenge
+Bu sonuç zaten gönderildi	This result has already been submitted
+Bu zincire zaten başladın	You've already started this chain
+Bu ödül zaten alındı	This reward has already been claimed
+Bugün görevlerden	From quests today
+Bugün kazanılabilir: {0}	Available today: {0}
+Bugün {0} oynamadın. Oyna, sonuç ekranından sonra skorun burada görünecek.	You haven't played {0} today. Play it, and your score will appear here after the results screen.
+Bugünün kartı kapalı	Today's card is face down
+Bugünün kartı zaten açıldı	Today's card has already been opened
+Bulmaca ve zeka oyunlarını birbirine bağlayan yolculuk.	A journey linking puzzle and brain games.
+Bölüm Sonuç Ekranı	Level Results Screen
+Cüzdan güncellenemedi, tekrar dene	Wallet couldn't be updated, try again
+Davet et	Invite
+Deneme hakkı	Attempts
+Denizcilerin yolunu bulduğu yerde başla: bir macera oyununda 2 bölüm geç.	Start where sailors find their way: clear 2 levels in an adventure game.
+Drift Ustası’nda 2 oturum oyna	Play 2 sessions of Drift Master
+Dönem	Period
+Dönem bitince alınmayan ödül geçersiz olur.	Unclaimed rewards expire when the period ends.
+Dönem bitti	Period ended
+Dört yarış oyununda sırayla ustalaş.	Master four racing games in order.
+En az bir arkadaş seç	Pick at least one friend
+En az bir skor gönder	Submit at least one score
+En fazla 5 arkadaş davet edebilirsin	You can invite up to 5 friends
+En fazla 5 arkadaş. Görev daveti kabul etmeyenler seçilemez.	Up to 5 friends. Friends who don't accept quest invites can't be selected.
+En iyi skorun	Your best score
+Eşitlik	Ties
+Eşiğe henüz ulaşılmadı	Threshold not reached yet
+Formula Yarışı’nda ilk 3’e gir	Finish top 3 in Formula Race
+Gece yarısına yakın parlar: saat 22:00’den sonra bir oyun oturumu tamamla.	It glows near midnight: complete a game session after 22:00.
+Geçerli sonuç	Valid result
+Geçersiz süre	Invalid duration
+Geçilen, ödül bekleyen	Beaten, reward waiting
+Gizemli Oyun – Oyun Dünyası	Mystery Game – Oyun Dünyası
+Gizemli oyun keşfi: {0}	Mystery game discovery: {0}
+Gizemli oyun: {0}	Mystery game: {0}
+Gizli parça	Hidden piece
+Gönderdiğin en iyi skor	Your best submitted score
+Gönderim hakkın bitti	You're out of submissions
+Görev	Quest
+Görev Detayı	Quest Details
+Görev Detayı – Oyun Dünyası	Quest Details – Oyun Dünyası
+Görev Merkezi	Quest Centre
+Görev Merkezi – Oyun Dünyası	Quest Centre – Oyun Dünyası
+Görev Merkezi’ne dön	Back to Quest Centre
+Görev Zincirleri	Quest Chains
+Görev Zincirleri – Oyun Dünyası	Quest Chains – Oyun Dünyası
+Görev ara…	Search quests…
+Görev bulunamadı.	Quest not found.
+Görev daveti kabul etmiyor	Doesn't accept quest invites
+Görev menüsü	Quests menu
+Görev sürümü	Quest version
+Görev zinciri	Quest chain
+Görev şartı henüz sağlanmadı	Quest condition not met yet
+Göreve git ›	Go to quest ›
+Görevin şartları, uygun oyunlar, ödül ve sayılan olaylar.	The quest's conditions, eligible games, reward and counted events.
+Günlük Görevler	Daily Quests
+Günlük Görevler – Oyun Dünyası	Daily Quests – Oyun Dünyası
+Günlük liderlik	Daily leaderboard
+Günün Meydan Okuması	Daily Challenge
+Günün Meydan Okuması – Oyun Dünyası	Daily Challenge – Oyun Dünyası
+Günün meydan okuması: hedef	Daily challenge: target
+Günün meydan okuması: katılım	Daily challenge: participation
+Hafta boyunca farklı kategorileri dene, büyük ödülleri topla. Görev sürümü hafta başında sabitlenir.	Try different categories through the week and collect big rewards. Quest versions are pinned at the start of the week.
+Hafta içinde bir görevin kuralı değişse bile bu haftanın hedefi değişmez. Yeni sürüm gelecek hafta geçerli olur.	Even if a quest's rule changes mid-week, this week's target stays the same. The new version applies from next week.
+Hafta sonuna (Pazar 23:59) kadar	Until the end of the week (Sunday 23:59)
+Haftalık Görevler	Weekly Quests
+Haftalık Görevler – Oyun Dünyası	Weekly Quests – Oyun Dünyası
+Haftalık Maraton · {0}	Weekly Marathon · {0}
+Haftalık oyun maratonu	Weekly game marathon
+Hafıza Oyunu’nu dene	Try Memory Game
+Hazine Avı	Treasure Hunt
+Hazine Avı – Oyun Dünyası	Treasure Hunt – Oyun Dünyası
+Hazine Sandığı	Treasure Chest
+Hedef rekor henüz geçilmedi	Target record not beaten yet
+Hedef skor	Target score
+Hedef skor 10.000 ile 999.999 arasında olmalı	Target score must be between 10,000 and 999,999
+Hedef skora ulaşılmadı	Target score not reached
+Hedef ödülü	Target reward
+Hedef: {0} skor · {1} oyuncu katıldı	Target: {0} score · {1} players joined
+Hedef: {0}	Target: {0}
+Henüz görev oluşturmadın.	You haven't created any quests yet.
+Henüz kart açmadın.	You haven't opened any cards yet.
+Henüz katılmadın	You haven't joined yet
+Henüz oyun oynamadın. İlk oturumun burada görünecek.	You haven't played yet. Your first session will appear here.
+Her gün 00:00’da yeni kart	New card every day at 00:00
+Her gün sana uygun oyunlar arasından sürpriz bir kart. Aç, oyna, keşif ödülünü kap.	A surprise card every day from games that suit you. Open it, play, grab the discovery reward.
+Her gün yenilenen kısa hedefler. Tamamla, ödülünü gün bitmeden al.	Short goals that refresh every day. Complete them and claim the reward before the day ends.
+Herkes aynı oyunda, aynı kuralla yarışıyor. Oyna, en iyi skorunu gönder, sıralamaya gir.	Everyone competes in the same game under the same rules. Play, submit your best score, get on the leaderboard.
+Hız Ustası Yolu	Speed Master Road
+Hız tutkunları bilir: bir yarışta ilk 3’e gir.	Speed lovers know it: finish top 3 in a race.
+Kart sana uygun {0} oyunluk havuzdan seçildi. Açınca hangi oyun olduğunu göreceksin. Keşfetmek için bugün oynaman yeterli.	The card was drawn from a pool of {0} games that suit you. Open it to see which game it is. Playing it today is enough to discover it.
+Kartlardaki ☆ ile ekle	Add with ☆ on the cards
+Katkı yetersiz	Not enough contribution
+Katkın: {0} {1}	Your contribution: {0} {1}
+Katılmadın	Not joined
+Katılım ödülü	Participation reward
+Katılım: {0}	Joined: {0}
+Katılınca açılır	Unlocks when you join
+Kayıp Korsan Haritası	The Lost Pirate Map
+Kazanılan coin	Coins earned
+Kaçış Odası’nı bitir	Finish Escape Room
+Kaşifin Rotası	Explorer's Route
+Kelime Avı’nda 15 dakika oyna	Play Word Hunt for 15 minutes
+Kendi Görevini Oluştur	Create Your Own Quest
+Kendi Görevini Oluştur – Oyun Dünyası	Create Your Own Quest – Oyun Dünyası
+Kendi rekorunu geç	Beat your own record
+Keşfedilmedi	Not discovered
+Keşfetmeyi bekliyor	Waiting to be discovered
+Keşif ödülü: {0}	Discovery reward: {0}
+Keşif şartı: bugün bu oyunda bir oturum tamamla. {0}	Discovery condition: complete a session in this game today. {0}
+Keşif şartı: bugün bu oyunda bir oturum tamamla.	Discovery condition: complete a session in this game today.
+Kişisel rekorlarını hedef rekorlarla karşılaştır. Bir hedef seç, geçmeye çalış.	Compare your personal records with target records. Pick a target and try to beat it.
+Koleksiyon detay	Collection details
+Koleksiyon parçaları	Collection pieces
+Kopyalanamadı	Couldn't copy
+Macera oyunlarında adadan uzaya uzanan rota.	A route through adventure games, from the island to outer space.
+Mesajda ödül vaadi olamaz: sistem ödülü verilmez	The message can't promise rewards: no system rewards are given
+Meydan Okumalar	Challenges
+Meydan okuma	Challenge
+Meydan okuma & keşif	Challenges & discovery
+Meydan okuma kapandı	The challenge is closed
+Moto Yarış Pro’da 2 bölüm geç	Clear 2 levels in Moto Race Pro
+Orman Macerası’nda 2 bölüm geç	Clear 2 levels in Jungle Adventure
+Oturum doğrulanamadı (SDK imzası eşleşmedi)	Session could not be verified (SDK signature mismatch)
+Oyun Maratonu	Game Marathon
+Oyun Maratonu – Oyun Dünyası	Game Marathon – Oyun Dünyası
+Oyun bazlı liderlik	Per-game leaderboard
+Oyun detayı	Game details
+Oyun oturumu	Game session
+Oyun seç…	Choose a game…
+Oyunlar arası sıralı görevler	Sequential quests across games
+Oyunlar arası sıralı görevler. Bir adımı bitir, ödülünü al, sonraki adım açılsın.	Sequential quests across games. Finish a step, claim its reward, and the next step unlocks.
+Oyunlar listedeki sırayla bitirilir	Games are finished in the listed order
+Oyunun sonuna ulaşılan, doğrulanmış bir oturum	A verified session that reached the end of the game
+Parça izi doğrulanmadı	Piece trail not verified
+Paslı Anahtar	Rusty Key
+Rastgele Oyun ›	Random Game ›
+Rekor Avcısı	Record Hunter
+Rekor Avcısı – Oyun Dünyası	Record Hunter – Oyun Dünyası
+Rekor avı: {0}	Record hunt: {0}
+Satranç Ustası’nda bir maç oyna	Play a match of Chess Master
+Sayılan	Counted
+Sayım	Counting
+Senin katkın: {0} {1}	Your contribution: {0} {1}
+Sezon Görevleri	Season Quests
+Sezon Görevleri – Oyun Dünyası	Season Quests – Oyun Dünyası
+Sezon kapanınca 7 gün içinde alınmalıdır.	Must be claimed within 7 days after the season closes.
+Sezon merkezi	Season centre
+Sezona özel büyük hedefler. Sezon kapanınca yeni olay kabul edilmez, ödüllerini 7 gün içinde al.	Big season-only goals. Once the season closes no new events are accepted; claim your rewards within 7 days.
+Seçilen bir arkadaş görev daveti kabul etmiyor	A selected friend doesn't accept quest invites
+Seçilmemiş	Not chosen
+Sistem ödülü verilmez. Arkadaş görevleri onur ve eğlence içindir.	No system reward is given. Friend quests are for honour and fun.
+Skor kaynağı	Score source
+Son 90 gün	Last 90 days
+Son doğrulanmış olaylar	Latest verified events
+Son parça ustalara: herhangi bir oyunda kişisel rekor kır.	The last piece is for masters: set a personal record in any game.
+Standart kural	Standard rule
+Süresi doldu	Expired
+Takip et	Track
+Takip ettiğin görev yok. Bir görev kartındaki ☆ simgesine dokun.	You're not tracking any quests. Tap the ☆ on a quest card.
+Takipten çıkar	Untrack
+Takipten çıkarıldı	Removed from tracking
+Tamamladığın görevlerin ödülünü hâlâ alabilirsin.	You can still claim rewards for quests you completed.
+Tamamlanan Görevler	Completed Quests
+Tamamlanan Görevler – Oyun Dünyası	Completed Quests – Oyun Dünyası
+Tamamlanan görev	Completed quests
+Tamamlanmadı	Not completed
+Topluluk 2 milyon bölüm geçsin	Community clears 2 million levels
+Topluluk Hedefleri	Community Goals
+Topluluk Hedefleri – Oyun Dünyası	Community Goals – Oyun Dünyası
+Tüm adımlar tamamlanmadı	Not all steps are complete
+Tüm durumlar	All statuses
+Tüm oyuncular aynı hedefe oynuyor. Katkı yap, ödül eşiklerine birlikte ulaşın.	All players are playing towards the same goal. Contribute and reach the reward thresholds together.
+Tüm oyunlar bitirilmedi	Not all games are finished
+Tüm parçalar toplanmadı	Not all pieces are collected
+Tümünü gör ›	See all ›
+Uzay Kaşifi’ni bitir	Finish Space Explorer
+Uzun soluklu bir yolculuk: tek oturumda 25 dakikadan fazla oyna.	A long voyage: play for more than 25 minutes in a single session.
+Uzun soluklu hedefler. Bir odak hedefi seç, ödülünü 1,5 katına çıkar.	Long-term goals. Pick a focus goal and boost its reward by 1.5×.
+Uzun vadeli bir hedef seç. Seçtiğin görevin ödülü bu ay 1,5 katına çıkar. Seçim ay sonuna kadar değiştirilemez.	Pick a long-term goal. The chosen quest's reward is boosted 1.5× this month. The choice can't be changed until the month ends.
+XP geçmişi ›	XP history ›
+Yalnız bugün oynanan ve doğrulanan oturumlar gönderilebilir	Only sessions played and verified today can be submitted
+Yalnız doğrulanmış oyun olayları sayılır. Ödül bu dönem için tek seferliktir.	Only verified game events count. The reward is one-time for this period.
+Yalnız maratona katıldıktan sonraki sonuçlar	Only results after you joined the marathon
+Yarış Haftaları: 500 bin ilk 3	Racing Weeks: 500K top-3 finishes
+Yaş sınırı	Age limit
+Yeni görev oluştur	Create a new quest
+Yenilenmeye kalan:	Time until refresh:
+Yırtık Harita	Torn Map
+Zeka Testi’nde 3 bölüm geç	Clear 3 levels in IQ Test
+Zihin Turu	Mind Tour
+Zihnini zorla: bir bulmaca oyununu sonuna kadar bitir.	Push your mind: finish a puzzle game to the end.
+Zincir ödülü: {0}	Chain reward: {0}
+{0} Zincir ödülü: {1}	{0} Chain reward: {1}
+{0} aktif hedef	{0} active targets
+{0} avı · ⏳ {1} kaldı	{0} hunt · ⏳ {1} left
+{0} bölüm	{0} levels
+{0} gönderim hakkın kaldı	{0} submissions left
+{0} görev oluşturdun	You created {0} quests
+{0} görev ödülü toplu alındı	{0} quest rewards claimed at once
+{0} görev: {1}	{0} quest: {1}
+{0} gün {1} sa	{0} d {1} h
+{0} sa {1} dk	{0} h {1} min
+{0} oyuncu katıldı	{0} players joined
+{0} skor gönderimi	{0} score submissions
+{0} ve üzeri skor gönder	Submit a score of {0} or more
+{0} %{1} tamamlandı	{0} {1}% complete
+{0} · %{1} eşiği	{0} · {1}% threshold
+{0} · {1} tarihinde oluşturuldu	{0} · created on {1}
+{0}/{1} adım	{0}/{1} steps
+{0}/{1} hedef tamamlandı	{0}/{1} goals completed
+{0}/{1} parça	{0}/{1} pieces
+{0}/{1} zincir başladı	{0}/{1} chains started
+{0}: {1} skoru geç	{0}: beat a score of {1}
+Sıran: {0}.	Rank: #{0}
+Rekorun: {0}	Your record: {0}
+Ödül alındı	Reward claimed
+Ödül bekliyor	Reward waiting
+Ödül kayıtları saklanır ve değiştirilemez. XP hareketleri:	Reward records are kept and can't be changed. XP activity:
+Ödül merkezi	Rewards centre
+Ödül talep süresi de bitti.	The claim window has also ended.
+Ödül talep süresi doldu	The reward claim window has ended
+Ödüllere uygun olmak için en az {0} {1} gerekli	At least {0} {1} needed to qualify for rewards
+Ödülü alınmış görev odak yapılamaz	A quest whose reward is claimed can't be the focus
+Ödülü bu ay 1,5 katı: {0}	Reward 1.5× this month: {0}
+Ölçüt	Measure
+Ön koşul	Prerequisite
+Önce bir skor gönder	Submit a score first
+Önce gönderen üstte	Earlier submission ranks higher
+Önce oyunu oyna	Play the game first
+Önce “{0}” görevinin ödülünü al	First claim the reward for “{0}”
+“{0}” ödülü alınmış olmalı	“{0}” reward must be claimed
+Önceki oyunu bitirince açılır	Unlocks when you finish the previous game
+ör. 350000	e.g. 350000
+örnek bir oyuncunun görev listesi	a sample player's quest list
+İpucu, önceki parça bulununca açılır.	The clue unlocks when the previous piece is found.
+İpuçlarını takip et, gizli parçaları topla. Her parça bir kez kazanılır, tüm parçalar hazineyi açar.	Follow the clues and collect the hidden pieces. Each piece can be earned once; all pieces open the treasure.
+İz bulundu: {0} · {1}	Trail found: {0} · {1}
+İşlem geçmişi	Transaction history
+Şart	Condition
+Şehir Yarışı 3D’de bir yarışa katıl	Join a race in City Race 3D
+ℹ️ Aylık görevler yalnız bu aya ait doğrulanmış olayları sayar. Önceki aydan kalan ilerleme aktarılmaz. Bazı görevlerin ön koşulu vardır, kartın altında belirtilir.	ℹ️ Monthly quests only count verified events from this month. Progress from last month doesn't carry over. Some quests have a prerequisite, shown at the bottom of the card.
+ℹ️ Günlük görevler sunucu takvimine göre her gece 00:00’da yenilenir. Her gün için tekil bir görev örneği açılır ve o günün ödülü yalnız bir kez alınır. Gün bittiğinde alınmayan ödüller geçersiz olur. Bağlantılı:	ℹ️ Daily quests refresh every night at 00:00 server time. A single quest instance is opened for each day and that day's reward can be claimed only once. Unclaimed rewards expire when the day ends. Related:
+ℹ️ Katkılar tekil olay kimliğiyle sayılır, aynı oturum iki kez sayılmaz. Eşik ödülleri yalnız asgari katkıyı geçen uygun katılımcılara verilir. Ödüller için:	ℹ️ Contributions are counted by unique event ID, so the same session never counts twice. Threshold rewards only go to eligible participants above the minimum contribution. For rewards:
+ℹ️ Sezon görevleri yalnız sezon tarihleri arasındaki doğrulanmış olayları sayar. Sezon kapandığında yeni olay kabulü durur. Tamamlanan görevlerin ödülü kapanıştan sonra 7 gün daha alınabilir. Sezon sıralaması:	ℹ️ Season quests only count verified events between the season dates. When the season closes, no new events are accepted. Rewards for completed quests can be claimed for 7 more days after closing. Season ranking:
+⌛ Bitti	⌛ Ended
+⌛ Süresi doldu	⌛ Expired
+⏱ Düşük süre kazanır	⏱ Lowest time wins
+⏳ Ay bitimine {0} · ayın %{1}’i geçti	⏳ {0} until month end · {1}% of the month gone
+⏳ Bekliyor	⏳ Pending
+⏳ Bitişe {0} · Ödül: {1}	⏳ {0} until the end · Reward: {1}
+⏳ Hafta bitimine {0} · Pazartesi 00:00’da yenilenir	⏳ {0} until week end · refreshes Monday 00:00
+⏳ Hedef seçildi · {0}	⏳ Target set · {0}
+⏳ Kapanışa	⏳ Closes in
+⏳ {0} kaldı	⏳ {0} left
+{0} kaldı	{0} left
+⏳ Günlük görevler {0} sonra yenilenir	⏳ Daily quests refresh in {0}
+⏳ Haftalık görevler {0} sonra yenilenir	⏳ Weekly quests refresh in {0}
+⏳ Aylık görevler {0} sonra yenilenir	⏳ Monthly quests refresh in {0}
+⏳ Sezon görevler {0} sonra yenilenir	⏳ Season quests refresh in {0}
+▶ Göreve git	▶ Go to quest
+▶ Kabul etti	▶ Accepted
+▶ Oyna ve bitir	▶ Play and finish
+▶ Oyna, katkı yap	▶ Play and contribute
+▶ Rekoru geç	▶ Beat the record
+★ Takipten çıkar	★ Untrack
+☆ Takip et	☆ Track
+⚔️ Meydan Okumalar ve Keşif	⚔️ Challenges and Discovery
+⚖️ Skor karşılaştırması oyunun kuralına göre yapılır: süreli oyunlarda (yarış, spor, beceri) daha kısa süre, diğerlerinde daha yüksek skor kazanır. Yalnız hedefi seçtikten sonraki doğrulanmış sonuçlar sayılır. Oyun bazlı sıralama:	⚖️ Scores are compared by each game's rules: in timed games (racing, sports, skill) the shorter time wins, in others the higher score wins. Only verified results after you set the target count. Per-game ranking:
+⚠️ Arkadaş görevlerinde sistem ödülü verilmez. Coin, elmas veya XP vaat edilemez; görevler onur ve eğlence içindir.	⚠️ Friend quests give no system rewards. Coins, gems or XP can't be promised; these quests are for honour and fun.
+⚠️ Görevlerin başka bir sekmede değişti. Güncel hali yüklendi, tekrar dene.	⚠️ Your quests changed in another tab. The latest version was loaded, please try again.
+✅ ödül alındı · 🟡 tamamlandı, alınmadı · ⬜ tamamlanmadı	✅ reward claimed · 🟡 completed, not claimed · ⬜ not completed
+✍️ Arkadaş görevi · {0}	✍️ Friend quest · {0}
+✍️ Yeni Arkadaş Görevi	✍️ New Friend Quest
+✔ Geçildi: {0} · {1}	✔ Beaten: {0} · {1}
+✔ Sayıldı	✔ Counted
+✔ Sağlandı	✔ Met
+✔ Tamamladı	✔ Completed
+✔ Toplandı · {0}	✔ Collected · {0}
+✔ Ödül alındı · {0}	✔ Reward claimed · {0}
+✔ Ödüllere uygunsun	✔ You qualify for rewards
+✖ Reddedildi	✖ Rejected
+⭐ Takibe alındı, Görev Merkezi’nde görünecek	⭐ Now tracking, it will show in the Quest Centre
+⭐ Takip Ettiklerin	⭐ Tracked Quests
+🌈 Kategori Çeşitliliği	🌈 Category Variety
+🌳 Dekorasyon: Ulu Çınar	🌳 Decoration: Great Plane Tree
+🎁 Alınmayı Bekleyen Ödüller	🎁 Rewards Waiting
+🎁 Kartı aç	🎁 Open the card
+🎁 Tamamlandı, ödül seni bekliyor	🎁 Completed, your reward is waiting
+🎁 Tümünü al	🎁 Claim all
+🎁 {0} ödül alındı: {1}	🎁 {0} rewards claimed: {1}
+🎁 {0} ödülü al	🎁 Claim {0} rewards
+🎁 {0}: {1}	🎁 {0}: {1}
+🎁 Ödül	🎁 Reward
+🎁 Ödül bekliyor	🎁 Reward waiting
+🎁 Al	🎁 Claim
+🎁 Ödülü al, sonrakini aç	🎁 Claim and unlock next
+🎮 Uygun Oyunlar	🎮 Eligible Games
+🎯 Bu Ayın Odak Hedefi	🎯 This Month's Focus Goal
+🎯 Hedefi seç	🎯 Set target
+🎯 Hedef: {0} · {1}	🎯 Target: {0} · {1}
+🎯 Odak hedefin: {0}	🎯 Your focus goal: {0}
+🎯 Odak ×1,5	🎯 Focus ×1.5
+🎲 Seçim Havuzu	🎲 Selection Pool
+🎉 Gizemli oyun: {0}	🎉 Mystery game: {0}
+🏁 Hız Ustası rozeti	🏁 Speed Master badge
+🏁 Maraton Parkuru	🏁 Marathon Course
+🏃 Maraton başladı! İlk oyun açık.	🏃 The marathon has started! The first game is unlocked.
+🏅 Gönderilen en iyi skorun: {0}	🏅 Your best submitted score: {0}
+🏅 Gönderilen en iyi skorun:	🏅 Your best submitted score:
+🏅 Kişisel Rekorlarım	🏅 My Personal Records
+🏆 Günün Sıralaması	🏆 Today's Leaderboard
+🏆 Sezon	🏆 Season
+🏆 Zincir ödülünü al	🏆 Claim chain reward
+🏆 Sezon {0} (bu sezon)	🏆 Season {0} (this season)
+📜 Sezon {0}	📜 Season {0}
+🏎️ Topluluk aracı	🏎️ Community car
+📅 Günlük	📅 Daily
+📆 Aylık	📆 Monthly
+🗓️ Haftalık	🗓️ Weekly
+📆 Geçmiş Haftalar	📆 Past Weeks
+📆 Son 7 Gün	📆 Last 7 Days
+📆 Önceki Dönemler	📆 Previous Periods
+📈 Yüksek skor kazanır	📈 Highest score wins
+📋 Aktif Görevler	📋 Active Quests
+📋 Görev Şartı	📋 Quest Condition
+📋 Oluşturduğun Görevler	📋 Quests You Created
+📌 Sabitlenen Görev Sürümleri	📌 Pinned Quest Versions
+📏 Bitirme Şartları	📏 Finish Conditions
+📏 Kurallar	📏 Rules
+📜 Son Gizemli Oyunlar	📜 Recent Mystery Games
+📤 Skoru gönder	📤 Submit score
+📤 Skorun gönderildi: {0}	📤 Your score was submitted: {0}
+🔒 Bu ay değiştirilemez	🔒 Can't be changed this month
+🔒 Kilitli	🔒 Locked
+🔒 Kural: Önceki adım doğrulanıp ödülü alınmadan sonraki adım açılmaz. Açılan adım yalnız açıldığı andan sonraki oyun olaylarını sayar.	🔒 Rule: the next step doesn't unlock until the previous step is verified and its reward claimed. An unlocked step only counts game events from the moment it unlocked.
+🔒 Parça olayları doğrulanır: bir parça yalnız ipucu açıldıktan sonraki, şarta uyan bir oyun oturumuyla kazanılır ve ikinci kez alınamaz. Bir sonraki ipucu, önceki parça toplanınca açılır. Koleksiyon:	🔒 Piece events are verified: a piece is only earned with a matching game session after its clue unlocks, and can't be earned twice. The next clue unlocks when the previous piece is collected. Collection:
+🔒 Sezon {0} kapandı: yeni olay kabul edilmiyor, ilerleme donduruldu. {1}	🔒 Season {0} has closed: no new events are accepted and progress is frozen. {1}
+🔒 Seviye {0} gerekli (sen {1})	🔒 Level {0} required (you're {1})
+Seviye {0} gerekli (sen {1})	Level {0} required (you're {1})
+Seviye {0} (sen {1}) ✔	Level {0} (you're {1}) ✔
+Seviye {0} (sen {1}) ✖	Level {0} (you're {1}) ✖
+🔒 Önce “{0}” görevinin ödülünü al	🔒 First claim the reward for “{0}”
+🔗 Bağlantılı	🔗 Related
+🔗 Bağlantıyı kopyala	🔗 Copy link
+🔗 Zinciri başlat	🔗 Start chain
+🔗 {0} başladı. İlk adım açık!	🔗 {0} has started. The first step is unlocked!
+🔴 Kapandı	🔴 Closed
+🗺️ Korsan Haritası koleksiyon parçası	🗺️ Pirate Map collection piece
+🚀 Görev oluşturuldu, {0} arkadaşına davet gönderildi	🚀 Quest created, invites sent to {0} friends
+🚀 Görevi oluştur	🚀 Create quest
+🛰️ Görev Motoru	🛰️ Quest Engine
+🛰️ Sayılan Olaylar	🛰️ Counted Events
+🟡 Kapandı · ödül talebi için {0}	🟡 Closed · {0} left to claim rewards
+🟢 Açık · kapanışa {0}	🟢 Open · closes in {0}
+🧩 Bilge rozeti	🧩 Sage badge
+🧭 Kaşif rozeti	🧭 Explorer badge
+🧺 Parçayı topla	🧺 Collect the piece
+🧺 {0} {1} toplandı!	🧺 {0} {1} collected!
+🧾 Bugünkü Doğrulanmış Sonuçların	🧾 Your Verified Results Today
+Sezon	Season
+Sezon {0}	Season {0}
+Sezon {0}: {1}	Season {0}: {1}
+{0} ödül bekliyor	{0} rewards waiting
+ödül bekliyor	rewards waiting
+oturum	sessions
+farklı oyun	different games
+kategori	categories
+bölüm	levels
+bitirme	finishes
+ilk 3	top 3
+rekor	records
+bitti	ended
+bitirdi	finished
+skor {0}	score {0}
+Kural	Rule
+Havuz	Pool
+Yenilenme	Refresh
+Benzer	Similar
+{0} uyumlu oyunlar	{0}-compatible games
+{0} / {1} oyun	{0} / {1} games
+Başlangıç	Start
+yalnız {0} oyunları	{0} games only
+tüm oyunlar	all games
+Odak	Focus
+dk	min
+oyun	game
+parça	pieces
+{0} tamam	{0} done
+{0}. oyun	Game {0}
+{0} dk	{0} min
+{0} farklı oyun	{0} different games
+{0} oturum	{0} sessions
+{0} kategori	{0} categories
+{0} bitirme	{0} finishes
+{0} ilk 3	{0} top-3 finishes
+{0} rekor	{0} records
+{0} (herkes için aynı)	{0} (same for everyone)
+Lütfen zorunlu alanları doldur	Please fill in the required fields
+Yalnız doğrulanmış oyun olayları sayılır. Ödül bu dönem için tek seferliktir. Dönem bitince alınmayan ödül geçersiz olur.	Only verified game events count. The reward is one-time for this period. Unclaimed rewards expire when the period ends.
+Yalnız doğrulanmış oyun olayları sayılır. Ödül bu dönem için tek seferliktir. Sezon kapanınca 7 gün içinde alınmalıdır.	Only verified game events count. The reward is one-time for this period. Must be claimed within 7 days after the season closes.
+gösteriliyor. İlerleme ve ödüller yalnız bu tarayıcıda saklanır.	is shown. Progress and rewards are only stored in this browser.
+🏁 Yarış Haftaları: 500 bin ilk 3	🏁 Racing Weeks: 500K top-3 finishes
+Detay ›	Details ›
+{0} · hedef {1} skor	{0} · target {1} score
+Hedef	Target

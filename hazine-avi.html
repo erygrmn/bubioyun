@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hazine Avı – Oyun Dünyası</title>
+<meta name="description" content="İpuçlarını takip et, gizli parçaları topla. Her parça bir kez kazanılır, tüm parçalar hazineyi açar.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="gorev" data-q="hazine">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="gorev-merkezi.html">Görev Merkezi</a><span class="sep">›</span>Hazine Avı</div>
+        <h1><span class="hi">🗺️</span>Hazine Avı</h1>
+        <p class="lead">İpuçlarını takip et, gizli parçaları topla. Her parça bir kez kazanılır, tüm parçalar hazineyi açar.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🗺️</span></div>
+      </section>
+      <nav class="panel acct-nav" id="qNav" aria-label="Görev menüsü"></nav>
+
+      <section class="panel glow" id="top" style="display:flex;align-items:center;gap:18px;flex-wrap:wrap"></section>
+      <div class="wcards" id="pieces"></div>
+      <div class="note">🔒 Parça olayları doğrulanır: bir parça yalnız ipucu açıldıktan sonraki, şarta uyan bir oyun oturumuyla kazanılır ve ikinci kez alınamaz. Bir sonraki ipucu, önceki parça toplanınca açılır. Koleksiyon: <span id="lk"></span></div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script src="assets/js/quests.js"></script>
+<script>
+function pieceState(H, S) {
+  let from = H.from, open = true;
+  return H.pieces.map(p => {
+    if (S[p.id]) { const r = {p, st: 'got', at: S[p.id]}; from = S[p.id]; return r; }
+    if (!open) return {p, st: 'locked'};
+    open = false;
+    const ev = VALID.find(e => e.t > from && e.t < H.to && p.f(e));
+    return {p, st: ev ? 'found' : 'clue', ev};
+  });
+}
+function draw() {
+  const H = huntOf(Date.now()), S = Q.hunt[H.id] || {}, P = pieceState(H, S), got = P.filter(x => x.st === 'got').length, fk = 'hazine:' + H.id;
+  document.getElementById('top').innerHTML = `${ringHTML(Math.round(got / H.pieces.length * 100), got + '/' + H.pieces.length, 'parça')}
+    <div style="flex:1;min-width:200px"><h2 style="font-size:22px">${H.n}</h2><p class="muted" style="font-weight:700">${PER.m.label(H.k)} avı · ⏳ ${qLeft(H.to - Date.now())} kaldı</p><p style="font-weight:800">Hazine: ${rwTxt(H.rw)}</p></div>
+    ${got === H.pieces.length ? (Q.claims[fk] ? '<b class="green">🏴‍☠️ Hazine açıldı!</b>' : '<button type="button" class="btn btn-primary btn-lg" id="final">🏴‍☠️ Hazineyi aç</button>') : ''}`;
+  document.getElementById('pieces').innerHTML = P.map(x => `<div class="wcard ${x.st === 'found' ? 'on' : x.st === 'locked' ? 'locked' : ''}"><span class="ic" style="${x.st === 'got' ? '' : 'filter:grayscale(1);opacity:.6'}">${x.st === 'locked' ? '🔒' : x.p.ic}</span>
+    <h4>${x.st === 'locked' ? 'Gizli parça' : x.p.n}</h4><p>${x.st === 'locked' ? 'İpucu, önceki parça bulununca açılır.' : '🔍 ' + x.p.clue}</p>
+    ${x.st === 'found' ? `<p class="green" style="font-weight:800">İz bulundu: ${byId(x.ev.g).n} · ${ago(x.ev.t)}</p>` : ''}
+    <div class="foot">${x.st === 'got' ? `<span class="green" style="font-weight:800">✔ Toplandı · ${fmtDay(x.at)}</span>` : x.st === 'found' ? `<button type="button" class="btn btn-primary btn-sm" data-piece="${x.p.id}">🧺 Parçayı topla</button>` : x.st === 'clue' ? '<a class="btn btn-ghost btn-sm" href="oyunlar.html">İpucunu takip et ›</a>' : ''}</div></div>`).join('');
+  const f = document.getElementById('final');
+  if (f) f.onclick = () => qGive(fk, {n: H.n + ' hazinesi', ic: '🏴‍☠️', type: 'Keşif', rw: H.rw, href: 'hazine-avi.html'}, () => { if (H.pieces.some(p => !(Q.hunt[H.id] || {})[p.id])) throw new Error('Tüm parçalar toplanmadı'); });
+}
+document.getElementById('pieces').addEventListener('click', e => { const b = e.target.closest('[data-piece]'); if (!b) return; const H = huntOf(Date.now()), p = H.pieces.find(x => x.id === b.dataset.piece);
+  qTx(s => { const S = s.hunt[H.id] = s.hunt[H.id] || {}; if (S[p.id]) throw new Error('Bu parça zaten toplandı'); const x = pieceState(H, S).find(y => y.p.id === p.id); if (!x || x.st !== 'found') throw new Error('Parça izi doğrulanmadı'); S[p.id] = Date.now(); }, `🧺 ${p.ic} ${p.n} toplandı!`); });
+document.getElementById('lk').innerHTML = soon('088', 'Koleksiyon parçaları') + ' · ' + soon('089', 'Koleksiyon detay');
+qRefresh();
+</script>
+</body>
+</html>
