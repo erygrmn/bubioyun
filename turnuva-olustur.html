@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turnuva Oluştur – Oyun Dünyası</title>
+<meta name="description" content="Arkadaşların ya da topluluğun için özel turnuva tasarla: oyun, format, kontenjan, tarih ve görünürlük.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="turnuva" data-tn="olustur">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="turnuva-merkezi.html">Turnuva Merkezi</a><span class="sep">›</span>Turnuva Oluştur</div>
+        <h1><span class="hi">🎪</span>Turnuva Oluştur</h1>
+        <p class="lead">Arkadaşların ya da topluluğun için özel turnuva tasarla: oyun, format, kontenjan, tarih ve görünürlük.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🎪</span></div>
+      </section>
+      <nav class="panel acct-nav" id="tNav" aria-label="Turnuva menüsü"></nav>
+
+      <div class="grid" style="grid-template-columns:1.4fr 1fr;gap:18px;align-items:start">
+        <section class="panel glow">
+          <div id="perm"></div>
+          <form class="form" id="form" novalidate>
+            <div class="field full"><label for="n">Turnuva adı <span class="req">*</span></label><input class="input" id="n" maxlength="40" placeholder="ÖR: Cuma Akşamı Kupası"><small>4–40 karakter. Küfür ve kişisel bilgi içeremez.</small></div>
+            <div class="field"><label for="g">Oyun <span class="req">*</span></label><select class="select" id="g"></select></div>
+            <div class="field"><label for="fm">Format <span class="req">*</span></label><select class="select" id="fm"><option value="score">📈 Puan (en iyi skor)</option><option value="ko">⚔️ Eleme (bire bir)</option></select></div>
+            <div class="field"><label for="cap">Kontenjan <span class="req">*</span></label><select class="select" id="cap"></select></div>
+            <div class="field" id="trF"><label for="tr">Deneme hakkı</label><select class="select" id="tr"><option>1</option><option>2</option><option selected>3</option><option>5</option></select></div>
+            <div class="field"><label for="dt">Başlangıç <span class="req">*</span></label><input class="input" id="dt" type="datetime-local"></div>
+            <div class="field"><label for="du">Süre <span class="req">*</span></label><select class="select" id="du"></select></div>
+            <div class="field full"><label>Görünürlük <span class="req">*</span></label><div class="seg" id="vis"></div><small id="visT"></small></div>
+            <div class="field full"><label for="pz">Ödül havuzu (kendi bakiyenden, isteğe bağlı)</label><select class="select" id="pz"><option value="0">Ödülsüz, sadece onur</option><option value="300">🪙 300</option><option value="1000">🪙 1.000</option><option value="3000">🪙 3.000</option></select><small>Havuz %60 / %30 / %10 olarak ilk üçe dağıtılır ve yayınlarken bakiyenden düşülür.</small></div>
+            <label class="check full"><input type="checkbox" id="ok"> Turnuvanın <a href="topluluk-kurallari.html" style="color:var(--cyan)">topluluk kurallarına</a> ve <a href="turnuva-kurallari.html" style="color:var(--cyan)">turnuva kurallarına</a> uygun olduğunu onaylıyorum.</label>
+            <div class="full" style="display:flex;gap:8px"><button class="btn btn-primary btn-lg" type="submit">🚀 Yayınla</button><button class="btn btn-ghost" type="reset">Temizle</button></div>
+          </form>
+        </section>
+        <div>
+          <section class="panel"><div class="panel-head"><h2>👁️ Önizleme</h2></div><div id="prev"></div></section>
+          <section class="panel"><div class="panel-head"><h2>🎪 Oluşturduklarım</h2></div><div id="mine"></div></section>
+        </div>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script src="assets/js/quests.js"></script>
+<script src="assets/js/tournaments.js"></script>
+<script>
+let vis = 'friends';
+const PERM = [['⭐', 'Seviye 15+', LV.level >= 15], ['✉️', 'Doğrulanmış e-posta', !!PROFILE.emailVerified], ['🧾', 'En fazla 3 aktif özel turnuva', true], ['🛡️', 'Ebeveyn izni (çocuk hesabı)', !(PROFILE.parental && PROFILE.parental.enabled && PROFILE.parental.mp === 'off')]];
+document.getElementById('g').innerHTML = GAMES.slice(0, 30).map(g => `<option value="${g.id}">${g.e} ${g.n}</option>`).join('');
+const d0 = new Date(Date.now() + 2 * HOUR); d0.setMinutes(0, 0, 0);
+document.getElementById('dt').value = `${d0.getFullYear()}-${pad2(d0.getMonth() + 1)}-${pad2(d0.getDate())}T${pad2(d0.getHours())}:00`;
+function opts() {
+  const ko = document.getElementById('fm').value === 'ko';
+  document.getElementById('cap').innerHTML = (ko ? [4, 8, 16] : [8, 16, 32, 64, 128, 256]).map(n => `<option value="${n}" ${n === (ko ? 8 : 32) ? 'selected' : ''}>${n} oyuncu</option>`).join('');
+  document.getElementById('du').innerHTML = (ko ? [[15, 'Tur başı 15 dk'], [20, 'Tur başı 20 dk'], [30, 'Tur başı 30 dk']] : [[60, '1 saat'], [180, '3 saat'], [1440, '1 gün'], [4320, '3 gün']]).map(x => `<option value="${x[0]}">${x[1]}</option>`).join('');
+  document.getElementById('trF').style.display = ko ? 'none' : '';
+}
+opts();
+const VT = {public: '🌍 Herkes Turnuva Merkezi’nde görür ve katılabilir.', friends: '👥 Yalnız arkadaşların görür.', private: '🔒 Yalnız davet koduyla katılınır.'};
+seg(document.getElementById('vis'), vis, [['public', '🌍 Herkese açık'], ['friends', '👥 Arkadaşlar'], ['private', '🔒 Özel (kodlu)']], v => { vis = v; draw(); });
+function val() {
+  const f = id => document.getElementById(id).value, ko = f('fm') === 'ko', st = new Date(f('dt')).getTime(), cap = +f('cap'), du = +f('du') * MIN;
+  return {n: f('n').trim(), g: +f('g'), fmt: f('fm'), cap, tries: ko ? 1 : +f('tr'), start: st, dur: ko ? Math.log2(cap) * du : du, round: ko ? +f('du') : null, pz: +f('pz')};
+}
+function draw() {
+  const v = val(), g = byId(v.g), mine = TS.custom.filter(c => c.org === PROFILE.name);
+  document.getElementById('visT').textContent = VT[vis];
+  document.getElementById('perm').innerHTML = `<div class="kv-list" style="margin-bottom:14px">${PERM.map(p => `<div><span>${p[0]} ${p[1]}</span><b class="${p[2] ? 'green' : 'red'}">${p[2] ? '✔' : '✖'}</b></div>`).join('')}</div>`;
+  document.getElementById('prev').innerHTML = `<div class="list-row"><div class="thumb-sm" style="background:${genre(g).bg}">🎪</div><div class="grow"><h4>${esc(v.n || 'Turnuva adı')}</h4><p>${g.e} ${g.n} · ${v.fmt === 'ko' ? '⚔️ Eleme' : '📈 Puan · ' + v.tries + ' hak'} · 👥 ${v.cap}</p><p class="muted" style="font-weight:700">🕒 ${isNaN(v.start) ? '—' : fmtDT(v.start) + ' – ' + fmtDT(v.start + v.dur)}</p><p>${VT[vis]}</p><p>${v.pz ? `🎁 🪙 ${fmt(v.pz)} havuz` : '🎖️ Onur turnuvası'}</p></div></div>`;
+  document.getElementById('mine').innerHTML = mine.map(c => { const T = tById(c.id); return tRow(T, c.vis === 'private' ? `<span class="tag" title="Davet kodu">🔑 ${c.code}</span>` : ''); }).join('') || '<div class="empty-state"><span class="e">🎪</span>Henüz turnuva oluşturmadın.</div>';
+}
+['n', 'g', 'cap', 'tr', 'dt', 'du', 'pz'].forEach(id => document.getElementById(id).addEventListener('input', draw));
+document.getElementById('fm').onchange = () => { opts(); draw(); };
+document.getElementById('form').onreset = () => setTimeout(() => { opts(); draw(); });
+document.getElementById('form').onsubmit = e => {
+  e.preventDefault(); const v = val();
+  const bad = PERM.find(p => !p[2]); if (bad) return toast('✖ Organizatör yetkin yok: ' + bad[1]);
+  if (v.n.length < 4) return toast('✖ Turnuva adı en az 4 karakter olmalı');
+  if (/(salak|aptal|küfür|\d{10,})/i.test(v.n)) return toast('✖ Turnuva adı kurallara uygun değil');
+  if (isNaN(v.start) || v.start < Date.now() + 30 * MIN) return toast('✖ Başlangıç en az 30 dakika sonrası olmalı');
+  if (v.start > Date.now() + 30 * DAY) return toast('✖ En fazla 30 gün sonrası için turnuva oluşturabilirsin');
+  if (!document.getElementById('ok').checked) return toast('✖ Kural uygunluğunu onaylamalısın');
+  if (TS.custom.filter(c => c.org === PROFILE.name && c.start + c.dur > Date.now()).length >= 3) return toast('✖ Aynı anda en fazla 3 aktif özel turnuvan olabilir');
+  if (v.pz && W.res.coin < v.pz) return toast('✖ Ödül havuzu için yeterli altının yok');
+  const id = 'cu-' + Date.now().toString(36), code = vis === 'private' ? 'KOD-' + (1000 + Math.floor(Math.random() * 9000)) : null;
+  const prize = v.pz ? [[1, {coin: Math.round(v.pz * .6)}], [2, {coin: Math.round(v.pz * .3)}], [3, {coin: Math.round(v.pz * .1)}]] : [];
+  if (v.pz && !wTx(s => { s.res.coin -= v.pz; wlog(s, 'Turnuva', `Turnuva ödül havuzu: ${v.n}`, {coin: -v.pz}); }, null)) return;
+  if (tTx(s => { s.custom.push({id, n: v.n, g: v.g, fmt: v.fmt, cap: v.cap, tries: v.tries, start: v.start, dur: v.dur, round: v.round, at: Date.now(), vis, code, org: PROFILE.name, prize}); s.reg[id] = {at: Date.now(), ruleV: RULE_V}; }, `🚀 ${v.n} yayınlandı${code ? ' · davet kodu ' + code : ''}`)) setTimeout(() => location.href = 'turnuva-detay.html?t=' + id, 1000);
+};
+tRefresh();
+</script>
+</body>
+</html>

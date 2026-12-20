@@ -171,7 +171,7 @@ const NAV = [
   ['index.html','🏠','Ana Sayfa','home'],
   ['oyunlar.html','🎮','Oyunlar Keşfet','oyunlar'],
   ['kategoriler.html','▦','Kategoriler','kategoriler'],
-  ['#','🏆','Turnuvalar','', '<span class="pill red">Canlı</span>'],
+  ['turnuva-merkezi.html','🏆','Turnuvalar','turnuva', '<span class="pill red">Canlı</span>'],
   ['populer.html','📊','Popüler Oyunlar','populer'],
   ['yeni.html','✨','Yeni Oyunlar','yeni'],
   ['en-cok-begenilen.html','👍','En Çok Beğenilenler','begenilen'],

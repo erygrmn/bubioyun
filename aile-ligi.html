@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aile Ligi – Oyun Dünyası</title>
+<meta name="description" content="Aile içi yarışmalar: özel aile grubu, ortak oyunlar ve puan tablosu. Veriler aile dışına açılmaz.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="turnuva" data-tn="aile">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="turnuva-merkezi.html">Turnuva Merkezi</a><span class="sep">›</span>Aile Ligi</div>
+        <h1><span class="hi">👪</span>Aile Ligi</h1>
+        <p class="lead">Aile içi yarışmalar: özel aile grubu, ortak oyunlar ve puan tablosu. Veriler aile dışına açılmaz.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">👪</span></div>
+      </section>
+      <nav class="panel acct-nav" id="tNav" aria-label="Turnuva menüsü"></nav>
+
+      <div id="main"></div>
+      <div class="note">🔒 Aile ligindeki skorlar, maçlar ve üye bilgileri yalnız aile grubu içinde görünür; genel sıralamalara ve profillere yansımaz. 13 yaş altı üyeler için <a href="ebeveyn-kontrolu.html" style="color:var(--cyan);font-weight:800">Ebeveyn Kontrolü ›</a> ayarları uygulanır.</div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script src="assets/js/quests.js"></script>
+<script src="assets/js/tournaments.js"></script>
+<script>
+const DEMO = {code: 'AILE-7342', name: 'Demir Ailesi', members: [{n: 'Annem', role: 'Ebeveyn', age: 41, av: '👩'}, {n: 'Babam', role: 'Ebeveyn', age: 44, av: '👨'}, {n: 'Elif', role: 'Çocuk', age: 11, av: '👧'}, {n: 'Can', role: 'Çocuk', age: 8, av: '👦'}]};
+const PC = PROFILE.parental || {}, hasPin = !!store.get('parentPin', '');
+const FG = [1, 3, 12, 18, 22, 26];
+function form() {
+  return `<div class="grid" style="grid-template-columns:1fr 1fr;gap:18px;align-items:start"><section class="panel glow"><div class="panel-head"><h2>➕ Aile Grubu Kur</h2></div>
+    ${hasPin ? '' : '<div class="note warn" style="margin-bottom:10px">🛡️ Aile grubu kurmak için önce bir ebeveyn PIN’i belirlemelisin. <a href="ebeveyn-kontrolu.html" style="color:var(--cyan);font-weight:800">Ebeveyn Kontrolü ›</a></div>'}
+    <form class="form" id="cf" novalidate><div class="field full"><label for="fn">Aile adı <span class="req">*</span></label><input class="input" id="fn" maxlength="24" placeholder="ÖR: Yıldız Ailesi"></div><div class="field full"><label for="pin">Ebeveyn PIN’i <span class="req">*</span></label><input class="input" id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••"></div><button class="btn btn-primary" type="submit" ${hasPin ? '' : 'disabled'}>👪 Grubu kur</button></form></section>
+    <section class="panel"><div class="panel-head"><h2>🔑 Davetle Katıl</h2></div><form class="form" id="jf" novalidate><div class="field full"><label for="jc">Davet kodu <span class="req">*</span></label><input class="input" id="jc" maxlength="12" placeholder="AILE-0000"><small>Örnek davet kodu: AILE-7342</small></div><button class="btn btn-primary" type="submit">Katıl</button></form></section></div>`;
+}
+function draw() {
+  const F = TS.family, el = document.getElementById('main');
+  if (!F) { el.innerHTML = form(); bind(); return; }
+  const games = allT().filter(T => T.fam).sort((a, b) => b.start - a.start), pts = {};
+  F.members.forEach(m => pts[m.n] = F.base[m.n] || 0); pts[PROFILE.name] = (pts[PROFILE.name] || 0);
+  games.filter(T => tSt(T) === 'final').forEach(T => finalRank(T).L.forEach(x => { if (x.rank) pts[x.n] = (pts[x.n] || 0) + ([10, 6, 3][x.rank - 1] || 1); }));
+  const blocked = m => m.age < 13 && PC.enabled && PC.mp === 'off';
+  el.innerHTML = `<section class="panel glow"><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span style="font-size:54px">👪</span><div class="grow"><h2>${esc(F.name)}</h2><p>${F.members.length} üye · davet kodu <b>${F.code}</b> ${F.owner ? '· 👑 yönetici sensin' : ''}</p></div><button type="button" class="btn btn-ghost btn-sm" id="copy">🔗 Kodu kopyala</button><button type="button" class="btn btn-red btn-sm" id="leave">Gruptan ayrıl</button></div></section>
+    <div class="grid" style="grid-template-columns:1fr 1.2fr;gap:18px;align-items:start"><section class="panel"><div class="panel-head"><h2>🏆 Puan Tablosu</h2><small class="muted">1.: 10 · 2.: 6 · 3.: 3 · katılım: 1</small></div><div class="tbl-wrap"><table class="table"><thead><tr><th>#</th><th>Üye</th><th>Puan</th></tr></thead><tbody>${Object.entries(pts).sort((a, b) => b[1] - a[1]).map((x, i) => { const m = F.members.find(q => q.n === x[0]) || {av: '🧑', role: 'Sen'}; return `<tr class="${x[0] === PROFILE.name ? 'me' : ''}"><td>${i + 1}</td><td>${m.av} ${esc(x[0])} <small class="muted">${m.role}${m.age ? ' · ' + m.age + ' yaş' : ''}</small>${blocked(m) ? ' <span class="tag" title="Ebeveyn kontrolü">🛡️ Maçlara kapalı</span>' : ''}</td><td><b>${x[1]}</b></td></tr>`; }).join('')}</tbody></table></div></section>
+    <section class="panel"><div class="panel-head"><h2>🎮 Aile Maçı Düzenle</h2></div><form class="form" id="mf" novalidate><div class="field"><label for="mg">Oyun</label><select class="select" id="mg">${FG.map(i => byId(i)).map(g => `<option value="${g.id}">${g.e} ${g.n}</option>`).join('')}</select></div><div class="field"><label for="md">Başlangıç</label><select class="select" id="md"><option value="30">30 dk sonra</option><option value="120">2 saat sonra</option><option value="1440">Yarın bu saatte</option></select></div><div class="full"><button class="btn btn-primary" type="submit">📅 Maçı planla</button></div></form>
+      <div style="margin-top:12px">${games.map(T => tRow(T)).join('') || '<div class="empty-state"><span class="e">🎲</span>Henüz aile maçı yok.</div>'}</div></section></div>`;
+  document.getElementById('copy').onclick = () => { navigator.clipboard && navigator.clipboard.writeText(F.code); toast('🔗 Davet kodu kopyalandı'); };
+  document.getElementById('leave').onclick = () => { if (confirm('Aile grubundan ayrılmak istiyor musun?')) tTx(s => { s.family = null; s.custom = s.custom.filter(c => !c.fam); }, 'Aile grubundan ayrıldın'); };
+  document.getElementById('mf').onsubmit = e => { e.preventDefault(); const g = +document.getElementById('mg').value, st = Date.now() + +document.getElementById('md').value * MIN, id = 'fam-' + Date.now().toString(36);
+    if (TS.custom.filter(c => c.fam && c.start + c.dur > Date.now()).length >= 3) return toast('✖ Aynı anda en fazla 3 aile maçı planlanabilir');
+    tTx(s => { s.custom.push({id, n: `${s.family.name} Maçı · ${byId(g).n}`, ic: '👪', g, fmt: 'score', cap: 12, tries: 3, start: st, dur: 2 * HOUR, at: Date.now(), vis: 'private', code: s.family.code, org: PROFILE.name, prize: [[1, {xp: 100}], [3, {xp: 40}]], fam: true}); s.reg[id] = {at: Date.now(), ruleV: RULE_V}; }, '📅 Aile maçı planlandı, aileye bildirim gitti'); };
+}
+function bind() {
+  document.getElementById('cf').onsubmit = e => { e.preventDefault(); const n = document.getElementById('fn').value.trim(), p = document.getElementById('pin').value;
+    if (n.length < 3) return toast('✖ Aile adı en az 3 karakter olmalı'); if (btoa(p) !== store.get('parentPin', '')) return toast('❌ Ebeveyn PIN’i hatalı');
+    tTx(s => { s.family = {name: n, code: 'AILE-' + (1000 + hashT(n + Date.now()) % 9000), owner: 1, members: [{n: PROFILE.name, role: 'Ebeveyn', age: ageOf(), av: '🧑'}].concat(PC.child ? [{n: PC.child, role: 'Çocuk', age: PC.ageLimit || 9, av: '🧒'}] : []), base: {}}; }, '👪 Aile grubu kuruldu'); };
+  document.getElementById('jf').onsubmit = e => { e.preventDefault(); const c = document.getElementById('jc').value.trim().toUpperCase();
+    if (c !== DEMO.code) return toast('✖ Davet kodu geçersiz ya da süresi dolmuş');
+    tTx(s => { s.family = {name: DEMO.name, code: DEMO.code, owner: 0, members: DEMO.members.concat([{n: PROFILE.name, role: 'Üye', age: ageOf(), av: '🧑'}]), base: {Annem: 24, Babam: 17, Elif: 31, Can: 12}}; }, `👪 ${DEMO.name} grubuna katıldın`); };
+}
+tRefresh();
+</script>
+</body>
+</html>

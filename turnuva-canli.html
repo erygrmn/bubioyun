@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turnuva Canlı Takip – Oyun Dünyası</title>
+<meta name="description" content="Anlık skorlar, karşılaşma durumları ve yayın gecikmesi. Canlı tablo geçicidir, kesin sonuç inceleme sonrası açıklanır.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="turnuva" data-tn="merkez">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="turnuva-merkezi.html">Turnuva Merkezi</a><span class="sep">›</span>Turnuva Canlı Takip</div>
+        <h1><span class="hi">📡</span>Turnuva Canlı Takip</h1>
+        <p class="lead">Anlık skorlar, karşılaşma durumları ve yayın gecikmesi. Canlı tablo geçicidir, kesin sonuç inceleme sonrası açıklanır.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">📡</span></div>
+      </section>
+      <nav class="panel acct-nav" id="tNav" aria-label="Turnuva menüsü"></nav>
+
+      <section class="panel"><div class="toolbar"><select class="select" id="sel" style="width:auto;min-width:280px" aria-label="Turnuva"></select><span class="tag" id="lat"></span><span class="tag" id="upd"></span><button type="button" class="btn btn-ghost btn-sm" id="pause">⏸ Duraklat</button></div></section>
+      <div class="grid" style="grid-template-columns:1.5fr 1fr;gap:18px;align-items:start">
+        <section class="panel glow"><div class="panel-head"><h2 id="bt">📊 Canlı Tablo</h2><span class="more" id="cnt"></span></div><div class="tbl-wrap"><table class="table" id="tbl"></table></div></section>
+        <section class="panel"><div class="panel-head"><h2>📰 Olay Akışı</h2></div><div id="feed"></div></section>
+      </div>
+      <div class="note warn">⚠️ Canlı tablodaki skorlar geçicidir. Hile incelemesi ve itiraz döneminden sonra kesin sonuç açıklanır: <a href="turnuva-sonuclari.html" id="resL" style="color:var(--cyan);font-weight:800">Turnuva Sonuçları ›</a></div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script src="assets/js/quests.js"></script>
+<script src="assets/js/tournaments.js"></script>
+<script>
+const LIVE = () => allT().filter(T => visible(T) && tSt(T) === 'live').sort((a, b) => (isReg(b) - isReg(a)) || a.end - b.end);
+let T = tById(qs('t')) || LIVE()[0] || defaultT(), paused = false, last = Date.now(), lat = 2;
+function fillSel() { const L = LIVE(); if (!L.includes(T)) L.unshift(T); document.getElementById('sel').innerHTML = L.map(x => `<option value="${x.id}" ${x === T ? 'selected' : ''}>${x.ic} ${esc(x.n)}${isReg(x) ? ' ✔' : ''}</option>`).join(''); }
+fillSel();
+document.getElementById('sel').onchange = e => { T = tById(e.target.value); history.replaceState(null, '', '?t=' + T.id); draw(); };
+document.getElementById('pause').onclick = e => { paused = !paused; e.target.textContent = paused ? '▶ Devam' : '⏸ Duraklat'; };
+function draw() {
+  const now = Date.now() - lat * 1000, s = tSt(T);
+  document.getElementById('resL').href = `turnuva-sonuclari.html?t=${T.id}`;
+  document.getElementById('lat').textContent = `📶 Gecikme ~${lat} sn`;
+  document.getElementById('upd').textContent = `🕒 Son güncelleme ${new Date(last).toLocaleTimeString('tr-TR')}`;
+  document.getElementById('bt').textContent = `📊 ${T.n}`;
+  let ev = [];
+  if (T.fmt === 'ko') {
+    const B = bracket(T, now), r = Math.max(0, Math.min(T.rounds - 1, Math.floor((now - T.start) / T.round))), M = B[r];
+    document.getElementById('cnt').textContent = `${RNAME(T, r)} · ${s === 'live' ? fmtLeft(T.start + (r + 1) * T.round - Date.now()) + ' kaldı' : ST_TXT[s][1]}`;
+    const prov = (x, m) => x ? fmt(x.score) : now >= m.w0 && now < m.w1 ? '<span class="muted">oynuyor…</span>' : '—';
+    document.getElementById('tbl').innerHTML = '<thead><tr><th>Maç</th><th>Oyuncu</th><th>Skor</th><th>Rakip</th><th>Skor</th><th>Durum</th></tr></thead><tbody>' + M.map((m, i) => `<tr class="${m.a === PROFILE.name || m.b === PROFILE.name ? 'me' : ''}"><td>${i + 1}</td><td>${m.a ? pAv(m.a) + ' ' + esc(m.a) : '❔'}</td><td>${prov(m.ra, m)}</td><td>${m.b ? pAv(m.b) + ' ' + esc(m.b) : '❔'}</td><td>${prov(m.rb, m)}</td><td>${m.win ? '✔ ' + esc(m.win) : now < m.w0 ? '⏳ Bekliyor' : '🔴 Canlı'}</td></tr>`).join('') + '</tbody>';
+    B.flat().forEach(m => { if (m.ra && m.ra.at <= now) ev.push([m.ra.at, `${m.a} skor gönderdi: ${fmt(m.ra.score)}`]); if (m.rb && m.rb.at <= now) ev.push([m.rb.at, `${m.b} skor gönderdi: ${fmt(m.rb.score)}`]); if (m.win) ev.push([m.w1, `✔ ${m.win} ${RNAME(T, m.r)} turunu geçti`]); });
+  } else {
+    const L = simBoard(T, now), top = L.filter(x => x.rank).slice(0, 15), me = L.find(x => x.me);
+    if (me && me.rank > 15) top.push(me);
+    document.getElementById('cnt').textContent = `${fmt(L.filter(x => x.rank).length)} skor · ${s === 'live' ? fmtLeft(T.end - Date.now()) + ' kaldı' : ST_TXT[s][1]}`;
+    document.getElementById('tbl').innerHTML = '<thead><tr><th>#</th><th>Oyuncu</th><th>Skor</th><th>Süre</th><th>Deneme</th></tr></thead><tbody>' + top.map(x => `<tr class="${x.me ? 'me' : ''}"><td><b>${x.rank || '—'}</b></td><td>${pAv(x.n)} ${esc(x.n)}${x.sus ? ' <span class="tag" title="İnceleniyor">⚠️</span>' : ''}</td><td>${x.best ? fmt(x.best.score) : '—'}</td><td>${x.best ? fmtMs(x.best.time) : '—'}</td><td>${x.tries}</td></tr>`).join('') + '</tbody>';
+    L.forEach(x => { if (x.best && !x.me) ev.push([x.best.at, `${x.n} ${fmt(x.best.score)} puanla ${x.rank}. sıraya yerleşti`]); });
+    (TS.runs[T.id] || []).forEach(r => ev.push([r.at, `Sen ${fmt(r.score)} puan gönderdin`]));
+  }
+  ev = ev.filter(e => e[0] <= now).sort((a, b) => b[0] - a[0]).slice(0, 12);
+  document.getElementById('feed').innerHTML = ev.map(e => `<div class="list-row"><small class="muted" style="font-weight:800;width:54px">${new Date(e[0]).toLocaleTimeString('tr-TR', {hour: '2-digit', minute: '2-digit'})}</small><div class="grow">${esc(e[1])}</div></div>`).join('') || '<div class="empty-state"><span class="e">📭</span>Henüz olay yok.</div>';
+}
+setInterval(() => { if (paused) return; last = Date.now(); lat = 1 + Math.floor(Math.random() * 4); draw(); }, 5000);
+tRefresh();
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Olympics Medal Table – Game World</title>
+<meta name="description" content="Gold, silver and bronze medals for city teams and players. Only final event placings count.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="turnuva" data-tn="madalya">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span><a href="oyun-olimpiyatlari.html" data-orig="Oyun Olimpiyatları">Game Olympics</a><span class="sep">›</span>Medal Table</div>
+        <h1><span class="hi">🥇</span>Olympics Medal Table</h1>
+        <p class="lead" data-orig="Altın, gümüş ve bronz madalyalar; şehir takımları ve oyuncular. Yalnız kesinleşmiş branş dereceleri sayılır.">Gold, silver and bronze medals for city teams and players. Only final event placings count.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🥇</span></div>
+      </section>
+      <nav class="panel acct-nav" id="tNav" aria-label="Tournament menu"></nav>
+
+      <section class="panel"><div class="toolbar"><select class="select" id="sel" style="width:auto" aria-label="Olympics"></select><div class="seg" id="v"></div></div></section>
+      <div class="grid" style="grid-template-columns:1.5fr 1fr;gap:18px;align-items:start">
+        <section class="panel glow"><div class="tbl-wrap"><table class="table" id="tbl"></table></div></section>
+        <section class="panel"><div class="panel-head"><h2 data-orig="📋 Branş Sonuçları">📋 Event Results</h2></div><div id="br"></div></section>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/account.js"></script>
+<script src="../assets/js/world.js"></script>
+<script src="../assets/js/quests.js"></script>
+<script src="../assets/js/tournaments.js"></script>
+<script>
+let O = OLY.find(o => o.id === qs('o')) || OLY[0], v = 'team';
+document.getElementById('sel').innerHTML = OLY.map(o => `<option value="${o.id}" ${o === O ? 'selected' : ''}>${o.ic} ${o.n}</option>`).join('');
+document.getElementById('sel').onchange = e => { O = OLY.find(o => o.id === e.target.value); draw(); };
+seg(document.getElementById('v'), v, [['team', '🏙️ Şehir takımları'], ['player', '👤 Oyuncular']], x => { v = x; draw(); });
+function draw() {
+  const M = {}, P = {}, fin = O.branches.filter(b => tSt(b) === 'final');
+  fin.forEach(b => finalRank(b).L.filter(x => x.rank && x.rank <= 3).forEach(x => { const c = pInfo(x.n).city; (M[c] = M[c] || [0, 0, 0])[x.rank - 1]++; (P[x.n] = P[x.n] || [0, 0, 0])[x.rank - 1]++; }));
+  const ord = (a, b) => b[1][0] - a[1][0] || b[1][1] - a[1][1] || b[1][2] - a[1][2], L = Object.entries(v === 'team' ? M : P).sort(ord);
+  document.getElementById('tbl').innerHTML = `<thead><tr><th>#</th><th>${v === 'team' ? 'Şehir' : 'Oyuncu'}</th><th>🥇</th><th>🥈</th><th>🥉</th><th>Toplam</th></tr></thead><tbody>` + L.map((x, i) => `<tr class="${x[0] === MY_CITY || x[0] === PROFILE.name ? 'me' : ''}"><td><b>${i + 1}</b></td><td>${v === 'team' ? '🏙️ ' + x[0] : pAv(x[0]) + ' ' + esc(x[0]) + ' <small class="muted">' + pInfo(x[0]).city + '</small>'}</td><td>${x[1][0]}</td><td>${x[1][1]}</td><td>${x[1][2]}</td><td><b>${x[1][0] + x[1][1] + x[1][2]}</b></td></tr>`).join('') + '</tbody>' + (L.length ? '' : '<tbody><tr><td colspan="6">Henüz kesinleşmiş branş yok.</td></tr></tbody>');
+  document.getElementById('br').innerHTML = O.branches.slice().sort((a, b) => a.start - b.start).map(b => { const s = tSt(b), top = s === 'final' ? finalRank(b).L.filter(x => x.rank).slice(0, 3) : []; return `<div class="list-row"><span style="font-size:24px">${b.ic}</span><div class="grow"><b>${b.branch}</b> ${stTag(b)}<p>${top.length ? top.map((x, i) => ['🥇', '🥈', '🥉'][i] + ' ' + esc(x.n)).join(' · ') : s === 'review' ? '🔍 Hile incelemesi sürüyor, madalyalar henüz sayılmadı' : '⏳ ' + fmtDT(b.end) + ' bitiyor'}</p></div></div>`; }).join('');
+}
+tRefresh();
+</script>
+</body>
+</html>

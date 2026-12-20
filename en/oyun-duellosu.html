@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Duel – Game World</title>
+<meta name="description" content="One-on-one competition: pick your opponent and game, send an invite or accept incoming ones.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="turnuva" data-tn="duello">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span><a href="turnuva-merkezi.html" data-orig="Turnuva Merkezi">Tournament Center</a><span class="sep">›</span>Game Duel</div>
+        <h1><span class="hi">⚔️</span>Game Duel</h1>
+        <p class="lead" data-orig="Bire bir rekabet: rakibini ve oyunu seç, davet gönder ya da gelen davetleri kabul et.">One-on-one competition: pick your opponent and game, send an invite or accept incoming ones.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">⚔️</span></div>
+      </section>
+      <nav class="panel acct-nav" id="tNav" aria-label="Tournament menu"></nav>
+
+      <div class="grid" style="grid-template-columns:1fr 1.2fr;gap:18px;align-items:start">
+        <section class="panel glow"><div class="panel-head"><h2 data-orig="✉️ Davet Gönder">✉️ Send Invite</h2></div>
+          <form class="form" id="form" novalidate>
+            <div class="field full"><label>Opponent <span class="req">*</span></label><div class="chips" id="fr"></div><small data-orig="Çevrimiçi arkadaşlar daveti genellikle hemen kabul eder. Çevrimdışı olanlara davet 24 saat bekler.">Online friends usually accept right away. Invites to offline friends wait 24 hours.</small></div>
+            <div class="field full"><label for="g">Game <span class="req">*</span></label><select class="select" id="g"></select><small id="ver"></small></div>
+            <div class="full"><button class="btn btn-primary btn-lg" type="submit" data-orig="⚔️ Düello daveti gönder">⚔️ Send duel invite</button></div>
+          </form>
+        </section>
+        <div>
+          <section class="panel"><div class="panel-head"><h2 data-orig="📥 Gelen Davetler">📥 Incoming Invites</h2></div><div id="inc"></div></section>
+          <section class="panel"><div class="panel-head"><h2 data-orig="⚔️ Düellolarım">⚔️ My Duels</h2><span class="more" id="rec"></span></div><div id="list"></div></section>
+        </div>
+      </div>
+      <div class="note">⚖️ Equal conditions: both sides race on the same game version and track with a single attempt. Whoever doesn't play within 24 hours of acceptance loses by forfeit. Rules: <a href="turnuva-kurallari.html" style="color:var(--cyan);font-weight:800" data-orig="Turnuva Kuralları ›">Tournament Rules ›</a> · <a href="hayalet-rakip.html" style="color:var(--cyan);font-weight:800" data-orig="Hayalet Rakip ›">Ghost Rival ›</a></div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/account.js"></script>
+<script src="../assets/js/world.js"></script>
+<script src="../assets/js/quests.js"></script>
+<script src="../assets/js/tournaments.js"></script>
+<script>
+let opp = qs('u') || '';
+const FR = QFRIENDS.map(f => f[0]);
+document.getElementById('g').innerHTML = GAMES.filter(g => ['Yarış', 'Spor', 'Beceri'].includes(g.g)).map(g => `<option value="${g.id}">${g.e} ${g.n}</option>`).join('');
+const STX = {pending: ['⏳', 'Yanıt bekleniyor'], accepted: ['✅', 'Kabul edildi'], live: ['🔴', 'Oynanıyor'], done: ['🏁', 'Bitti'], declined: ['✖', 'Reddedildi'], expired: ['⌛', 'Süresi doldu']};
+function draw() {
+  const g = +document.getElementById('g').value;
+  document.getElementById('fr').innerHTML = FR.map(n => { const f = QF(n); return `<button type="button" class="chip sm ${opp === n ? 'on' : ''}" data-o="${esc(n)}">${f.av} ${esc(n)} ${f.on ? '🟢' : '⚪'}</button>`; }).join('');
+  document.getElementById('ver').innerHTML = opp ? (verOk(opp, g) ? `✔ ${esc(opp)} bu oyunun güncel sürümünü (${GVER(g)}) kullanıyor.` : `<span class="red">✖ ${esc(opp)} bu oyunun eski bir sürümünü kullanıyor. Başka bir oyun seç.</span>`) : 'Önce rakip seç.';
+  const now = Date.now(), D = TS.duels;
+  const inc = D.filter(d => d.by === 'opp' && duelSt(d) === 'pending');
+  document.getElementById('inc').innerHTML = inc.map(d => { const gg = byId(d.g); return `<div class="list-row">${pAv(d.opp)}<div class="grow"><h4>${esc(d.opp)} seni düelloya davet etti</h4><p>${gg.e} ${gg.n} · ${fmtLeft(d.exp - now)} içinde yanıtla</p></div><button type="button" class="btn btn-primary btn-sm" data-y="${d.id}">✔ Kabul</button><button type="button" class="btn btn-ghost btn-sm" data-n="${d.id}">✖ Reddet</button></div>`; }).join('') || '<div class="empty-state"><span class="e">📭</span>Bekleyen davet yok.</div>';
+  const mine = D.filter(d => !(d.by === 'opp' && duelSt(d) === 'pending'));
+  const won = mine.filter(d => duelSt(d) === 'done' && duelWinner(d) === PROFILE.name).length, lost = mine.filter(d => duelSt(d) === 'done' && duelWinner(d) !== PROFILE.name).length;
+  document.getElementById('rec').textContent = `${won} galibiyet · ${lost} mağlubiyet`;
+  document.getElementById('list').innerHTML = mine.map(d => { const s = duelSt(d), gg = byId(d.g), w = s === 'done' ? duelWinner(d) : null; return `<div class="list-row">${pAv(d.opp)}<div class="grow"><h4>vs ${esc(d.opp)} <span class="tag">${STX[s][0]} ${STX[s][1]}</span></h4><p>${gg.e} ${gg.n} · ${d.id} · ${fmtDT(d.at)}</p>${w ? `<p class="${w === PROFILE.name ? 'green' : 'red'}" style="font-weight:800">${w === PROFILE.name ? '🏆 Kazandın' : '✖ Kaybettin'}</p>` : ''}</div><a class="btn ${['accepted', 'live'].includes(s) && !d.my ? 'btn-primary' : 'btn-ghost'} btn-sm" href="duello-detay.html?d=${d.id}">${['accepted', 'live'].includes(s) && !d.my ? '🎮 Oyna' : 'Detay ›'}</a></div>`; }).join('') || '<div class="empty-state"><span class="e">⚔️</span>Henüz düellon yok.</div>';
+}
+document.querySelector('.page').addEventListener('click', e => { const o = e.target.closest('[data-o]'), y = e.target.closest('[data-y]'), n = e.target.closest('[data-n]'); if (o) { opp = o.dataset.o; draw(); } if (y) duelAnswer(y.dataset.y, true); if (n) duelAnswer(n.dataset.n, false); });
+document.getElementById('g').onchange = draw;
+document.getElementById('form').onsubmit = e => { e.preventDefault(); duelInvite(opp, +document.getElementById('g').value); };
+setInterval(() => { duelSync(); draw(); }, 5000);
+tRefresh();
+</script>
+</body>
+</html>

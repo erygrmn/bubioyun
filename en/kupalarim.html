@@ -54,7 +54,7 @@ function draw() {
 }
 document.getElementById('list').addEventListener('click', e => { const b = e.target.closest('[data-tr]'); if (!b) return; const id = b.dataset.tr;
   aTx(s => { const t = TROPHIES.find(x => x.id === id); if (!t || !trophyOk(t)) throw new Error('Yalnız kesinleşmiş kupalar sergilenebilir'); s.vitrin.trophy = s.vitrin.trophy === id ? null : id; publish(s); }, A.vitrin.trophy === id ? 'Kupa vitrinden kaldırıldı' : '🖼️ Kupa vitrine kondu'); });
-document.getElementById('lk').innerHTML = soon('101', 'Turnuva sonuçları');
+document.getElementById('lk').innerHTML = '<a href="turnuva-sonuclari.html" style="color:var(--cyan);font-weight:800">Turnuva Sonuçları ›</a>';
 aRefresh();
 </script>
 </body>

@@ -669,3 +669,29 @@ h1,h2,h3,h4,.display{font-family:'Baloo 2','Nunito',sans-serif;line-height:1.15}
 .mslot .acts{display:flex;gap:4px;margin-top:4px}
 @media print{.sidebar,.topbar,.footer,.hero,#bNav,.guest-note,.noprint{display:none!important}.main,.page{padding:0!important;margin:0!important}body{background:#fff!important}}
 @media(max-width:600px){.slot6,.showcase{grid-template-columns:repeat(2,minmax(0,1fr))}.cert{padding:22px 14px}.cert h2{font-size:26px}}
+
+/* ---- Turnuva ve rekabet (095–112) ---- */
+.tag.st-live{background:rgba(255,59,92,.22);border-color:#ff3b5c;color:#ffd0d8}
+.tag.st-reg{background:rgba(39,224,122,.16);border-color:#27e07a;color:#c9ffe0}
+.tag.st-soon{background:rgba(34,227,255,.12);border-color:#22e3ff}
+.tag.st-review{background:rgba(255,194,26,.14);border-color:#ffc21a;color:#ffe9a8}
+.tag.st-final{background:rgba(184,188,216,.14);border-color:#b8bcd8}
+.table tr.me td{background:rgba(160,77,255,.18);font-weight:800}
+.bracket{display:flex;gap:18px;overflow-x:auto;padding-bottom:6px}
+.bcol{display:flex;flex-direction:column;justify-content:space-around;gap:10px;min-width:190px}
+.bcol h4{text-align:center;font-size:14px}.bcol h4 small{display:block;color:var(--muted);font-weight:700;font-size:11px}
+.bm{border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:rgba(10,8,40,.55)}
+.bm.live{border-color:#ff3b5c;box-shadow:0 0 12px rgba(255,59,92,.45)}
+.bp{display:flex;align-items:center;gap:6px;padding:5px 8px;font-size:13px;font-weight:700}
+.bp+.bp{border-top:1px solid var(--line)}
+.bp span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bp b{font-size:12px}.bp.win{background:rgba(39,224,122,.14)}.bp.lose{opacity:.5}.bp.me{color:#e9c8ff}
+.podium{display:flex;gap:10px;justify-content:center;align-items:flex-end;margin-bottom:14px}
+.pd{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line2);min-width:130px;text-align:center}
+.pd .e{font-size:34px}.pd small{color:var(--muted);font-weight:700;font-size:11.5px}
+.pd.p1{order:2;padding-bottom:26px;border-color:#ffd84a}.pd.p2{order:1}.pd.p3{order:3}.pd.me{box-shadow:0 0 14px rgba(197,77,255,.6)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .ch{text-align:center;font-weight:800;font-size:12px;color:var(--muted)}
+.cal .cd{min-height:74px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:inherit;font:inherit;text-align:left;padding:6px;cursor:pointer;display:flex;flex-wrap:wrap;align-content:flex-start;gap:2px}
+.cal .cd b{width:100%;font-size:13px}.cal .cd i{font-style:normal;font-size:15px}.cal .cd i.mine{filter:drop-shadow(0 0 4px #27e07a)}.cal .cd small{font-size:10px;color:var(--muted);font-weight:800}
+.cal .cd.today{border-color:#22e3ff}.cal .cd.on{background:rgba(160,77,255,.25);border-color:#c54dff}

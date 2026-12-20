@@ -1809,3 +1809,547 @@ Oyun seçilmedi	No games selected
 {0} bulundu · {1}	{0} found · {1}
 {0} bulundu (×{1}) · {2}	{0} found (×{1}) · {2}
 🎁 {0} başarısı ödülü alındı	🎁 {0} achievement reward claimed
+# Turnuva ve rekabet (095–112)
+(sürüm	(version
+(sürüm {0}) okudum ve kabul ediyorum.	(version {0}) and accept them.
+) kullanıyor.	).
+), kullanılamaz	), unusable
++ yaş	+ years
+1 saat	1 hour
+1.: 10 · 2.: 6 · 3.: 3 · katılım: 1	1st: 10 · 2nd: 6 · 3rd: 3 · entry: 1
+2 saat sonra	In 2 hours
+3 saat	3 hours
+4–40 karakter. Küfür ve kişisel bilgi içeremez.	4–40 characters. No profanity or personal information.
+<a class="btn btn-ghost btn-sm" href="kupalarim.html">🏆 Kupa dolabında gör ›</a>	<a class="btn btn-ghost btn-sm" href="kupalarim.html">🏆 See it in the trophy cabinet ›</a>
+<button type="button" class="btn btn-primary btn-lg" id="go">▶ Karşılaşmayı başlat</button>	<button type="button" class="btn btn-primary btn-lg" id="go">▶ Start match</button>
+<div class="empty-state"><span class="e">🎲</span>Henüz aile maçı yok.</div>	<div class="empty-state"><span class="e">🎲</span>No family matches yet.</div>
+<div class="note warn" style="margin-bottom:10px">🛡️ Aile grubu kurmak için önce bir ebeveyn PIN’i belirlemelisin. <a href="ebeveyn-kontrolu.html" style="color:var(--cyan);font-weight:800">Ebeveyn Kontrolü ›</a></div>	<div class="note warn" style="margin-bottom:10px">🛡️ To create a family group, first set a parental PIN. <a href="ebeveyn-kontrolu.html" style="color:var(--cyan);font-weight:800">Parental Controls ›</a></div>
+<p class="green" style="font-weight:800">✔ Bu turdaki skorun gönderildi. Rakibinin sonucu pencere kapanınca kesinleşir.</p>	<p class="green" style="font-weight:800">✔ Your score for this round was submitted. Your opponent's result is final when the window closes.</p>
+<p class="muted" style="font-weight:700">Deneme hakların bitti.</p>	<p class="muted" style="font-weight:700">You have no attempts left.</p>
+<p class="muted" style="font-weight:700">Maç penceresi açılınca başlatabilirsin.</p>	<p class="muted" style="font-weight:700">You can start when the match window opens.</p>
+<p class="muted">Henüz skor yok.</p>	<p class="muted">No scores yet.</p>
+<span class="muted">❔ Belli değil</span>	<span class="muted">❔ TBD</span>
+<span class="tag" style="border-color:var(--green)">✔ Kayıtlı</span>	<span class="tag" style="border-color:var(--green)">✔ Registered</span>
+<span class="tag" style="border-color:var(--green)">✔ Kayıtlısın</span>	<span class="tag" style="border-color:var(--green)">✔ You're registered</span>
+<span class="tag" title="Ebeveyn kontrolü">🛡️ Maçlara kapalı</span>	<span class="tag" title="Parental controls">🛡️ No matches</span>
+<span class="tag" title="İnceleniyor">⚠️</span>	<span class="tag" title="Under review">⚠️</span>
+<span class="tag">⚠️ İnceleniyor</span>	<span class="tag">⚠️ Under review</span>
+Abone olduğun için bildirim gönderildi.	You were notified because you're subscribed.
+Aile Ligi	Family League
+Aile Ligi – Oyun Dünyası	Family League – Game World
+Aile adı	Family name
+Aile grubundan ayrıldın	You left the family group
+Aile grubundan ayrılmak istiyor musun?	Do you want to leave the family group?
+Aile içi yarışmalar: özel aile grubu, ortak oyunlar ve puan tablosu. Veriler aile dışına açılmaz.	Competitions within the family: a private family group, shared games and a points table. Data never leaves the family.
+Aktif kaydın	Your active entries
+Aktif kayıt	Active entries
+Alan adı kurumun alan adıyla eşleşmeli.	The domain must match your organization's domain.
+Altın, gümüş ve bronz madalyalar; şehir takımları ve oyuncular. Yalnız kesinleşmiş branş dereceleri sayılır.	Gold, silver and bronze medals for city teams and players. Only final event placings count.
+Anlık skorlar, karşılaşma durumları ve yayın gecikmesi. Canlı tablo geçicidir, kesin sonuç inceleme sonrası açıklanır.	Live scores, match status and broadcast delay. The live table is provisional; final results are announced after review.
+Arkadaşların ya da topluluğun için özel turnuva tasarla: oyun, format, kontenjan, tarih ve görünürlük.	Design a private tournament for your friends or community: game, format, capacity, date and visibility.
+Arşiv kaydı	Archive record
+Aylık Strateji Kupası	Monthly Strategy Cup
+Aynı oyun sürümü ve aynı pist kullanılır	Same game version and same track
+Aynı saatlerde süren iki branşa birden kayıt olunamaz	You can't register for two events that run at the same time
+Ayrıntılar için:	For details:
+Açık ödül havuzu	Open prize pool
+Açıklama en az 20 karakter olmalı	The description must be at least 20 characters
+Bağlantı sorunu yaşadım	I had a connection problem
+Başlangıç {0} · {1} kaldı	Starts {0} · {1} left
+Beklenen ödül:	Expected reward:
+Bekleyen davet yok.	No pending invites.
+Bildirimlerim ›	My Notifications ›
+Bir rakip seç	Pick an opponent
+Bire bir rekabet: rakibini ve oyunu seç, davet gönder ya da gelen davetleri kabul et.	One-on-one competition: pick your opponent and game, send an invite or accept incoming ones.
+Bitişe	Ends in
+Bitişe {0}	Ends in {0}
+Bitişten sonra skor gönderilemez	Scores can't be submitted after the end
+Bitmiş	Finished
+Branş dereceleri kesinleşince ilk üç oyuncuya altın, gümüş ve bronz madalya verilir	When event placings are final, the top three get gold, silver and bronze medals
+Branş listesi, etaplar ve katılım koşulları. Branşa kaydol, yarışmaya geç.	Event list, stages and entry conditions. Register for an event and go compete.
+Bu derece için ödül yok	No reward for this placing
+Bu düelloda zaten oynadın	You already played in this duel
+Bu filtrede turnuva yok.	No tournaments match this filter.
+Bu gün etkinlik yok.	No events on this day.
+Bu karşılaşmanın sonucu zaten gönderildi	This match's result was already submitted
+Bu listede hayalet yok.	No ghosts in this list.
+Bu oyuncuyla açık bir düellon var	You already have an open duel with this player
+Bu tokenla oynanmış bir yarış sonucu yok	No race result was played with this token
+Bu turnuva için bir takım seçmelisin	You must pick a team for this tournament
+Bu turnuva için zaten bir itirazın var	You already have an appeal for this tournament
+Bu turnuva {0} yaş ve altı içindir	This tournament is for ages {0} and under
+Bu turnuvada değilsin.	You're not in this tournament.
+Bu turnuvada oynayacak maçın kalmadı.	You have no matches left in this tournament.
+Bu turnuvaya katılmadın.	You didn't take part in this tournament.
+Bu turnuvaya kayıtlı değilsin	You're not registered for this tournament
+Bu turnuvaya kayıtlı değilsin.	You're not registered for this tournament.
+Bu turnuvaya zaten kayıtlısın	You're already registered for this tournament
+Bulmaca Birliği	Puzzle Union
+Bulmaca Ligi Haftası	Puzzle League Week
+Canlı takip ›	Live tracking ›
+Canlı turnuva	Live tournaments
+Canlı, kayıtları açık ve yaklaşan turnuvalar. Filtrele, kuralları incele, yerini ayırt.	Live, open and upcoming tournaments. Filter, read the rules, save your spot.
+Davet bulunamadı	Invite not found
+Davet kodu	Invite code
+Davet kodu hatalı	Wrong invite code
+Davet reddedildi	Invite declined
+Davetin süresi dolmuş	The invite has expired
+Demir Ailesi	Demir Family
+Derece yok	No placing
+Dereceler, skorlar, ödüller ve itiraz durumu. Hile incelemesinden sonra sonuç kesinleşir ve ödül işlenir.	Placings, scores, rewards and appeal status. Results become final after the cheat review and rewards are then paid.
+Diskalifiye: hile incelemesinde skor geçersiz sayıldı	Disqualified: score invalidated in the cheat review
+Doğrulanmış e-posta	Verified email
+Düello Detayı	Duel Details
+Düello Detayı – Oyun Dünyası	Duel Details – Game World
+Düello bulunamadı.	Duel not found.
+Düello sonucu	Duel result
+Düello süresi doldu	The duel has expired
+Düellolara dön ›	Back to duels ›
+Ebeveyn Kontrolü ›	Parental Controls ›
+Ebeveyn PIN’i	Parental PIN
+Ebeveyn izni (çocuk hesabı)	Parental permission (child account)
+Ebeveyn kontrolü çok oyunculu yarışmalara izin vermiyor	Parental controls don't allow multiplayer competitions
+Eleme ağacı, eşleşmeler ve tur durumları. Kesinleşen her sonuçla bir sonraki eşleşme oluşur.	Knockout tree, pairings and round status. Each final result creates the next pairing.
+Eleme etabı	Qualifying stage
+En az 20 karakter	At least 20 characters
+En az {0} ligi gerekli (sen: {1})	{0} league or higher required (you: {1})
+En az {0} yaş gerekli	Must be at least {0}
+En fazla 3 aktif özel turnuva	At most 3 active private tournaments
+En fazla 5 bekleyen davet gönderebilirsin	You can have at most 5 pending invites
+En iyi skor	Best score
+En iyi skorum	My best score
+Eşit skorda daha kısa süre öne geçer	On equal scores, the shorter time wins
+Eşleşmen henüz belli değil.	Your pairing isn't set yet.
+Final etabı	Final stage
+Firma içi yarışmalar: kurum grubu, çalışan turnuvaları ve departman sıralaması. Yetkili davetle katılınır.	In-company competitions: organization group, employee tournaments and department rankings. Join with an authorized invite.
+Futbol Ligi Hafta Sonu	Football League Weekend
+Gece Yarışı Özel	Night Race Special
+Gençler Kupası	Youth Cup
+Gruptan ayrıl	Leave group
+Görünürlük	Visibility
+Günlük Hız Kupası	Daily Speed Cup
+Haftalık Yarış Kupası	Weekly Race Cup
+Hatırlatma kaldırıldı	Reminder removed
+Havuz %60 / %30 / %10 olarak ilk üçe dağıtılır ve yayınlarken bakiyenden düşülür.	The pool is split 60% / 30% / 10% among the top three and deducted from your balance when you publish.
+Hayalet Rakip	Ghost Rival
+Hayalet Rakip – Oyun Dünyası	Ghost Rival – Game World
+Hayalet Rakip ›	Ghost Rival ›
+Hayalet yarışı	Ghost race
+Henüz deneme yok.	No attempts yet.
+Henüz düellon yok.	You have no duels yet.
+Henüz hayalet yarışı yok.	No ghost races yet.
+Henüz kesinleşen branş yok.	No events are final yet.
+Henüz kesinleşmiş branş yok.	No events are final yet.
+Henüz olay yok.	No events yet.
+Henüz oynamadı	Hasn't played yet
+Henüz oynamadın	You haven't played yet
+Henüz turnuva oluşturmadın.	You haven't created a tournament yet.
+Her branşa ayrı kayıt olunur; seviye 5 ve üstü oyuncular katılabilir	Each event has its own registration; players level 5 and up can enter
+Her karşılaşma tek kullanımlık bir tokenla başlar; token 30 dakika geçerlidir	Every match starts with a single-use token valid for 30 minutes
+Her turda tek maç: {0} dakikalık pencerede yarışını tamamla, skoru yüksek olan tura çıkar	One match per round: finish your race in the {0}-minute window, the higher score advances
+Hile ve hesap paylaşımının diskalifiye sebebi olduğunu biliyorum.	I understand that cheating and account sharing lead to disqualification.
+Hile şüphesi olan skorlar inceleme sonucuna göre iptal edilir	Scores suspected of cheating are voided based on the review
+Kabul edildi	Accepted
+Kabul edildi: skor tekrar doğrulandı, sıralama güncellendi	Accepted: score re-verified, ranking updated
+Karşılaşma tokenı bulunamadı	Match token not found
+Katılım onayı, takım seçimi ve uygunluk kontrolü. Kaydol ya da katılımını iptal et.	Entry confirmation, team choice and eligibility check. Register or cancel your entry.
+Katılımın iptal edildi	Your entry was cancelled
+Katılımını iptal etmek istediğine emin misin?	Are you sure you want to cancel your entry?
+Kaydolduğun kural sürümü sabitlendi: {0}	The rule version you registered under is locked: {0}
+Kaydolduğunda geçerli kural sürümü katılımına sabitlenir	The current rule version is locked to your entry when you register
+Kaydı açık	Open for entry
+Kaydın onaylı	Your entry is confirmed
+Kayıt süresi	Registration period
+Kayıt süresi doldu	Registration has closed
+Kayıt {0}	Registration {0}
+Kayıtlar {0} tarihinde açılır	Registration opens {0}
+Kayıtlı bir performansa karşı yarış: kendi rekorun ya da liderlerin tekrar izi. Sektör sektör karşılaştır.	Race against a recorded run: your own record or a leader's replay. Compare sector by sector.
+Kayıtlı olduğun turnuvalar, maç saatlerin ve sonuçların. Maça gir, katılımını yönet.	Tournaments you're registered for, your match times and results. Enter matches, manage entries.
+Kesinleşen	Final
+Kesinleşme	Final at
+Kesinleşme {0}	Final at {0}
+Kesinleşti	Final
+Kişisel Rekorlarım ›	My Personal Records ›
+Kodu kurumunun yetkilisinden alırsın. Örnek: {0}	Get the code from your organization's admin. Example: {0}
+Kontenjan	Capacity
+Kontenjan dolu	Capacity is full
+Kontenjan dolu, yedek listeye alınamıyorsun	Capacity is full and the waiting list is closed
+Kural sürümü {0}	Rule version {0}
+Kurallar, ödüller, kontenjan, tarihler ve katılımcılar. Şartları incele, katıl.	Rules, rewards, capacity, dates and players. Check the conditions and join.
+Kuralları onaylamalısın	You must accept the rules
+Kurum davet kodu	Organization invite code
+Kurum içi takma ad	In-company nickname
+Kurumdan ayrıl	Leave organization
+Kurumsal Lig	Corporate League
+Kurumsal Lig – Oyun Dünyası	Corporate League – Game World
+Kurumsal ligden ayrıldın, kurum verilerin silindi	You left the corporate league; your organization data was deleted
+Kurumsal ligden ayrılırsan kurum içi skorların silinir. Emin misin?	If you leave the corporate league your in-company scores are deleted. Are you sure?
+Kış Oyun Olimpiyatı	Winter Game Olympics
+Lig şartı yok	No league requirement
+Madalya Tablosu	Medal Table
+Madalyalar oyuncunun şehir takımı adına da sayılır	Medals also count for the player's city team
+Maç	Match
+Maç penceresi açık · {0}	Match window open · {0}
+Maç penceresinde oynamayan oyuncu hükmen kaybeder	A player who doesn't play in the match window loses by forfeit
+Mor: son yarışın ·	Purple: your last race ·
+New York	New York
+Olimpiyat	Olympics
+Olimpiyat Detayı	Olympics Details
+Olimpiyat Detayı – Oyun Dünyası	Olympics Details – Game World
+Olimpiyat Madalya Tablosu	Olympics Medal Table
+Olimpiyat Madalya Tablosu – Oyun Dünyası	Olympics Medal Table – Game World
+Oynamayan taraf hükmen kaybeder	The side that doesn't play loses by forfeit
+Oynanıyor	In play
+Oyun Düellosu	Game Duel
+Oyun Düellosu – Oyun Dünyası	Game Duel – Game World
+Oyun Olimpiyatları – Oyun Dünyası	Game Olympics – Game World
+Oyun sürümleri uyumsuz	Game versions don't match
+Planlanan yarışmalar takvimi. Saat dilimini seç, etkinlikleri filtrele, hatırlatma kur.	Calendar of planned competitions. Pick a time zone, filter events, set reminders.
+Rakip	Opponent
+Rakip hile yaptı	My opponent cheated
+Rakip, kurallar, süre ve skor karşılaştırması. Düelloyu başlat, sonucu incele.	Opponent, rules, time limit and score comparison. Start the duel, review the result.
+Reddedildi: kayıtlar incelendi, sonuç değişmedi	Rejected: records reviewed, result unchanged
+Saatlik Mini Eleme	Hourly Mini Knockout
+Satış	Sales
+Sektör {0}: {1}{2}{3}	Sector {0}: {1}{2}{3}
+Sen {0} puan gönderdin	You submitted {0} points
+Seviye 15+	Level 15+
+Seç…	Select…
+Skor doğrulaması başarısız	Score verification failed
+Skor yok	No score
+Skorlar sunucu tarafında doğrulanır; doğrulanamayan sonuç sayılmaz	Scores are verified on the server; unverified results don't count
+Skorlarımın yalnız kurum içinde görünmesini ve kurum ayrılınca silinmesini kabul ediyorum.	I agree that my scores are visible only within the organization and deleted when I leave.
+Skorum yanlış kaydedildi	My score was recorded wrong
+Sonbahar Olimpiyatı	Autumn Olympics
+Sonraki ay	Next month
+Sonucu Gönder ›	Submit Result ›
+Sonuç başka bir oyuna ait	The result belongs to another game
+Sonuç bir kez kaydedilir, değiştirilemez	The result is recorded once and can't be changed
+Sonuç zaten gönderildi	Result already submitted
+Sonuçlar	Results
+Sonuçlar {0} süren inceleme ve itiraz döneminden sonra kesinleşir	Results become final after a {0} review and appeal period
+Süre sınırı: kabulden sonra 24 saat ({0})	Time limit: 24 hours after acceptance ({0})
+Sıralamada	Ranked
+Tablo ›	Table ›
+Takvim çakışması: {0} branşına kayıtlısın	Schedule clash: you're registered for {0}
+Takvim ›	Calendar ›
+Takım seç…	Pick a team…
+Takım turnuvalarında skorun takım toplamına da eklenir.	In team tournaments your score is also added to the team total.
+Tek deneme: her iki taraf da yalnız bir kez oynar	Single attempt: each side plays only once
+Tekrar kayıt yok	No duplicate entry
+Token bu düelloya ait değil	The token doesn't belong to this duel
+Token hayalet yarışına ait değil	The token doesn't belong to a ghost race
+Token süresi doldu (30 dk)	Token expired (30 min)
+Tur başı 15 dk	15 min per round
+Tur başı 20 dk	20 min per round
+Tur başı 30 dk	30 min per round
+Turbo Ekip	Turbo Crew
+Turnuva Canlı Takip	Tournament Live Tracking
+Turnuva Canlı Takip – Oyun Dünyası	Tournament Live Tracking – Game World
+Turnuva Detayı	Tournament Details
+Turnuva Detayı – Oyun Dünyası	Tournament Details – Game World
+Turnuva Eleme Tablosu	Tournament Bracket
+Turnuva Eleme Tablosu – Oyun Dünyası	Tournament Bracket – Game World
+Turnuva Merkezi	Tournament Center
+Turnuva Merkezi – Oyun Dünyası	Tournament Center – Game World
+Turnuva Oluştur	Create Tournament
+Turnuva Oluştur – Oyun Dünyası	Create Tournament – Game World
+Turnuva Oyun Ekranı	Tournament Play Screen
+Turnuva Oyun Ekranı – Oyun Dünyası	Tournament Play Screen – Game World
+Turnuva Sonuçları	Tournament Results
+Turnuva Sonuçları – Oyun Dünyası	Tournament Results – Game World
+Turnuva Sonuçları ›	Tournament Results ›
+Turnuva Takvimi	Tournament Calendar
+Turnuva Takvimi – Oyun Dünyası	Tournament Calendar – Game World
+Turnuva adı	Tournament name
+Turnuva ara	Search tournaments
+Turnuva ara…	Search tournaments…
+Turnuva başladıktan sonra katılım iptal edilemez	Entries can't be cancelled after the tournament starts
+Turnuva başlayınca karşılaşma başlatabilirsin.	You can start a match once the tournament begins.
+Turnuva bitti, yeni skor gönderilemez.	The tournament is over; no new scores can be submitted.
+Turnuva boyunca {0} deneme hakkın var, en iyi skorun sayılır	You have {0} attempts during the tournament; your best score counts
+Turnuva bul ›	Find a tournament ›
+Turnuva kurallarını	I have read the tournament rules
+Turnuva menüsü	Tournament menu
+Turnuva sonucu	Tournament result
+Turnuva ödül havuzu: {0}	Tournament prize pool: {0}
+Turnuvalarım	My Tournaments
+Turnuvalarım – Oyun Dünyası	My Tournaments – Game World
+Turnuvanın	I confirm the tournament complies with the
+Turnuvaya Katıl	Join Tournament
+Turnuvaya Katıl – Oyun Dünyası	Join Tournament – Game World
+Turnuvaya özel oyun oturumu. Kalan hakkını gör, karşılaşmayı başlat, doğrulanmış sonucunu gönder.	A tournament-only game session. See your attempts left, start a match, submit your verified result.
+Tüm etkinlikler	All events
+Tüm formatlar	All formats
+Tüm oyunlar	All games
+Yaklaşan maçın yok.	You have no upcoming matches.
+Yakında	Upcoming
+Yalnız katıldığın turnuvalara itiraz edebilirsin	You can only appeal tournaments you took part in
+Yalnız katıldığın turnuvalara itiraz edebilirsin.	You can only appeal tournaments you took part in.
+Yanıt bekleniyor	Awaiting reply
+Yarı final	Semi-final
+Yarın bu saatte	Tomorrow at this time
+Yazılım	Software
+Yaş sınırı yok	No age limit
+Yüksek skor kazanır; eşitlikte kısa süre öne geçer	Higher score wins; on a tie the shorter time wins
+aktif kaydın	active entries
+canlı turnuva	live tournaments
+yeni kupa	new trophies
+{0} Maçı · {1}	{0} Match · {1}
+{0} bu oyunun eski sürümünü kullanıyor, düello açılamaz	{0} uses an old version of this game, the duel can't be opened
+{0} galibiyet · {1} mağlubiyet	{0} wins · {1} losses
+{0} seni düelloya davet etti	{0} challenged you to a duel
+{0} skor gönderdi: {1}	{0} submitted a score: {1}
+{0} yaş ve altı	Ages {0} and under
+{0} {1} puanla {2}. sıraya yerleşti	{0} moved to #{2} with {1} points
+{0} {1} · sürüm {2}	{0} {1} · version {2}
+{0} {1} · {2} içinde yanıtla	{0} {1} · reply within {2}
+{0} {1} · {2} oyuncu · tur başı {3} dk	{0} {1} · {2} players · {3} min per round
+{0} {1} · {2} · 🪙 {3} ödül havuzu	{0} {1} · {2} · 🪙 {3} prize pool
+{0} · kalan hak {1}	{0} · attempts left {1}
+{0} · kural sürümü {1}{2}	{0} · rule version {1}{2}
+{0} – {1} · {2} branş · kayıtlı olduğun: {3}	{0} – {1} · {2} events · you're registered for: {3}
+{0} – {1} · {2} branş · {3} branş kesinleşti	{0} – {1} · {2} events · {3} events final
+{0} – {1} · {2} branş{3}	{0} – {1} · {2} events{3}
+{0}+ yaş	Ages {0}+
+· anlık	· live
+· hükmen	· by forfeit
+· sürüm {0}	· version {0}
+· {0} çalışan	· {0} employees
+· 🏆 Şampiyon: {0}	· 🏆 Champion: {0}
+· 👑 yönetici sensin	· 👑 you're the admin
+Çalışan Kupası · {0}	Employee Cup · {0}
+Çevrimiçi arkadaşlar daveti genellikle hemen kabul eder. Çevrimdışı olanlara davet 24 saat bekler.	Online friends usually accept right away. Invites to offline friends wait 24 hours.
+Çeyrek final	Quarter-final
+Çocuk	Child
+Çok kategorili şampiyona: her branş ayrı bir yarışma, dereceler ortak madalya tablosunda toplanır.	A multi-category championship: each event is its own competition, and placings add up in a shared medal table.
+ÖR: Cuma Akşamı Kupası	E.G.: Friday Night Cup
+ÖR: KOD-1234	E.G.: KOD-1234
+ÖR: Kod Ninja	E.G.: Code Ninja
+ÖR: Yıldız Ailesi	E.G.: Star Family
+Ödül aralığında değilsin	You're not in the reward range
+Ödül havuzu (kendi bakiyenden, isteğe bağlı)	Prize pool (from your own balance, optional)
+Ödül, sonuç kesinleşince otomatik işlenir.	The reward is paid automatically when the result is final.
+Ödülsüz, sadece onur	No prize, just glory
+Önce rakip seç.	Pick an opponent first.
+Önceki ay	Previous month
+Örnek Teknoloji A.Ş.	Örnek Teknoloji Inc.
+Örnek davet kodu: AILE-7342	Sample invite code: AILE-7342
+Özel Ligler	Private Leagues
+Özel turnuva, davet kodu gerekli	Private tournament, invite code required
+Üye	Member
+örnek bir oyuncunun turnuva kayıtları	a sample player's tournament entries
+İlk 3	Top 3
+İncelemede	Under review
+İnceleniyor	Under review
+İnsan Kaynakları	Human Resources
+İstanbul	Istanbul
+İstanbul (GMT+3)	Istanbul (GMT+3)
+İzmir	Izmir
+İtiraz nedeni seç	Pick an appeal reason
+İtiraz süresi doldu.	The appeal period is over.
+İtirazlar turnuva bittikten sonra, inceleme süresinde alınır.	Appeals are accepted after the tournament ends, during the review period.
+İtirazlar yalnız inceleme süresinde alınır	Appeals are only accepted during the review period
+İş e-postan	Your work email
+Şampiyonlar Kupası	Champions Cup
+Şu an canlı turnuva yok. Takvimden yaklaşanlara göz at.	No live tournaments right now. Check the calendar for upcoming ones.
+‹ Detaya dön	‹ Back to details
+ℹ️ Hayalet yalnız aynı oyun sürümüyle kaydedilmiş geçerli bir tekrar verisinden oluşturulur. Eski sürüm hayaletleri kullanılamaz. Kendi rekorunu geçersen yeni hayaletin bu yarış olur. Rekorların:	ℹ️ A ghost is built only from valid replay data recorded on the same game version. Old-version ghosts can't be used. Beat your own record and this race becomes your new ghost. Your records:
+ℹ️ Kayıtlar her turnuvanın yayın takvimine göre açılır ve kapanır. Puan turnuvalarında bitişten 30 dk öncesine kadar, eleme turnuvalarında başlangıçtan 5 dk öncesine kadar kayıt olabilirsin. Kurallar:	ℹ️ Registration opens and closes on each tournament's published schedule. You can register up to 30 min before the end of score tournaments and up to 5 min before the start of knockouts. Rules:
+⌛ Davetin süresi doldu	⌛ The invite expired
+⌛ Süre doldu, oynamadığın için hükmen kaybettin	⌛ Time's up; you lost by forfeit because you didn't play
+⏭️ Sıradaki Maçların	⏭️ Your Next Matches
+⏱️ Süre	⏱️ Time
+⏳ {0} henüz yanıt vermedi · {1}	⏳ {0} hasn't replied yet · {1}
+⏳ {0} içinde oynamalısın	⏳ You must play within {0}
+⏳ {0} sonra kesinleşir	⏳ Final in {0}
+⏸ Duraklat	⏸ Pause
+▶ Başlangıç	▶ Start
+▶ Devam	▶ Resume
+▶ Düelloyu başlat	▶ Start duel
+▶ Karşılaşmayı başlat	▶ Start match
+⚔️ Düello daveti gönder	⚔️ Send duel invite
+⚔️ Düellolarım	⚔️ My Duels
+⚔️ Eleme	⚔️ Knockout
+⚔️ Eleme (bire bir)	⚔️ Knockout (one-on-one)
+⚔️ Eleme turnuvaları	⚔️ Knockout tournaments
+⚔️ {0} düelloya davet edildi	⚔️ {0} was challenged to a duel
+⚖️ Eşit koşullar: iki taraf da aynı oyun sürümünde, aynı pistte ve tek denemeyle yarışır. Kabulden sonra 24 saat içinde oynamayan taraf hükmen kaybeder. Kurallar:	⚖️ Equal conditions: both sides race on the same game version and track with a single attempt. Whoever doesn't play within 24 hours of acceptance loses by forfeit. Rules:
+⚙️ Katılımı yönet	⚙️ Manage entry
+⚙️ Yönet	⚙️ Manage
+⚠️ Canlı tablodaki skorlar geçicidir. Hile incelemesi ve itiraz döneminden sonra kesin sonuç açıklanır:	⚠️ Scores on the live table are provisional. Final results are announced after the cheat review and appeal period:
+⚠️ Turnuva kayıtların başka bir sekmede değişti. Güncel hali yüklendi, tekrar dene.	⚠️ Your tournament records changed in another tab. The latest version was loaded, try again.
+✅ Düello kabul edildi, 24 saatin var	✅ Duel accepted, you have 24 hours
+✅ Uygunluk	✅ Eligibility
+✅ Uygunluk Kontrolü	✅ Eligibility Check
+✅ {0} kaydın alındı	✅ You're registered for {0}
+✉️ Davet Gönder	✉️ Send Invite
+✔ Kaydın onaylı.	✔ Your entry is confirmed.
+✔ Kayıtlı olduklarım	✔ Registered
+✔ Kazandın	✔ You won
+✔ Kesin sonuç	✔ Final result
+✔ Kesinleşme	✔ Final
+✔ Skorun kaydedildi. {0} oynayınca sonuç açıklanacak.	✔ Your score is saved. The result is revealed when {0} plays.
+✔ Sürüm {0}	✔ Version {0}
+✔ Tüm şartları karşılıyorsun.	✔ You meet all requirements.
+✔ {0} bu oyunun güncel sürümünü ({1}) kullanıyor.	✔ {0} uses the current version of this game ({1}).
+✔ {0} {1} turunu geçti	✔ {0} won the {1}
+✖ Adil oyun beyanını onaylamalısın	✖ You must accept the fair play statement
+✖ Aile adı en az 3 karakter olmalı	✖ The family name must be at least 3 characters
+✖ Aynı anda en fazla 3 aile maçı planlanabilir	✖ At most 3 family matches can be planned at once
+✖ Aynı anda en fazla 3 aktif özel turnuvan olabilir	✖ You can have at most 3 active private tournaments
+✖ Başlangıç en az 30 dakika sonrası olmalı	✖ The start must be at least 30 minutes from now
+✖ Davet kodu geçersiz	✖ Invalid invite code
+✖ Davet kodu geçersiz ya da süresi dolmuş	✖ The invite code is invalid or expired
+✖ Davet reddedildi	✖ Invite declined
+✖ Departman seç	✖ Pick a department
+✖ E-posta @{0} alan adında olmalı	✖ The email must be on the @{0} domain
+✖ Elendin	✖ Eliminated
+✖ En fazla 30 gün sonrası için turnuva oluşturabilirsin	✖ You can create tournaments up to 30 days ahead
+✖ Eski sürüm ({0} ≠ {1}), kullanılamaz	✖ Old version ({0} ≠ {1}), unusable
+✖ Katılımı iptal et	✖ Cancel entry
+✖ Kaybettin	✖ You lost
+✖ Kaydı iptal et	✖ Cancel registration
+✖ Kural uygunluğunu onaylamalısın	✖ You must confirm rule compliance
+✖ Maç penceresi dışında oynandı, sonuç kabul edilmedi	✖ Played outside the match window; result not accepted
+✖ Organizatör yetkin yok: {0}	✖ You don't have organizer permission: {0}
+✖ Takma ad en az 3 karakter olmalı	✖ The nickname must be at least 3 characters
+✖ Turnuva adı en az 4 karakter olmalı	✖ The tournament name must be at least 4 characters
+✖ Turnuva adı kurallara uygun değil	✖ The tournament name breaks the rules
+✖ Turnuva süresi dışında oynandı	✖ Played outside the tournament period
+✖ Veri görünürlüğü onayını işaretle	✖ Tick the data visibility consent
+✖ {0} bu oyunun eski bir sürümünü kullanıyor. Başka bir oyun seç.	✖ {0} uses an old version of this game. Pick another game.
+✖ Ödül havuzu için yeterli altının yok	✖ You don't have enough coins for the prize pool
+❌ Ebeveyn PIN’i hatalı	❌ Wrong parental PIN
+➕ Aile Grubu Kur	➕ Create Family Group
+🌍 Herkes Turnuva Merkezi’nde görür ve katılabilir.	🌍 Everyone sees it in the Tournament Center and can join.
+🌳 Eleme tablosu	🌳 Bracket
+🎁 Ödülüm	🎁 My Reward
+🎖️ Onur turnuvası	🎖️ Glory tournament
+🎪 Oluşturduklarım	🎪 Created by Me
+🎪 Özel · {0}	🎪 Private · {0}
+🎮 Aile Maçı Düzenle	🎮 Plan a Family Match
+🎮 Maça gir	🎮 Enter match
+🎮 Oyna	🎮 Play
+🎮 Yarışmaya geç	🎮 Go compete
+🎯 Benim Yolum	🎯 My Path
+🏁 Bitiş	🏁 End
+🏁 Karşılaşma Bitti!	🏁 Match Over!
+🏁 Skor	🏁 Score
+🏅 Branşlara git ›	🏅 Go to events ›
+🏅 Olimpiyat	🏅 Olympics
+🏅 Sonuç	🏅 Result
+🏅 Sonuçlar	🏅 Results
+🏆 Kazandın	🏆 You won
+🏆 Liderler	🏆 Leaders
+🏆 Puan Tablosu	🏆 Points Table
+🏆 Sıralama	🏆 Standings
+🏆 Çalışan Turnuvaları	🏆 Employee Tournaments
+🏆 İlk 3’e girenler kupa dolabına kupa alır. Ödüller sonuç kesinleşince otomatik işlenir.	🏆 The top 3 get a trophy in their cabinet. Rewards are paid automatically when results are final.
+🏆 Şampiyon	🏆 Champion
+🏙️ Şehir takımları	🏙️ City teams
+🏢 Katıl	🏢 Join
+🏢 {0} ligine katıldın	🏢 You joined the {0} league
+🏬 Departman Sıralaması	🏬 Department Rankings
+👤 Oyuncular	👤 Players
+👥 Arkadaşlar	👥 Friends
+👥 Katılımcılar	👥 Players
+👥 Yalnız arkadaşların görür.	👥 Only your friends can see it.
+👪 Aile grubu kuruldu	👪 Family group created
+👪 Grubu kur	👪 Create group
+👪 {0} grubuna katıldın	👪 You joined {0}
+👻 Hayalet {0} önde bitirdi	👻 The ghost finished {0} ahead
+👻 Hayaleti {0} farkla geçtin!	👻 You beat the ghost by {0}!
+👻 Hayaletler	👻 Ghosts
+👻 Yarış	👻 Race
+💥 Çarpışma	💥 Crashes
+📅 Aile maçı planlandı, aileye bildirim gitti	📅 Family match planned, the family was notified
+📅 Maçı planla	📅 Plan match
+📆 Takvim çakışması kontrolü: aynı saatlerde süren iki branşa birden kayıt olamazsın. Kaydını iptal edip diğer branşa geçebilirsin.	📆 Schedule clash check: you can't register for two events running at the same time. Cancel one to switch to the other.
+📈 Puan	📈 Score
+📈 Puan (en iyi skor)	📈 Score (best result)
+📈 Puan turnuvaları	📈 Score tournaments
+📈 Puan · {0} hak	📈 Score · {0} attempts
+📊 Canlı Tablo	📊 Live Table
+📊 Skor Karşılaştırması	📊 Score Comparison
+📊 {0} · anlık	📊 {0} · live
+📋 Branş Sonuçları	📋 Event Results
+📋 Turnuvalarım	📋 My Tournaments
+📋 Tüm Turnuvalar	📋 All Tournaments
+📍 Sıra	📍 Place
+📚 Geçmiş Olimpiyatlar	📚 Past Olympics
+📜 Katılım Şartları	📜 Entry Requirements
+📜 Kurallar	📜 Rules
+📝 Katıl	📝 Join
+📝 Kayıt açılır	📝 Registration opens
+📡 Canlı takip	📡 Live tracking
+📡 Geçici sıralama	📡 Provisional standings
+📡 İzle	📡 Watch
+📣 Tarih değişikliği: {0} →	📣 Date change: {0} →
+📣 Tarih değişti (eski: {0})	📣 Date changed (was: {0})
+📤 Düello skorun gönderildi: {0}	📤 Duel score submitted: {0}
+📤 Gelen Sonuç	📤 Incoming Result
+📤 Skor gönderildi: {0}	📤 Score submitted: {0}
+📤 Sonucu gönder	📤 Submit result
+📥 Gelen Davetler	📥 Incoming Invites
+📨 İtiraz	📨 Appeal
+📨 İtiraz gönder	📨 Send appeal
+📨 İtirazın alındı, inceleme süresi içinde yanıtlanacak	📨 Appeal received; it will be answered within the review period
+📰 Olay Akışı	📰 Event Feed
+🔍 Geçici	🔍 Provisional
+🔍 Hile incelemesi sürüyor, madalyalar henüz sayılmadı	🔍 Cheat review in progress; medals not counted yet
+🔐 Her karşılaşma tek kullanımlık bir tokenla başlar. Token 30 dakika geçerlidir; oyunu yarıda bırakırsan hak düşer. Skor, oyunun gönderdiği sıra ve çarpışma verisinden sunucuda yeniden hesaplanır.	🔐 Every match starts with a single-use token valid for 30 minutes; quitting midway uses up the attempt. The score is recalculated on the server from the place and crash data the game sends.
+🔐 Kurum üyeliğin kişisel profilinden ayrı tutulur. Kurum içinde yalnız seçtiğin takma ad ve departman görünür; kurum skorları genel liderliklere yansımaz. Kurumunu eklemek için kurumsal oyun talebi ekranı yakında açılacak.	🔐 Your organization membership is kept separate from your personal profile. Inside the organization only your chosen nickname and department are shown; organization scores don't appear on public leaderboards. A corporate game request screen for adding your organization is coming soon.
+🔑 Davetle Katıl	🔑 Join with Invite
+🔑 Kurum Davetiyle Katıl	🔑 Join with an Organization Invite
+🔒 Aile ligindeki skorlar, maçlar ve üye bilgileri yalnız aile grubu içinde görünür; genel sıralamalara ve profillere yansımaz. 13 yaş altı üyeler için	🔒 Family league scores, matches and member details are visible only inside the family group and never appear on public rankings or profiles. For members under 13,
+ayarları uygulanır.	settings apply.
+🔒 Kayıt kapanır	🔒 Registration closes
+🔒 Yalnız davet koduyla katılınır.	🔒 Join by invite code only.
+🔒 Özel (kodlu)	🔒 Private (code)
+🔔 Hatırlatma kurduğun ya da kayıtlı olduğun bir turnuvanın tarihi değişirse bildirim alırsın.	🔔 You get a notification if the date of a tournament you're registered for or have a reminder on changes.
+🔔 Hatırlatma kuruldu. Başlamadan 15 dk önce ve tarih değişirse bildirim alırsın.	🔔 Reminder set. You'll be notified 15 min before the start and if the date changes.
+🔔 Hatırlattıklarım	🔔 My reminders
+🔕 Hatırlatmayı kaldır	🔕 Remove reminder
+🔕 Kaldır	🔕 Remove
+🔗 Davet kodu kopyalandı	🔗 Invite code copied
+🔗 Kodu kopyala	🔗 Copy code
+🔴 Canlı	🔴 Live
+🔴 Oynanıyor	🔴 In play
+🔴 Şu An Canlı	🔴 Live Now
+🕒 Maç penceresi {0} – {1}	🕒 Match window {0} – {1}
+🕒 Son güncelleme {0}	🕒 Last update {0}
+🗂️ Tüm Katılımlarım	🗂️ All My Entries
+🗓️ Branş Takvimi	🗓️ Event Calendar
+🗓️ Zaman Çizelgesi	🗓️ Timeline
+🚀 Yayınla	🚀 Publish
+🚀 {0} yayınlandı{1}	🚀 {0} published{1}
+🤝 Katılırken bir takım seçeceksin.	🤝 You'll pick a team when you join.
+🥇 Madalya tablosu	🥇 Medal table
+🥇 Madalya Özeti	🥇 Medal Summary
+🧑 Benim rekorlarım	🧑 My records
+🧭 Tekrar İzi	🧭 Replay Trace
+🧭 İz	🧭 Trace
+🧾 Denemelerim	🧾 My Attempts
+🧾 Hayalet Yarışlarım	🧾 My Ghost Races
+topluluk kurallarına	community rules
+turnuva kurallarına	tournament rules
+uygun olduğunu onaylıyorum.	.
+✔ Kayıtlı	✔ Registered
+✔ Kayıtlısın	✔ You're registered
+Başlangıç {0}	Starts {0}
+en iyi skor	best score
+kalan süre	time left
+kalan hak	attempts left
+başlamasına	until start
+pencere kapanışı	window closes
+{0} çarpışma	{0} crashes
+{0} skor	{0} scores
+Skor	Score
+❔ Belli değil	❔ TBD
+{0}. sıra / {1}	#{0} / {1}
+ve	and
+Eskişehir	Eskisehir
+kayıtlı olduğun:	you're registered for:
+🛡️ Aile grubu kurmak için önce bir ebeveyn PIN’i belirlemelisin.	🛡️ To create a family group, first set a parental PIN.
+{0}. sıra (geçici)	#{0} (provisional)

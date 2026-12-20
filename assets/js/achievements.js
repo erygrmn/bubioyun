@@ -65,6 +65,8 @@ const TROPHIES = FRESH ? [] : [
   {id: 'T37', ic: '🏅', n: 'Okul Tatili Strateji Kupası', g: 7, rank: 6, players: 128, at: NOW - 55 * DAY, st: 'final'},
   {id: 'T50', ic: '🏆', n: 'Gece Yarışı Özel Turnuvası', g: 46, rank: 1, players: 300, at: NOW - 1 * DAY, st: 'pending'}
 ];
+// Turnuva motorunda kesinleşen yeni kupalar da dolaba eklenir
+(((store.get('tourn', {}) || {}).trophies) || []).forEach(t => { if (!TROPHIES.some(x => x.id === t.id)) TROPHIES.unshift(t); });
 const trophyOk = t => t.st === 'final' && t.rank <= 3;
 
 /* ---- Oyun pasaportu (086): kategori başına tekil damga ---- */

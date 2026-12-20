@@ -220,8 +220,11 @@ function hud() {
 function finish() {
   st.run = false; st.over = true;
   const pos = hud();
-  sessionStorage.setItem('lastRace', JSON.stringify({pos, time:st.t, hits:st.hits, id:g.id}));
+  // Turnuva, düello ya da hayalet yarışından gelindiyse sonuç o karşılaşmanın tokenıyla işaretlenir
+  const ctx = JSON.parse(sessionStorage.getItem('raceCtx') || 'null'), tk = ctx && ctx.g === g.id ? ctx : null;
+  sessionStorage.setItem('lastRace', JSON.stringify({pos, time:st.t, hits:st.hits, id:g.id, at:Date.now(), tok: tk ? tk.tok : null}));
   localStorage.removeItem(SAVE_KEY); paintSave();   // yarış bitti, kayıt temizlenir
+  if (tk) { sessionStorage.removeItem('raceCtx'); return showOverlay('🏁 Karşılaşma Bitti!', `${pos}. oldun · Süre ${fmtTime(st.t)} · ${st.hits} çarpışma`, 'Sonucu Gönder ›', () => location.href = tk.back); }
   showOverlay('🏁 Yarış Bitti!', `${pos}. oldun · Süre ${fmtTime(st.t)} · ${st.hits} çarpışma`, 'Sonuçları Gör ›', () => location.href = `bolum-sonuc.html?id=${g.id}`);
 }
 function showOverlay(t, p, b, fn, alt) {

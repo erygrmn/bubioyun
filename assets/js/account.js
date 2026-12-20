@@ -126,7 +126,7 @@ const QUOTA_MB = 100;
 const NOTIF_SEED = FRESH ? [{id: 'N1', type: 'reward', ic: '🎉', title: 'Oyun Dünyası’na hoş geldin!', body: '500 🪙 hoş geldin hediyen hesabına yüklendi. İlk oyununu oyna, 10 XP kazan.', at: NOW, href: 'oyunlar.html'}] : [
   ['reward','🎁','Günlük giriş ödülün hazır','7. gün serisi! 150 🪙 seni bekliyor.', 0.3, 'panel.html'],
   ['friend','👥','NightWolf arkadaşlık isteği gönderdi','Ortak 12 arkadaşınız var.', 2, 'profil.html?u=NightWolf'],
-  ['tour','🏆','Haftalık Yarış Turnuvası 1 saat sonra','Kaydın onaylandı. Hazır ol!', 5, 'cok-oyunculu.html'],
+  ['tour','🏆','Haftalık Yarış Turnuvası 1 saat sonra','Kaydın onaylandı. Hazır ol!', 5, 'turnuvalarim.html'],
   ['system','🔒','Yeni cihazdan giriş','Chrome · Windows · İstanbul. Sen değilsen şifreni değiştir.', 9, 'guvenlik-ayarlari.html'],
   ['reward','🏅','Yeni rozet: Hız Şeytanı','Şehir Yarışı 3D’de 10 kez 1. oldun.', 20, 'kariyer.html'],
   ['friend','💬','PixelQueen profilini beğendi','', 28, 'profil.html'],
@@ -134,7 +134,7 @@ const NOTIF_SEED = FRESH ? [{id: 'N1', type: 'reward', ic: '🎉', title: 'Oyun 
   ['tour','📈','Ligde yükseldin!','Elmas III → Elmas II. Tebrikler!', 50, 'kariyer.html'],
   ['reward','⭐','Seviye 24’e ulaştın','Yeni unvan: Uzman. Ödül: 300 🪙', 72, 'kariyer.html'],
   ['system','☁️','Kayıt çakışması','Bulmaca Adası için iki farklı kayıt bulundu. Hangisini tutacağını seç.', 96, 'oyun-kayitlarim.html'],
-  ['friend','🎮','AtlasTR seni düelloya davet etti','Davet 24 saat geçerli.', 130, 'iki-kisilik.html'],
+  ['friend','🎮','AtlasTR seni düelloya davet etti','Davet 24 saat geçerli.', 130, 'oyun-duellosu.html'],
   ['system','📰','Yeni blog yazısı','Kış sezonu güncellemesinde neler var?', 180, 'blog.html']
 ].map((n, i) => ({id: 'N' + (i + 1), type: n[0], ic: n[1], title: n[2], body: n[3], at: NOW - n[4] * HOUR, href: n[5]}));
 const NOTIF_TYPES = {reward:'Ödül', friend:'Sosyal', tour:'Turnuva', system:'Sistem'};

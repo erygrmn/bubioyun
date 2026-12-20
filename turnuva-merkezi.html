@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turnuva Merkezi – Oyun Dünyası</title>
+<meta name="description" content="Canlı, kayıtları açık ve yaklaşan turnuvalar. Filtrele, kuralları incele, yerini ayırt.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="turnuva" data-tn="merkez">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span>Turnuva Merkezi</div>
+        <h1><span class="hi">🏆</span>Turnuva Merkezi</h1>
+        <p class="lead">Canlı, kayıtları açık ve yaklaşan turnuvalar. Filtrele, kuralları incele, yerini ayırt.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🏆</span></div>
+      </section>
+      <nav class="panel acct-nav" id="tNav" aria-label="Turnuva menüsü"></nav>
+
+      <div id="moved"></div>
+      <div class="grid cols-4" id="stats"></div>
+      <section class="panel glow">
+        <div class="panel-head"><h2>🔴 Şu An Canlı</h2><a class="more" href="turnuva-canli.html">Canlı takip ›</a></div>
+        <div class="wcards" id="live"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h2>📋 Tüm Turnuvalar</h2><span class="more" id="cnt"></span></div>
+        <div class="toolbar" style="margin-bottom:12px"><div class="seg" id="st"></div>
+          <select class="select" id="g" style="width:auto" aria-label="Oyun"></select>
+          <select class="select" id="fm" style="width:auto" aria-label="Format"><option value="">Tüm formatlar</option><option value="score">📈 Puan</option><option value="ko">⚔️ Eleme</option></select>
+          <input class="input" id="q" style="width:200px" placeholder="Turnuva ara…" aria-label="Turnuva ara"></div>
+        <div id="list"></div>
+      </section>
+      <div class="note">ℹ️ Kayıtlar her turnuvanın yayın takvimine göre açılır ve kapanır. Puan turnuvalarında bitişten 30 dk öncesine kadar, eleme turnuvalarında başlangıçtan 5 dk öncesine kadar kayıt olabilirsin. Kurallar: <a href="turnuva-kurallari.html" style="color:var(--cyan);font-weight:800">Turnuva Kuralları ›</a> · <a href="turnuva-takvimi.html" style="color:var(--cyan);font-weight:800">Takvim ›</a></div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script src="assets/js/quests.js"></script>
+<script src="assets/js/tournaments.js"></script>
+<script>
+let st = 'open';
+const G = [...new Set(allT().map(T => T.g))].map(byId);
+document.getElementById('g').innerHTML = '<option value="">Tüm oyunlar</option>' + G.map(g => `<option value="${g.id}">${g.e} ${g.n}</option>`).join('');
+const ORD = {live: 0, reg: 1, soon: 2, review: 3, final: 4};
+function card(T) {
+  const g = byId(T.g), now = Date.now(), b = T.fmt === 'score' ? simBoard(T).filter(x => x.rank).length : T.size;
+  return `<div class="wcard on"><div class="qhead"><span class="ic">${T.ic}</span>${stTag(T)}</div><h4>${esc(T.n)}</h4><p>${g.e} ${g.n} · ${fmtTxt(T)}</p>
+    <div class="prog"><i style="width:${Math.round((now - T.start) / (T.end - T.start) * 100)}%"></i></div><p><b>⏳ ${fmtLeft(T.end - now)}</b> kaldı · 👥 ${fmt(b)} oyuncu</p>
+    <div class="foot">${isReg(T) ? `<a class="btn btn-primary btn-sm" href="turnuva-oyun.html?t=${T.id}">🎮 Maça gir</a>` : canReg(T) ? `<a class="btn btn-primary btn-sm" href="turnuvaya-katil.html?t=${T.id}">📝 Katıl</a>` : ''}<a class="btn btn-ghost btn-sm" href="turnuva-canli.html?t=${T.id}">📡 İzle</a></div></div>`;
+}
+function draw() {
+  const L = allT().filter(visible), now = Date.now();
+  const M = movedNotes(); document.getElementById('moved').innerHTML = M.map(T => `<div class="note warn" style="margin-bottom:12px">📣 <b>${esc(T.n)}</b> tarihi değişti: ${fmtDT(T.moved.from)} → <b>${fmtDT(T.start)}</b>. Kaydın geçerli. <a href="turnuva-detay.html?t=${T.id}" style="color:var(--cyan);font-weight:800">Detay ›</a></div>`).join('');
+  document.getElementById('stats').innerHTML = statsHTML([['🔴', L.filter(T => tSt(T) === 'live').length, 'Canlı turnuva'], ['📝', L.filter(T => canReg(T)).length, 'Kaydı açık'], ['✔', L.filter(T => isReg(T) && ['reg', 'live'].includes(tSt(T))).length, 'Aktif kaydın'], ['🪙', fmt(L.filter(T => ['reg', 'live'].includes(tSt(T))).reduce((s, T) => s + +poolTxt(T).replace(/\D/g, ''), 0)), 'Açık ödül havuzu']]);
+  document.getElementById('live').innerHTML = L.filter(T => tSt(T) === 'live').sort((a, b) => a.end - b.end).slice(0, 6).map(card).join('') || '<div class="empty-state"><span class="e">😴</span>Şu an canlı turnuva yok. Takvimden yaklaşanlara göz at.</div>';
+  const g = +document.getElementById('g').value, fm = document.getElementById('fm').value, q = document.getElementById('q').value.trim().toLocaleLowerCase('tr');
+  const F = L.filter(T => { const s = tSt(T); return (st === 'all' || (st === 'open' ? ['live', 'reg'].includes(s) : st === 'done' ? ['review', 'final'].includes(s) : s === st)) && (!g || T.g === g) && (!fm || T.fmt === fm) && (!q || T.n.toLocaleLowerCase('tr').includes(q)); })
+    .sort((a, b) => ORD[tSt(a)] - ORD[tSt(b)] || (ORD[tSt(a)] >= 3 ? b.end - a.end : a.start - b.start)).slice(0, 40);
+  document.getElementById('cnt').textContent = `${F.length} turnuva`;
+  document.getElementById('list').innerHTML = F.map(T => tRow(T, !isReg(T) && canReg(T) ? `<a class="btn btn-primary btn-sm" href="turnuvaya-katil.html?t=${T.id}">📝 Katıl</a>` : isReg(T) && tSt(T) === 'live' ? `<a class="btn btn-primary btn-sm" href="turnuva-oyun.html?t=${T.id}">🎮 Maça gir</a>` : ['review', 'final'].includes(tSt(T)) ? `<a class="btn btn-ghost btn-sm" href="turnuva-sonuclari.html?t=${T.id}">🏅 Sonuçlar</a>` : '')).join('') || '<div class="empty-state"><span class="e">🔍</span>Bu filtrede turnuva yok.</div>';
+}
+seg(document.getElementById('st'), st, [['open', 'Açık'], ['live', 'Canlı'], ['reg', 'Kayıt açık'], ['soon', 'Yakında'], ['done', 'Bitmiş'], ['all', 'Tümü']], v => { st = v; draw(); });
+['g', 'fm'].forEach(id => document.getElementById(id).onchange = draw);
+document.getElementById('q').oninput = draw;
+setInterval(draw, 30000);
+tRefresh();
+</script>
+</body>
+</html>
