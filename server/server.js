@@ -30,6 +30,13 @@ server.on('error', e => {
   else console.error(e);
   process.exit(1);
 });
+/* Barındırma "Restart" düğmesi (tmp/restart.txt) değişince süreç kendini kapatır; LiteSpeed/Passenger bir sonraki
+   istekte yeni kodla yeniden başlatır. (LiteSpeed, çalışan Node sürecini kendiliğinden yenilemeyebiliyor.) */
+const fs = require('node:fs');
+const RESTART = path.join(__dirname, '..', 'tmp', 'restart.txt');
+const mtime = () => { try { return fs.statSync(RESTART).mtimeMs; } catch { return 0; } };
+const m0 = mtime();
+setInterval(() => { if (mtime() !== m0) { console.log('Yeniden başlatma isteği alındı.'); server.close(); setTimeout(() => process.exit(0), 1500).unref(); } }, 5000).unref();
 server.listen(PORT, HOST, () => {
   console.log(`\n🎮 Oyun Dünyası sunucusu çalışıyor: ${E.SITE_ADRESI || `http://localhost:${PORT}`}\n   E-posta: ${smtp ? 'SMTP ' + smtp.host : 'yerel (gönderilmez)'}  ·  Durdurmak için Ctrl+C\n`);
 });
