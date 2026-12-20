@@ -1419,3 +1419,393 @@ gösteriliyor. İlerleme ve ödüller yalnız bu tarayıcıda saklanır.	is show
 Detay ›	Details ›
 {0} · hedef {1} skor	{0} · target {1} score
 Hedef	Target
+# Başarı ve koleksiyon (081–094)
+(müzenden, en fazla 3)	(from your museum, up to 3)
+(önceki sürümle kazananların rozeti geçerli kalır)	(badges earned under an earlier version stay valid)
+1.000 takipçiye ulaş	Reach 1,000 followers
+10 farklı oyunu sonuna kadar bitir	Finish 10 different games to the end
+10 görev ödülü al	Claim 10 quest rewards
+10 kişisel rekor kır	Break 10 personal records
+20 farklı oyun oyna	Play 20 different games
+22:00 ile 04:00 arasında 10 oyun oturumu tamamla	Complete 10 game sessions between 22:00 and 04:00
+40 farklı oyun oyna	Play 40 different games
+5 gizemli oyun keşfet	Discover 5 mystery games
+5 oyunu 3 yıldızla tamamla	Complete 5 games with 3 stars
+50 arkadaş edin	Make 50 friends
+7 gün üst üste oyun oyna	Play games 7 days in a row
+8 kategori damgası topla	Collect 8 category stamps
+<b class="green">✔ Set ödülü alındı</b>	<b class="green">✔ Set reward claimed</b>
+<button type="button" class="btn btn-primary btn-lg" id="claim">🎁 Set ödülünü al</button>	<button type="button" class="btn btn-primary btn-lg" id="claim">🎁 Claim set reward</button>
+<div class="bitem" style="opacity:.4;cursor:default"><span class="e">➕</span><small>Boş</small></div>	<div class="bitem" style="opacity:.4;cursor:default"><span class="e">➕</span><small>Empty</small></div>
+<p class="muted" style="font-weight:700">Kupa seçilmedi</p>	<p class="muted" style="font-weight:700">No trophy selected</p>
+<p class="muted" style="font-weight:700">Oyun seçilmedi</p>	<p class="muted" style="font-weight:700">No games selected</p>
+<p class="muted">Başka başarı yok.</p>	<p class="muted">No other achievements.</p>
+<p class="note" style="margin-top:12px">🙈 Bu başarının tam şartı, kazanıldığında açılır. İpucunu takip edip ilgili oyunları dene.</p>	<p class="note" style="margin-top:12px">🙈 The full condition of this achievement is revealed once you earn it. Follow the hint and try the related games.</p>
+<span class="tag" style="opacity:.5">Boş yuva</span>	<span class="tag" style="opacity:.5">Empty slot</span>
+Abaküs	Abacus
+Akademide tamamladığın öğrenme yollarının platform içi başarı belgeleri. Görüntüle, doğrula, paylaş.	In-platform achievement certificates for the learning paths you completed in the academy. View, verify, share.
+Aktif unvanın	Your active title
+Altın Anahtar	Golden Key
+Altın Sikke	Gold Coin
+Açılanlar	Unlocked
+Başarı Geçmişi	Achievement History
+Başarı Geçmişi – Oyun Dünyası	Achievement History – Game World
+Başarı Merkezi	Achievement Center
+Başarı Merkezi – Oyun Dünyası	Achievement Center – Game World
+Başarı Merkezi’ne dön	Back to Achievement Center
+Başarı Merkezi’ne git	Go to Achievement Center
+Başarı Sertifikası	Certificate of Achievement
+Başarı henüz kazanılmadı	Achievement not earned yet
+Başarı kazanılınca açılır	Unlocks when the achievement is earned
+Başarı menüsü	Achievements menu
+Başarı ve ödül kayıtları izlenebilir tutulur, sonradan değiştirilemez. Ödül hareketleri:	Achievement and reward records are kept traceable and cannot be changed later. Reward transactions:
+Başka katılım yok.	No other entries.
+Başlangıç:	Started:
+Bekleyen sonuç yok.	No pending results.
+Bilge Kitaplığı	Sage's Library
+Bir görev zincirini tamamla	Complete a quest chain
+Bir hazine avını tamamla	Complete a treasure hunt
+Bir kod gir	Enter a code
+Bir koleksiyon setini tamamla	Complete a collection set
+Bir rozete dokunarak sergile ya da kaldır.	Tap a badge to showcase or remove it.
+Bir sertifika seç.	Pick a certificate.
+Bir yarışı 1,5 dakikadan kısa sürede bitir	Finish a race in under 1.5 minutes
+Birini vitrine koy	Put one in the showcase
+Boş yuva	Empty slot
+Boş yuva {0}	Empty slot {0}
+Bu dönemde kayıt yok.	No records in this period.
+Bu filtrede başarı yok.	No achievements match this filter.
+Bu filtrede rozetin yok.	You have no badges matching this filter.
+Bu sertifika zaten verildi	This certificate was already issued
+Bu unvan henüz açılmadı	This title is not unlocked yet
+Bu yolu zaten başlattın	You already started this path
+Bulmaca Ligi Sonbahar Finali	Puzzle League Autumn Final
+Bulmaca oyunlarında toplam 300 dakika oyna	Play puzzle games for 300 minutes in total
+Bulmaya git ›	Go find it ›
+Değişiklikler geri alındı	Changes reverted
+Değiştirilemez kayıt	Immutable record
+Dijital Sertifikalarım	My Digital Certificates
+Dijital Sertifikalarım – Oyun Dünyası	My Digital Certificates – Game World
+Dost Uzaylı	Friendly Alien
+Doğrulanmış oyun olayları ·	Verified game events ·
+Doğrulanmış oyun olayları · {0}	Verified game events · {0}
+Dünya	World
+Dünya Gezgini	Globetrotter
+Dünyanda 1.000 prestije ulaş	Reach 1,000 prestige in your world
+Dünyanı krallık aşamasına geliştir	Grow your world to the kingdom stage
+Dürbün	Spyglass
+Efsane Garaj	Legendary Garage
+Efsanevi	Legendary
+En eski	Oldest
+En fazla 3 oyun seçebilirsin	You can pick up to 3 games
+En fazla 3 rozet sergilenebilir, önce birini kaldır	Up to 3 badges can be showcased, remove one first
+En fazla 3 rozet seçebilirsin	You can pick up to 3 badges
+En iyi derece	Best placing
+Epik	Epic
+Epik ve efsanevi	Epic and legendary
+Eğitici oyunlarla öğrenme yolları. Adımları tamamla, platform içi başarı sertifikanı al.	Learning paths with educational games. Complete the steps and get your in-platform certificate of achievement.
+Farklı parça	Unique pieces
+Futbol Ligi Hafta Sonu Turnuvası	Football League Weekend Tournament
+Gece Yarışı Özel Turnuvası	Night Race Special Tournament
+Gizli Başarı	Hidden Achievement
+Gizli Başarılar	Hidden Achievements
+Gizli Başarılar – Oyun Dünyası	Hidden Achievements – Game World
+Gizli Başarılar ›	Hidden Achievements ›
+Gizli başarı	Hidden achievement
+Gizlilik ayarları	Privacy settings
+Görev Avcısı	Quest Hunter
+Görevler de başarı olaylarını besler	Quests also feed achievement events
+Görünürlük kaydedildi	Visibility saved
+Göz açıp kapayıncaya kadar…	In the blink of an eye…
+Haftalık Yarış Kupası #48	Weekly Race Cup #48
+Hafıza Oyunu’nda 10 dakika çalış	Practice Memory Game for 10 minutes
+Halkalı Gezegen	Ringed Planet
+Harf Kutusu	Letter Box
+Hazine Avcısı	Treasure Hunter
+Hazine Avı ›	Treasure Hunt ›
+Hazine avı	Treasure hunt
+Henüz kupan yok. Turnuvalarda ilk üçe girince burada görünür.	No trophies yet. They appear here when you finish in the top three of a tournament.
+Henüz rozetin yok.	You have no badges yet.
+Henüz sertifikan yok.	You have no certificates yet.
+Henüz tamamladığın oyun yok. Bir oyunu bitirince burada sergileyebilirsin.	You haven't completed any games yet. Finish one and you can display it here.
+Her oyun kategorisi için bir damga. Kategoride en az 3 oyun oyna ve birini bitir, damgan pasaportuna basılsın.	One stamp for each game category. Play at least 3 games in a category and finish one to get the stamp in your passport.
+Herhangi bir oyunu oyna	Play any game
+Herkes uyurken oynayanlara…	For those who play while everyone sleeps…
+Herkese açık	Public
+Kaderine güvenmeyi bil…	Learn to trust your fate…
+Kategoriye git ›	Go to category ›
+Kayıt no	Record no.
+Kayıtlarda ara…	Search records…
+Kazandığın başarılar, damgalar, parçalar, kupalar, sertifikalar ve ödüller tarih sırasıyla.	Your achievements, stamps, pieces, trophies, certificates and rewards in date order.
+Kazandığın rozetler, nadirlikleri ve kazanma tarihleri. En fazla 3 rozeti profilinde sergileyebilirsin.	Your badges, their rarity and when you earned them. You can showcase up to 3 badges on your profile.
+Kazanılabilir tüm başarılar, şartları ve ilerlemen. Başarı motoru doğrulanmış oyun olaylarına göre koşulları değerlendirir.	All achievements you can earn, their conditions and your progress. The achievement engine checks conditions against verified game events.
+Kazanılan başarı	Achievements earned
+Kaçış Anahtarı	Escape Key
+Kelime Avı’nda 15 dakika çalış	Practice Word Hunt for 15 minutes
+Kelime Avı’nda 2 oturum oyna	Play 2 sessions of Word Hunt
+Kelime Gücü	Word Power
+Kelime dağarcığı ve hızlı okuma.	Vocabulary and speed reading.
+Keşfedilmemiş gizli	Undiscovered hidden
+Koleksiyon Detayı	Collection Details
+Koleksiyon Detayı – Oyun Dünyası	Collection Details – Game World
+Koleksiyon Parçaları	Collection Pieces
+Koleksiyon Parçaları – Oyun Dünyası	Collection Pieces – Game World
+Koleksiyon Parçaları’na dön	Back to Collection Pieces
+Korsan Haritası	Pirate Map
+Koşul sürümü	Condition version
+Kristal Beyin	Crystal Brain
+Kule Savunma 2’de 3 dalga geç	Clear 3 waves in Tower Defense 2
+Kupa Koleksiyonum	My Trophy Collection
+Kupa Koleksiyonum – Oyun Dünyası	My Trophy Collection – Game World
+Kupa kesinleşmemiş ya da sana ait değil	The trophy is not final or not yours
+Kupa vitrinden kaldırıldı	Trophy removed from showcase
+Kupa yok	No trophy
+Kupalarım	My Trophies
+Kuyrukluyıldız	Comet
+Köprü Ustası’nı bitir	Finish Bridge Master
+Matematik Macerası’nda 2 bölüm geç	Clear 2 levels in Math Adventure
+Matematik Temelleri	Math Basics
+Mavi Kitap	Blue Book
+Mini Motor	Mini Engine
+Müzende oyun yok.	No games in your museum.
+Nadir	Rare
+Nadirlik	Rarity
+OD-XXXXXX	OD-XXXXXX
+OYUN DÜNYASI AKADEMİSİ	GAME WORLD ACADEMY
+Okul Tatili Strateji Kupası	School Holiday Strategy Cup
+Oyun Akademisi	Game Academy
+Oyun Akademisi – Oyun Dünyası	Game Academy – Game World
+Oyun Akademisi’nden bir sertifika al	Get a certificate from the Game Academy
+Oyun Akademisi’ne git	Go to Game Academy
+Oyun Müzem	My Game Museum
+Oyun Müzem – Oyun Dünyası	My Game Museum – Game World
+Oyun Müzem ›	My Game Museum ›
+Oyun Pasaportum	My Game Passport
+Oyun Pasaportum – Oyun Dünyası	My Game Passport – Game World
+Oyuncu Kariyeri ›	Player Career ›
+Oyuncu Unvanları	Player Titles
+Oyuncu Unvanları – Oyun Dünyası	Player Titles – Game World
+Oyuncu Vitrini	Player Showcase
+Oyuncu Vitrini – Oyun Dünyası	Player Showcase – Game World
+Oyuncu Vitrini ›	Player Showcase ›
+Oyuncu vitrini güncellendi	Player showcase updated
+Oyunlardan, hazine avından ve görev zincirlerinden kazandığın parçalar. Eksik parçaların kaynağına git, setleri tamamla.	Pieces you earned from games, treasure hunts and quest chains. Go to the source of missing pieces and complete the sets.
+Parça	Piece
+Parça ve damga	Pieces and stamps
+Pasaport Dolu	Full Passport
+Pasaport Dolu başarısına	To the Full Passport achievement:
+Pasaport Dolu başarısına {0} damga kaldı	{0} stamps left for the Full Passport achievement
+Pasaport no: OD-{0} · Düzenlenme: {1}	Passport no: OD-{0} · Issued: {1}
+Paylaşılamadı	Could not share
+Pirinç Pusula	Brass Compass
+Pist Kupası	Track Cup
+Planlama, kaynak yönetimi ve öngörü.	Planning, resource management and foresight.
+Platform içi başarı belgesidir · resmi akreditasyon değildir	In-platform certificate of achievement · not an official accreditation
+Polis Sireni	Police Siren
+Profilde sergilenen	Shown on profile
+Profilinde görünecek rozetleri, kupayı, unvanı ve oyunları seç. Yalnız sahip olduğun içerikler yayımlanır.	Choose the badges, trophy, title and games shown on your profile. Only content you own is published.
+Rozet Detayı	Badge Details
+Rozet Detayı – Oyun Dünyası	Badge Details – Game World
+Rozet Koleksiyonum	My Badge Collection
+Rozet Koleksiyonum – Oyun Dünyası	My Badge Collection – Game World
+Rozet bulunamadı.	Badge not found.
+Rozet vitrinden kaldırıldı	Badge removed from showcase
+Rozetin kazanma şartı, ilerlemen, kaynağı ve kazanım kaydı.	The badge's condition, your progress, its source and the earning record.
+Sahip olduklarım	Owned
+Sahip olmadığın bir rozet seçili	A badge you don't own is selected
+Savaş Kulesi’nde 20 dakika planla	Plan for 20 minutes in War Tower
+Sayılar, hafıza ve hızlı düşünme.	Numbers, memory and quick thinking.
+Sağa taşı	Move right
+Sergi düzeni kaydedildi	Exhibit layout saved
+Sertifika ve kupa	Certificates and trophies
+Sertifikalarım	My Certificates
+Set	Set
+Set bulunamadı.	Set not found.
+Setin eksik ve tamamlanan parçaları, tamamlanma oranı ve set ödülü.	The set's missing and collected pieces, completion rate and set reward.
+Seviye 25’e ulaş	Reach level 25
+Seviye 40’a ulaş	Reach level 40
+Seviye, başarı ve turnuvalarla açılan unvanlar. Kazandığın bir unvanı seç, profilinde görünsün.	Titles unlocked by level, achievements and tournaments. Pick one you earned to show on your profile.
+Sola taşı	Move left
+Sosyal Kelebek	Social Butterfly
+Strateji Düşüncesi	Strategic Thinking
+Sıradan	Common
+Sırala	Sort
+Takipçi Mıknatısı	Follower Magnet
+Tamamladığım Oyunlar ›	My Completed Games ›
+Tamamladığın oyunların sergisi. En fazla 6 oyunu vitrine yerleştir, sırasını sen belirle.	An exhibit of the games you completed. Place up to 6 games in the showcase and set their order.
+Tamamlanan set	Completed sets
+Toplam adet	Total count
+Turnuva katılımı	Tournament entries
+Turnuva sonuçları	Tournament results
+Turnuvalarda kazandığın kupalar, dereceler ve tarihler. Yalnız kesinleşmiş turnuva sonuçları kupa olur.	Trophies, placings and dates from your tournaments. Only final tournament results become trophies.
+Tüm başarıları kazandın!	You earned every achievement!
+Tüm damgaları topladın!	You collected every stamp!
+Tüm dersler tamamlanmadı	Not all lessons are complete
+Tüm nadirlikler	All rarities
+Tüm parçalara sahip değilsin	You don't have all the pieces
+Tüm setler	All sets
+Tüm sırları çözdün! 🎉	You solved every secret! 🎉
+Ustalık	Mastery
+Uzay Seferi	Space Voyage
+Vitrini düzenle	Edit showcase
+Yalnız arkadaşlar	Friends only
+Yalnız kesinleşmiş kupalar sergilenebilir	Only final trophies can be showcased
+Yalnız sahip olduğun rozetler sergilenebilir	Only badges you own can be showcased
+Yalnız tamamladığın oyunlar sergilenebilir	Only games you completed can be showcased
+Yarış Lastiği	Racing Tyre
+Yarış oyunlarında 10 kez ilk 3’e gir	Finish in the top 3 of racing games 10 times
+Yolu başlatınca açılır	Unlocks when you start the path
+Zeka Testi’nde 2 bölüm geç	Clear 2 levels in IQ Test
+Zeka Testi’ni bir kez çöz	Solve the IQ Test once
+adlı oyuncunun	certifies that player
+adım	steps
+başarı	achievements
+başarısı	achievement
+başladı. İlk ders açık!	started. The first lesson is open!
+bir oyunu bitir	finish a game
+damga kaldı	stamps left
+damgası pasaporta basıldı	stamp added to the passport
+dersi başarıyla tamamladığını gösterir.	lessons have been completed successfully.
+parça eksik	pieces missing
+parça ·	pieces ·
+parça · Set ödülü:	pieces · Set reward:
+parça · {0}	pieces · {0}
+rozeti kazanıldı	badge earned
+sertifikan hazır!	certificate is ready!
+sertifikası	certificate
+sertifikası verildi	certificate issued
+sır seni bekliyor	secrets await you
+tarihinde kazanıldı	earned on
+unvan açıldı · Seviye	titles unlocked · Level
+yolu başlatıldı	path started
+{0} (eski unvan)	{0} (former title)
+{0} başarı	{0} achievements
+{0} damgası pasaporta basıldı	{0} stamp added to the passport
+{0} oyun daha oyna	Play {0} more games
+{0} rozeti kazanıldı	{0} badge earned
+{0} sertifikası verildi	{0} certificate issued
+{0} sır seni bekliyor	{0} secrets await you
+{0} yolu başlatıldı	{0} path started
+{0} {1} başarısı	{0} {1} achievement
+{0} · Oyun Pasaportu	{0} · Game Passport
+{0} · Oyuncuların %{1}’i kazandı	{0} · {1}% of players earned it
+{0} · {1} · {2}. sıra / {3}	{0} · {1} · #{2} of {3}
+{0} · {1}. sıra	{0} · #{1}
+{0}/{1} parça · Set ödülü: {2}	{0}/{1} pieces · Set reward: {2}
+{0}/{1} unvan açıldı · Seviye {2}	{0}/{1} titles unlocked · Level {2}
+{0}{1} · {2} bölüm · sürüm {3}	{0}{1} · {2} levels · version {3}
+· Düzenlenme:	· Issued:
+· Oyuncuların %	· Players:
+· Oyuncuların %{0}’i kazandı	· {0}% of players earned it
+· Öneri:	· Tip:
+· ✔ Kesinleşti	· ✔ Final
+· 👑 “{0}” unvanı	· 👑 “{0}” title
+Çamurlu Kasa	Muddy Crate
+Çeyrek Asır	Quarter Century
+Ödül durumu	Reward status
+Ödüller	Rewards
+Ödülü bekleyen	Awaiting claim
+Önceki ders bitince açılır	Unlocks when the previous lesson is done
+Özel	Special
+Öğrenmenin yaşı yoktur…	You're never too old to learn…
+örnek bir oyuncunun başarıları	a sample player's achievements
+öğrenme yolundaki	learning path's
+öğrenme yolundaki {0} dersi başarıyla tamamladığını gösterir.	learning path's {0} lessons have been completed successfully.
+İlgili sayfaya git	Go to related page
+İlk Adım	First Step
+İlk kazanım	First earned
+İpuçları kasıtlı olarak belirsizdir. Farklı oyunları, saatleri ve modları dene.	Hints are vague on purpose. Try different games, times and modes.
+Şans Eseri	Lucky Break
+Şarta git	Go to condition
+Şartı gizli tutulan sürpriz başarılar. İpuçlarını takip et, keşfettiğinde tam açıklama açılır.	Surprise achievements with hidden conditions. Follow the hints, and the full description opens when you discover one.
+Şimşek	Lightning
+’i kazandı	earned it
+“{0}” kodlu sertifika bulunamadı.	No certificate found with code “{0}”.
+” kodlu sertifika bulunamadı.	” not found.
+” unvanı	” title
+ℹ️ Akademi sertifikaları Oyun Dünyası içindeki oyun başarılarını belgeler. Resmi bir eğitim kurumu belgesi ya da akreditasyon değildir.	ℹ️ Academy certificates document game achievements inside Game World. They are not an official educational document or accreditation.
+ℹ️ Başarılar, oyunlardan gelen doğrulanmış olaylar sayıldıkça kendiliğinden açılır. Her başarının rozeti koleksiyonuna eklenir, ödülü bir kez alınır. Gizli başarıların şartı kazanılana kadar gösterilmez:	ℹ️ Achievements unlock automatically as verified events from games are counted. Each achievement's badge is added to your collection and its reward can be claimed once. Hidden achievements keep their condition secret until earned:
+ℹ️ Kupalar yalnız itiraz süresi bitmiş, kesinleşmiş turnuva sonuçlarından gelir. İlk üçe girdiğin turnuvalar kupa dolabına eklenir. Turnuva sonuçları:	ℹ️ Trophies come only from final tournament results whose appeal period has ended. Tournaments where you finished in the top three are added to your trophy cabinet. Tournament results:
+ℹ️ Parçalar doğrulanmış oyun olaylarıyla düşer ve envantere olay kimliğiyle bir kez yazılır. Aynı parçayı tekrar bulursan adedi artar. Parça kaynakları:	ℹ️ Pieces drop from verified game events and are written to your inventory once per event ID. Finding the same piece again increases its count. Piece sources:
+↺ Geri al	↺ Undo
+⏳ Kesinleşmeyi Bekleyen	⏳ Awaiting Final Result
+⏳ İtiraz süresinde · kupa henüz verilmedi	⏳ In appeal period · trophy not awarded yet
+▶ Derse başla	▶ Start lesson
+⚠️ Başarı kayıtların başka bir sekmede değişti. Güncel hali yüklendi, tekrar dene.	⚠️ Your achievement records changed in another tab. The latest version was loaded, try again.
+✅ Tamamlanan Oyunlar	✅ Completed Games
+✏️ Vitrini Düzenle	✏️ Edit Showcase
+✔ Alındı ·	✔ Claimed ·
+✔ Geçerli:	✔ Valid:
+✔ Geçerli: {0} · {1}	✔ Valid: {0} · {1}
+✖ Bu kodla kayıtlı sertifika yok	✖ No certificate is registered with this code
+✖ Vitrinden kaldır	✖ Remove from showcase
+✖ Yalnız tamamladığın oyunlar sergilenebilir	✖ Only games you completed can be showcased
+❔ Henüz bulunmadı	❔ Not found yet
+🌌 Galaksi teması	🌌 Galaxy theme
+🎁 Alınmayı bekliyor	🎁 Waiting to be claimed
+🎁 Ödül hazır	🎁 Reward ready
+🎓 {0} başladı. İlk ders açık!	🎓 {0} started. The first lesson is open!
+🎓 Öğrenme yolunu başlat	🎓 Start learning path
+🎖️ Rozetler	🎖️ Badges
+🏁 Damalı bayrak kapağı	🏁 Checkered flag cover
+🏆 Kesinleşmiş bir turnuva birinciliği	🏆 A final tournament win
+🏆 Kupa	🏆 Trophy
+🏆 Kupa Dolabı	🏆 Trophy Cabinet
+🏛️ Sergi Salonu	🏛️ Exhibition Hall
+👁️ Müzeni kim görebilir?	👁️ Who can see your museum?
+👁️ Profil görünürlüğü:	👁️ Profile visibility:
+👁️ Profil görünürlüğü: {0}	👁️ Profile visibility: {0}
+👑 Seç	👑 Select
+👑 Unvan	👑 Title
+👑 Yeni unvanın:	👑 Your new title:
+👑 Yeni unvanın: {0}	👑 Your new title: {0}
+💾 Vitrin kaydedildi, profilinde yayında	💾 Showcase saved and live on your profile
+💾 Vitrini kaydet	💾 Save showcase
+📅 {0} · ✔ Kesinleşti	📅 {0} · ✔ Final
+📋 Kazanma Şartı	📋 How to Earn
+📌 Rozet profilinde sergileniyor	📌 Badge is showcased on your profile
+📘 Damgalar	📘 Stamps
+📚 Başarı Kataloğu	📚 Achievement Catalog
+📜 Diğer Katılımlar	📜 Other Entries
+📜 Sertifikalar	📜 Certificates
+📜 Sertifikanı al	📜 Get your certificate
+📜 Sertifikanı görüntüle	📜 View your certificate
+📜 {0} sertifikan hazır!	📜 Your {0} certificate is ready!
+🔍 Gizli başarıların yalnız kısa bir ipucu görünür. Şart sağlandığı anda tam açıklama, ilerleme ve ödül açılır. Keşif sevenlere:	🔍 Hidden achievements show only a short hint. The full description, progress and reward open as soon as the condition is met. For explorers:
+🔍 İpucu:	🔍 Hint:
+🔎 Sertifika doğrula	🔎 Verify certificate
+🔒 Henüz kazanılmadı	🔒 Not earned yet
+🔒 Set ödülü, gerekli tüm parçalara sahip olunduğunda bir kez verilir. Parçalar ödülden sonra da koleksiyonunda kalır.	🔒 The set reward is given once when you own all the required pieces. Pieces stay in your collection after the reward.
+🔒 Set ödülü, gerekli tüm parçalara sahip olunduğunda bir kez verilir. Parçalar ödülden sonra da koleksiyonunda kalır. {0}	🔒 The set reward is given once when you own all the required pieces. Pieces stay in your collection after the reward. {0}
+🔒 Yalnız açtığın unvanlar seçilebilir. Seviye unvanları seviyen yükseldikçe, özel unvanlar başarı ve turnuva derecesiyle açılır. Seviye yolculuğun:	🔒 Only unlocked titles can be selected. Level titles unlock as you level up, special titles through achievements and tournament placings. Your level journey:
+🔒 Yalnız sahip olduğun rozetler sergilenebilir. Profilinin görünürlüğü:	🔒 Only badges you own can be showcased. Your profile visibility:
+🔒 {0} parça eksik	🔒 {0} pieces missing
+🔗 Aynı Kategoriden	🔗 From the Same Category
+🔗 Bağlantıyı paylaş	🔗 Share link
+🔗 Görev zinciri	🔗 Quest chain
+🖨️ Yazdır / PDF	🖨️ Print / PDF
+🖼️ Kupa vitrine kondu	🖼️ Trophy added to showcase
+🖼️ Vitrine koy	🖼️ Add to showcase
+🗂️ Setler	🗂️ Sets
+🗺️ Hazine avı	🗺️ Treasure hunt
+🚀 Kazanmana Az Kalanlar	🚀 Almost There
+🛂 Damga kuralı: kategoride en az 3 farklı oyun oyna (kategoride daha az oyun varsa hepsini) ve en az birini sonuna kadar bitir. Her kategori için tek bir damga verilir. Bitirdiğin oyunlar:	🛂 Stamp rule: play at least 3 different games in a category (all of them if it has fewer) and finish at least one to the end. Each category gives a single stamp. Games you finished:
+🛂 Pasaport Dolu başarısı kazanıldı!	🛂 Full Passport achievement earned!
+🦉 Baykuş çerçevesi	🦉 Owl frame
+🦜 Papağan avatar aksesuarı	🦜 Parrot avatar accessory
+🧩 Tüm Parçalar	🧩 All Pieces
+🧭 Bağlantılı	🧭 Related
+🧭 Eksik Damgalar	🧭 Missing Stamps
+🧾 Kazanım Kaydı	🧾 Earning Record
+Detay	Details
+✔ {0} tarihinde kazanıldı	✔ Earned on {0}
+👑 “{0}” unvanı	👑 “{0}” title
+{0}. sıra	#{0}
+{0}/{1} oyun	{0}/{1} games
+Kupa seçilmedi	No trophy selected
+Oyun seçilmedi	No games selected
+{0} Oyun grubu: {1}	{0} Game group: {1}
+✔ {0} ({1})	✔ {0} ({1})
+{0} bulundu · {1}	{0} found · {1}
+{0} bulundu (×{1}) · {2}	{0} found (×{1}) · {2}
+🎁 {0} başarısı ödülü alındı	🎁 {0} achievement reward claimed

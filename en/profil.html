@@ -90,7 +90,10 @@ if (blocked) {
     card.insertAdjacentHTML('beforeend', '<div class="note" style="margin-top:12px">🔒 Bu profil gizli. Yalnız arkadaşları ayrıntıları görebilir.</div>');
   }
   const B = [['🏎️','Hız Şeytanı'],['🧩','Bulmaca Ustası'],['🔥','30 Gün Seri'],['🏆','Turnuva Galibi'],['🎯','Keskin Nişancı'],['🌍','Kâşif'],['🤝','Takım Oyuncusu'],['💎','Koleksiyoncu']];
-  document.getElementById('badges').innerHTML = B.map((b, i) => `<div class="badge ${i > 5 ? 'off' : ''}" title="${b[1]}${i > 5 ? ' (kilitli)' : ''}"><span>${b[0]}</span><small>${b[1]}</small></div>`).join('');
+  const VT = own && store.get('vitrin', null);
+  if (VT && (VT.badges.length || VT.trophy)) {
+    document.getElementById('badges').innerHTML = VT.badges.map(b => `<div class="badge" title="${esc(b.n)}"><span>${b.ic}</span><small>${esc(b.n)}</small></div>`).join('') + (VT.trophy ? `<div class="badge" title="${esc(VT.trophy.n)}"><span>${VT.trophy.ic}</span><small>${VT.trophy.rank}. sıra</small></div>` : '') + '<a class="badge" href="oyuncu-vitrini.html" style="text-decoration:none"><span>🖼️</span><small>Vitrini düzenle</small></a>';
+  } else document.getElementById('badges').innerHTML = B.map((b, i) => `<div class="badge ${i > 5 ? 'off' : ''}" title="${b[1]}${i > 5 ? ' (kilitli)' : ''}"><span>${b[0]}</span><small>${b[1]}</small></div>`).join('');
   const sc = !RECORDS.length ? [] : own ? PROFILE.showcase : [RECORDS[0].g, RECORDS[3].g, RECORDS[5].g];
   document.getElementById('recs').innerHTML = sc.map(id => RECORDS.find(r => r.g === id) || RECORDS[0]).map(r => { const g = byId(r.g); return `<a class="list-row" href="oyun-detay.html?id=${g.id}"><div class="mini-thumb" style="background:${genre(g).bg}">${g.e}</div><div class="grow"><h4 style="font-size:14px">${g.n}</h4><p>${r.time ? '⏱ ' + fmtMs(r.time) : '🎯 ' + fmt(r.score) + ' puan'} · Bölüm ${r.lvl}</p></div><b class="gold">#${r.rank}</b></a>`; }).join('') || '<div class="empty-state"><span class="e">🏅</span>Henüz rekor yok. İlk oyununu oyna!</div>';
   document.getElementById('sum').innerHTML = can('stats') ? [['📅 Katılım', fmtD(PROFILE.joined)],['🎮 Oynanan oyun', PLAYED.length],['✅ Tamamlanan', COMPLETED.length],['⏱ Toplam süre', Math.round(SESSIONS.reduce((s, x) => s + x.dur, 0) / 60) + ' saat'],['❤️ Favori tür', MASTERY_ALL[0].k]].map(r => `<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')

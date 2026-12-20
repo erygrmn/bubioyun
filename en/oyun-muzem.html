@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Game Museum – Game World</title>
+<meta name="description" content="An exhibit of the games you completed. Place up to 6 games in the showcase and set their order.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="muze" data-b="muze">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span><a href="basari-merkezi.html" data-orig="Başarı Merkezi">Achievement Center</a><span class="sep">›</span>My Game Museum</div>
+        <h1><span class="hi">🏛️</span>My Game Museum</h1>
+        <p class="lead" data-orig="Tamamladığın oyunların sergisi. En fazla 6 oyunu vitrine yerleştir, sırasını sen belirle.">An exhibit of the games you completed. Place up to 6 games in the showcase and set their order.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🏛️</span></div>
+      </section>
+      <nav class="panel acct-nav" id="bNav" aria-label="Achievements menu"></nav>
+
+      <section class="panel glow">
+        <div class="panel-head"><h2 data-orig="🏛️ Sergi Salonu">🏛️ Exhibition Hall</h2><span class="more" id="vis"></span></div>
+        <div class="slot6" id="slots"></div>
+        <div class="toolbar" style="margin-top:12px"><span class="lbl" data-orig="👁️ Müzeni kim görebilir?">👁️ Who can see your museum?</span><div class="seg" id="visSeg"></div></div>
+      </section>
+      <section class="panel"><div class="panel-head"><h2 data-orig="✅ Tamamlanan Oyunlar">✅ Completed Games</h2><a class="more" href="tamamlananlar.html" data-orig="Tamamladığım Oyunlar ›">My Completed Games ›</a></div><div class="wcards" id="list"></div></section>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/account.js"></script>
+<script src="../assets/js/world.js"></script>
+<script src="../assets/js/quests.js"></script>
+<script src="../assets/js/achievements.js"></script>
+<script>
+const MUS = () => store.get('museum', COMPLETED.filter(c => c.museum).map(c => c.g)).filter(id => COMPLETED.some(c => c.g === id));
+function saveMus(L, msg) { store.set('museum', L); toast(msg); draw(); }
+function draw() {
+  const M = MUS(), rec = id => RECORDS.find(r => r.g === id);
+  document.getElementById('slots').innerHTML = [0, 1, 2, 3, 4, 5].map(i => { const id = M[i]; if (!id) return `<div class="mslot"><span class="e" style="opacity:.3">🖼️</span><small class="muted">Boş yuva ${i + 1}</small></div>`;
+    const g = byId(id), c = COMPLETED.find(x => x.g === id), r = rec(id);
+    return `<div class="mslot full" style="background:linear-gradient(180deg,${genre(g).bg.match(/#[0-9a-f]{6}/i)[0]}33,rgba(10,8,40,.6))"><span class="e">${g.e}</span><b style="font-size:13px">${g.n}</b><small class="gold">${'★'.repeat(c.stars)}${'☆'.repeat(3 - c.stars)}</small><small class="muted">${fmtD(c.at)}${r ? ' · ' + (r.time ? '⏱ ' + fmtMs(r.time) : '🎯 ' + fmt(r.score)) : ''}</small>
+      <div class="acts"><button type="button" class="btn btn-ghost btn-sm" data-mv="${i}|-1" aria-label="Sola taşı" ${i ? '' : 'disabled'}>◀</button><button type="button" class="btn btn-ghost btn-sm" data-rm="${id}" aria-label="Kaldır">✖</button><button type="button" class="btn btn-ghost btn-sm" data-mv="${i}|1" aria-label="Sağa taşı" ${i < M.length - 1 ? '' : 'disabled'}>▶</button></div></div>`; }).join('');
+  document.getElementById('list').innerHTML = COMPLETED.map(c => { const g = byId(c.g), on = M.includes(c.g);
+    return `<div class="wcard ${on ? 'on' : ''}"><span class="ic">${g.e}</span><h4>${g.n}</h4><p>${'★'.repeat(c.stars)}${'☆'.repeat(3 - c.stars)} · ${c.lv} bölüm · sürüm ${c.ver}</p><p>🏁 ${fmtD(c.at)}</p><div class="foot">${on ? '<span class="green" style="font-weight:800">🏛️ Sergide</span>' : `<button type="button" class="btn btn-primary btn-sm" data-add="${c.g}">🏛️ Sergile</button>`}<a class="btn btn-ghost btn-sm" href="oyun-detay.html?id=${g.id}">Oyun ›</a></div></div>`; }).join('')
+    || '<div class="empty-state"><span class="e">🏛️</span>Henüz tamamladığın oyun yok. Bir oyunu bitirince burada sergileyebilirsin.</div>';
+  document.getElementById('vis').textContent = '👁️ ' + {all: 'Herkese açık', friends: 'Yalnız arkadaşlar', me: 'Yalnız ben'}[A.museumVis];
+}
+document.querySelector('.page').addEventListener('click', e => {
+  const a = e.target.closest('[data-add]'), r = e.target.closest('[data-rm]'), m = e.target.closest('[data-mv]'), M = MUS();
+  if (a) { const id = +a.dataset.add; if (!COMPLETED.some(c => c.g === id)) return toast('✖ Yalnız tamamladığın oyunlar sergilenebilir'); if (M.length >= 6) return toast('Müzede en fazla 6 oyun sergilenebilir'); saveMus([...M, id], '🏛️ Müzene eklendi'); }
+  if (r) saveMus(M.filter(x => x !== +r.dataset.rm), 'Müzeden çıkarıldı');
+  if (m) { const [i, d] = m.dataset.mv.split('|').map(Number), j = i + d; if (j < 0 || j >= M.length) return; [M[i], M[j]] = [M[j], M[i]]; saveMus(M, 'Sergi düzeni kaydedildi'); }
+});
+seg(document.getElementById('visSeg'), A.museumVis, [['all', 'Herkes'], ['friends', 'Arkadaşlar'], ['me', 'Yalnız ben']], v => aTx(s => { s.museumVis = v; }, 'Görünürlük kaydedildi'));
+aRefresh();
+</script>
+</body>
+</html>

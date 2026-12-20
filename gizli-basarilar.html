@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gizli Başarılar – Oyun Dünyası</title>
+<meta name="description" content="Şartı gizli tutulan sürpriz başarılar. İpuçlarını takip et, keşfettiğinde tam açıklama açılır.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="basari" data-b="gizli">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="basari-merkezi.html">Başarı Merkezi</a><span class="sep">›</span>Gizli Başarılar</div>
+        <h1><span class="hi">🙈</span>Gizli Başarılar</h1>
+        <p class="lead">Şartı gizli tutulan sürpriz başarılar. İpuçlarını takip et, keşfettiğinde tam açıklama açılır.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🙈</span></div>
+      </section>
+      <nav class="panel acct-nav" id="bNav" aria-label="Başarı menüsü"></nav>
+
+      <section class="panel glow" id="top" style="display:flex;align-items:center;gap:18px;flex-wrap:wrap"></section>
+      <div class="wcards" id="list"></div>
+      <div class="note">🔍 Gizli başarıların yalnız kısa bir ipucu görünür. Şart sağlandığı anda tam açıklama, ilerleme ve ödül açılır. Keşif sevenlere: <a href="hazine-avi.html" style="color:var(--cyan);font-weight:800">Hazine Avı ›</a></div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script src="assets/js/quests.js"></script>
+<script src="assets/js/achievements.js"></script>
+<script>
+function draw() {
+  const H = ACH.filter(a => a.hidden), got = H.filter(a => A.earned[a.id]).length;
+  document.getElementById('top').innerHTML = `${ringHTML(Math.round(got / H.length * 100), got + '/' + H.length, 'keşif')}<div style="flex:1;min-width:200px"><h2 style="font-size:22px">${got === H.length ? 'Tüm sırları çözdün! 🎉' : `${H.length - got} sır seni bekliyor`}</h2><p class="muted" style="font-weight:700">İpuçları kasıtlı olarak belirsizdir. Farklı oyunları, saatleri ve modları dene.</p></div>`;
+  document.getElementById('list').innerHTML = H.map(a => achCard(achState(a))).join('');
+}
+aRefresh();
+</script>
+</body>
+</html>

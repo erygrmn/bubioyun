@@ -179,10 +179,10 @@ const NAV = [
   ['yakinda.html','📅','Yakında Gelecekler','yakinda'],
   ['#','📶','Liderlik Sıralaması'],
   ['gorev-merkezi.html','✉️','Görevler','gorev'],
-  ['#','🎖️','Başarılar & Rozetler'],
+  ['basari-merkezi.html','🎖️','Başarılar & Rozetler','basari'],
   ['#','🛒','Mağaza'],
   ['dunyam.html','🗺️','Oyun Dünyam','dunya', '<span class="pill purple">Yeni</span>'],
-  ['#','👁️','Oyun Pasaportu'],
+  ['oyun-pasaportum.html','👁️','Oyun Pasaportu','pasaport'],
   ['#','🛡️','Ligler'],
   ['#','👥','Arkadaşlar','', '<span class="pill blue">12</span>'],
   ['#','🧑‍🤝‍🧑','Takımlar & Klanlar'],
@@ -213,7 +213,7 @@ const NAV = [
   ['#','👑','Şehirler Ligi'],
   ['#','🏆','Oyun Olimpiyatları'],
   ['dunya-haritasi.html','🧩','Oyun Haritası','harita'],
-  ['#','🏛️','Oyun Müzesi'],
+  ['oyun-muzem.html','🏛️','Oyun Müzesi','muze'],
   ['gorev-zincirleri.html','🎯','Görev Zinciri','zincir'],
   ['gizemli-oyun.html','🎁','Gizemli Oyun','gizemli']
 ];

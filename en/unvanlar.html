@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Player Titles – Game World</title>
+<meta name="description" content="Titles unlocked by level, achievements and tournaments. Pick one you earned to show on your profile.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="basari" data-b="unvan">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span><a href="basari-merkezi.html" data-orig="Başarı Merkezi">Achievement Center</a><span class="sep">›</span>Player Titles</div>
+        <h1><span class="hi">👑</span>Player Titles</h1>
+        <p class="lead" data-orig="Seviye, başarı ve turnuvalarla açılan unvanlar. Kazandığın bir unvanı seç, profilinde görünsün.">Titles unlocked by level, achievements and tournaments. Pick one you earned to show on your profile.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">👑</span></div>
+      </section>
+      <nav class="panel acct-nav" id="bNav" aria-label="Achievements menu"></nav>
+
+      <section class="panel glow" id="top" style="display:flex;align-items:center;gap:18px;flex-wrap:wrap"></section>
+      <div class="toolbar" style="margin-bottom:14px"><div class="seg" id="f"></div></div>
+      <div class="wcards" id="list"></div>
+      <div class="note">🔒 Only unlocked titles can be selected. Level titles unlock as you level up, special titles through achievements and tournament placings. Your level journey: <a href="kariyer.html" style="color:var(--cyan);font-weight:800" data-orig="Oyuncu Kariyeri ›">Player Career ›</a></div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/account.js"></script>
+<script src="../assets/js/world.js"></script>
+<script src="../assets/js/quests.js"></script>
+<script src="../assets/js/achievements.js"></script>
+<script>
+let f = 'all';
+function draw() {
+  const L = titleList(), own = L.filter(t => t.ok).length;
+  document.getElementById('top').innerHTML = `<span style="font-size:54px">👑</span><div style="flex:1;min-width:200px"><p class="muted" style="font-weight:700">Aktif unvanın</p><h2 style="font-size:28px" class="gold">${esc(PROFILE.title)}</h2><p class="muted" style="font-weight:700">${own}/${L.length} unvan açıldı · Seviye ${LV.level}</p></div>`;
+  const F = L.filter(t => f === 'all' || (f === 'own' ? t.ok : f === 'lock' ? !t.ok : f === 'lv' ? t.lv : !t.lv));
+  document.getElementById('list').innerHTML = F.map(t => { const on = PROFILE.title === t.n;
+    return `<div class="wcard ${on ? 'on' : t.ok ? '' : 'locked'}"><span class="ic">${t.ok ? (t.lv ? '🎖️' : '✨') : '🔒'}</span><h4>${esc(t.n)}</h4><p>${t.src}</p>
+      <div class="foot">${on ? '<span class="green" style="font-weight:800">✔ Aktif</span>' : t.ok ? `<button type="button" class="btn btn-primary btn-sm" data-t="${esc(t.n)}">👑 Seç</button>` : `<a class="btn btn-ghost btn-sm" href="${t.href}">Şarta git ›</a>`}</div></div>`; }).join('');
+}
+seg(document.getElementById('f'), f, [['all', 'Tümü'], ['own', 'Açılanlar'], ['lock', 'Kilitli'], ['lv', 'Seviye'], ['sp', 'Özel']], v => { f = v; draw(); });
+document.getElementById('list').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; const n = b.dataset.t;
+  aTx(s => { const t = titleList().find(x => x.n === n); if (!t || !t.ok) throw new Error('Bu unvan henüz açılmadı'); if (t.lv && LV.level < t.lv) throw new Error(`Seviye ${t.lv} gerekli`); saveProfile({title: n}); s.log.push({t: Date.now(), k: 'Unvan', ic: '👑', txt: `Aktif unvan: ${n}`, href: 'unvanlar.html'}); publish(s); }, `👑 Yeni unvanın: ${n}`); });
+aRefresh();
+</script>
+</body>
+</html>

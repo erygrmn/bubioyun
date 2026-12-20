@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Badge Details – Game World</title>
+<meta name="description" content="The badge's condition, your progress, its source and the earning record.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="basari" data-b="rozet">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span><a href="basari-merkezi.html" data-orig="Başarı Merkezi">Achievement Center</a><span class="sep">›</span>Badge Details</div>
+        <h1><span class="hi">🎖️</span>Badge Details</h1>
+        <p class="lead" data-orig="Rozetin kazanma şartı, ilerlemen, kaynağı ve kazanım kaydı.">The badge's condition, your progress, its source and the earning record.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🎖️</span></div>
+      </section>
+      <nav class="panel acct-nav" id="bNav" aria-label="Achievements menu"></nav>
+
+      <div id="main"></div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/account.js"></script>
+<script src="../assets/js/world.js"></script>
+<script src="../assets/js/quests.js"></script>
+<script src="../assets/js/achievements.js"></script>
+<script>
+const id = qs('id');
+function draw() {
+  const a = achById(id), el = document.getElementById('main');
+  if (!a) { el.innerHTML = '<section class="panel"><div class="empty-state"><span class="e">🔍</span>Rozet bulunamadı. <a href="basari-merkezi.html" style="color:var(--cyan)">Başarı Merkezi’ne dön</a></div></section>'; return; }
+  const S = achState(a), hide = a.hidden && !S.earned;
+  document.querySelector('.hero h1').lastChild.textContent = hide ? 'Gizli Başarı' : a.n; document.title = (hide ? 'Gizli Başarı' : a.n) + ' – Oyun Dünyası';
+  const rel = ACH.filter(x => x.cat === a.cat && x.id !== a.id).slice(0, 4);
+  el.innerHTML = `<div class="grid" style="grid-template-columns:1.4fr 1fr">
+    <div class="grid">
+      <section class="panel glow"><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+        <div style="width:110px;height:110px;border-radius:50%;display:grid;place-items:center;font-size:62px;border:4px solid ${RAR[a.r][1]};box-shadow:0 0 22px ${RAR[a.r][1]}66;background:rgba(10,8,40,.6)"><span class="${hide ? 'silh' : S.earned ? '' : 'dim'}" style="display:block">${a.ic}</span></div>
+        <div style="flex:1;min-width:180px">${rarTag(a.r)} <span class="tag">${a.cat}</span><h2 style="font-size:26px;margin-top:6px">${hide ? 'Gizli başarı' : a.n}</h2>
+          <p class="muted" style="font-weight:700">${hide ? '🔍 İpucu: ' + a.hint : a.d}</p>
+          <p style="font-weight:800;margin-top:4px">${S.earned ? '✔ ' + fmtDT(S.earned.at) + ' tarihinde kazanıldı' : '🔒 Henüz kazanılmadı'} · Oyuncuların %${achPct(a)}’i kazandı</p></div></div>
+        ${hide ? '<p class="note" style="margin-top:12px">🙈 Bu başarının tam şartı, kazanıldığında açılır. İpucunu takip edip ilgili oyunları dene.</p>' : `<div class="prog" style="margin:14px 0 6px;height:12px"><i style="width:${S.pct}%"></i></div><p style="font-weight:800">${fmt(S.c)}/${fmt(a.tgt)}</p>`}
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${S.earned && !S.claimed ? `<button type="button" class="btn btn-primary" data-ach="${a.id}">🎁 Ödülü al</button>` : ''}<a class="btn btn-orange" href="${a.href}">▶ ${S.earned ? 'İlgili sayfaya git' : 'Şarta git'}</a>${S.earned ? '<a class="btn btn-ghost" href="rozetlerim.html">🎖️ Rozetlerim</a>' : ''}</div>
+      </section>
+      <section class="panel"><div class="panel-head"><h2>📋 Kazanma Şartı</h2></div><div class="qrule">
+        <div><b>Şart</b><span>${hide ? 'Gizli' : a.d}</span></div>
+        <div><b>Koşul sürümü</b><span>v${a.v}${a.v > 1 ? ' (önceki sürümle kazananların rozeti geçerli kalır)' : ''}</span></div>
+        <div><b>Kaynak</b><span>Doğrulanmış oyun olayları · ${a.cat}</span></div>
+        <div><b>Ödül</b><span>${rwTxt(S.rw)}${a.title ? ` · 👑 “${hide ? '???' : a.title}” unvanı` : ''}</span></div>
+        <div><b>Ödül durumu</b><span>${S.claimed ? '✔ Alındı · ' + fmtDT(Q.claims[S.key].at) : S.earned ? '🎁 Alınmayı bekliyor' : 'Başarı kazanılınca açılır'}</span></div>
+      </div></section>
+      ${S.earned ? `<section class="panel"><div class="panel-head"><h2>🧾 Kazanım Kaydı</h2></div><div class="qrule"><div><b>Kayıt no</b><span>ACH-${a.id.toUpperCase()}-${String(S.earned.at).slice(-6)}</span></div><div><b>Tarih</b><span>${fmtDT(S.earned.at)}</span></div><div><b>Koşul sürümü</b><span>v${S.earned.v}</span></div><div><b>Durum</b><span>Değiştirilemez kayıt</span></div></div></section>` : ''}
+    </div>
+    <div class="grid" style="align-content:start">
+      <section class="panel"><div class="panel-head"><h2>🔗 Aynı Kategoriden</h2></div>${rel.map(x => { const s = achState(x), h = x.hidden && !s.earned; return `<a class="list-row" style="padding:6px 8px" href="rozet-detay.html?id=${x.id}"><span style="font-size:26px" class="${h ? 'silh' : s.earned ? '' : 'dim'}">${x.ic}</span><div class="grow"><b style="font-size:13px">${h ? 'Gizli başarı' : x.n}</b><p>${RAR[x.r][0]} · %${s.pct}</p></div><b class="${s.earned ? 'green' : 'muted'}" style="font-size:12.5px">${s.earned ? '✔' : '🔒'}</b></a>`; }).join('') || '<p class="muted">Başka başarı yok.</p>'}</section>
+      <section class="panel"><div class="panel-head"><h2>🧭 Bağlantılı</h2></div>
+        <a class="list-row" href="basari-merkezi.html"><span style="font-size:22px">🏅</span><div class="grow"><h4 style="font-size:14px">Başarı Merkezi</h4></div>›</a>
+        <a class="list-row" href="gorev-merkezi.html"><span style="font-size:22px">🎯</span><div class="grow"><h4 style="font-size:14px">Görev Merkezi</h4><p>Görevler de başarı olaylarını besler</p></div>›</a></section>
+    </div></div>`;
+}
+aRefresh();
+</script>
+</body>
+</html>
