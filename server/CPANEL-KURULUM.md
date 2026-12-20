@@ -42,8 +42,11 @@ E-posta Hesapları → örn. `noreply@dikkatda.com` oluştur. Sonra uygulamanın
 
 SMTP ayarlanmadan doğrulama kodu sayfada görünür (deneme modu); herkese açık kullanımdan önce mutlaka ayarla.
 
-## Güncelleme
-Yeni zip'i aynı klasöre yükleyip çıkar (üzerine yaz) ve Restart et. Üye verileri `oyun10/server/data/` içinde durur, silinmez.
+## Güncelleme (dikkatda.com'daki kurulum)
+Canlı kurulum cPanel **Git Version Control** ile `/home/dikkatda/oyun10` klasörüne, `sunucu-asama-1` dalından alındı.
+1. Git Version Control → `oyun10` → Manage → Pull or Deploy → **Update from Remote**.
+2. Setup Node.js App → `dikkatda.com/10` → **Restart**. Sunucu birkaç saniye içinde yeni kodla açılır.
+Üye verileri `oyun10/server/data/` içinde durur, güncellemede silinmez.
 
 ## Sorun olursa
 Uygulama sayfasında hata görünürse `oyun10/stderr.log` dosyasının içeriğini gönder.
