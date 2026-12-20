@@ -33,7 +33,10 @@ function createApp(opts = {}) {
   const dev = opts.dev !== false;        // yerel modda doğrulama kodu/bağlantısı yanıtta da döner (test kolaylığı)
   const log = opts.log || console.log;
   const sendMail = opts.sendMail || L.makeMailer(path.join(dataDir, 'epostalar'), log);
-  const secureCookie = !!opts.secureCookie;
+  const publicUrl = (opts.publicUrl || '').replace(/\/+$/, '');            // ör. https://www.dikkatda.com/10
+  const basePath = (opts.basePath ?? (publicUrl ? new URL(publicUrl).pathname : '')).replace(/\/+$/, '');   // ör. /10
+  const secureCookie = opts.secureCookie ?? publicUrl.startsWith('https:');
+  const trustProxy = !!opts.trustProxy;                               // bir ters vekil (cPanel/Passenger, Nginx) arkasında
 
   const q = sql => { const s = db.prepare(sql); return s; };
   const S = {
@@ -76,16 +79,16 @@ function createApp(opts = {}) {
   sweep(); const sweeper = setInterval(sweep, HOUR); sweeper.unref();
 
   /* ---------- İstek yardımcıları ---------- */
-  const ipOf = req => (req.socket.remoteAddress || '').replace(/^::ffff:/, '');
+  const ipOf = req => ((trustProxy && String(req.headers['x-forwarded-for'] || '').split(',')[0].trim()) || req.socket.remoteAddress || '').replace(/^::ffff:/, '');
   function cookies(req) {
     const out = {}; for (const part of String(req.headers.cookie || '').split(';')) {
       const i = part.indexOf('='); if (i > 0) out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim());
     } return out;
   }
   function sessionCookie(tok, persistent) {
-    return `${COOKIE}=${tok}; Path=/; HttpOnly; SameSite=Lax${secureCookie ? '; Secure' : ''}${persistent ? `; Max-Age=${SESSION_LONG / 1000}` : ''}`;
+    return `${COOKIE}=${tok}; Path=${basePath || '/'}; HttpOnly; SameSite=Lax${secureCookie ? '; Secure' : ''}${persistent ? `; Max-Age=${SESSION_LONG / 1000}` : ''}`;
   }
-  const clearCookie = () => `${COOKIE}=; Path=/; HttpOnly; SameSite=Lax${secureCookie ? '; Secure' : ''}; Max-Age=0`;
+  const clearCookie = () => `${COOKIE}=; Path=${basePath || '/'}; HttpOnly; SameSite=Lax${secureCookie ? '; Secure' : ''}; Max-Age=0`;
   function readBody(req, limit = 4 * 1024 * 1024) {
     return new Promise((ok, no) => {
       let size = 0; const chunks = [];
@@ -247,8 +250,8 @@ function createApp(opts = {}) {
     // Hesabın var olup olmadığı yanıttan anlaşılmaz
     if (!u || u.status !== 'active') return { ok: true };
     const t = L.token(); S.resetIns.run(L.sha256(t), u.id, Date.now() + RESET_TTL);
-    const host = req.headers.host || 'localhost';
-    const link = `http://${host}/sifremi-unuttum.html?token=${t}`;
+    const site = publicUrl || `${trustProxy && req.headers['x-forwarded-proto'] === 'https' ? 'https' : 'http'}://${req.headers.host || 'localhost'}${basePath}`;
+    const link = `${site}/sifremi-unuttum.html?token=${t}`;
     sendMail(u.email, 'Oyun Dünyası şifre sıfırlama', `Merhaba ${u.name}, şifreni sıfırlamak için bu bağlantıyı aç (30 dakika geçerli, tek kullanımlık):\n${link}\nBu isteği sen yapmadıysan bu e-postayı yok sayabilirsin; şifren değişmez.`);
     return { ok: true, ...(dev ? { devLink: `sifremi-unuttum.html?token=${t}` } : {}) };
   });
@@ -344,7 +347,7 @@ function createApp(opts = {}) {
     if (!file.startsWith(root)) return notFound(res);
     fs.stat(file, (e, st) => {
       if (!e && st.isDirectory()) {
-        if (!url.pathname.endsWith('/')) { res.writeHead(301, { Location: url.pathname + '/' + url.search }); return res.end(); }
+        if (!url.pathname.endsWith('/')) { res.writeHead(301, { Location: basePath + url.pathname + '/' + url.search }); return res.end(); }
         file = path.join(file, 'index.html');
         return fs.stat(file, (e2, st2) => (e2 || !st2.isFile() ? notFound(res) : stream(file, st2)));
       }
@@ -377,6 +380,8 @@ function createApp(opts = {}) {
     res.setHeader('Referrer-Policy', 'same-origin');
     res.setHeader('X-Frame-Options', 'SAMEORIGIN');
     const url = new URL(req.url, 'http://yerel');
+    // Alt klasörde yayın (ör. /10): önek varsa atılır (bazı barındırmalar zaten atarak iletir)
+    if (basePath && (url.pathname === basePath || url.pathname.startsWith(basePath + '/'))) url.pathname = url.pathname.slice(basePath.length) || '/';
     if (!url.pathname.startsWith('/api/')) {
       if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'İzin verilmeyen yöntem');
       return serveStatic(req, res, url);
@@ -388,7 +393,8 @@ function createApp(opts = {}) {
       if (req.method !== 'GET') {
         // Başka sitelerden gelen istekleri (CSRF) reddet
         const origin = req.headers.origin;
-        if (origin && origin !== 'null' && new URL(origin).host !== req.headers.host) fail(403, 'kaynak', 'İzin verilmeyen kaynak.');
+        const host = (trustProxy && req.headers['x-forwarded-host']) || req.headers.host;
+        if (origin && origin !== 'null' && new URL(origin).host !== host) fail(403, 'kaynak', 'İzin verilmeyen kaynak.');
         if (!/^application\/json\b/i.test(req.headers['content-type'] || '') && req.headers['content-length'] !== '0' && req.headers['content-length'])
           fail(415, 'tur', 'İstek JSON olmalı.');
         body = await readBody(req);

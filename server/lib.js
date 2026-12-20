@@ -87,7 +87,59 @@ function makeMailer(dir, log = console.log) {
   };
 }
 
+/* ---- Gerçek e-posta: SMTP (ör. cPanel'deki bir e-posta hesabı). Ek paket gerektirmez. ----
+   Ayarlar: SMTP_HOST, SMTP_PORT (465 = SSL, 587 = STARTTLS), SMTP_USER, SMTP_PASS, MAIL_FROM */
+const net = require('node:net');
+const tls = require('node:tls');
+function smtpSend(cfg, to, subject, text) {
+  return new Promise((resolve, reject) => {
+    const port = +cfg.port || 465, implicit = cfg.secure ?? port === 465;
+    let sock = implicit ? tls.connect({ host: cfg.host, port, servername: cfg.host, ...(cfg.tls || {}) }) : net.connect({ host: cfg.host, port });
+    sock.setTimeout(20000, () => { sock.destroy(); reject(new Error('SMTP zaman aşımı')); });
+    let buf = '', waiter = null;
+    const onData = d => { buf += d.toString('utf8'); const lines = buf.split('\r\n'); const last = lines[lines.length - 2];
+      if (last && /^\d{3} /.test(last) && waiter) { const w = waiter; waiter = null; const all = buf; buf = ''; w(all, +last.slice(0, 3)); } };
+    const attach = s => { s.on('data', onData); s.on('error', reject); };
+    attach(sock);
+    const expect = (code) => new Promise((ok, no) => { waiter = (all, c) => (String(c)[0] === String(code)[0] ? ok(all) : no(new Error('SMTP: ' + all.trim()))); });
+    const cmd = (line, code) => { const p = expect(code); sock.write(line + '\r\n'); return p; };
+    const b64 = v => Buffer.from(v, 'utf8').toString('base64');
+    const from = cfg.from || cfg.user;
+    const addr = v => (String(v).match(/<([^>]+)>/) || [, v])[1];
+    (async () => {
+      await expect(220);
+      await cmd('EHLO oyun-dunyasi', 250);
+      if (!implicit) {
+        await cmd('STARTTLS', 220);
+        sock.removeListener('data', onData);
+        sock = tls.connect({ socket: sock, servername: cfg.host, ...(cfg.tls || {}) }); attach(sock);
+        await new Promise(ok => sock.once('secureConnect', ok));
+        await cmd('EHLO oyun-dunyasi', 250);
+      }
+      await cmd('AUTH LOGIN', 334); await cmd(b64(cfg.user), 334); await cmd(b64(cfg.pass), 235);
+      await cmd(`MAIL FROM:<${addr(from)}>`, 250);
+      await cmd(`RCPT TO:<${addr(to)}>`, 250);
+      await cmd('DATA', 354);
+      const body = [
+        `From: =?UTF-8?B?${b64('Oyun Dünyası')}?= <${addr(from)}>`, `To: <${addr(to)}>`, `Subject: =?UTF-8?B?${b64(subject)}?=`,
+        `Date: ${new Date().toUTCString()}`, `Message-ID: <${crypto.randomBytes(12).toString('hex')}@${addr(from).split('@')[1] || 'localhost'}>`,
+        'MIME-Version: 1.0', 'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: base64', '',
+        b64(text).replace(/.{76}/g, '$&\r\n'),
+      ].join('\r\n');
+      await cmd(body + '\r\n.', 250);
+      await cmd('QUIT', 221).catch(() => {});
+      sock.end(); resolve();
+    })().catch(e => { try { sock.destroy(); } catch {} reject(e); });
+  });
+}
+function makeSmtpMailer(cfg, log = console.log) {
+  return function sendMail(to, subject, text) {
+    smtpSend(cfg, to, subject, text).then(() => log(`📧 E-posta gönderildi → ${mask(to)} (${subject})`), e => log(`⚠️ E-posta gönderilemedi → ${mask(to)}: ${e.message}`));
+  };
+}
+
 module.exports = {
+  smtpSend, makeSmtpMailer,
   hashPassword, verifyPassword, dummyVerify, token, sha256, code6,
   NAME_RE, EMAIL_RE, RESERVED, lowerTr, emailKey, strength, passwordProblem, ageOn, validBirth, mask, maskIp,
   rateLimit, rateCount, rateReset, makeMailer,

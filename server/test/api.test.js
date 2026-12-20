@@ -76,3 +76,18 @@ test('çocuk hesabı kodu veliye gider; sayfalar ve gizli klasörler', async () 
   p = await fetch(base + '/.git/config'); assert.equal(p.status, 404);
   p = await fetch(base + '/api/cikis', { method: 'POST', headers: { Origin: 'http://kotu.site', 'Content-Type': 'application/json' }, body: '{}' }); assert.equal(p.status, 403);
 });
+
+test('alt klasörde yayın (SITE_ADRESI=https://ornek.com/10)', async () => {
+  const { server: s2 } = createApp({ dbFile: ':memory:', dataDir: dir, dev: true, log: () => {}, sendMail: () => {}, publicUrl: 'https://ornek.com/10', trustProxy: true });
+  await new Promise(ok => s2.listen(0, '127.0.0.1', ok)); const b = `http://127.0.0.1:${s2.address().port}`;
+  try {
+    assert.equal((await fetch(b + '/10/giris.html')).status, 200);
+    assert.equal((await fetch(b + '/giris.html')).status, 200);           // önek atılarak iletilirse de çalışır
+    assert.equal((await fetch(b + '/10/api/durum')).status, 200);
+    const r = await fetch(b + '/10/en', { redirect: 'manual' }); assert.equal(r.headers.get('location'), '/10/en/');
+    let x = await fetch(b + '/10/api/kayit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...REG, ad: 'Alt_klasor', eposta: 'alt@ornek.com' }) });
+    const code = (await x.json()).kod.devCode;
+    x = await fetch(b + '/10/api/dogrula', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://ornek.com', 'X-Forwarded-Host': 'ornek.com' }, body: JSON.stringify({ eposta: 'alt@ornek.com', kod: code }) });
+    assert.equal(x.status, 200); assert.match(x.headers.get('set-cookie'), /Path=\/10; HttpOnly; SameSite=Lax; Secure/);
+  } finally { s2.close(); }
+});

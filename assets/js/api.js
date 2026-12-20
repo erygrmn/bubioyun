@@ -11,11 +11,14 @@ const OD = (() => {
   const local = k => k === 'session' || k.startsWith('__od');      // cihaza özel, eşitlenmeyen anahtarlar
   const readSession = () => { try { return JSON.parse(localStorage.getItem('session') || sessionStorage.getItem('session') || 'null'); } catch { return null; } };
   const isMember = () => !!(readSession() || {}).srv;
+  // API adresi bu dosyanın konumundan bulunur; site alt klasörde (ör. alanadi.com/10/) yayınlansa da çalışır
+  const API = (() => { try { return new URL('../../', document.currentScript.src).pathname; } catch { return '/'; } })();
+  const url = p => API + String(p).replace(/^\//, '');
   const root = () => (document.documentElement.lang === 'en' && /\/en\/[^/]*$/.test(location.pathname) ? '../' : '');
 
   async function call(path, body, method, keepalive) {
     try {
-      const r = await fetch(path, {
+      const r = await fetch(url(path), {
         method: method || (body ? 'POST' : 'GET'), credentials: 'same-origin', cache: 'no-store', keepalive: !!keepalive,
         headers: body ? {'Content-Type': 'application/json'} : {}, body: body ? JSON.stringify(body) : undefined,
       });
@@ -26,7 +29,7 @@ const OD = (() => {
   let avail = null;
   function available() {
     if (location.protocol === 'file:') return Promise.resolve(false);
-    return avail || (avail = fetch('/api/durum', {cache: 'no-store'})
+    return avail || (avail = fetch(url('/api/durum'), {cache: 'no-store'})
       .then(r => r.ok && /json/.test(r.headers.get('content-type') || ''))
       .catch(() => false));
   }
