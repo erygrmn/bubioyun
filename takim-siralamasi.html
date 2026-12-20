@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Takım Sıralaması – Oyun Dünyası</title>
+<meta name="description" content="Takımların (klanların) sezon puanı, üye sayısı ve sırası. Takım puanı en iyi 20 üyenin katkısından oluşur.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="lider" data-ln="takim">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="genel-liderlik.html">Liderlik</a><span class="sep">›</span>Takım Sıralaması</div>
+        <h1><span class="hi">🛡️</span>Takım Sıralaması</h1>
+        <p class="lead">Takımların (klanların) sezon puanı, üye sayısı ve sırası. Takım puanı en iyi 20 üyenin katkısından oluşur.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🛡️</span></div>
+      </section>
+      <nav class="panel acct-nav" id="lNav" aria-label="Liderlik menüsü"></nav>
+
+      <section class="panel"><div class="toolbar"><div class="seg" id="per"></div><span class="tag" id="st"></span></div></section>
+      <div class="grid cols-4" id="stats"></div>
+      <div class="grid" style="grid-template-columns:1.5fr 1fr;gap:18px;align-items:start">
+        <section class="panel glow"><div class="panel-head"><h2>🛡️ Takımlar</h2><span class="more" id="cnt"></span></div><div id="tbl"></div></section>
+        <section class="panel"><div class="panel-head"><h2 id="th"></h2></div><div id="team"></div></section>
+      </div>
+      <div class="note">⚖️ Katkı kuralı: takım puanına en iyi 20 üyenin puanı sayılır ve bir üyenin katkısı haftada en fazla 5.000 puanla sınırlıdır. Böylece tek bir oyuncu takımı taşıyamaz.</div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script src="assets/js/quests.js"></script>
+<script src="assets/js/leaders.js"></script>
+<script>
+let off = 0, sel = MY_CLAN;
+function draw() {
+  const C = clanBoard(off), mine = C.L.find(c => c.c === MY_CLAN), t = C.L.find(c => c.c === sel) || mine;
+  document.getElementById('st').textContent = C.closed ? '🔒 Sezon kapandı' : `⏳ Kapanışa ${qLeft(C.to - Date.now())}`;
+  document.getElementById('stats').innerHTML = statsHTML([['🛡️', MY_CLAN, 'Takımın'], ['🏆', '#' + mine.rank, 'Takım sırası'], ['⭐', fmt(mine.pts), 'Takım puanı'], ['👥', `${mine.n}/${mine.max}`, 'Üye']]);
+  document.getElementById('cnt').textContent = `Sezon ${seasonOf(C.from).no} · ${C.L.length} takım`;
+  document.getElementById('tbl').innerHTML = `<div class="tbl-wrap"><table class="table"><thead><tr><th>#</th><th>Takım</th><th>Üye</th><th>Puan</th><th></th></tr></thead><tbody>${C.L.map(c => `<tr class="${c.c === MY_CLAN ? 'me' : ''}"><td><b>${medal(c.rank)}</b></td><td>${c.ic} <b>${esc(c.c)}</b></td><td>${c.n}/${c.max}</td><td><b>${fmt(c.pts)}</b></td><td><button type="button" class="btn btn-ghost btn-sm" data-t="${esc(c.c)}">👁️</button></td></tr>`).join('')}</tbody></table></div>`;
+  document.getElementById('th').textContent = `${t.ic} ${t.c}`;
+  const M = t.members.slice(0, 20), myRow = board('s', off).rows.find(x => x.me);
+  document.getElementById('team').innerHTML = `<div class="kv-list"><div><span>🏆 Sıra</span><b>#${t.rank}</b></div><div><span>⭐ Puan</span><b>${fmt(t.pts)}</b></div><div><span>👥 Üye</span><b>${t.n}/${t.max}</b></div></div>
+    <h4 style="margin:12px 0 6px">En çok katkı verenler</h4>${(t.c === MY_CLAN && myRow ? [myRow].concat(M.filter(x => !x.me)).sort((a, b) => b.pts - a.pts).slice(0, 8) : M.slice(0, 8)).map(x => `<div class="list-row ${x.me ? 'me' : ''}"><span style="font-size:20px">${lAv(x.n)}</span><b class="grow">${esc(x.n)}${x.me ? ' (sen)' : ''}</b><span>${fmt(x.pts)}</span></div>`).join('') || '<p class="muted">Bu dönemde katkı yok.</p>'}
+    <button type="button" class="btn btn-ghost btn-block" style="margin-top:10px" id="tp">🛡️ Takım profili</button>`;
+  document.getElementById('tp').onclick = () => toast('🛡️ Takım profili sayfası yakında geliyor.');
+}
+seg(document.getElementById('per'), '0', [['0', 'Bu sezon'], ['1', 'Geçen sezon']], v => { off = +v; draw(); });
+document.getElementById('tbl').onclick = e => { const b = e.target.closest('[data-t]'); if (b) { sel = b.dataset.t; draw(); } };
+lRefresh();
+</script>
+</body>
+</html>

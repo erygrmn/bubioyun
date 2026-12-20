@@ -59,7 +59,7 @@ function draw() {
     || `<div class="empty-state"><span class="e">🎮</span>Bugün ${g.n} oynamadın. Oyna, sonuç ekranından sonra skorun burada görünecek.</div>`;
   const rows = C.board.concat(best ? [{n: PROFILE.name || 'ShadowTR', score: best, me: true}] : []).sort((a, b) => b.score - a.score);
   const myRank = rows.findIndex(r => r.me) + 1;
-  document.getElementById('lbl').innerHTML = soon('114', 'Günlük liderlik');
+  document.getElementById('lbl').innerHTML = `<a href="gunluk-liderlik.html" style="color:var(--cyan);font-weight:800">Günlük liderlik ›</a>`;
   document.getElementById('board').innerHTML = rows.slice(0, 8).map((r, i) => `<div class="lb-row ${r.me ? 'me' : ''}"><span class="rank ${i < 3 ? 'r' + (i + 1) : ''}">${i + 1}</span><span class="avatar sm">${r.me ? '🧑' : '👤'}</span><span class="nm">${esc(r.n)}</span>${fmt(r.score)}</div>`).join('')
     + (myRank > 8 ? `<div class="lb-row me"><span class="rank">${myRank}</span><span class="avatar sm">🧑</span><span class="nm">${esc(PROFILE.name || 'ShadowTR')}</span>${fmt(best)}</div>` : '');
   const kP = 'gunun:' + C.k + ':katilim', kT = 'gunun:' + C.k + ':hedef';

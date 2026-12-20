@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Overall Leaderboard – Game World</title>
+<meta name="description" content="The platform's overall ranking: total experience points, player cards and your place.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="lider" data-ln="genel">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span>Leaderboards</div>
+        <h1><span class="hi">🏆</span>Overall Leaderboard</h1>
+        <p class="lead" data-orig="Platformun genel sıralaması: toplam deneyim puanı, oyuncu kartları ve senin yerin.">The platform's overall ranking: total experience points, player cards and your place.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🏆</span></div>
+      </section>
+      <nav class="panel acct-nav" id="lNav" aria-label="Leaderboard menu"></nav>
+
+      <div class="grid cols-4" id="stats"></div>
+      <div class="grid" style="grid-template-columns:1.6fr 1fr;gap:18px;align-items:start">
+        <section class="panel glow"><div class="panel-head"><h2 data-orig="🏆 Genel Sıralama">🏆 Overall Ranking</h2><input class="input" id="q" style="width:200px" placeholder="Search players…" aria-label="Search players"></div><div id="tbl"></div></section>
+        <div>
+          <section class="panel"><div class="panel-head"><h2 data-orig="🪪 Oyuncu Kartı">🪪 Player Card</h2></div><div id="card"></div></section>
+          <section class="panel"><div class="panel-head"><h2 data-orig="🧭 Diğer Sıralamalar">🧭 Other Rankings</h2></div><div class="chips" id="links"></div></section>
+        </div>
+      </div>
+      <div class="note" data-orig="⚖️ Genel sıralama yalnız geçerli puanları kullanır: hile incelemesinde iptal edilen skorlar düşülür. Eşit puanda o puana önce ulaşan oyuncu öne geçer.">⚖️ The overall ranking uses valid points only: scores voided in cheat review are removed. On a tie, the player who reached the score first ranks higher.</div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/account.js"></script>
+<script src="../assets/js/world.js"></script>
+<script src="../assets/js/quests.js"></script>
+<script src="../assets/js/leaders.js"></script>
+<script>
+let sel = qs('u') || PROFILE.name;
+function draw() {
+  const G = general(), me = G.find(x => x.me), q = document.getElementById('q').value.trim().toLocaleLowerCase('tr');
+  document.getElementById('stats').innerHTML = statsHTML([['🏆', '#' + me.rank, 'Genel sıran'], ['⚡', fmt(PROFILE.xp), 'Toplam XP'], ['📊', '%' + pctTop(me.rank, G.length), 'Dilimindesin'], ['👥', fmt(G.length), 'Sıralamadaki oyuncu']]);
+  const rows = q ? G.filter(x => x.n.toLocaleLowerCase('tr').includes(q)) : G;
+  document.getElementById('tbl').innerHTML = lbTable(rows, [['Oyuncu', x => nameCell(x, {clan: true})], ['Lig', x => x.me ? `${tierIc(leagueState().league)} ${leagueState().league}` : `${tierIc(simLeague(x.p))} ${simLeague(x.p)}`], ['XP', x => `<b>${fmt(x.pts)}</b>`], ['', x => `<button type="button" class="btn btn-ghost btn-sm" data-u="${esc(x.n)}">🪪</button>`]], q ? 50 : 25);
+  const x = G.find(r => r.n === sel) || me, p = x.p, lg = x.me ? leagueState().league : simLeague(p);
+  document.getElementById('card').innerHTML = `<div style="display:flex;gap:12px;align-items:center"><span style="font-size:52px">${lAv(x.n)}</span><div class="grow"><h3>${esc(x.n)}</h3><p>${p.hideGeo ? '🔒 Konum gizli' : flagOf(p.country) + ' ' + p.country + (p.city ? ' · ' + p.city : '')}</p></div></div>
+    <div class="kv-list" style="margin-top:10px"><div><span>🏆 Genel sıra</span><b>#${x.rank}</b></div><div><span>⚡ XP</span><b>${fmt(x.pts)}</b></div><div><span>🛡️ Lig</span><b>${tierIc(lg)} ${lg}</b></div><div><span>👥 Takım</span><b>${p.clan ? esc(p.clan) : '—'}</b></div><div><span>📅 Katılım</span><b>${fmtD(p.at)}</b></div></div>
+    <div style="display:flex;gap:8px;margin-top:10px">${x.me ? '<a class="btn btn-ghost btn-sm" href="kariyer.html">📈 Kariyerim</a>' : `<a class="btn btn-primary btn-sm" href="profil.html?u=${encodeURIComponent(x.n)}">👤 Profili aç</a><a class="btn btn-ghost btn-sm" href="oyun-duellosu.html?u=${encodeURIComponent(x.n)}">⚔️ Düello</a>`}</div>`;
+  document.getElementById('links').innerHTML = LNAV.flatMap(g => g[2]).filter(l => l[2] !== 'genel').map(l => `<a class="chip sm" href="${l[0]}">${l[1]}</a>`).join('');
+}
+document.getElementById('q').oninput = draw;
+document.getElementById('tbl').onclick = e => { const b = e.target.closest('[data-u]'); if (b) { sel = b.dataset.u; draw(); } };
+lRefresh();
+</script>
+</body>
+</html>

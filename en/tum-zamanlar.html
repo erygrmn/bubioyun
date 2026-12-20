@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All-Time Leaders – Game World</title>
+<meta name="description" content="Historic records and all-time points. Version changes and cheat corrections are recorded.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="lider" data-ln="tum">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span><a href="genel-liderlik.html" data-orig="Liderlik">Leaderboards</a><span class="sep">›</span>All-Time Leaders</div>
+        <h1><span class="hi">🏛️</span>All-Time Leaders</h1>
+        <p class="lead" data-orig="Tarihsel rekorlar ve tüm zamanlar puanı. Sürüm değişiklikleri ve hile düzeltmeleri kayda işlenir.">Historic records and all-time points. Version changes and cheat corrections are recorded.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🏛️</span></div>
+      </section>
+      <nav class="panel acct-nav" id="lNav" aria-label="Leaderboard menu"></nav>
+
+      <section class="panel"><div class="toolbar"><select class="select" id="cat" style="width:auto" aria-label="Category"></select><select class="select" id="sort" style="width:auto" aria-label="Sort"><option value="new" data-orig="En yeni rekor">Newest record</option><option value="old" data-orig="En eski rekor">Oldest record</option><option value="name" data-orig="Oyun adı">Game name</option></select><label class="check"><input type="checkbox" id="fix"> Show corrections</label></div></section>
+      <div class="grid" style="grid-template-columns:1.5fr 1fr;gap:18px;align-items:start">
+        <section class="panel glow"><div class="panel-head"><h2 data-orig="📜 Oyun Rekorları">📜 Game Records</h2><span class="more" id="cnt"></span></div><div id="recs"></div></section>
+        <section class="panel"><div class="panel-head"><h2 data-orig="👑 Tüm Zamanlar Puanı">👑 All-Time Points</h2></div><div id="all"></div></section>
+      </div>
+      <div class="note">🛠️ If a game's scoring changes in a new version, old records are archived as "previous version". Records invalidated in cheat review are removed and the next valid score becomes the record. Your own records: <a href="rekorlarim.html" style="color:var(--cyan);font-weight:800" data-orig="Kişisel Rekorlarım ›">My Personal Records ›</a></div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/account.js"></script>
+<script src="../assets/js/world.js"></script>
+<script src="../assets/js/quests.js"></script>
+<script src="../assets/js/leaders.js"></script>
+<script>
+const CATS = [...new Set(GAMES.map(g => g.g))];
+document.getElementById('cat').innerHTML = '<option value="">Tüm kategoriler</option>' + CATS.map(c => `<option>${c}</option>`).join('');
+function rec(g) {
+  const B = gameBoard(g.id, 0), top = B.rows.filter(x => x.ver === '2.' + (g.id % 5) + '.0'), r = lRng('fix' + g.id);
+  const fix = r() < .18 && top[1] ? {by: top[0], why: 'Hile incelemesinde geçersiz sayıldı'} : null, cur = fix ? top[1] : top[0];
+  const old = B.rows.find(x => x.ver !== '2.' + (g.id % 5) + '.0');
+  return {g, timed: B.timed, cur, fix, old};
+}
+function draw() {
+  const c = document.getElementById('cat').value, s = document.getElementById('sort').value, fx = document.getElementById('fix').checked;
+  let L = GAMES.filter(g => !c || g.g === c).map(rec).filter(x => x.cur);
+  L.sort((a, b) => s === 'name' ? a.g.n.localeCompare(b.g.n, 'tr') : s === 'old' ? a.cur.at - b.cur.at : b.cur.at - a.cur.at);
+  document.getElementById('cnt').textContent = `${L.length} rekor`;
+  document.getElementById('recs').innerHTML = L.map(x => `<div class="list-row"><div class="thumb-sm" style="background:${genre(x.g).bg}">${x.g.e}</div><div class="grow"><h4><a href="oyun-liderligi.html?g=${x.g.id}">${x.g.n}</a></h4><p>👑 ${nameCell(x.cur, {city: false})} · <b>${valTxt(x.cur.val, x.timed)}</b> · ${fmtD(x.cur.at)} · sürüm ${x.cur.ver}</p>
+    ${fx && x.fix ? `<p class="red" style="font-weight:700">🛠️ Kaldırıldı: ${esc(x.fix.by.n)} · ${valTxt(x.fix.by.val, x.timed)} · ${x.fix.why}</p>` : ''}${fx && x.old ? `<p class="muted" style="font-weight:700">🗄️ Önceki sürüm (${x.old.ver}) rekoru: ${esc(x.old.n)} · ${valTxt(x.old.val, x.timed)}</p>` : ''}</div>${x.cur.me ? '<span class="tag">⭐ Senin</span>' : ''}</div>`).join('') || '<div class="empty-state"><span class="e">🔍</span>Bu filtrede rekor yok.</div>';
+  const G = general();
+  document.getElementById('all').innerHTML = lbTable(G, [['Oyuncu', x => nameCell(x, {city: false})], ['Puan', x => `<b>${fmt(x.pts)}</b>`]], 15);
+}
+['cat', 'sort', 'fix'].forEach(id => document.getElementById(id).onchange = draw);
+lRefresh();
+</script>
+</body>
+</html>

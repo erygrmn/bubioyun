@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>City League – Game World</title>
+<meta name="description" content="City teams compete all season. Pick your city and earn points for it as you play.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="lider" data-ln="sehir">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span><a href="genel-liderlik.html" data-orig="Liderlik">Leaderboards</a><span class="sep">›</span>League of Cities</div>
+        <h1><span class="hi">🏙️</span>League of Cities</h1>
+        <p class="lead" data-orig="Şehir takımları sezon boyunca yarışır. Şehrini seç, oynadıkça şehrine puan kazandır.">City teams compete all season. Pick your city and earn points for it as you play.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🏙️</span></div>
+      </section>
+      <nav class="panel acct-nav" id="lNav" aria-label="Leaderboard menu"></nav>
+
+      <div class="grid cols-4" id="stats"></div>
+      <div class="grid" style="grid-template-columns:1.5fr 1fr;gap:18px;align-items:start">
+        <section class="panel glow"><div class="panel-head"><h2 data-orig="🏙️ Sezon Tablosu">🏙️ Season Table</h2><span class="more" id="cnt"></span></div><div id="tbl"></div></section>
+        <div>
+          <section class="panel"><div class="panel-head"><h2 data-orig="📍 Şehrim">📍 My City</h2></div><div id="mine"></div></section>
+          <section class="panel"><div class="panel-head"><h2 data-orig="📜 Kurallar">📜 Rules</h2></div><ul class="check-list"><li data-orig="Şehir puanı = şehrin en iyi 30 oyuncusunun sezon puanı">City points = season points of the city's top 30 players</li><li data-orig="Şehrini 30 günde bir değiştirebilirsin">You can change your city once every 30 days</li><li data-orig="Şehir değiştirdiğinde bu sezonki puanın yeni şehrine sayılır">If you change city, this season's points count for the new city</li><li data-orig="Kesin konum istenmez; şehri sen seçersin">No precise location is requested; you pick the city</li></ul></section>
+        </div>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/account.js"></script>
+<script src="../assets/js/world.js"></script>
+<script src="../assets/js/quests.js"></script>
+<script src="../assets/js/leaders.js"></script>
+<script>
+function draw() {
+  const C = cityBoard(0), mine = C.L.find(c => c.c === LB.city), meRow = C.B.rows.find(x => x.me), wait = LB.cityAt && LB.city ? LB.cityAt + 30 * DAY - Date.now() : 0;
+  document.getElementById('stats').innerHTML = statsHTML([['🏙️', LB.city || '—', 'Şehrin'], ['🏆', mine ? '#' + mine.rank : '—', 'Şehrinin sırası'], ['⭐', meRow && LB.city ? fmt(meRow.pts) : '—', 'Senin katkın'], ['⏳', qLeft(C.to - Date.now()), 'Sezon sonuna']]);
+  document.getElementById('cnt').textContent = `Sezon ${seasonOf(C.from).no} · ${C.L.length} şehir`;
+  document.getElementById('tbl').innerHTML = `<div class="tbl-wrap"><table class="table"><thead><tr><th>#</th><th>Şehir</th><th>Oyuncu</th><th>Şehrin yıldızı</th><th>Puan</th></tr></thead><tbody>${C.L.map(c => `<tr class="${c.c === LB.city ? 'me' : ''}"><td><b>${medal(c.rank)}</b></td><td><a href="sehir-detay.html?c=${encodeURIComponent(c.c)}">${c.c}</a></td><td>${fmt(c.n)}</td><td>${c.top ? lAv(c.top.n) + ' ' + esc(c.top.n) : '—'}</td><td><b>${fmt(c.pts)}</b></td></tr>`).join('')}</tbody></table></div>`;
+  document.getElementById('mine').innerHTML = (LB.city ? `<div class="big-stat"><span class="ic">📍</span><div><b>${LB.city}</b><small>${mine ? mine.rank + '. sırada · ' + fmt(mine.n) + ' oyuncu' : ''}</small></div></div>` : '<div class="empty-state"><span class="e">📍</span>Henüz bir şehir takımına katılmadın.</div>')
+    + `<label class="field" style="margin-top:10px"><span style="font-weight:800">${LB.city ? 'Şehrini değiştir' : 'Şehrini seç'}</span><select class="select" id="pick">${LCITIES.map(c => `<option ${c === LB.city ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
+       <button type="button" class="btn btn-primary btn-block" id="join" ${wait > 0 ? 'disabled' : ''}>${LB.city ? '🔁 Şehrimi değiştir' : '✅ Şehir takımına katıl'}</button>
+       ${wait > 0 ? `<p class="muted" style="font-weight:700;margin-top:6px">Bir sonraki değişiklik ${qLeft(wait)} sonra.</p>` : ''}${LB.city ? `<a class="btn btn-ghost btn-block" style="margin-top:8px" href="sehir-detay.html?c=${encodeURIComponent(LB.city)}">🏙️ Şehir sayfası</a>` : ''}`;
+  document.getElementById('join').onclick = () => { const c = document.getElementById('pick').value; if (c === LB.city) return toast('Zaten bu şehrin takımındasın.');
+    lTx(s => { if (s.city && s.cityAt + 30 * DAY > Date.now()) throw new Error('Şehrini 30 günde bir değiştirebilirsin.'); s.city = c; s.cityAt = Date.now(); }, `📍 ${c} takımına katıldın.`); };
+}
+lRefresh();
+</script>
+</body>
+</html>

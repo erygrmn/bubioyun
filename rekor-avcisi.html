@@ -62,7 +62,7 @@ document.getElementById('list').addEventListener('click', e => {
   if (w) { const r = RECORDS.find(x => x.g === +w.dataset.win);
     qGive('rekor:' + r.g + ':' + Q.rh[r.g].at, {n: 'Rekor avı: ' + byId(r.g).n, ic: '🎯', type: 'Meydan okuma', rw: rwOf(r), href: 'rekor-avcisi.html'}, s => { if (!hunt(r).ev) throw new Error('Hedef rekor henüz geçilmedi'); s.rh[r.g].claimed = Date.now(); }); }
 });
-document.getElementById('lk').innerHTML = soon('118', 'Oyun bazlı liderlik');
+document.getElementById('lk').innerHTML = `<a href="oyun-liderligi.html" style="color:var(--cyan);font-weight:800">Oyun bazlı liderlik ›</a>`;
 qRefresh();
 </script>
 </body>

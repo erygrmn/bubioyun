@@ -2353,3 +2353,419 @@ Eskişehir	Eskisehir
 kayıtlı olduğun:	you're registered for:
 🛡️ Aile grubu kurmak için önce bir ebeveyn PIN’i belirlemelisin.	🛡️ To create a family group, first set a parental PIN.
 {0}. sıra (geçici)	#{0} (provisional)
+# Liderlik ve lig (113–131)
+) göre sezon sonu ödülün:	) your end-of-season reward is:
+200 LP ile yükselme	Promotion at 200 LP
+200 LP → Efsane	200 LP → Legend
+30+ aktif oyuncu	30+ active players
+<p class="muted">Bu dönemde katkı yok.</p>	<p class="muted">No contributions this period.</p>
+<span class="muted">sayılmıyor</span>	<span class="muted">not counted</span>
+<span class="tag">📍 Şehrin</span>	<span class="tag">📍 Your city</span>
+Arkadaş Sıralaması	Friends Ranking
+Arkadaş Sıralaması – Oyun Dünyası	Friends Ranking – Game World
+Arkadaşlarınla sıralamanı karşılaştır, birini seç ve düello gönder. Engellediğin kişiler listede yer almaz.	Compare your ranking with your friends, pick one and send a duel. People you blocked are not listed.
+Ay kapanınca sonuç arşivlenir ve değişmez	When the month closes, results are archived and never change
+Aylık Görevler ›	Monthly Quests ›
+Aylık Liderlik	Monthly Leaderboard
+Aylık Liderlik – Oyun Dünyası	Monthly Leaderboard – Game World
+Aylık hedefler:	Monthly goals:
+Aylık sıralama: ay seç, dönemin liderlerini ve dereceni incele. Kapanan aylar arşivde kalır.	Monthly ranking: pick a month and see its leaders and your placing. Closed months stay in the archive.
+Ayrıl	Leave
+Bir haftalık sıralamada ilk 100’e gir	Reach the top 100 in a weekly ranking
+Bir sezonda en fazla 3 hedefe katılabilirsin.	You can join at most 3 goals per season.
+Bir sonraki değişiklik	Next change in
+Bir sonraki değişiklik {0} sonra.	Next change possible in {0}.
+Birleşik Krallık	United Kingdom
+Bitirilen bölüm (ilk 3 dışı)	Finished level (outside the top 3)
+Bitirilmeyen oturum	Unfinished session
+Bitirme +20 · ilk 3 +15 · kişisel rekor +25	Finish +20 · top 3 +15 · personal record +25
+Bronz III altına düşülmez	You can't drop below Bronze III
+Bronz – Elmas: 100 LP’de bir üst kademe	Bronze – Diamond: up one division at 100 LP
+Bu dönemde yükselen yok.	Nobody climbed this period.
+Bu ligde henüz oyuncu yok.	No players in this league yet.
+Bu listede görünmüyorsun	You don't appear in this list
+Bu sezon	This season
+Bu sezon henüz LP kazandıran maçın yok.	No LP-earning matches this season yet.
+Bu sezon henüz puanın yok; oynadıkça listeye girersin.	You have no points this season yet; play to enter the list.
+Bu sezon ilk 3’te	Top 3 this season
+Bu sezon kademe değişmedi.	No division changes this season.
+Bu {0} kayıtlı skorun yok.	You have no recorded score in this {0}.
+Bugünün hedefi:	Today's goal:
+Bölgesel	Regional
+Bölüm sayısı	Levels
+Bölüm {0}	Level {0}
+Değişim	Change
+Dönem her gün 00:00’da (sunucu saati, İstanbul) kapanır ve arşivlenir	The period closes daily at 00:00 (server time, Istanbul) and is archived
+Dönem şampiyonu şehirler ve şehirlerin en iyi oyuncuları. Unvan, dönem sonucu kesinleşince verilir ve arşivde kalır.	Champion cities of each period and their best players. Titles are awarded once results are final and stay in the archive.
+Düello galibiyeti	Duel win
+Düello mağlubiyeti	Duel loss
+Düello yalnız arkadaşlığın sürdüğü ve engel olmayan oyunculara gönderilebilir.	Duels can only be sent to current friends who aren't blocked.
+Düello ·	Duel ·
+Düello · {0}	Duel · {0}
+Dünya Liderliği	World Leaderboard
+Dünya Liderliği – Oyun Dünyası	World Leaderboard – Game World
+Düzeltmeleri göster	Show corrections
+En eski rekor	Oldest record
+En fazla 3 hedefe katılabilirsin. Tamamlanan hedeflerin ödülü sezon kapanışında hesabına geçer.	You can join up to 3 goals. Rewards for completed goals are credited when the season closes.
+En iyi lig	Best league
+En iyin	Your best
+En yeni rekor	Newest record
+En çok katkı verenler	Top contributors
+En üst lig	Top league
+En üst ligdesin!	You're in the top league!
+Genel Liderlik	Overall Leaderboard
+Genel Liderlik – Oyun Dünyası	Overall Leaderboard – Game World
+Genel XP	Overall XP
+Genel sıran	Your overall rank
+Geçen sezon	Last season
+Geçmiş sezonlardaki ligin, sıran ve aldığın ödüller. Kapanan sezonların sonucu anlık görüntü olarak saklanır.	Your league, rank and rewards in past seasons. Closed seasons are kept as snapshots.
+Gizlersen genel listede kalırsın, bölgesel listelerden çıkarsın	If you hide it, you stay in the overall list but leave regional lists
+Gizlilik Ayarları ›	Privacy Settings ›
+Günlük Liderlik	Daily Leaderboard
+Günlük Liderlik – Oyun Dünyası	Daily Leaderboard – Game World
+Günün Meydan Okuması ›	Daily Challenge ›
+Günün sıralaması: gün sonuna kalan süre, puan değişimi ve günün liderleri.	Today's ranking: time left in the day, point changes and today's leaders.
+Hafta pazartesi 00:00’da başlar; puanlar anlık görünümden hesaplanır	The week starts Monday 00:00; points come from a live snapshot
+Haftalık Görevler ›	Weekly Quests ›
+Haftalık Liderlik	Weekly Leaderboard
+Haftalık Liderlik – Oyun Dünyası	Weekly Leaderboard – Game World
+Haftalık hedefler:	Weekly goals:
+Haftalık sıralama: hafta seç, yükselenleri ve kendi yerini gör.	Weekly ranking: pick a week, see who climbed and where you stand.
+Hedeften ayrıldın.	You left the goal.
+Henüz arkadaşın yok. Oyunculara profillerinden arkadaşlık isteği gönderebilirsin.	You have no friends yet. You can send friend requests from player profiles.
+Henüz bir şehir takımına katılmadın.	You haven't joined a city team yet.
+Her doğrulanmış oturum: 10 puan + bölüm başına 5	Each verified session: 10 points + 5 per level
+Her sezonun sonucu kapanışta sabitlenir; sonradan yapılan kural değişiklikleri eski sezonları etkilemez.	Each season's result is fixed at close; later rule changes don't affect past seasons.
+Hile incelemesinde geçersiz sayıldı	Invalidated by cheat review
+Hız Gecesi ·	Speed Night ·
+II ve I’de LP < 0 → bir kademe aşağı (75 LP)	In II and I, LP < 0 → down one division (75 LP)
+III → II → I · kademe başı 100 LP	III → II → I · 100 LP per division
+III’ten alt lige düşülmez	Can't drop below III to a lower league
+Kategori Liderliği	Category Leaderboard
+Kategori Liderliği – Oyun Dünyası	Category Leaderboard – Game World
+Kategori bazlı puan ve uzmanlık listesi. Puanlar oyun zorluğuna göre normalize edilerek sıralanır.	Category points and expertise list. Points are normalized by game difficulty.
+Kategorideki oyun	Games in category
+Katkı	Contribution
+Katılınca ilerleme sayılır	Progress counts once you join
+Kesin konum istenmez; şehri sen seçersin	No precise location is requested; you pick the city
+Kesin konum toplanmaz; yalnız seçtiğin şehir kullanılır	No precise location is collected; only the city you choose is used
+Konumunu gizleyen	Hiding location
+Kural sürümü	Rule version
+Kurallar sezon başında sabitlenir; değişiklikler yalnız bir sonraki sezondan itibaren geçerli olur.	Rules are fixed at the start of the season; changes apply only from the next season.
+LP 0’ın altına inerse bir kademe düşersin (75 LP ile)	If LP goes below 0, you drop one division (with 75 LP)
+LP ile başladın.	LP.
+Liderin puanı	Leader's points
+Liderlik	Leaderboards
+Liderlik menüsü	Leaderboard menu
+Lig & Sezon	League & Season
+Lig Detayı	League Details
+Lig Detayı – Oyun Dünyası	League Details – Game World
+Lig Merkezi	League Center
+Lig Merkezi – Oyun Dünyası	League Center – Game World
+Lig basamakları, sezon bilgisi ve yükselme şartları. Lig puanı (LP) deneyim puanından (XP) ayrı tutulur.	League tiers, season info and promotion requirements. League points (LP) are kept separate from experience points (XP).
+Lig tabanının (III) altına düşülmez	You can't drop below a league's floor (III)
+Lig İlerlemem	My League Progress
+Lig İlerlemem – Oyun Dünyası	My League Progress – Game World
+Ligin kuralları, ödülleri, yükselme ve düşme eşikleri. Kural sürümü sezon boyunca sabittir.	League rules, rewards, and promotion and demotion thresholds. The rule version is fixed for the season.
+Listede oyuncu	Players in list
+Mevcut ligin, lig puanın (LP), yükselme eşiği ve son maçlarının LP etkisi.	Your current league, league points (LP), promotion threshold and the LP effect of recent matches.
+Normalize puanın	Your normalized points
+Oynanan dakika başına 1 (oturum başı en fazla 30)	1 per minute played (max 30 per session)
+Oyun & Kategori	Game & Category
+Oyun Bazlı	By Game
+Oyun Bazlı Liderlik	Game Leaderboard
+Oyun Bazlı Liderlik – Oyun Dünyası	Game Leaderboard – Game World
+Oyun adı	Game name
+Oyun ve bölüm bazında skor tablosu. Oyunun skor türüne göre sıralanır; rekoru hedefle.	Score table per game and level, sorted by the game's score type. Go for the record.
+Oyuncu ara…	Search players…
+Platformun genel sıralaması: toplam deneyim puanı, oyuncu kartları ve senin yerin.	The platform's overall ranking: total experience points, player cards and your place.
+Puanın	Your points
+Rekor sende! Korumak için oynamaya devam et.	The record is yours! Keep playing to defend it.
+Senin katkın	Your contribution
+Senin sıran ·	Your rank ·
+Senin sıran · {0} {1}	Your rank · {0} {1}
+Sezon Geçmişi	Season History
+Sezon Geçmişi – Oyun Dünyası	Season History – Game World
+Sezon Merkezi	Season Center
+Sezon Merkezi – Oyun Dünyası	Season Center – Game World
+Sezon başında bir önceki ligine göre yerleşirsin	At season start you are placed based on your previous league
+Sezon finali	Season finale
+Sezon görevleri ›	Season quests ›
+Sezon içinde düşme yok	No demotion during the season
+Sezon puanı	Season points
+Sezon sonuna	Until season end
+Sezon sonuna {0} · ödüller kapanıştan sonra 7 gün içinde kesinleşir.	{0} until season end · rewards become final within 7 days of closing.
+Sezon sürüyor	Season in progress
+Sezon takvimi, görevler, lig ve ödüller tek yerde. Sezon hedeflerine katıl, ilerlemeni takip et.	Season calendar, quests, league and rewards in one place. Join season goals and track your progress.
+Sezon zirvesi	Season peak
+Sezon {0} · kapanışa {1} · sıralama kesin değil	Season {0} · {1} to close · ranking not final
+Sezon {0} · {1} takım	Season {0} · {1} teams
+Sezon {0} · {1} şehir	Season {0} · {1} cities
+Sezon {0} · {1}. sıra	Season {0} · rank {1}
+Sezona {0} · {1} LP ile başladın.{2}	You started the season at {0} · {1} LP.{2}
+Sezonda 3 turnuva bitir	Finish 3 tournaments this season
+Sezonda 300 LP topla	Earn 300 LP this season
+Sezonda 4.000+ puanlı oyuncu	A player with 4,000+ season points
+Sezonda LP etkili maç	LP matches this season
+Sezonu bir üst tier’da bitir	Finish the season one tier higher
+Son 14 gün net:	Net over the last 14 days:
+Sonraki dönem	Next period
+Sıralamadaki oyuncu	Players ranked
+Sıralaması	Ranking
+Sıran	Your rank
+Takım Sıralaması	Team Ranking
+Takım Sıralaması – Oyun Dünyası	Team Ranking – Game World
+Takım puanı	Team points
+Takım sırası	Team rank
+Takımlar	Teams
+Takımların (klanların) sezon puanı, üye sayısı ve sırası. Takım puanı en iyi 20 üyenin katkısından oluşur.	Teams' (clans') season points, member counts and ranks. Team points come from the top 20 members' contributions.
+Takımın	Your team
+Tamamlanan sezon	Seasons completed
+Tarihsel rekorlar ve tüm zamanlar puanı. Sürüm değişiklikleri ve hile düzeltmeleri kayda işlenir.	Historic records and all-time points. Version changes and cheat corrections are recorded.
+Toplam sezon altını	Total season coins
+Toplam sezon elması	Total season gems
+Turnuva · {0}. sıra / {1}	Tournament · rank {0} / {1}
+Turnuvada 50. sıranın altı	Below 50th in a tournament
+Turnuvada ilk 10	Top 10 in a tournament
+Turnuvada ilk 3	Top 3 in a tournament
+Turnuvada ilk 50	Top 50 in a tournament
+Tüm Zamanların Liderleri	All-Time Leaders
+Tüm Zamanların Liderleri – Oyun Dünyası	All-Time Leaders – Game World
+Tüm ayarlar:	All settings:
+Tüm bölümler (en iyi)	All levels (best)
+Tüm kategoriler	All categories
+Tüm şehirler	All cities
+Türkiye Liderliği	Türkiye Leaderboard
+Türkiye Liderliği – Oyun Dünyası	Türkiye Leaderboard – Game World
+Türkiye sıran	Your Türkiye rank
+Türkiye’deki oyuncuların sıralaması. Ülke bilgisi isteğe bağlıdır; gizleyen oyuncular bu listede görünmez.	Ranking of players in Türkiye. Country info is optional; players who hide it don't appear here.
+Usta ve Efsane: 200 LP gerekir	Master and Legend: 200 LP required
+Uzmanlık	Expertise
+Uzmanlığın	Your expertise
+XP hiç azalmaz ve seviyeni belirler. LP ise sezonluk rekabet puanıdır: kazanınca artar, kaybedince azalır ve her sezon yeniden hesaplanır.	XP never decreases and sets your level. LP is a seasonal competitive score: it rises when you win, falls when you lose and is recalculated each season.
+Yükselme	Promotion
+Zaten bu şehrin takımındasın.	You're already on this city's team.
+arkadaş	friends
+bölümde	level
+daha gerekiyor. İlk 3 bitirme +10, turnuvada ilk 10 +20 LP kazandırır.	more needed. A top-3 finish gives +10, a tournament top 10 gives +20 LP.
+katıldın	joined
+kayıtlı skorun yok.	no recorded score.
+oyunlarının zorluk katsayısı	games difficulty factor
+sezon çerçevesi	season frame
+sezon şampiyonluğu	season titles
+takım	teams
+takımına katıldın.	team joined.
+{0} Bulmaca Hafta Sonu	{0} Puzzle Weekend
+{0} Hız Gecesi · {1}	{0} Speed Night · {1}
+{0} Sıralama	{0} Ranking
+{0} arkadaş	{0} friends
+{0} oyunlarının zorluk katsayısı {1}. Ham kategori puanı bu katsayıya bölünür; böylece kolay ve zor kategorilerdeki oyuncular karşılaştırılabilir.	{0} games have a difficulty factor of {1}. Raw category points are divided by this factor so players in easy and hard categories can be compared.
+{0} sezon şampiyonluğu	{0} season titles
+{0} {1} Sıralaması	{0} {1} Ranking
+{0} {1} sezon çerçevesi	{0} {1} season frame
+{0} · oyuncuların %{1}’i	{0} · {1}% of players
+{0} ödülleri ›	{0} rewards ›
+{0}/{1} katıldın	{0}/{1} joined
+· kapanışa	· closes in
+· sen buradasın	· you are here
+· sürüm	· version
+· sıralama kesin değil	· ranking not final
+· {0} · sürüm {1}	· {0} · version {1}
+· ödüller kapanıştan sonra 7 gün içinde kesinleşir.	· rewards become final within 7 days of closing.
+· şimdi	· now
+· ✔ tamamlandı	· ✔ completed
+Çubuk yüksekliği lig kademesini gösterir (1 = Bronz III, 17 = Efsane).	Bar height shows the league division (1 = Bronze III, 17 = Legend).
+Ödül, sezon sonunda ulaştığın en yüksek lige göre verilir.	The reward is based on the highest league you reach by season end.
+Önceki dönem	Previous period
+Önceki döneme göre	Vs. previous period
+Ülke ve şehir bilgisi isteğe bağlıdır	Country and city info is optional
+Ülkeler arası sıralama ve küresel liste. Ülke puanı her ülkenin en iyi 10 oyuncusunun ortalamasıdır; böylece ülkeler karşılaştırılabilir.	Country ranking and global list. A country's score is the average of its top 10 players, so countries can be compared.
+Ülkemi bölgesel listelerde göster	Show my country in regional lists
+ödülleri ›	rewards ›
+örnek bir oyuncunun sıralamaları	a sample player's rankings
+İlk 10 ort.	Top 10 avg.
+İlk 10’a çerçeve ödülü	Frame reward for the top 10
+İlk 3 bitirilen doğrulanmış yarış/oyun	Verified race/game finished in the top 3
+İlk 30 puan getirir	Top 30 score points
+İspanya	Spain
+Şampiyonluk (son 6 sezon)	Titles (last 6 seasons)
+Şehir Detayı	City Details
+Şehir Detayı – Oyun Dünyası	City Details – Game World
+Şehir değiştirdiğinde bu sezonki puanın yeni şehrine sayılır	If you change city, this season's points count for the new city
+Şehir puanı = şehrin en iyi 30 oyuncusunun sezon puanı	City points = season points of the city's top 30 players
+Şehir puanına ×1,5	×1.5 city points
+Şehir seçilmedi	No city chosen
+Şehir sırası	City rank
+Şehir takımları sezon boyunca yarışır. Şehrini seç, oynadıkça şehrine puan kazandır.	City teams compete all season. Pick your city and earn points for it as you play.
+Şehir Şampiyonları	City Champions
+Şehir Şampiyonları – Oyun Dünyası	City Champions – Game World
+Şehir şampiyonu belirlenir	City champion decided
+Şehirler Ligi – Oyun Dünyası	City League – Game World
+Şehrin	Your city
+Şehrin oyuncuları, katkılar, kazanılan unvanlar ve şehir etkinlikleri.	The city's players, contributions, titles won and city events.
+Şehrin yıldızı	City star
+Şehrini 30 günde bir değiştirebilirsin	You can change your city once every 30 days
+Şehrini 30 günde bir değiştirebilirsin.	You can change your city once every 30 days.
+Şehrini değiştir	Change your city
+Şehrini seç	Choose your city
+Şehrinin sezon puanına 2.000 katkı ver	Contribute 2,000 to your city's season points
+Şehrinin sırası	Your city's rank
+Şu anki zirvene ({0}) göre sezon sonu ödülün:	Based on your current peak ({0}), your end-of-season reward is:
+Şu anki zirvene (	Based on your current peak (
+şehir	cities
+ℹ️ Oyun detayı	ℹ️ Game details
+⏱️ Süre · düşük olan iyi	⏱️ Time · lower is better
+⏳ Devam Eden Sezon	⏳ Current Season
+⏳ Kapanışa {0}	⏳ Closes in {0}
+▶ Hemen oyna	▶ Play now
+⚔️ Düello	⚔️ Duel
+⚔️ Düello gönder	⚔️ Send duel
+⚖️ Bölgesel kurallar her ülke için aynıdır: aynı puanlama, aynı dönem sınırları (İstanbul saati) ve en az 10 aktif oyuncusu olan ülkeler sıralamaya girer. Ülkesini gizleyen oyuncular yalnız küresel listede yer alır.	⚖️ Regional rules are the same for every country: same scoring, same period boundaries (Istanbul time), and only countries with at least 10 active players are ranked. Players who hide their country appear only in the global list.
+⚖️ Genel sıralama yalnız geçerli puanları kullanır: hile incelemesinde iptal edilen skorlar düşülür. Eşit puanda o puana önce ulaşan oyuncu öne geçer.	⚖️ The overall ranking uses valid points only: scores voided in cheat review are removed. On a tie, the player who reached the score first ranks higher.
+⚖️ Katkı kuralı: takım puanına en iyi 20 üyenin puanı sayılır ve bir üyenin katkısı haftada en fazla 5.000 puanla sınırlıdır. Böylece tek bir oyuncu takımı taşıyamaz.	⚖️ Contribution rule: team points count the top 20 members, and each member's contribution is capped at 5,000 points per week, so no single player can carry the team.
+⚖️ İtiraz süresi	⚖️ Appeal period
+⚠️ LP 0’ın altına inerse bir kademe düşersin.	⚠️ If LP goes below 0, you drop one division.
+⚠️ Liderlik tercihlerin başka bir sekmede değişti. Güncel hali yüklendi, tekrar dene.	⚠️ Your leaderboard preferences changed in another tab. The latest version was loaded; try again.
+⚡ LP ve XP Farkı	⚡ LP vs XP
+✅ Şehir takımına katıl	✅ Join city team
+⬆️ Bir üst sıra (#{0})	⬆️ Next rank up (#{0})
+⬆️ Bir üst sıra (#	⬆️ Next rank up (#
+⬆️ Sonraki kademe	⬆️ Next division
+⬆️ Yükselme	⬆️ Promotion
+⬇️ Düşme	⬇️ Demotion
+⭐ Skor · yüksek olan iyi	⭐ Score · higher is better
+⭐ Şehrin yıldızı: {0}	⭐ City star: {0}
+⭐ Şehrin yıldızı:	⭐ City star:
+🆚 Karşılaştır	🆚 Compare
+🇹🇷 Türkiye	🇹🇷 Türkiye
+🇹🇷 Ülken bölgesel listelerde görünüyor.	🇹🇷 Your country now shows in regional lists.
+🌍 Herkes	🌍 Everyone
+🌍 Küresel Sıralama	🌍 Global Ranking
+🌍 Küresel liste	🌍 Global list
+🎁 Sezon Sonu Ödülleri	🎁 End-of-Season Rewards
+🎁 Sezon sonu ödülü	🎁 End-of-season reward
+🎁 Sezon Ödülleri	🎁 Season Rewards
+🎉 Şehir Etkinlikleri	🎉 City Events
+🎓 Uzmanlık Seviyeleri	🎓 Expertise Levels
+🎯 Rekor Avcısı	🎯 Record Hunter
+🎯 Rekoru Hedefle	🎯 Go for the Record
+🎯 Sezon Hedefleri	🎯 Season Goals
+🎯 Sezon hedefine katıldın.	🎯 You joined a season goal.
+🎯 Yükselmeye Kalan	🎯 Left to Promotion
+🏁 Final haftası · ödüller	🏁 Final week · rewards
+🏅 Unvan Sayıları	🏅 Title Counts
+🏅 Şehrin Başarıları	🏅 City Achievements
+🏆 Genel Sıralama	🏆 Overall Ranking
+🏆 Genel sıra	🏆 Overall rank
+🏆 Sezon turnuvası	🏆 Season tournament
+🏆 Sıra	🏆 Rank
+🏙️ Sezon Tablosu	🏙️ Season Table
+🏙️ Şehir etkinlikleri	🏙️ City events
+🏙️ Şehir sayfası	🏙️ City page
+🏙️ Şehirlere Göre	🏙️ By City
+🏳️ Ülkeler	🏳️ Countries
+👑 Rekora fark	👑 Gap to record
+👑 Tüm Zamanlar Puanı	👑 All-Time Points
+👤 Profili aç	👤 Open profile
+👥 Bu Ligin Öne Çıkanları	👥 Top Players in This League
+👥 Oyuncular ve Katkılar	👥 Players and Contributions
+👥 Takım	👥 Team
+👥 Üye	👥 Members
+📅 Sezon sonu	📅 Season end
+📈 Lig Gelişimi	📈 League Progress
+📈 Lig ilerlemem	📈 My league progress
+📈 Yükselenler	📈 Climbers
+📊 Günlük LP Değişimi	📊 Daily LP Change
+📍 {0} takımına katıldın.	📍 You joined the {0} team.
+📍 Şehir takımını değiştir	📍 Change city team
+📍 Şehrim	📍 My City
+📜 LP Kuralları	📜 LP Rules
+📜 Oyun Rekorları	📜 Game Records
+📜 Sezonlarım	📜 My Seasons
+📜 Unvan, sezon kapandıktan sonra 7 günlük itiraz süresi bitince kesinleşir. Kesinleşen sonuç değişmez; şehrin yıldız oyuncusu "Şehir Şampiyonu" unvanını profilinde taşır.	📜 Titles become final when the 7-day appeal period after season close ends. Final results never change; the city's star player carries the "City Champion" title on their profile.
+🔁 Şehrimi değiştir	🔁 Change my city
+🔒 Dönem kapandı · arşivlendi	🔒 Period closed · archived
+🔒 Gizlilik	🔒 Privacy
+🔒 Kesin	🔒 Final
+🔒 Konum gizli	🔒 Location hidden
+🔒 Sezon kapandı	🔒 Season closed
+🕹️ Son Maçlar	🕹️ Recent Matches
+🖼️ Eşya	🖼️ Item
+🗄️ Geçmiş sezonlar	🗄️ Past seasons
+🗄️ Önceki sürüm ({0}) rekoru: {1} · {2}	🗄️ Previous version ({0}) record: {1} · {2}
+🗄️ Önceki sürüm (	🗄️ Previous version (
+🗄️ Şampiyonlar Arşivi	🗄️ Champions Archive
+🗓️ Haftalık puan	🗓️ Weekly points
+🙈 Ülken bölgesel listelerden gizlendi.	🙈 Your country is hidden from regional lists.
+🙈 Ülkeni gizlediğin için bu listede görünmüyorsun. Genel sıralamada yerin korunur.	🙈 You don't appear in this list because you hid your country. Your overall rank is kept.
+🚀 Sezon açılışı · çift LP hafta sonu	🚀 Season opening · double LP weekend
+🛠️ Bir oyunun puanlaması yeni sürümle değişirse eski rekorlar "önceki sürüm" olarak arşivlenir. Hile incelemesinde geçersiz sayılan rekorlar kaldırılır ve bir sonraki geçerli skor rekor olur. Kendi rekorların:	🛠️ If a game's scoring changes in a new version, old records are archived as "previous version". Records invalidated in cheat review are removed and the next valid score becomes the record. Your own records:
+🛠️ Kaldırıldı: {0} · {1} · {2}	🛠️ Removed: {0} · {1} · {2}
+🛠️ Kaldırıldı:	🛠️ Removed:
+🛡️ Lig	🛡️ League
+🛡️ Lig Durumum	🛡️ My League
+🛡️ Takım profili	🛡️ Team profile
+🛡️ Takım profili sayfası yakında geliyor.	🛡️ The team profile page is coming soon.
+🛡️ Takımlar	🛡️ Teams
+🧑 Ligim	🧑 My League
+🧭 Diğer Sıralamalar	🧭 Other Rankings
+🧭 Tier tabanı	🧭 Tier floor
+🧮 Normalizasyon	🧮 Normalization
+🧾 Puanım Nasıl Hesaplanıyor?	🧾 How Are My Points Calculated?
+🪙 Altın	🪙 Coins
+🪜 Kademe Değişimleri	🪜 Division Changes
+🪜 Lig Basamakları	🪜 League Tiers
+🪪 Oyuncu Kartı	🪪 Player Card
+gösteriliyor. Tercihler yalnız bu tarayıcıda saklanır.	are shown. Preferences are stored only in this browser.
+Bronz III	Bronze III
+Bronz II	Bronze II
+Bronz I	Bronze I
+Gümüş III	Silver III
+Gümüş II	Silver II
+Gümüş I	Silver I
+Altın III	Gold III
+Altın II	Gold II
+Altın I	Gold I
+Platin III	Platinum III
+Platin II	Platinum II
+Platin I	Platinum I
+Elmas III	Diamond III
+Platin	Platinum
+Bronz Ligi	Bronze League
+Gümüş Ligi	Silver League
+Altın Ligi	Gold League
+Platin Ligi	Platinum League
+Elmas Ligi	Diamond League
+Usta Ligi	Master League
+Efsane Ligi	Legend League
+Tier tabanı	Tier floor
+Elmas sezon çerçevesi	Diamond season frame
+Usta sezon çerçevesi	Master season frame
+Efsane sezon çerçevesi	Legend season frame
+Rekor	Record
+{0} Liderleri	{0} Leaders
+{0}. sırada	rank {0}
+{0} puan	{0} points
+Haftalık Puan	Weekly Points
+Aylık Puan	Monthly Points
+Sezon başlangıcı:	Season start:
+{0}. hafta	Week {0}
+Oyun Klanı	Game Clan
+Kızıl Ejderler	Red Dragons
+Mavi Şimşek	Blue Lightning
+Kartal Filosu	Eagle Fleet
+Yıldız Avcıları	Star Hunters
+Gölge Lonca	Shadow Guild
+Demir Kalkan	Iron Shield
+Rüzgar Takımı	Wind Team
+Piksel Ordusu	Pixel Army
+Altın Pençe	Golden Claw
+Kuzey Işıkları	Northern Lights
+Ateş Topu	Fireball
+Sessiz Okçular	Silent Archers
+Neon Sürücüler	Neon Drivers
+Fırtına Birliği	Storm Union
+Efsane 34	Legend 34
+Bu ligdesin: {0}	You are in this league: {0}
+zirve: {0}	peak: {0}
+zirve {0}	peak {0}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lig Merkezi – Oyun Dünyası</title>
+<meta name="description" content="Lig basamakları, sezon bilgisi ve yükselme şartları. Lig puanı (LP) deneyim puanından (XP) ayrı tutulur.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="lig" data-ln="lig">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="genel-liderlik.html">Liderlik</a><span class="sep">›</span>Lig Merkezi</div>
+        <h1><span class="hi">🛡️</span>Lig Merkezi</h1>
+        <p class="lead">Lig basamakları, sezon bilgisi ve yükselme şartları. Lig puanı (LP) deneyim puanından (XP) ayrı tutulur.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🛡️</span></div>
+      </section>
+      <nav class="panel acct-nav" id="lNav" aria-label="Liderlik menüsü"></nav>
+
+      <div class="grid" style="grid-template-columns:1fr 1.4fr;gap:18px;align-items:start">
+        <section class="panel glow"><div class="panel-head"><h2>🧑 Ligim</h2></div><div id="me"></div></section>
+        <section class="panel"><div class="panel-head"><h2>🪜 Lig Basamakları</h2><span class="more" id="sv"></span></div><div id="ladder"></div></section>
+      </div>
+      <div class="grid cols-3">
+        <section class="panel"><div class="panel-head"><h2>⬆️ Yükselme</h2></div><ul class="check-list"><li>Bronz – Elmas: 100 LP’de bir üst kademe</li><li>Usta ve Efsane: 200 LP gerekir</li></ul></section>
+        <section class="panel"><div class="panel-head"><h2>⬇️ Düşme</h2></div><ul class="check-list"><li>LP 0’ın altına inerse bir kademe düşersin (75 LP ile)</li><li>Lig tabanının (III) altına düşülmez</li><li>Sezon başında bir önceki ligine göre yerleşirsin</li></ul></section>
+        <section class="panel"><div class="panel-head"><h2>⚡ LP ve XP Farkı</h2></div><p style="font-weight:600">XP hiç azalmaz ve seviyeni belirler. LP ise sezonluk rekabet puanıdır: kazanınca artar, kaybedince azalır ve her sezon yeniden hesaplanır.</p><a class="btn btn-ghost btn-sm" style="margin-top:8px" href="lig-ilerlemem.html">📈 Lig ilerlemem</a></section>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script src="assets/js/quests.js"></script>
+<script src="assets/js/leaders.js"></script>
+<script>
+function draw() {
+  const S = leagueState(), T = tierOf(S.league), cnt = {}; POOL.forEach(p => { const t = tierOf(simLeague(p))[0]; cnt[t] = (cnt[t] || 0) + 1; });
+  document.getElementById('sv').textContent = `Sezon ${S.season.no} · kurallar ${S.ruleV}`;
+  document.getElementById('me').innerHTML = `<div style="text-align:center"><span style="font-size:64px">${T[1]}</span><h3 style="color:${T[2]}">${S.league}</h3><p class="muted" style="font-weight:700">${S.lp} / ${S.need} LP · zirve: ${S.peak}</p></div>
+    <div class="qbar" style="margin:14px 0"><i style="width:${Math.min(100, S.lp / S.need * 100)}%"></i></div>
+    <div class="kv-list"><div><span>⬆️ Sonraki kademe</span><b>${S.step < 16 ? LSTEPS[S.step + 1] + ' · ' + (S.need - S.lp) + ' LP' : 'En üst lig'}</b></div><div><span>📅 Sezon sonu</span><b>${qLeft(S.season.to - Date.now())}</b></div><div><span>🎁 Sezon sonu ödülü</span><b><a href="lig-detay.html?l=${encodeURIComponent(T[0])}">${tierNm(T[0])} ödülleri ›</a></b></div></div>`;
+  document.getElementById('ladder').innerHTML = TIERS.slice().reverse().map(t => `<a class="list-row ${t[0] === T[0] ? 'me' : ''}" href="lig-detay.html?l=${encodeURIComponent(t[0])}" style="text-decoration:none;color:inherit"><span style="font-size:30px">${t[1]}</span><div class="grow"><h4 style="color:${t[2]}">${tierNm(t[0])}${t[0] === T[0] ? ' · sen buradasın' : ''}</h4><p>${['Bronz', 'Gümüş', 'Altın', 'Platin', 'Elmas'].includes(t[0]) ? 'III → II → I · kademe başı 100 LP' : '200 LP ile yükselme'} · oyuncuların %${Math.round((cnt[t[0]] || 0) / POOL.length * 100)}’i</p></div><span>›</span></a>`).join('');
+}
+lRefresh();
+</script>
+</body>
+</html>

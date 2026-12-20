@@ -50,7 +50,7 @@ function draw() {
 }
 const cur = seasonOf(Date.now());
 seg(document.getElementById('sSeg'), which, [['cur', `🏆 Sezon ${cur.no} (bu sezon)`], ['prev', `📜 Sezon ${cur.no - 1}`]], v => { which = v; draw(); });
-document.getElementById('lk').innerHTML = soon('130', 'Sezon merkezi');
+document.getElementById('lk').innerHTML = `<a href="sezon-merkezi.html" style="color:var(--cyan);font-weight:800">Sezon merkezi ›</a>`;
 qRefresh();
 </script>
 </body>
