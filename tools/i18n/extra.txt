@@ -3497,3 +3497,729 @@ Bulmaca stratejisi	Puzzle strategy
 Turnuva hazırlığı	Tournament prep
 Zeka oyunları	Brain games
 “{0}”	“{0}”
+# Mağaza ve ekonomi (153–172)
+(gönderilemez)	(cannot send)
+(mevcut süreye eklenir)	(added to current period)
++%10 bonus	+10% bonus
++%20 bonus	+20% bonus
+1 oda karesi	1 room tile
+1.200 Elmas	1,200 Gems
+100 Elmas	100 Gems
+550 Elmas	550 Gems
+5.000 Coin	5,000 Coins
+13 yaş altı hesaplarda ödüllü reklam kapalıdır	Rewarded ads are off for accounts under 13
+14 gün içinde cayma hakkı	14-day right of withdrawal
+14 günlük cayma süresi doldu	The 14-day withdrawal period has ended
+1×1 parsel	1×1 plot
+1️⃣ Alıcı	1️⃣ Recipient
+2️⃣ Hediye	2️⃣ Gift
+3️⃣ Not (isteğe bağlı)	3️⃣ Note (optional)
+3 Aylık Premium	3-Month Premium
+30 günde harcanan	Spent in 30 days
+30 günde kazanılan	Earned in 30 days
+7 günlük giriş serisi	7-day login streak
+<b style="color:var(--red)">Var (satılmaz)</b>	<b style="color:var(--red)">Yes (not sold)</b>
+<b>Satılmaz</b>	<b>Not for sale</b>
+<br><b>İADE EDİLDİ</b>	<br><b>REFUNDED</b>
+<button type="button" class="btn btn-ghost" id="rf">↩️ İade iste</button>	<button type="button" class="btn btn-ghost" id="rf">↩️ Request refund</button>
+<button type="button" class="btn btn-primary" id="onA">🔁 Otomatik yenilemeyi aç</button>	<button type="button" class="btn btn-primary" id="onA">🔁 Turn on auto-renewal</button>
+<button type="button" class="btn btn-red" id="offOk">Yenilemeyi kapat (onayla)</button><button type="button" class="btn btn-ghost" id="offNo">Vazgeç</button>	<button type="button" class="btn btn-red" id="offOk">Turn off renewal (confirm)</button><button type="button" class="btn btn-ghost" id="offNo">Cancel</button>
+<button type="button" class="btn btn-red" id="rOk">İadeyi onayla</button><button type="button" class="btn btn-ghost" id="rNo">Vazgeç</button>	<button type="button" class="btn btn-red" id="rOk">Confirm refund</button><button type="button" class="btn btn-ghost" id="rNo">Cancel</button>
+<p class="muted" style="font-weight:700;margin-top:8px">Harcanmamış paketler 14 gün içinde iade edilebilir. Sanal para gerçek paraya çevrilemez.</p>	<p class="muted" style="font-weight:700;margin-top:8px">Unspent packs can be refunded within 14 days. Virtual currency cannot be converted to real money.</p>
+<p class="muted" style="font-weight:700;margin-top:8px">🔁 Üyelik dönem sonunda otomatik yenilenir. Premium sayfasından istediğin zaman kapatabilirsin. 14 gün içinde cayma hakkın vardır.</p>	<p class="muted" style="font-weight:700;margin-top:8px">🔁 The membership renews automatically at the end of each period. You can turn this off any time on the Premium page. You have a 14-day right of withdrawal.</p>
+<span class="tag">↩️ Son üyelik iade edildi</span>	<span class="tag">↩️ Last membership refunded</span>
+<span class="tag">✔ Alındı</span>	<span class="tag">✔ Claimed</span>
+Adana yeni yapılar getiren bina planları. Bina türünü, inşaat maliyetini ve açılma şartını gör; planı satın al, inşaatı ayrıca başlat.	Building plans that bring new structures to your island. See the building type, construction cost and unlock requirement; buy the plan, then start construction separately.
+Aktif inşaat	Active construction
+Aktif üyeliğin yok	You have no active membership
+Alabileceğin tüm ödüller tek yerde: günlük giriş, seri, seviye, premium ve etkinlik ödülleri. Her ödül bir kez alınır.	Every reward you can claim in one place: daily login, streak, level, premium and event rewards. Each reward can be claimed once.
+Alev Tulumu	Flame Racing Suit
+Alıcı	Recipient
+Alıcı seç	Choose a recipient
+Alınabilir	Claimable
+Alınabilir ödül	Claimable reward
+Ara toplam (KDV hariç)	Subtotal (excl. VAT)
+Araç Mağazası	Vehicle Shop
+Araç Mağazası – Oyun Dünyası	Vehicle Shop – Game World
+Araç satın almak için dünyanda Garaj olmalı	You need a Garage in your world to buy vehicles
+Araç sergiden kaldırıldı	Vehicle removed from display
+Arkadaş seç…	Choose a friend…
+Arkadaşlarım ›	My Friends ›
+Arkadaşına sanal hediye gönder. Alıcının izni, bakiye ve tekrar işlem kontrol edilir.	Send a virtual gift to a friend. The recipient's permission, your balance and repeat sends are checked.
+Art arda {0} gündür giriş yapıyorsun. 7 güne ulaşınca haftalık seri ödülü açılır.	You've logged in {0} days in a row. Reach 7 days to unlock the weekly streak reward.
+Avantaj sağladığı için satılmaz	Not sold because it gives an advantage
+Avatar Mağazası	Avatar Shop
+Avatar Mağazası – Oyun Dünyası	Avatar Shop – Game World
+Avatar {0} seçeneği. Satın aldıktan sonra Avatar Oluşturucu’da kullanabilirsin.	Avatar {0} option. After buying it, you can use it in the Avatar Creator.
+Avatar, kostüm, tema, çerçeve, dekorasyon, bina ve araç ürünleri. Bakiyeni gör, vitrini incele, ürün seç ve satın al.	Avatar, costume, theme, frame, decoration, building and vehicle items. See your balance, browse the showcase, pick an item and buy it.
+Aylık Premium	Monthly Premium
+Aylık coin ve elmas ödülü	Monthly coin and gem reward
+Aylık maliyet	Monthly cost
+Aylık plana göre %13 daha uygun. 3 ayda bir yenilenir.	13% cheaper than the monthly plan. Renews every 3 months.
+Aylık plana göre %25 daha uygun. Yılda bir yenilenir.	25% cheaper than the monthly plan. Renews once a year.
+Aylık premium ödülü	Monthly premium reward
+Aynı hediye aynı kişiye 24 saatte bir kez	The same gift to the same person once every 24 hours
+Aynı hediyeyi bu arkadaşına 24 saat içinde tekrar gönderemezsin	You can't send the same gift to this friend again within 24 hours
+Ayrıntı için bir sipariş seç.	Select an order for details.
+Ayrıntı için listeden bir işlem seç.	Select a transaction from the list for details.
+Açılma şekli	How it unlocks
+Açılış ({0})	Opening ({0})
+Bakiye bu kayıtlardan hesaplanır	The balance is calculated from these records
+Bakiye yetersiz	Insufficient balance
+Balon Standı	Balloon Stand
+Bekleyen coin	Pending coins
+Bekleyen hediye	Pending gifts
+Belgeyi gizle	Hide document
+Bildirim imzası doğrulandı	Notification signature verified
+Bildirimdeki sipariş bulunamadı	The order in the notification was not found
+Bildirimdeki tutar siparişle eşleşmiyor	The amount in the notification doesn't match the order
+Bina Mağazası	Building Shop
+Bina Mağazası – Oyun Dünyası	Building Shop – Game World
+Bina planı gerekli (Bina mağazası)	Building plan required (Building Shop)
+Bina sayısı	Buildings
+Bitiş	End
+Boş parsel	Free plots
+Bu alan ödeme sağlayıcısının sayfasını temsil eder. Kart bilgileri yalnız sağlayıcıda girilir; Oyun Dünyası kart numarası görmez ve saklamaz.	This area represents the payment provider's page. Card details are entered only with the provider; Game World never sees or stores card numbers.
+Bu araç başarıyla açılır, satılmaz	This vehicle unlocks through an achievement and isn't sold
+Bu araç garajında yok	This vehicle isn't in your garage
+Bu bildirim zaten işlendi	This notification has already been processed
+Bu bina {0} aşamasında kurulabilir	This building can be built at the {0} stage
+Bu dönemde hareket yok.	No activity in this period.
+Bu filtrede araç yok.	No vehicles in this filter.
+Bu filtrede içerik yok.	No content in this filter.
+Bu filtrede işlem yok.	No transactions in this filter.
+Bu filtrede ödül yok.	No rewards in this filter.
+Bu filtrede ürün yok.	No items in this filter.
+Bu hediye zaten gönderildi. Çift işlem engellendi	This gift was already sent. Duplicate transaction blocked
+Bu içerik {0} yaş ve üzeri içindir	This content is for ages {0} and up
+Bu karakter	This character
+Bu kostüm envanterinde yok	This costume isn't in your inventory
+Bu oyuncuya hediye gönderilemez	Gifts can't be sent to this player
+Bu plan zaten aktif ve otomatik yenileniyor	This plan is already active and auto-renewing
+Bu reklam ödülü zaten verildi	This ad reward was already given
+Bu satın alma zaten işlendi. Çift işlem engellendi	This purchase was already processed. Duplicate transaction blocked
+Bu ödeme zaten başlatıldı. Çift işlem engellendi	This payment was already started. Duplicate transaction blocked
+Bu ürün hediye edilemez	This item can't be gifted
+Bu ürün zaten envanterinde	This item is already in your inventory
+Bu ürün zaten sende	You already own this item
+Bu ürün zaten sende. Sahip olunan ürün tekrar satılmaz	You already own this item. Owned items aren't sold again
+Bugün fırsat yok.	No deal today.
+Bugün izlenen	Watched today
+Bugün reklam izlemedin.	You haven't watched an ad today.
+Buz Kristali	Ice Crystal
+Coin bakiyesi	Coin balance
+Coin ile alınan tüm ürünlerde	On everything bought with coins
+Coin paketi	Coin pack
+Coin ve elmas bakiyen, kazanım ve harcama özetin. Bakiye işlem defterinden türetilir; negatif bakiyeye izin verilmez.	Your coin and gem balance with an earnings and spending summary. The balance is derived from the transaction ledger; negative balances are not allowed.
+Coin ve elmas gerçek paraya çevrilemez	Coins and gems can't be converted to real money
+Coin veya elmas doğrudan hediye edilemez	Coins or gems can't be gifted directly
+Cüzdan	Wallet
+Cüzdandaki bakiye	Wallet balance
+Cüzdanım	My Wallet
+Defter sırası	Ledger position
+Defterden hesaplanan	Calculated from ledger
+Dekorasyon Mağazası	Decoration Shop
+Dekorasyon Mağazası – Oyun Dünyası	Decoration Shop – Game World
+Deniz Feneri	Lighthouse
+Deniz Feneri Planı	Lighthouse Plan
+Devam etmek için koşulları onayla	Accept the terms to continue
+Dünya aşaması	World stage
+Dünya haritasına 5 bölümlük hikâye görevi ekler. Ödülleri diğer görevlerle aynıdır.	Adds a 5-chapter story quest to the world map. Its rewards are the same as other quests.
+Dünya uyumu	World fit
+Dünyan için dekorasyonlar ve malikanen için mobilyalar. Boyut ve dünya uyumunu gör; satın aldığın eşya envanterine eklenir.	Decorations for your world and furniture for your mansion. See size and world fit; items you buy are added to your inventory.
+Dünyan ve malikanen için eşyalar	Items for your world and mansion
+Dünyanda Garaj yok.	There's no Garage in your world.
+Dünyandaki boş bir parsele yerleştirilir. Envanterine eklenir.	Placed on a free plot in your world. Added to your inventory.
+Dünyanla uyumlu	Fits your world
+Ebeveyn ayarların satın almayı kapatıyor	Your parental settings turn purchases off
+Ebeveyn kontrolü	Parental control
+Ebeveyn onayı	Parental approval
+Ebeveyn onayı bekleniyor	Waiting for parental approval
+Ejder Zırhı	Dragon Armor
+Ejderha Yuvası	Dragon's Nest
+Ejderha Yuvası Planı	Dragon's Nest Plan
+Ek içerik	Add-on content
+Ek içerik ve özel kozmetikler	Add-on content and special cosmetics
+Elektrikli Araba	Electric Car
+Elmas Parıltı	Diamond Sparkle
+Elmas bakiyesi	Gem balance
+Elmas paketi	Gem pack
+Elmas/coin paketleri harcanmamışsa iade edilir	Gem/coin packs are refunded if unspent
+Emoji Sohbet Paketi	Emoji Chat Pack
+En avantajlı	Best value
+En popüler	Most popular
+Envanterim ›	My Inventory ›
+Envanterinde {0} adet var; bu eşyadan birden fazla alınabilir	You have {0} in your inventory; you can buy more than one of this item
+Envanterine eklendi.	Added to your inventory.
+Ev, Oduncu, Pazar, Liman gibi temel yapılar plan gerektirmez; doğrudan İnşaat Merkezi’nden kurulur.	Basic structures like the House, Lumberjack, Market and Harbor need no plan; build them directly from the Construction Center.
+Fiyat onay anında sunucuda yeniden hesaplanır.	The price is recalculated on the server when you confirm.
+Fiyat, stok, sahiplik ve uygunluk sunucudan gelir; ödeme anında yeniden hesaplanır	Price, stock, ownership and eligibility come from the server and are recalculated at payment
+Fiyatlara KDV dahildir	Prices include VAT
+Fırsat ürünü her gün değişir; indirim ödeme anında yeniden doğrulanır.	The deal item changes every day; the discount is re-checked at payment.
+Garaj Müzik Paketi	Garage Music Pack
+Garaj envanterine eklenir; garajında sergileyebilirsin. Sanal araç yarışlarda hız avantajı vermez.	Added to your garage inventory; you can display it in your garage. Virtual vehicles give no speed advantage in races.
+Garajın için araçlar	Vehicles for your garage
+Garajın için sanal araçlar. Araç türünü ve garaj uyumunu gör; satın aldığın aracı garajında sergile.	Virtual vehicles for your garage. See vehicle type and garage fit; display the vehicles you buy in your garage.
+Garajında çalan 6 yeni müzik. Yalnız görünüm ve ses içerir.	6 new tracks that play in your garage. Contains only visuals and sound.
+Gece Yarısı Teması	Midnight Theme
+Gece gökyüzünü izlediğin gözlemevi.	An observatory for watching the night sky.
+Gece parıldayan büyülü kule.	A magical tower that glows at night.
+Gelen hediyen yok.	You have no incoming gifts.
+Gelen ve giden hediyelerin ve teslim durumları. Gelen hediyeyi incele, kabul et ya da geri gönder.	Your incoming and outgoing gifts and their delivery status. Review an incoming gift, accept it or send it back.
+Gemilere yol gösterir, saatte coin geliri sağlar.	Guides ships and earns coins every hour.
+Gerçek parayla yaptığın satın almalar: sipariş numarası, durum, tutar ve belge. Ödeme, iade ve hak tanımlama kayıtları eşleştirilir.	Purchases you made with real money: order number, status, amount and document. Payment, refund and entitlement records are matched.
+Giriş serisi	Login streak
+Gölge Kıyafeti	Shadow Outfit
+Gönderilen	Sent
+Günde en fazla 5 hediye	At most 5 gifts per day
+Günde en fazla 5 ödüllü reklam	At most 5 rewarded ads per day
+Güneş Gözlüğü	Sunglasses
+Günlük hediye limiti doldu (5)	Daily gift limit reached (5)
+Günlük limit doldu ({0}/{1}). Yarın yenilenir	Daily limit reached ({0}/{1}). Resets tomorrow
+Günlük net {0} girişi. Harcama günleri: {1}.	Daily net {0} income. Spending days: {1}.
+Günlük, haftalık ve sezon görevlerinin ödülleri Görev Merkezi’nden alınır.	Rewards for daily, weekly and season quests are claimed in the Quest Center.
+Güçlendirici	Booster
+Harcama bakiyeyi aşamaz; yetersiz bakiyede işlem hiç yazılmadan reddedilir.	Spending can't exceed your balance; with insufficient balance the transaction is rejected before anything is written.
+Havai Fişek Kulesi	Firework Tower
+Hediye Gönder	Send a Gift
+Hediye Gönder – Oyun Dünyası	Send a Gift – Game World
+Hediye almayı kapatan oyunculara gönderilemez	Gifts can't be sent to players who turned gifts off
+Hediye bulunamadı	Gift not found
+Hediye gönder ›	Send a gift ›
+Hediye gönderene geri iade edildi	The gift was returned to the sender
+Hediye kabul edildi ({0}): {1} {2} +1	Gift accepted ({0}): {1} {2} +1
+Hediye verdiğin kişi	People you gifted
+Hediyelerim	My Gifts
+Hediyelerim – Oyun Dünyası	My Gifts – Game World
+Henüz hareket yok.	No activity yet.
+Henüz hediye göndermedin.	You haven't sent any gifts yet.
+Henüz kostümün yok.	You have no costumes yet.
+Henüz sende değil	You don't own it yet
+Henüz ödül almadın.	You haven't claimed any rewards yet.
+Her ay yenilenir, istediğin zaman iptal edebilirsin.	Renews every month; cancel any time.
+Her gün yenilenir	Refreshes daily
+Her hareket benzersiz işlem numarası alır	Every movement gets a unique transaction number
+Her yaş	All ages
+Hesabına tanımlandı.	Added to your account.
+Hover Araç	Hover Car
+KDV hariç: {0}	Excl. VAT: {0}
+Kabul edilen	Accepted
+Karakter henüz açılmadı	Character not unlocked yet
+Karakter uyumu	Character fit
+Karakterine uygun kıyafetler	Outfits for your character
+Karakterlerin için kostümler. Her kostüm tek bir karaktere uyar; önizle, satın al ve giy.	Costumes for your characters. Each costume fits one character; preview, buy and wear it.
+Kart (sağlayıcı)	Card (provider)
+Kart bilgilerini ödeme sağlayıcısının güvenli sayfasına girersin	You enter card details on the payment provider's secure page
+Kart ile öde	Pay by card
+Kayıp Ada Hikâyesi	Lost Island Story
+Kayıtlar silinmez ve değiştirilmez	Records are never deleted or changed
+Korku temalı dünya görünümü ve ses efektleri.	A horror-themed world look and sound effects.
+Kostüm	Costume
+Kostüm Mağazası	Costume Shop
+Kostüm Mağazası – Oyun Dünyası	Costume Shop – Game World
+Kostüm yalnız uyumlu karaktere giyilir	A costume can only be worn by a matching character
+Kostüm çıkarıldı	Costume removed
+Krallığının efsanevi bekçisinin yuvası.	The nest of your kingdom's legendary guardian.
+Kristal Kule	Crystal Tower
+Kristal Kule Planı	Crystal Tower Plan
+Kutlama Pastası	Celebration Cake
+Kutup Montu	Polar Jacket
+Kırmızı	Red
+Kısa bir not yaz… (en fazla 80 karakter)	Write a short note… (max 80 characters)
+Kış Şenliği	Winter Festival
+Liste fiyatı	List price
+Malikanendeki odalara yerleştirilir. Envanterine eklenir.	Placed in your mansion's rooms. Added to your inventory.
+Maç, sıralama veya ödülde avantaj sağlayan ürün satılmaz	Items that give an advantage in matches, rankings or rewards are not sold
+Maçlarda iki kat XP. Sıralamada avantaj sağladığı için satışa kapatıldı.	Double XP in matches. Removed from sale because it gives a ranking advantage.
+Mağaza menüsü	Shop menu
+Mağaza – Oyun Dünyası	Shop – Game World
+Mağazada %10 indirim	10% off in the shop
+Mağazada ara	Search the shop
+Mağazada ara…	Search the shop…
+Mesajlarda ve topluluk akışında kullanabileceğin 24 hareketli emoji.	24 animated emoji for messages and the community feed.
+Meyveli Enerji İçeceği	Fruity Energy Drink
+Miktar	Amount
+Mobil ödeme	Mobile payment
+Mobilya için önce Malikane kurmalısın	Build a Mansion first to buy furniture
+Nebula Giysisi	Nebula Suit
+OYUN DÜNYASI · Bilgi Fişi (demo)	GAME WORLD · Receipt (demo)
+Onay bekleyen sipariş yok	No order is waiting for approval
+Otomatik yenileme	Auto-renewal
+Otomatik yenileme kapatıldı. Üyeliğin bitiş tarihine kadar sürer	Auto-renewal turned off. Your membership lasts until its end date
+Paketler ›	Packages ›
+Paketten gelen bakiye harcandığı için iade destek ekibince değerlendirilir	The balance from this pack was spent, so the refund will be reviewed by support
+Pist Tulumu	Track Suit
+Plan kullanıldı	Plan used
+Plan satın almak binayı kurmaz.	Buying a plan doesn't build the building.
+{0} Plan satın almak binayı kurmaz; inşaat ayrı işlemle, İnşaat Merkezi’nden başlatılır.	{0} Buying a plan doesn't build it; construction is a separate step started from the Construction Center.
+Premium Altın	Premium Gold
+Premium Paketler	Premium Packages
+Premium Paketler – Oyun Dünyası	Premium Packages – Game World
+Premium Taç	Premium Crown
+Premium Taç çerçeve, Buz tema, Premium Altın kapak, Yıldız Hale	Premium Crown frame, Ice theme, Premium Gold cover, Star Halo
+Premium avantajların, üyelik durumun ve bitiş tarihin. Paketleri incele, otomatik yenilemeyi yönet.	Your Premium benefits, membership status and end date. Browse packages and manage auto-renewal.
+Premium ile mağazada indirim, aylık ödül ve özel kozmetiklere eriş. Premium, sıralamada veya maçlarda avantaj sağlamaz.	Get shop discounts, a monthly reward and exclusive cosmetics with Premium. Premium gives no advantage in rankings or matches.
+Premium içerik üyelik sürdükçe açıktır	Premium content stays unlocked while your membership lasts
+Premium kozmetikler	Premium cosmetics
+Premium koşulları	Premium terms
+Premium planlarını fiyat, süre, avantaj ve yenileme şartına göre karşılaştır; elmas paketlerini incele.	Compare Premium plans by price, duration, benefits and renewal terms; browse gem packs.
+Premium özel içerik	Premium exclusive content
+Premium üyelik gerekli	Premium membership required
+Premium üyeliğin {0} tarihine kadar aktif.	Your Premium membership is active until {0}.
+Premium, sıralama veya maçlarda avantaj vermez	Premium gives no advantage in rankings or matches
+Profil fotoğrafı çerçeveleri	Profile picture frames
+Profil fotoğrafın için çerçeveler. Nadirliğe göre filtrele, önizle ve satın al; sahiplik ve uygunluk doğrulanır.	Frames for your profile picture. Filter by rarity, preview and buy; ownership and eligibility are checked.
+Profil rengi ve kapak görselleri	Profile colors and cover images
+Profil tema renkleri ve kapak görselleri. Canlı önizlemede dene; sahip olduğun temayı tek tıkla profiline uygula.	Profile theme colors and cover images. Try them in the live preview; apply a theme you own to your profile in one click.
+Profil ve mesajlar için 40 çıkartma. Premium üyelere ücretsiz.	40 stickers for your profile and messages. Free for Premium members.
+Profil {0}. Profil Özelleştirme sayfasında uygulanır ve profilinde herkes görür.	Profile {0}. Applied on the Profile Customization page and visible to everyone on your profile.
+REKLAM · Demo Sağlayıcı	AD · Demo Provider
+Rasathane Planı	Observatory Plan
+Rekabet avantajı	Competitive advantage
+Rekabet avantajı sağlayan ürünler satılmaz	Items that give a competitive advantage are not sold
+Rekabette eşitlik	Fair competition
+Reklam başına	Per ad
+Reklam izlemek tamamen isteğe bağlıdır	Watching ads is completely optional
+Reklam sağlayıcısı doğrulaması başarısız. Ödül verilmedi	Ad provider verification failed. No reward given
+Reklam süresi	Ad length
+Reklam tamamlanmadı	The ad was not completed
+Reklam yarıda kaldı:	Ad interrupted:
+Reklamsız gezinme	Ad-free browsing
+Safari Yeleği	Safari Vest
+Sahip olduğun çerçeve tekrar satılmaz	Frames you own aren't sold again
+Sahip olduğun ürün	Items you own
+Sahip olduğun ürün tekrar satılmaz	Items you own aren't sold again
+Sanal Cüzdanım	My Virtual Wallet
+Sanal Cüzdanım – Oyun Dünyası	My Virtual Wallet – Game World
+Sanal araçlar yarışlarda hız avantajı vermez	Virtual vehicles give no speed advantage in races
+Sanal para koşulları	Virtual currency terms
+Sanatçı Çıkartma Paketi	Artist Sticker Pack
+Sanatçı Çıkartma Paketi ve premium kozmetikler üyelikle gelir.	The Artist Sticker Pack and premium cosmetics come with membership.
+Sanatçı Çıkartma Paketi ve sezon kozmetikleri	Artist Sticker Pack and season cosmetics
+Satılan içerik yalnız görünüm, ses veya hikâye ekler	Content for sale only adds visuals, sound or story
+Satın Al	Buy
+Satın Alma	Checkout
+Satın Alma – Oyun Dünyası	Checkout – Game World
+Satın aldığın parçalar Avatar Oluşturucu’da kilitsiz görünür. Sahip olunan parça tekrar satılmaz.	Parts you buy appear unlocked in the Avatar Creator. Owned parts aren't sold again.
+Satın alma	Purchase
+Satın alma kapalı	Purchases off
+Satın alma ve inşaat iki ayrı işlemdir: plan envanterine eklenir, inşaatı İnşaat Merkezi’nden kendi kaynaklarınla başlatırsın. Plan inşaat başladığında kullanılır.	Buying and building are two separate steps: the plan goes to your inventory, and you start construction from the Construction Center with your own resources. The plan is used when construction starts.
+Satın almak ile yerleştirmek ayrı işlemlerdir. Eşya önce envanterine gelir; yerleşim kuralları Dekorasyon ve Malikane sayfalarında uygulanır.	Buying and placing are separate steps. The item goes to your inventory first; placement rules apply on the Decoration and Mansion pages.
+Satın almak için bir paket seç.	Choose a package to buy.
+Satın almayı onayla	Confirm purchase
+Satın alınabilir	Buyable
+Satın alınan araç garaj envanterine yazılır	Bought vehicles are written to your garage inventory
+Saç, göz, aksesuar ve arka planlar	Hair, eyes, accessories and backgrounds
+Saç, saç rengi, yüz ifadesi, aksesuar ve arka plan seçenekleri. Önizle, satın al ve Avatar Oluşturucu’da kullan.	Hair, hair color, face, accessory and background options. Preview, buy and use them in the Avatar Creator.
+Sekmeden çıkarsan reklam yarıda kalır, ödül verilmez	If you leave the tab, the ad stops and no reward is given
+Sende olmayan	Not owned
+Sergi alanı dolu. Garajı geliştir veya bir aracı sergiden kaldır	The display area is full. Upgrade your garage or remove a vehicle from display
+Sergi kapasitesi garaj seviyesiyle artar	Display capacity grows with garage level
+Seri: {0}/7 gün	Streak: {0}/7 days
+Seviye {0} ödülü	Level {0} reward
+Seviye {0}’de ücretsiz açılır, satılmaz	Unlocks free at level {0}, not sold
+Seç	Choose
+Seçmek için tıkla	Click to select
+Sipariş	Order
+Sipariş Geçmişi	Order History
+Sipariş Geçmişi – Oyun Dünyası	Order History – Game World
+Sipariş No	Order No
+Sipariş bulunamadı	Order not found
+Sipariş bulunamadı.	Order not found.
+Sipariş no	Order no
+Sipariş oluşturuldu	Order created
+Sipariş yok.	No orders.
+Sipariş özeti, ödeme yöntemi ve onay. Ödeme sağlayıcısının bildirimi doğrulanmadan ürün tanımlanmaz; kart verisi tutulmaz.	Order summary, payment method and confirmation. Nothing is granted until the payment provider's notification is verified; card data is not stored.
+Siparişlerim	My Orders
+Siparişlerim ›	My Orders ›
+Sonraki hareket	Later movements
+Süreyi uzat	Extend
+Sıralamada avantaj sağlayan ürün satılmaz	Items that give a ranking advantage are not sold
+Tema Mağazası	Theme Shop
+Tema Mağazası – Oyun Dünyası	Theme Shop – Game World
+Tema rengi	Theme color
+Ters kayıt: {0} iadesi ({1})	Reversal: {0} refund ({1})
+Toplam kazanç	Total earned
+Turbo Başlangıç	Turbo Start
+Turnuva tebrikleri 🎉	Congrats on the tournament 🎉
+Tutar	Amount
+Tutar 3–10 iş günü içinde ödeme yöntemine yansır	The amount reaches your payment method within 3–10 business days
+Tutar telefon faturana yansır, SMS ile onaylarsın	The amount is added to your phone bill; you confirm by SMS
+Tüm coin ve elmas hareketlerin: işlem kimliği, kaynak, miktar ve tarih. Defter değiştirilemez; düzeltmeler ters işlemle yapılır.	All your coin and gem movements: transaction ID, source, amount and date. The ledger can't be changed; corrections are made with reversing entries.
+Tüm kaynaklar	All sources
+Unicorn Boynuzu	Unicorn Horn
+Uyumsuz karakter	Wrong character
+Uzay Giysisi	Space Suit
+Vazgeç (ödül verilmez)	Cancel (no reward)
+Vitrindeki her şey sende!	You own everything in the showcase!
+Yalnız arkadaşlarına hediye gönderebilirsin	You can only send gifts to friends
+Yalnız tamamlanan siparişler iade edilebilir	Only completed orders can be refunded
+Yalnız {0} karakterine uyar. Satın aldıktan sonra kostüm mağazasından giyebilirsin.	Fits only the {0} character. After buying it, you can wear it from the costume shop.
+Yarışlara önde başlama. Rekabeti bozduğu için satılmaz.	Start races ahead. Not sold because it breaks fair competition.
+Yarışçı	Racer
+Yaygın	Common
+Yaş politikası nedeniyle bu oyuncuya hediye gönderilemez	Gifts can't be sent to this player because of the age policy
+Yaş sınırı olan içerik, hesabın yaşına göre kilitlenir	Age-restricted content is locked based on your account's age
+Yaş ve içerik politikası	Age and content policy
+Yeni dünyan çok güzel olmuş!	Your new world looks great!
+Yeni yapıların planları	Plans for new buildings
+Yenilemeyi kapatırsan üyeliğin bitiş tarihine kadar sürer, sonra standart üyeliğe dönersin.	If you turn off renewal, your membership lasts until its end date, then you return to standard membership.
+Yerleşmemiş dekorasyon	Unplaced decorations
+Yok, yalnız görünüm/içerik	None, visuals/content only
+Yöntem	Method
+Yıldız Göz	Star Eyes
+Yıldız Hale	Star Halo
+Yıllık Premium	Yearly Premium
+Zümrüt	Emerald
+alınabilir ödül	claimable rewards
+bekleyen hediye	pending gifts
+{0} arkadaşın var.	You have {0} friends.
+destek iste	ask for support
+geri gönderildi	sent back
+gün kaldı	days left
+{0} gün	{0} days
+{0} gün · {1}	{0} days · {1}
+{0} hediye almayı kapatmış	{0} has turned gifts off
+iade edildi	refunded
+kabul edildi	accepted
+satın alındı	bought
+{0} satın alındı	{0} bought
+satın alındı. {0}	bought. {0}
+sekmeden çıkıldı	left the tab
+tanımlandı	granted
+tanımlanmadı	not granted
+teslim edildi	delivered
+vazgeçildi	cancelled
+ödendi	paid
+bekliyor	pending
+reddedildi	declined
+{0} karakteri açık	{0} character unlocked
+{0} karakteri seviye {1}’te açılır	The {0} character unlocks at level {1}
+{0} seviye {1}’te açılır	{0} unlocks at level {1}
+{0} tarihinde başlar	Starts on {0}
+{0} tarihinde sona erdi	Ended on {0}
+{0} {1} kostümleri	{0} {1} costumes
+{0} {1} seçildi	{0} {1} selected
+{0} ürün · {1} sende	{0} items · {1} owned
+{0} işlem	{0} transactions
+{0} için hediye: {1}	Gift for {0}: {1}
+{0} için {1} gönderilecek ve {2} düşülecek. Onaylıyor musun?	{1} will be sent to {0} and {2} will be deducted. Confirm?
+{0} cüzdanına eklendi.	{0} added to your wallet.
+{0} Açılma şartı: {1} {2} aşaması{3}	{0} Unlock requirement: {1} {2} stage{3}
+{0} saniyelik bir reklam izle,	Watch a {0}-second ad and earn
+kazan. Bugün {0} hakkın kaldı.	— you have {0} left today.
+· <b style="color:var(--gold)">🔥 Günün fırsatı</b>	· <b style="color:var(--gold)">🔥 Deal of the day</b>
+· {0} gün	· {0} days
+ödeme ebeveyn onayından sonra başlar	payment starts after parental approval
+satın alma kapalı	purchases off
+örnek bir oyuncunun cüzdanı	a sample player's wallet
+gösteriliyor. Satın almalar demo amaçlıdır ve yalnız bu tarayıcıda saklanır.	is shown. Purchases are for demo only and are saved only in this browser.
+Okudum ve kabul ediyorum:	I have read and accept:
+Premium üyelik koşulları	Premium membership terms
+Çerçeve	Frame
+Çerçeve Mağazası	Frame Shop
+Çerçeve Mağazası – Oyun Dünyası	Frame Shop – Game World
+Çift XP Güçlendirici	Double XP Booster
+Çiçek Buketi	Flower Bouquet
+Ödeme bildirimi doğrulanamadı (imza geçersiz). Sipariş değişmedi	Payment notification couldn't be verified (invalid signature). The order is unchanged
+Ödeme sağlayıcısı	Payment provider
+Ödeme tamamlanmadı	Payment not completed
+Ödeme: {0}{1}	Payment: {0}{1}
+Ödenecek	To pay
+Ödül Merkezi	Reward Center
+Ödül Merkezi – Oyun Dünyası	Reward Center – Game World
+Ödül artık geçerli değil	The reward is no longer valid
+Ödül verilmedi	No reward given
+Ödül şartı henüz sağlanmadı:	Reward requirement not met yet:
+Ödül, reklam sağlayıcısı tamamlanmayı doğruladıktan sonra verilir	The reward is given after the ad provider verifies completion
+Ödüllü Reklam	Rewarded Ads
+Ödüllü Reklam Merkezi	Rewarded Ad Center
+Ödüllü Reklam Merkezi – Oyun Dünyası	Rewarded Ad Center – Game World
+Ödüllü reklam izlendi	Rewarded ad watched
+Ödüllü reklamlar yine isteğe bağlı kalır	Rewarded ads stay optional
+Ödülün süresi doldu	The reward has expired
+Önce dünyana Garaj kurmalısın	Build a Garage in your world first
+Örnek reklam içeriği	Sample ad content
+Özel kozmetikler ve ek içerik paketleri. İçeriği incele, kilidini aç. Yaş uygunluğu ve rekabet avantajı denetlenir.	Special cosmetics and add-on content packs. Review the content and unlock it. Age suitability and competitive advantage are checked.
+Özel İçerik	Special Content
+Özel İçerik Mağazası	Special Content Shop
+Özel İçerik Mağazası – Oyun Dünyası	Special Content Shop – Game World
+Ürün	Item
+Ürün Detay	Item Details
+Ürün Detay – Oyun Dünyası	Item Details – Game World
+Ürün açıklaması, fiyat, uyumluluk ve sahiplik bilgisi. Fiyat onay anında yeniden hesaplanır; aynı satın alma iki kez işlenmez.	Item description, price, compatibility and ownership. The price is recalculated when you confirm; the same purchase is never processed twice.
+Ürün bulunamadı	Item not found
+Ürün bulunamadı veya artık satışta değil.	Item not found or no longer for sale.
+Ürün bulunamadı.	Item not found.
+Ürün hesabına tanımlandı	Item added to your account
+Ürün: {0}	Item: {0}
+Üyelik bitişi	Membership ends
+Üyeliğim	My Membership
+Üyeliğin aktif	Your membership is active
+İade	Refund
+İade ve düzeltmeler ters kayıt olarak eklenir	Refunds and corrections are added as reversing entries
+İade, cüzdanına ters kayıt olarak işlenir	A refund is posted to your wallet as a reversing entry
+İmzasız bildirimin reddedildiğini gösterir	Shows that an unsigned notification is rejected
+İptal/İade	Cancelled/Refunded
+İstersen kısa bir reklam izleyip coin kazan. Tamamen isteğe bağlıdır; günlük limit ve yaş politikası uygulanır.	Watch a short ad to earn coins if you like. It's completely optional; a daily limit and age policy apply.
+İyi ki doğdun!	Happy birthday!
+İzlemek zorunda değilsin; hiçbir oyun özelliği reklama bağlı değildir.	You don't have to watch; no game feature depends on ads.
+İşlem	Transaction
+İşlem Geçmişi	Transaction History
+İşlem Geçmişi – Oyun Dünyası	Transaction History – Game World
+İşlem No	Transaction No
+İşlem anahtarı	Transaction key
+İşlem no veya açıklama…	Transaction no or description…
+İşlem sonrası bakiye	Balance after
+’de ücretsiz açılır	: unlocks for free
+ℹ️ Garaj Uyumu	ℹ️ Garage Fit
+↩️ Bu bir ters kayıttır: önceki işlemi silmeden etkisini geri alır.	↩️ This is a reversing entry: it cancels the effect of an earlier transaction without deleting it.
+↩️ Geri gönder	↩️ Send back
+↩️ Geri gönderildi	↩️ Sent back
+↩️ İade Koşulları	↩️ Refund Terms
+↩️ İade edildi	↩️ Refunded
+↩️ İade kaydı	↩️ Refund record
+↩️ İade tamamlandı. Tutar ödeme yöntemine 3–10 iş günü içinde yansır	↩️ Refund complete. The amount reaches your payment method within 3–10 business days
+↩️ İade: {0}	↩️ Refund: {0}
+⏳ Kabul bekliyor	⏳ Awaiting acceptance
+⏳ Ödeme bekleniyor	⏳ Awaiting payment
+⏸️ Kapalı	⏸️ Off
+▶️ Reklamı başlat	▶️ Start the ad
+⚖️ İçerik Politikası	⚖️ Content Policy
+⚠️ Defter ile bakiye arasında fark var (🪙 {0} · 💎 {1}). Düzeltme ters kayıtla yapılır;	⚠️ The ledger and balance differ (🪙 {0} · 💎 {1}). Corrections are made with a reversing entry;
+⚠️ Mağaza kayıtların başka bir sekmede değişti. Güncel hali yüklendi, tekrar dene.	⚠️ Your shop records changed in another tab. The latest version was loaded, try again.
+⛔ Satışa kapalı	⛔ Not for sale
+⛔ İmzası geçersiz bildirim reddedildi	⛔ Notification with invalid signature rejected
+✅ Defter Doğrulaması	✅ Ledger Check
+✅ Kabul edildi	✅ Accepted
+✅ Profiline uygulandı	✅ Applied to your profile
+✅ Tamamlandı	✅ Completed
+✅ Çerçeve profiline uygulandı	✅ Frame applied to your profile
+✅ Ödeme doğrulandı. {0}	✅ Payment verified. {0}
+✅ Ödeme onaylandı, ürün hesabına tanımlandı	✅ Payment confirmed, item added to your account
+✔ Aktif planın	✔ Your active plan
+✔ Bakiye defterle birebir uyumlu.	✔ Balance matches the ledger exactly.
+✔ Bu ürün zaten sende. Sahip olunan ürün tekrar satılmaz.	✔ You already own this item. Owned items aren't sold again.
+✔ Gönder	✔ Send
+✔ Hediye alabilir	✔ Can receive gifts
+✔ Kilidi açık	✔ Unlocked
+✔ Kurulu	✔ Built
+✔ Malikane var	✔ Mansion built
+✔ Premium içerikler hesabında açık.	✔ Premium content is unlocked on your account.
+✔ Profilinde kullanılıyor	✔ In use on your profile
+✔ Sende	✔ Owned
+✔ Ödemeyi onayla	✔ Confirm payment
+✖ Başarısız	✖ Failed
+✖ Bu temaya sahip değilsin	✖ You don't own this theme
+✖ Bu çerçeveye sahip değilsin	✖ You don't own this frame
+✖ Malikane gerekli	✖ Mansion required
+✖ Yok	✖ None
+✖ Ödeme başarısız	✖ Payment failed
+✖ Ödeme tamamlanmadı, hesabından para çekilmedi ve ürün tanımlanmadı.	✖ Payment not completed; you were not charged and nothing was granted.
+✖ Ürün bulunamadı	✖ Item not found
+✨ Avantajlar	✨ Benefits
+✨ Profilime uygula	✨ Apply to my profile
+✨ İçerikler	✨ Content
+⭐ Seviye {0} ödülü	⭐ Level {0} reward
+⭐ Standart Üyelik	⭐ Standard Membership
+⭐ Vitrin	⭐ Showcase
+🅿️ Araç sergilendi	🅿️ Vehicle displayed
+🌳 Dekorasyon	🌳 Decoration
+🎁 Arkadaşına hediye et	🎁 Gift to a friend
+🎁 Coin kazan	🎁 Earn coins
+🎁 Hak tanımlama	🎁 Entitlement
+🎁 Hediye envanterine eklendi	🎁 Gift added to your inventory
+🎁 Hediyen {0} oyuncusuna gönderildi	🎁 Your gift was sent to {0}
+🎁 Hediyeyi gönder	🎁 Send gift
+🎁 Kabul et	🎁 Accept
+🎁 Premium İçerikler	🎁 Premium Content
+🎁 Ödül Merkezi	🎁 Reward Center
+🎒 Envanterim	🎒 My Inventory
+🎒 Kostümlerim	🎒 My Costumes
+🎨 Avatar Oluşturucu	🎨 Avatar Creator
+🎨 Profil Özelleştirme	🎨 Profile Customization
+🎨 Renk	🎨 Color
+🎭 Karakterin	🎭 Your Character
+🎯 Görev Merkezi	🎯 Quest Center
+🎯 Görev Ödülleri	🎯 Quest Rewards
+🏆 Başarıyla açılır: {0}	🏆 Unlocked by achievement: {0}
+🏗️ Plansız Yapılar	🏗️ Buildings Without Plans
+🏗️ İnşaat Merkezi	🏗️ Construction Center
+🏗️ İnşaat: {0} · ⏱️ {1} dk · ✨ {2} prestij{3}	🏗️ Construction: {0} · ⏱️ {1} min · ✨ {2} prestige{3}
+🏝️ Dünyan	🏝️ Your World
+🏦 Demo Ödeme Sağlayıcısı	🏦 Demo Payment Provider
+🏷️ {0} · 🔞 {1} · ⚖️ Rekabet avantajı: {2}	🏷️ {0} · 🔞 {1} · ⚖️ Competitive advantage: {2}
+👑 <b>Standart</b> üyelik	👑 <b>Standard</b> membership
+👑 Paketleri incele	👑 Browse packages
+👑 Premium	👑 Premium
+👑 Premium Planları	👑 Premium Plans
+👑 Premium ile aç	👑 Unlock with Premium
+👑 Premium indirimi (%10)	👑 Premium discount (10%)
+👑 Premium çerçeve üyelik sürdükçe açıktır	👑 The Premium frame stays unlocked while your membership lasts
+👑 Premium üyelere özel	👑 Premium members only
+👑 Premium üyelik	👑 Premium membership
+👑 Üyeliğim	👑 My Membership
+👕 Tüm kostümler	👕 All costumes
+👛 Cüzdanım	👛 My Wallet
+👪 Ebeveyn kontrolü açık olduğu için bu ödeme ebeveyn onayı bekliyor. Gerçek sistemde ebeveynin e-postasına onay bağlantısı gider.	👪 Parental control is on, so this payment is waiting for parental approval. In the real system an approval link is sent to the parent's email.
+👪 Ebeveyn kontrolü: {0}.	👪 Parental control: {0}.
+👪 Ebeveyn olarak onayla (demo)	👪 Approve as parent (demo)
+👪 Ebeveyn onayı alındı	👪 Parental approval received
+👪 Ebeveyn onayı bekliyor	👪 Awaiting parental approval
+💎 Elmas al	💎 Buy gems
+💎 Elmas paketleri	💎 Gem packs
+💎 Elmas ve Coin Paketleri	💎 Gem and Coin Packs
+💎 {0} elmas cüzdanına eklenir	💎 {0} gems are added to your wallet
+🪙 {0} coin cüzdanına eklenir	🪙 {0} coins are added to your wallet
+💝 Tüm hediyelerim	💝 All my gifts
+💡 Nasıl Açılır?	💡 How to Unlock
+💬 Bu işlemle ilgili destek iste	💬 Get support for this transaction
+💬 Destek iste	💬 Get support
+💳 Ödeme Yöntemi	💳 Payment Method
+💳 Ödeme kaydı	💳 Payment record
+💳 Ödemeye devam et	💳 Continue payment
+📂 Kaynağa Göre (30 gün)	📂 By Source (30 days)
+📄 Belgeler	📄 Documents
+📄 Belgeyi görüntüle	📄 View document
+📄 Premium üyelik koşulları	📄 Premium membership terms
+📄 Sanal para koşulları	📄 Virtual currency terms
+📊 Son 14 Gün (Coin)	📊 Last 14 Days (Coins)
+📍 Sonuç Takibi	📍 Status Tracking
+📐 Yerleşim	📐 Placement
+📒 Defter Kuralları	📒 Ledger Rules
+📜 Bina Planları	📜 Building Plans
+📜 Plan al ·	📜 Buy plan ·
+📤 Giden	📤 Outgoing
+📤 Giden Hediyeler	📤 Outgoing Gifts
+📤 Son Gönderdiklerin	📤 Recently Sent
+📤 Çıkış	📤 Out
+📥 Gelen	📥 Incoming
+📥 Gelen Hediyeler	📥 Incoming Gifts
+📥 Giriş	📥 In
+📦 Kabul ettiğin hediye envanterine eklenir; teslim kaydı ve envanter aynı işlemde güncellenir. Geri gönderdiğin hediye gönderene iade edilir.	📦 Gifts you accept are added to your inventory; the delivery record and inventory are updated in one transaction. Gifts you send back are returned to the sender.
+📦 Teslim edildi	📦 Delivered
+📺 Reklam izle, coin kazan	📺 Watch an ad, earn coins
+📺 Reklam tamamlandı: 🪙 {0}	📺 Ad completed: 🪙 {0}
+📺 Reklam İzle	📺 Watch an Ad
+🔁 Açık · {0} tarihinde {1}	🔁 On · {1} on {0}
+🔁 Otomatik yenileme açıldı	🔁 Auto-renewal turned on
+🔁 Tekrar dene	🔁 Try again
+🔄 Plan değiştir / uzat	🔄 Change / extend plan
+🔍 “{0}” · {1} ürün	🔍 “{0}” · {1} items
+🔎 Ayrıntılar	🔎 Details
+🔎 Sipariş Ayrıntısı	🔎 Order Details
+🔎 İşlem Ayrıntısı	🔎 Transaction Details
+🔐 Fiyat ve koşullar ödeme sayfasında yeniden doğrulanır; sayfada gördüğün tutar değişmişse ödeme başlamaz. Kart bilgileri Oyun Dünyası’nda tutulmaz.	🔐 Price and terms are re-checked on the checkout page; if the amount you saw has changed, payment won't start. Card details are not stored by Game World.
+🔐 Ödemeyi başlat · {0}	🔐 Start payment · {0}
+🔒 Satışta değil	🔒 Not for sale
+🔒 Seviye {0}’de ücretsiz açılır	🔒 Unlocks free at level {0}
+🔒 Seviye çerçeveleri o seviyede ücretsiz açılır	🔒 Level frames unlock for free at that level
+🔒 Uygun değil	🔒 Not eligible
+🔗 Eşleşen kayıtlar	🔗 Matched records
+🔥 Giriş Serin	🔥 Your Login Streak
+🔥 Giriş serisi	🔥 Login streak
+🔥 Günün Fırsatı	🔥 Deal of the Day
+🔥 Günün fırsatı (%20)	🔥 Deal of the day (20%)
+🕘 Bugün	🕘 Today
+🕘 Son Alınanlar	🕘 Recently Claimed
+🗂️ Kategoriler	🗂️ Categories
+🚗 Garajıma git	🚗 Go to my garage
+🚘 Araçlar	🚘 Vehicles
+🛋️ Malikane	🛋️ Mansion
+🛋️ Mobilya	🛋️ Furniture
+🛍️ Benzer Ürünler	🛍️ Similar Items
+🛍️ {0} satın alındı	🛍️ {0} bought
+🛒 Araç mağazası ›	🛒 Vehicle shop ›
+🛒 Avatar mağazası	🛒 Avatar shop
+🛒 Mağazaya dön	🛒 Back to the shop
+🛒 Mağazaya git	🛒 Go to the shop
+🛒 Satın al	🛒 Buy
+🛒 Satın al · {0}	🛒 Buy · {0}
+🛒 Tema ve çerçeve mağazası	🛒 Theme and frame shop
+🛒 İncele ve satın al	🛒 View and buy
+🛒 Mağaza	🛒 Shop
+🛡️ Hediye Kuralları	🛡️ Gift Rules
+🛡️ Mağaza Kuralları	🛡️ Shop Rules
+🛡️ Reklam Politikası	🛡️ Ad Policy
+🧑 Mevcut Avatarın	🧑 Your Current Avatar
+🧩 Uyum ve Sahiplik	🧩 Fit and Ownership
+🧪 Sahte bildirim gönder	🧪 Send a fake notification
+🧾 Profilinde Kullanılan	🧾 Used on Your Profile
+🧾 Sipariş ayrıntısı	🧾 Order details
+🧾 Sipariş geçmişi	🧾 Order history
+🧾 Sipariş Özeti	🧾 Order Summary
+🧾 Siparişlerim	🧾 My Orders
+🧾 Son Hareketler	🧾 Recent Activity
+🧾 Özet	🧾 Summary
+🧾 İşlem geçmişi	🧾 Transaction history
+🪙 300 ve 💎 20, Ödül Merkezi’nden	🪙 300 and 💎 20, from the Reward Center
+🪙 Coin veya 💎 elmasla satın alınır	Bought with 🪙 coins or 💎 gems
+Vitrin	Showcase
+Tema	Theme
+Kapak	Cover
+Hepsi	All
+Okyanus	Ocean
+Fiyonk	Bow
+Buz	Ice
+Galaksi	Galaxy
+Ninja	Ninja
+Astronot	Astronaut
+Rasathane	Observatory
+Akvaryum	Aquarium
+Gitar	Guitar
+Plan	Plan
+Reklam	Ad
+Hediye	Gift
+Kozmetik	Cosmetic
+Uygun	Eligible
+Ödemeyi başlat	Start payment
+Premium	Premium
+Bakiye	Balance
+Sahiplik	Ownership
+Kalan	Remaining
+Fiyat	Price
+Boyut	Size
+Uyum	Fit
+Envanterde	In inventory
+Yenileme	Renewal
+Onay	Confirmation
+Kaynaklar	Resources
+Kurulu	Built
+Sergi Alanı	Display Area
+Mağaza Kuralları	Shop Rules
+üyelik	membership
+🔥 Günün fırsatı	🔥 Deal of the day
+Günün fırsatı	Deal of the day
+saç	hair
+saç rengi	hair color
+yüz	face
+aksesuar	accessory
+arka plan	background
+kapak	cover
+tema rengi	theme color
+çerçeve	frame
+✔ {0} uygun	✔ {0} fits
+{0} uygun	{0} fits
+✖ {0} aşaması	✖ {0} stage
+{0} aşaması	{0} stage
+Açılma şartı:	Unlock requirement:
+Plan al	Buy plan
+Plan al ·	Buy plan ·
+Satılmaz	Not for sale
+Var (satılmaz)	Yes (not sold)
+{0} hediyesi	{0} gift
+{0} (gönderilemez)	{0} (can't send)
+Teslim kaydı:	Delivery record:
+{0}. Kart bilgisi bu sayfada istenmez ve saklanmaz.	{0}. Card details are not requested or stored on this page.
+Üyelik dönem sonunda otomatik yenilenir. Premium sayfasından istediğin zaman kapatabilirsin. 14 gün içinde cayma hakkın vardır.	The membership renews automatically at the end of each period. You can turn this off any time on the Premium page. You have a 14-day right of withdrawal.
+Harcanmamış paketler 14 gün içinde iade edilebilir. Sanal para gerçek paraya çevrilemez.	Unspent packs can be refunded within 14 days. Virtual currency cannot be converted to real money.
+İade iste	Request refund
+İadeyi onayla	Confirm refund
+Otomatik yenilemeyi aç	Turn on auto-renewal
+Otomatik yenilemeyi kapat	Turn off auto-renewal
+Yenilemeyi kapat (onayla)	Turn off renewal (confirm)
+İADE EDİLDİ	REFUNDED
+Son üyelik iade edildi	Last membership refunded
+Günlük giriş	Daily login
+Ödeme:	Payment:
+Reklam yarıda kaldı: {0}	Ad interrupted: {0}

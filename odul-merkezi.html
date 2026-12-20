@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ödül Merkezi – Oyun Dünyası</title>
+<meta name="description" content="Alabileceğin tüm ödüller tek yerde: günlük giriş, seri, seviye, premium ve etkinlik ödülleri. Her ödül bir kez alınır.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="magaza" data-mn="odul">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="magaza.html">Mağaza</a><span class="sep">›</span>Ödül Merkezi</div>
+        <h1><span class="hi">🎁</span>Ödül Merkezi</h1>
+        <p class="lead">Alabileceğin tüm ödüller tek yerde: günlük giriş, seri, seviye, premium ve etkinlik ödülleri. Her ödül bir kez alınır.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🎁</span></div>
+      </section>
+      <nav class="panel acct-nav" id="mNav" aria-label="Mağaza menüsü"></nav>
+
+      <div class="grid cols-4" id="stats"></div>
+      <div class="grid" style="grid-template-columns:1.6fr 1fr;gap:18px;align-items:start">
+        <section class="panel glow"><div class="panel-head"><h2>🎁 Ödüller</h2><div class="seg" id="f"></div></div><div id="list"></div></section>
+        <div>
+          <section class="panel"><div class="panel-head"><h2>🔥 Giriş Serin</h2></div><div id="streak"></div></section>
+          <section class="panel"><div class="panel-head"><h2>🎯 Görev Ödülleri</h2></div><p class="muted" style="font-weight:700">Günlük, haftalık ve sezon görevlerinin ödülleri Görev Merkezi’nden alınır.</p><a class="btn btn-ghost btn-block" style="margin-top:8px" href="gorev-merkezi.html">🎯 Görev Merkezi</a></section>
+          <section class="panel"><div class="panel-head"><h2>🕘 Son Alınanlar</h2></div><div id="hist"></div></section>
+        </div>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script src="assets/js/quests.js"></script>
+<script src="assets/js/leaders.js"></script>
+<script src="assets/js/social.js"></script>
+<script src="assets/js/shop.js"></script>
+<script>
+let F = 'all';
+const leftTxt = t => { const d = t - Date.now(); return d > DAY ? Math.ceil(d / DAY) + ' gün kaldı' : fmtLeft(d) + ' kaldı'; };
+function draw() {
+  const R = rewards(), av = R.filter(r => r.ok && !r.done);
+  document.getElementById('stats').innerHTML = statsHTML([['🎁', av.length, 'Alınabilir ödül'], ['✅', Object.keys(SH.claims).length, 'Alınan ödül'], ['🔥', loginStreak() + ' gün', 'Giriş serisi'], ['🪙', '+' + fmt(av.reduce((a, r) => a + (r.rw.coin || 0), 0)), 'Bekleyen coin']]);
+  const L = R.filter(r => F === 'all' || (F === 'ok' ? r.ok && !r.done : r.src === F));
+  document.getElementById('list').innerHTML = L.map(r => `<div class="list-row"><span style="font-size:30px">${r.ic}</span><div class="grow"><h4>${r.n} <span class="tag" style="margin-left:4px">${r.src}</span></h4><p>🎁 ${rwTxt(r.rw)}${r.end ? ' · ⏳ ' + leftTxt(r.end) : ''}${!r.ok && !r.done ? ' · 🔒 ' + r.why : ''}</p>${r.prog ? `<div class="bar" style="margin-top:6px"><i style="width:${Math.round(r.prog[0] / r.prog[1] * 100)}%"></i></div>` : ''}</div>
+    ${r.done ? '<span class="tag">✔ Alındı</span>' : r.ok ? `<button type="button" class="btn btn-primary btn-sm" data-c="${r.k}">🎁 Al</button>` : r.link ? `<a class="btn btn-ghost btn-sm" href="${r.link}">👑 Premium</a>` : '<span class="tag">🔒 Kilitli</span>'}</div>`).join('') || '<div class="empty-state"><span class="e">🎁</span>Bu filtrede ödül yok.</div>';
+  const st = loginStreak();
+  document.getElementById('streak').innerHTML = `<div style="display:flex;gap:6px;justify-content:space-between">${Array.from({length: 7}, (_, i) => `<span style="flex:1;text-align:center;padding:8px 0;border-radius:10px;border:1px solid var(--line2);font-weight:800;background:${i < Math.min(st, 7) ? 'var(--grad)' : 'transparent'}">${i < Math.min(st, 7) ? '🔥' : i + 1}</span>`).join('')}</div><p class="muted" style="font-weight:700;margin-top:8px">Art arda ${st} gündür giriş yapıyorsun. 7 güne ulaşınca haftalık seri ödülü açılır.</p>`;
+  const H = Object.entries(SH.claims).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  document.getElementById('hist').innerHTML = H.map(([k, t]) => `<div class="list-row"><div class="grow"><h4>${hName(k)}</h4><p>${ago(t)}</p></div></div>`).join('') || '<p class="muted" style="font-weight:700">Henüz ödül almadın.</p>';
+}
+const hName = k => { const [a, b] = k.split(':'); return a === 'gun' ? '📅 Günlük giriş · ' + b : a === 'seri' ? '🔥 Giriş serisi' : a === 'sv' ? `⭐ Seviye ${b} ödülü` : a === 'prem' ? '👑 Premium ödülü · ' + b : a === 'ev' ? '❄️ ' + EVENT.n : k; };
+seg(document.getElementById('f'), F, [['all', 'Tümü'], ['ok', 'Alınabilir'], ['Günlük', 'Günlük'], ['Seviye', 'Seviye'], ['Premium', 'Premium'], ['Etkinlik', 'Etkinlik']], v => { F = v; draw(); });
+document.getElementById('list').onclick = e => { const b = e.target.closest('[data-c]'); if (b) { b.disabled = true; claimReward(b.dataset.c); } };
+shRefresh();
+</script>
+</body>
+</html>

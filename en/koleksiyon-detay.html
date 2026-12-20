@@ -49,7 +49,7 @@ function draw() {
     <div class="wcards">${S.P.map(p => `<div class="wcard ${p.n0 ? 'on' : 'locked'}"><div class="qhead"><span class="ic" style="${p.n0 ? '' : 'filter:grayscale(1);opacity:.4'}">${p.ic}</span><span class="tag rar-${p.r}">${RAR[p.r][0]}</span></div><h4>${p.n}</h4>
       <p>Kaynak: ${srcTxt(p.src)}</p><p>${p.n0 ? `✔ ×${p.n0} · ilk: ${fmtD(p.first.t)}` : '❔ Henüz bulunmadı'}</p>
       ${p.first ? `<p style="font-size:11px">Olay: ${esc(p.first.id)}</p>` : ''}<div class="foot">${p.n0 ? '' : `<a class="btn btn-orange btn-sm" href="${srcHref(p.src)}">Bulmaya git ›</a>`}</div></div>`).join('')}</div>
-    <div class="note" style="margin-top:14px">🔒 Set ödülü, gerekli tüm parçalara sahip olunduğunda bir kez verilir. Parçalar ödülden sonra da koleksiyonunda kalır. ${soon('165', 'Ödül merkezi')}</div>
+    <div class="note" style="margin-top:14px">🔒 Set ödülü, gerekli tüm parçalara sahip olunduğunda bir kez verilir. Parçalar ödülden sonra da koleksiyonunda kalır. <a href="odul-merkezi.html" style="color:var(--cyan);font-weight:800">Ödül merkezi</a></div>
     <div class="toolbar" style="margin-top:14px">${COLL.filter(x => x.id !== c.id).map(x => `<a class="chip sm" href="koleksiyon-detay.html?set=${x.id}">${x.ic} ${x.n}</a>`).join('')}</div>`;
   const b = document.getElementById('claim');
   if (b) b.onclick = () => qGive('koleksiyon:' + c.id, {n: c.n + ' seti', ic: c.ic, type: 'Koleksiyon', rw: c.rw, href: 'koleksiyon-detay.html?set=' + c.id}, () => { if (!collState(c).done) throw new Error('Tüm parçalara sahip değilsin'); });

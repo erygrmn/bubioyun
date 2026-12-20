@@ -39,14 +39,16 @@ function saveProfile(patch) { Object.assign(PROFILE, patch); const keep = {}; Ob
 const AV = {
   skin: [['#ffd7b0','Açık'],['#e8b48a','Buğday'],['#c68a5a','Esmer'],['#8d5a3b','Koyu']],
   hair: [['','Kel'],['short','Kısa'],['curly','Kıvırcık'],['long','Uzun'],['mohawk','Punk',{coin:400}],['crown','Taç',{lv:30}]],
-  hairColor: [['#2b1b10','Siyah'],['#6b3b1a','Kahve'],['#e0b040','Sarı'],['#c0392b','Kızıl'],['#8b3dff','Mor',{coin:150}],['#22e3ff','Neon Mavi',{gem:20}]],
-  eyes: [['😊','Gülen'],['😎','Gözlüklü'],['🤓','Bilge'],['😈','Şeytani',{coin:250}]],
+  hairColor: [['#2b1b10','Siyah'],['#6b3b1a','Kahve'],['#e0b040','Sarı'],['#c0392b','Kızıl'],['#8b3dff','Mor',{coin:150}],['#22e3ff','Neon Mavi',{gem:20}],['#ff4fd8','Pembe',{coin:150}]],
+  eyes: [['😊','Gülen'],['😎','Gözlüklü'],['🤓','Bilge'],['😈','Şeytani',{coin:250}],['🤩','Yıldız Göz',{coin:200}]],
   mouth: [['🙂','Gülümseme'],['😁','Kahkaha'],['😐','Ciddi'],['😜','Muzip']],
-  acc: [['','Yok'],['🎧','Kulaklık'],['🧢','Şapka'],['🎩','Silindir',{coin:300}],['🪖','Kask',{lv:20}],['😺','Kedi Kulak',{gem:35}]],
-  bg: [['linear-gradient(135deg,#8b3dff,#22e3ff)','Neon'],['linear-gradient(135deg,#ff6a3d,#ff4fd8)','Gün Batımı'],['linear-gradient(135deg,#27e07a,#1f8a9a)','Orman'],['linear-gradient(135deg,#1a1a3a,#4a4a6a)','Gece',{coin:120}]]
+  acc: [['','Yok'],['🎧','Kulaklık'],['🧢','Şapka'],['🎩','Silindir',{coin:300}],['🪖','Kask',{lv:20}],['😺','Kedi Kulak',{gem:35}],['🎀','Fiyonk',{coin:120}],['🕶️','Güneş Gözlüğü',{coin:180}],['🦄','Unicorn Boynuzu',{gem:30}],['💫','Yıldız Hale',{prem:true}]],
+  bg: [['linear-gradient(135deg,#8b3dff,#22e3ff)','Neon'],['linear-gradient(135deg,#ff6a3d,#ff4fd8)','Gün Batımı'],['linear-gradient(135deg,#27e07a,#1f8a9a)','Orman'],['linear-gradient(135deg,#1a1a3a,#4a4a6a)','Gece',{coin:120}],['linear-gradient(135deg,#0b3d91,#22e3ff)','Okyanus',{coin:180}],['linear-gradient(135deg,#ffd84a,#ff6a3d)','Altın',{gem:25}]]
 };
 const OWNED = new Set(store.get('ownedCosmetics', ['hairColor:4']));
-const lockOf = (part, i) => { const o = (AV[part][i] || [])[2]; if (!o || OWNED.has(part + ':' + i)) return null; if (o.lv && LV.level >= o.lv) return null; return o; };
+/* Premium üyelik durumu mağaza kaydından okunur (169); premium öğeler üyelik sürdükçe açıktır */
+const premOn = () => { const s = store.get('shop', null); return !!(s && s.prem && s.prem.st !== 'iade' && s.prem.end > Date.now()); };
+const lockOf = (part, i) => { const o = (AV[part][i] || [])[2]; if (!o || OWNED.has(part + ':' + i)) return null; if (o.lv && LV.level >= o.lv) return null; if (o.prem && premOn()) return null; return o; };
 function avatarHTML(a = PROFILE.avatar, size = 64) {
   const hair = AV.hair[a.hair][0], acc = AV.acc[a.acc][0], hc = AV.hairColor[a.hairColor][0];
   // Saç CSS şekliyle çizilir (emoji yüz yerine); taç emoji olarak eklenir
@@ -55,11 +57,11 @@ function avatarHTML(a = PROFILE.avatar, size = 64) {
 }
 
 /* ---- Kozmetik: kapak, tema, çerçeve ---- */
-const COVERS = [['linear-gradient(120deg,#3b1fa8,#8b3dff 50%,#22e3ff)','Neon Gece'],['linear-gradient(120deg,#ff6a3d,#ff4fd8)','Gün Batımı'],['linear-gradient(120deg,#0f5132,#27e07a)','Yeşil Vadi'],['linear-gradient(120deg,#1a1a3a,#ff3b5c)','Kırmızı Pist',{coin:500}],['linear-gradient(120deg,#ffd84a,#ff6a3d)','Altın Kupa',{lv:30}]];
-const THEMES = [['#8b3dff','Mor'],['#22e3ff','Camgöbeği'],['#ff4fd8','Pembe'],['#27e07a','Yeşil',{coin:200}],['#ffb23a','Turuncu',{gem:15}]];
-const FRAMES = [['none','Yok'],['0 0 0 3px #22e3ff,0 0 16px #22e3ff','Neon'],['0 0 0 3px #ffd84a,0 0 16px #ffb23a','Altın'],['0 0 0 3px #ff3b5c,0 0 18px #ff3b5c','Ateş',{lv:30}],['0 0 0 3px #c54dff,0 0 22px #ff4fd8','Efsane',{gem:50}]];
-const cosLock = (list, key, i) => { const o = list[i][2]; if (!o || OWNED.has(key + ':' + i)) return null; if (o.lv && LV.level >= o.lv) return null; return o; };
-const lockTxt = o => o.lv ? `🔒 Seviye ${o.lv}` : o.coin ? `🪙 ${fmt(o.coin)}` : `💎 ${o.gem}`;
+const COVERS = [['linear-gradient(120deg,#3b1fa8,#8b3dff 50%,#22e3ff)','Neon Gece'],['linear-gradient(120deg,#ff6a3d,#ff4fd8)','Gün Batımı'],['linear-gradient(120deg,#0f5132,#27e07a)','Yeşil Vadi'],['linear-gradient(120deg,#1a1a3a,#ff3b5c)','Kırmızı Pist',{coin:500}],['linear-gradient(120deg,#ffd84a,#ff6a3d)','Altın Kupa',{lv:30}],['linear-gradient(120deg,#bfe9ff,#7cf0ff 50%,#ffffff)','Buz Kristali',{gem:25}],['linear-gradient(120deg,#0a0628,#3b1fa8 45%,#ff4fd8 80%,#ffd84a)','Galaksi',{coin:800}],['linear-gradient(120deg,#2a1670,#ffc21a)','Premium Altın',{prem:true}]];
+const THEMES = [['#8b3dff','Mor'],['#22e3ff','Camgöbeği'],['#ff4fd8','Pembe'],['#27e07a','Yeşil',{coin:200}],['#ffb23a','Turuncu',{gem:15}],['#ff3b5c','Kırmızı',{coin:250}],['#ffd84a','Altın',{gem:20}],['#7cf0ff','Buz',{prem:true}]];
+const FRAMES = [['none','Yok'],['0 0 0 3px #22e3ff,0 0 16px #22e3ff','Neon'],['0 0 0 3px #ffd84a,0 0 16px #ffb23a','Altın'],['0 0 0 3px #ff3b5c,0 0 18px #ff3b5c','Ateş',{lv:30}],['0 0 0 3px #c54dff,0 0 22px #ff4fd8','Efsane',{gem:50}],['0 0 0 3px #27e07a,0 0 16px #27e07a','Zümrüt',{coin:600}],['0 0 0 3px #7cf0ff,0 0 20px #22e3ff','Elmas Parıltı',{gem:40}],['0 0 0 4px #ffc21a,0 0 24px #ffc21a','Premium Taç',{prem:true}]];
+const cosLock = (list, key, i) => { const o = list[i][2]; if (!o || OWNED.has(key + ':' + i)) return null; if (o.lv && LV.level >= o.lv) return null; if (o.prem && premOn()) return null; return o; };
+const lockTxt = o => o.lv ? `🔒 Seviye ${o.lv}` : o.prem ? '👑 Premium' : o.coin ? `🪙 ${fmt(o.coin)}` : `💎 ${o.gem}`;
 
 /* ---- Seviye tablosu: seviye n için toplam XP eşiği ---- */
 const xpFor = n => n <= 1 ? 0 : Math.round(40 * n * n);

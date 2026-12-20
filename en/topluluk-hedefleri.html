@@ -62,7 +62,7 @@ function draw() {
 }
 document.getElementById('goals').addEventListener('click', e => { const b = e.target.closest('[data-tier]'); if (!b) return; const [id, p] = b.dataset.tier.split('|'), G = commGoals(Date.now()).find(x => x.id === id), rw = G.tiers.find(t => t[0] === +p)[1];
   qGive('topluluk:' + id + ':' + p, {n: `${G.n} · %${p} eşiği`, ic: G.ic, type: 'Topluluk', rw, href: 'topluluk-hedefleri.html'}, () => { if (G.pct < +p) throw new Error('Eşiğe henüz ulaşılmadı'); if (!G.eligible) throw new Error('Asgari katkı sağlanmadı'); }); });
-document.getElementById('lk').innerHTML = `<a href="gorev-merkezi.html" style="color:var(--cyan);font-weight:800">Görev Merkezi</a> · ${soon('165', 'Ödül merkezi')}`;
+document.getElementById('lk').innerHTML = `<a href="gorev-merkezi.html" style="color:var(--cyan);font-weight:800">Görev Merkezi</a> · <a href="odul-merkezi.html" style="color:var(--cyan);font-weight:800">Ödül merkezi</a>`;
 qRefresh();
 </script>
 </body>

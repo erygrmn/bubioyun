@@ -72,7 +72,7 @@ function draw() {
 seg(document.getElementById('tSeg'), typ, [['all', 'Tümü'], ['d', 'Günlük'], ['w', 'Haftalık'], ['m', 'Aylık'], ['s', 'Sezon'], ['x', 'Meydan okuma & keşif']], v => { typ = v; draw(); });
 ['st', 'per'].forEach(id => document.getElementById(id).onchange = draw); document.getElementById('q').oninput = draw;
 document.getElementById('tbl').addEventListener('click', e => { const r = e.target.closest('[data-href]'); if (r) location.href = r.dataset.href; });
-document.getElementById('lk').innerHTML = soon('164', 'İşlem geçmişi');
+document.getElementById('lk').innerHTML = '<a href="islem-gecmisi.html" style="color:var(--cyan);font-weight:800">İşlem geçmişi</a>';
 qRefresh();
 </script>
 </body>

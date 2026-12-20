@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Çerçeve Mağazası – Oyun Dünyası</title>
+<meta name="description" content="Profil fotoğrafın için çerçeveler. Nadirliğe göre filtrele, önizle ve satın al; sahiplik ve uygunluk doğrulanır.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="magaza" data-mn="cerceve">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="magaza.html">Mağaza</a><span class="sep">›</span>Çerçeve Mağazası</div>
+        <h1><span class="hi">🖼️</span>Çerçeve Mağazası</h1>
+        <p class="lead">Profil fotoğrafın için çerçeveler. Nadirliğe göre filtrele, önizle ve satın al; sahiplik ve uygunluk doğrulanır.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🖼️</span></div>
+      </section>
+      <nav class="panel acct-nav" id="mNav" aria-label="Mağaza menüsü"></nav>
+
+      <section class="panel"><div class="toolbar"><div class="seg" id="f"></div><div class="seg" id="f2"></div><div class="end"><span class="muted" style="font-weight:800" id="cnt"></span></div></div></section>
+      <div class="grid" style="grid-template-columns:1.6fr 1fr;gap:18px;align-items:start">
+        <section class="panel glow"><div class="wcards" id="grid"></div></section>
+        <div>
+          <section class="panel"><div class="panel-head"><h2>👁️ Önizleme</h2></div><div id="pv"></div></section>
+          <section class="panel"><div class="panel-head"><h2>💡 Nasıl Açılır?</h2></div><ul class="check-list"><li>🪙 Coin veya 💎 elmasla satın alınır</li><li>🔒 Seviye çerçeveleri o seviyede ücretsiz açılır</li><li>👑 Premium çerçeve üyelik sürdükçe açıktır</li><li>Sahip olduğun çerçeve tekrar satılmaz</li></ul></section>
+        </div>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script src="assets/js/quests.js"></script>
+<script src="assets/js/leaders.js"></script>
+<script src="assets/js/social.js"></script>
+<script src="assets/js/shop.js"></script>
+<script>
+let F = 'all', F2 = 'all', SEL = null;
+const LIST = catalog('cerceve');
+const okF2 = p => F2 === 'all' || (F2 === 'own' ? p.owned() : F2 === 'buy' ? ['buy', 'poor'].includes(pState(p).st) : true);
+const fOk = p => F === 'all' || p.rar === F;
+seg(document.getElementById('f'), F, [['all', 'Tümü'], ['n', 'Nadir'], ['e', 'Epik'], ['l', 'Efsane']], v => { F = v; draw(); });
+function draw() {
+  const L = LIST.filter(p => fOk(p) && okF2(p));
+  document.getElementById('cnt').textContent = `${L.length} ürün · ${LIST.filter(p => p.owned()).length} sende`;
+  document.getElementById('grid').innerHTML = L.map(p => pCard(p, {sel: SEL})).join('') || '<div class="empty-state"><span class="e">🛒</span>Bu filtrede ürün yok.</div>';
+  const p = PROD(SEL) || L[0];
+  document.getElementById('pv').innerHTML = p ? `<div style="text-align:center;padding:6px 0 10px">${p.pv()}</div><h3>${p.ic} ${p.n}</h3><p class="muted" style="font-weight:700;margin:4px 0 10px">${p.sub} · ${SRAR[p.rar][0]}</p>` + pvExtra(p) + `<a class="btn btn-${pState(p).st === 'buy' ? 'primary' : 'ghost'} btn-block" style="margin-top:8px" href="urun-detay.html?p=${p.id}">${pState(p).st === 'own' ? '🔎 Ayrıntılar' : '🛒 İncele ve satın al'}</a>` : '';
+  if (typeof drawSide === 'function') drawSide();
+}
+seg(document.getElementById('f2'), F2, [['all', 'Hepsi'], ['buy', 'Satın alınabilir'], ['own', '✔ Sende']], v => { F2 = v; draw(); });
+document.getElementById('grid').onclick = e => { const c = e.target.closest('[data-pv]'); if (c && !e.target.closest('a,button')) { SEL = c.dataset.pv; draw(); } };
+function pvExtra(p) { const i = +p.id.split('.')[2], on = PROFILE.frame === i;
+  return p.owned() ? (on ? '<p style="font-weight:800;color:var(--green)">✔ Profilinde kullanılıyor</p>' : `<button type="button" class="btn btn-green btn-block" data-apply="${i}">✨ Profilime uygula</button>`) : `<p class="muted" style="font-weight:700">${p.desc}</p>`; }
+document.getElementById('pv').onclick = e => { const b = e.target.closest('[data-apply]'); if (!b) return; const i = +b.dataset.apply;
+  if (cosLock(FRAMES, 'frame', i)) return toast('✖ Bu çerçeveye sahip değilsin'); saveProfile({frame: i}); toast('✅ Çerçeve profiline uygulandı'); draw(); };
+shRefresh();
+</script>
+</body>
+</html>

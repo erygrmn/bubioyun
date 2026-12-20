@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Araç Mağazası – Oyun Dünyası</title>
+<meta name="description" content="Garajın için sanal araçlar. Araç türünü ve garaj uyumunu gör; satın aldığın aracı garajında sergile.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="magaza" data-mn="arac">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="magaza.html">Mağaza</a><span class="sep">›</span>Araç Mağazası</div>
+        <h1><span class="hi">🚗</span>Araç Mağazası</h1>
+        <p class="lead">Garajın için sanal araçlar. Araç türünü ve garaj uyumunu gör; satın aldığın aracı garajında sergile.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🚗</span></div>
+      </section>
+      <nav class="panel acct-nav" id="mNav" aria-label="Mağaza menüsü"></nav>
+
+      <div class="grid cols-4" id="stats"></div>
+      <div class="grid" style="grid-template-columns:1.6fr 1fr;gap:18px;align-items:start">
+        <section class="panel glow"><div class="panel-head"><h2>🚘 Araçlar</h2><div class="seg" id="f"></div></div><div class="wcards" id="grid"></div></section>
+        <div>
+          <section class="panel"><div class="panel-head"><h2>🅿️ Sergi Alanı</h2></div><div id="show"></div><a class="btn btn-ghost btn-block" style="margin-top:8px" href="garajim.html">🚗 Garajıma git</a></section>
+          <section class="panel"><div class="panel-head"><h2>ℹ️ Garaj Uyumu</h2></div><ul class="check-list"><li>Araç satın almak için dünyanda Garaj olmalı</li><li>Satın alınan araç garaj envanterine yazılır</li><li>Sergi kapasitesi garaj seviyesiyle artar</li><li>Sanal araçlar yarışlarda hız avantajı vermez</li></ul></section>
+        </div>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script src="assets/js/quests.js"></script>
+<script src="assets/js/leaders.js"></script>
+<script src="assets/js/social.js"></script>
+<script src="assets/js/shop.js"></script>
+<script>
+let F = 'all';
+const VEHS = Object.keys(ITEMS).filter(i => ITEMS[i][2] === 'Araç');
+const cap = () => 2 + W.garage.lv * 2;
+function exhibit(v) {
+  wTx(s => { if (!s.inv[v]) throw new Error('Bu araç garajında yok'); if (s.garage.show.includes(v)) { s.garage.show = s.garage.show.filter(x => x !== v); return; }
+    if (s.garage.show.length >= 2 + s.garage.lv * 2) throw new Error('Sergi alanı dolu. Garajı geliştir veya bir aracı sergiden kaldır'); s.garage.show.push(v); }, W.garage.show.includes(v) ? 'Araç sergiden kaldırıldı' : '🅿️ Araç sergilendi');
+}
+function draw() {
+  const own = VEHS.filter(v => W.inv[v]);
+  document.getElementById('stats').innerHTML = statsHTML([['🚗', own.length + '/' + VEHS.length, 'Araç'], ['🅿️', W.garage.show.length + '/' + cap(), 'Sergide'], ['🔧', has('garaj') ? 'Sv ' + W.garage.lv : '—', 'Garaj'], ['🪙', fmt(W.res.coin), 'Coin']]);
+  const L = VEHS.filter(v => F === 'all' || (F === 'own' ? W.inv[v] : !W.inv[v]));
+  document.getElementById('grid').innerHTML = L.map(v => { const p = PROD('w.' + v);
+    if (!p) { const lk = VEH_LOCK[v], ok = W.inv[v]; return `<div class="wcard${ok ? '' : ' locked'}"><div style="display:flex;justify-content:space-between"><span class="ic">${iIc(v)}</span><span class="pill red" style="margin-left:0">Efsane</span></div><h4>${iName(v)}</h4><p>🏆 Başarıyla açılır: ${lk[0]}</p><div class="foot">${ok ? (W.garage.show.includes(v) ? `<button type="button" class="btn btn-ghost btn-sm" data-ex="${v}">Sergiden kaldır</button>` : `<button type="button" class="btn btn-green btn-sm" data-ex="${v}">🅿️ Sergile</button>`) : '<b>Satılmaz</b>'}</div></div>`; }
+    return pCard(p, {extra: W.inv[v] ? (W.garage.show.includes(v) ? `<button type="button" class="btn btn-ghost btn-sm" data-ex="${v}">Sergiden kaldır</button>` : `<button type="button" class="btn btn-green btn-sm" data-ex="${v}">🅿️ Sergile</button>`) : ''}); }).join('') || '<div class="empty-state"><span class="e">🚗</span>Bu filtrede araç yok.</div>';
+  document.getElementById('show').innerHTML = has('garaj') ? `<div class="slots">${Array.from({length: cap()}, (_, i) => { const v = W.garage.show[i]; return `<div class="slot ${v ? 'full' : ''}">${v ? `<span class="ic">${iIc(v)}</span>${iName(v)}` : '<span class="ic" style="opacity:.3">🅿️</span>Boş'}</div>`; }).join('')}</div>` : '<div class="empty-state"><span class="e">🏗️</span>Dünyanda Garaj yok. <a href="insaat-merkezi.html" style="color:var(--cyan)">İnşaat Merkezi ›</a></div>';
+}
+seg(document.getElementById('f'), F, [['all', 'Tümü'], ['new', 'Sende olmayan'], ['own', '✔ Sende']], v => { F = v; draw(); });
+document.getElementById('grid').onclick = e => { const b = e.target.closest('[data-ex]'); if (b) exhibit(b.dataset.ex); };
+shRefresh();
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dekorasyon Mağazası – Oyun Dünyası</title>
+<meta name="description" content="Dünyan için dekorasyonlar ve malikanen için mobilyalar. Boyut ve dünya uyumunu gör; satın aldığın eşya envanterine eklenir.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="magaza" data-mn="dekor">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="magaza.html">Mağaza</a><span class="sep">›</span>Dekorasyon Mağazası</div>
+        <h1><span class="hi">🌳</span>Dekorasyon Mağazası</h1>
+        <p class="lead">Dünyan için dekorasyonlar ve malikanen için mobilyalar. Boyut ve dünya uyumunu gör; satın aldığın eşya envanterine eklenir.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🌳</span></div>
+      </section>
+      <nav class="panel acct-nav" id="mNav" aria-label="Mağaza menüsü"></nav>
+
+      <section class="panel"><div class="toolbar"><div class="seg" id="f"></div><div class="seg" id="f2"></div><div class="end"><span class="muted" style="font-weight:800" id="cnt"></span></div></div></section>
+      <div class="grid" style="grid-template-columns:1.6fr 1fr;gap:18px;align-items:start">
+        <section class="panel glow"><div class="wcards" id="grid"></div></section>
+        <div>
+          <section class="panel"><div class="panel-head"><h2>👁️ Önizleme</h2></div><div id="pv"></div></section>
+          <section class="panel"><div class="panel-head"><h2>📐 Yerleşim</h2></div><div id="fit"></div><p class="muted" style="font-weight:700;margin-top:8px">Satın almak ile yerleştirmek ayrı işlemlerdir. Eşya önce envanterine gelir; yerleşim kuralları Dekorasyon ve Malikane sayfalarında uygulanır.</p><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><a class="btn btn-ghost btn-sm" href="dekorasyon.html">🌳 Dekorasyon</a><a class="btn btn-ghost btn-sm" href="malikanem.html">🛋️ Malikane</a></div></section>
+        </div>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script src="assets/js/quests.js"></script>
+<script src="assets/js/leaders.js"></script>
+<script src="assets/js/social.js"></script>
+<script src="assets/js/shop.js"></script>
+<script>
+let F = 'all', F2 = 'all', SEL = null;
+const LIST = catalog('dekor');
+const okF2 = p => F2 === 'all' || (F2 === 'own' ? p.owned() : F2 === 'buy' ? ['buy', 'poor'].includes(pState(p).st) : true);
+const fOk = p => F === 'all' || p.sub === F;
+seg(document.getElementById('f'), F, [['all', 'Tümü'], ['Dekorasyon', '🌳 Dekorasyon'], ['Mobilya', '🛋️ Mobilya']], v => { F = v; draw(); });
+function draw() {
+  const L = LIST.filter(p => fOk(p) && okF2(p));
+  document.getElementById('cnt').textContent = `${L.length} ürün · ${LIST.filter(p => p.owned()).length} sende`;
+  document.getElementById('grid').innerHTML = L.map(p => pCard(p, {sel: SEL})).join('') || '<div class="empty-state"><span class="e">🛒</span>Bu filtrede ürün yok.</div>';
+  const p = PROD(SEL) || L[0];
+  document.getElementById('pv').innerHTML = p ? `<div style="text-align:center;padding:6px 0 10px">${p.pv()}</div><h3>${p.ic} ${p.n}</h3><p class="muted" style="font-weight:700;margin:4px 0 10px">${p.sub} · ${SRAR[p.rar][0]}</p>` + pvExtra(p) + `<a class="btn btn-${pState(p).st === 'buy' ? 'primary' : 'ghost'} btn-block" style="margin-top:8px" href="urun-detay.html?p=${p.id}">${pState(p).st === 'own' ? '🔎 Ayrıntılar' : '🛒 İncele ve satın al'}</a>` : '';
+  if (typeof drawSide === 'function') drawSide();
+}
+seg(document.getElementById('f2'), F2, [['all', 'Hepsi'], ['buy', 'Satın alınabilir'], ['own', '✔ Sende']], v => { F2 = v; draw(); });
+document.getElementById('grid').onclick = e => { const c = e.target.closest('[data-pv]'); if (c && !e.target.closest('a,button')) { SEL = c.dataset.pv; draw(); } };
+const pvExtra = p => `<div class="kv-list"><div><span>Boyut</span><b>${p.size}</b></div><div><span>Uyum</span><b>${p.sub === 'Mobilya' ? (has('malikane') ? '✔ Malikane var' : '✖ Malikane gerekli') : (W.stage >= p.min ? '✔ ' + STAGES[W.stage].n + ' uygun' : '✖ ' + STAGES[p.min].n + ' aşaması')}</b></div><div><span>Envanterde</span><b>${W.inv[p.inv] || 0}</b></div></div>`;
+function drawSide() { document.getElementById('fit').innerHTML = `<div class="kv-list"><div><span>Dünya aşaması</span><b>${STAGES[W.stage].ic} ${STAGES[W.stage].n}</b></div><div><span>Boş parsel</span><b>${freeCells().length}</b></div><div><span>Yerleşmemiş dekorasyon</span><b>${Object.keys(W.inv).filter(i => ITEMS[i] && ITEMS[i][2] === 'Dekorasyon').reduce((a, i) => a + W.inv[i], 0) - W.deco.length}</b></div><div><span>Malikane</span><b>${has('malikane') ? '✔ Kurulu' : '✖ Yok'}</b></div></div>`; }
+shRefresh();
+</script>
+</body>
+</html>

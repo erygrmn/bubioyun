@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanal Cüzdanım – Oyun Dünyası</title>
+<meta name="description" content="Coin ve elmas bakiyen, kazanım ve harcama özetin. Bakiye işlem defterinden türetilir; negatif bakiyeye izin verilmez.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="magaza" data-mn="cuzdan">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span><a href="magaza.html">Mağaza</a><span class="sep">›</span>Sanal Cüzdanım</div>
+        <h1><span class="hi">👛</span>Sanal Cüzdanım</h1>
+        <p class="lead">Coin ve elmas bakiyen, kazanım ve harcama özetin. Bakiye işlem defterinden türetilir; negatif bakiyeye izin verilmez.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">👛</span></div>
+      </section>
+      <nav class="panel acct-nav" id="mNav" aria-label="Mağaza menüsü"></nav>
+
+      <div class="grid cols-4" id="stats"></div>
+      <div class="grid" style="grid-template-columns:1.5fr 1fr;gap:18px;align-items:start">
+        <div>
+          <section class="panel glow"><div class="panel-head"><h2>📊 Son 14 Gün (Coin)</h2><div class="seg" id="cur"></div></div><div id="chart"></div></section>
+          <section class="panel"><div class="panel-head"><h2>🧾 Son Hareketler</h2><a class="more" href="islem-gecmisi.html">Tümü ›</a></div><div id="last"></div></section>
+        </div>
+        <div>
+          <section class="panel"><div class="panel-head"><h2>✅ Defter Doğrulaması</h2></div><div id="ck"></div></section>
+          <section class="panel"><div class="panel-head"><h2>📂 Kaynağa Göre (30 gün)</h2></div><div id="src"></div></section>
+          <section class="panel"><div class="panel-head"><h2>⚡ Hızlı İşlemler</h2></div><div style="display:grid;gap:8px"><a class="btn btn-primary" href="magaza.html">🛒 Mağazaya git</a><a class="btn btn-ghost" href="odul-merkezi.html">🎁 Ödül Merkezi</a><a class="btn btn-ghost" href="odullu-reklam.html">📺 Reklam izle, coin kazan</a><a class="btn btn-ghost" href="premium-paketler.html">💎 Elmas paketleri</a></div></section>
+        </div>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script src="assets/js/quests.js"></script>
+<script src="assets/js/leaders.js"></script>
+<script src="assets/js/social.js"></script>
+<script src="assets/js/shop.js"></script>
+<script>
+let CUR = 'coin';
+function draw() {
+  const L = ledger(), now = Date.now(), m30 = L.filter(l => now - l.t < 30 * DAY);
+  const earn = k => m30.reduce((a, l) => a + Math.max(0, l.d[k] || 0), 0), spend = k => m30.reduce((a, l) => a + Math.max(0, -(l.d[k] || 0)), 0);
+  document.getElementById('stats').innerHTML = statsHTML([['🪙', fmt(W.res.coin), 'Coin bakiyesi'], ['💎', fmt(W.res.gem), 'Elmas bakiyesi'], ['📈', '+' + fmt(earn(CUR)), '30 günde kazanılan'], ['📉', '−' + fmt(spend(CUR)), '30 günde harcanan']]);
+  const days = Array.from({length: 14}, (_, i) => addD(D0(now), i - 13));
+  const net = days.map(d => L.filter(l => D0(l.t) === d).reduce((a, l) => a + (l.d[CUR] || 0), 0));
+  document.getElementById('chart').innerHTML = barChart(net.map(v => Math.max(0, v)), days.map(d => new Date(d).getDate()), 'var(--green)', 120) + `<p class="muted" style="font-weight:700;margin-top:6px">Günlük net ${RES[CUR][1].toLocaleLowerCase('tr')} girişi. Harcama günleri: ${net.filter(v => v < 0).length}.</p>`;
+  document.getElementById('last').innerHTML = L.slice(0, 6).map(l => `<div class="list-row"><span style="font-size:22px">${(l.d.coin || 0) + (l.d.gem || 0) >= 0 ? '📥' : '📤'}</span><div class="grow"><h4>${esc(l.txt)}</h4><p>${l.k} · ${fmtDT(l.t)} · <code>${l.id}</code></p></div><b>${dTxt(l.d)}</b></div>`).join('') || '<p class="muted">Henüz hareket yok.</p>';
+  const c = ledgerCheck();
+  document.getElementById('ck').innerHTML = `<div class="kv-list"><div><span>Açılış (${fmtD(SH.ck.at)})</span><b>🪙 ${fmt(SH.ck.coin)} · 💎 ${fmt(SH.ck.gem)}</b></div><div><span>Sonraki hareket</span><b>${c.n} kayıt</b></div><div><span>Defterden hesaplanan</span><b>🪙 ${fmt(c.coin)} · 💎 ${fmt(c.gem)}</b></div><div><span>Cüzdandaki bakiye</span><b>🪙 ${fmt(W.res.coin)} · 💎 ${fmt(W.res.gem)}</b></div></div>`
+    + (c.ok ? '<p style="font-weight:800;color:var(--green);margin-top:8px">✔ Bakiye defterle birebir uyumlu.</p>' : `<p style="font-weight:800;color:var(--gold);margin-top:8px">⚠️ Defter ile bakiye arasında fark var (🪙 ${fmt(c.dc)} · 💎 ${fmt(c.dg)}). Düzeltme ters kayıtla yapılır; <a href="destek-talebi.html?konu=odeme&ref=CUZDAN" style="color:var(--cyan)">destek iste</a>.</p>`)
+    + '<p class="muted" style="font-weight:700;margin-top:6px">Harcama bakiyeyi aşamaz; yetersiz bakiyede işlem hiç yazılmadan reddedilir.</p>';
+  const by = {}; m30.forEach(l => { const v = l.d[CUR] || 0; if (!v) return; by[l.k] = by[l.k] || [0, 0]; by[l.k][v > 0 ? 0 : 1] += Math.abs(v); });
+  document.getElementById('src').innerHTML = Object.entries(by).sort((a, b) => (b[1][0] + b[1][1]) - (a[1][0] + a[1][1])).map(([k, v]) => `<div class="list-row"><div class="grow"><h4>${k}</h4></div>${v[0] ? `<b style="color:var(--green)">+${fmt(v[0])}</b>` : ''} ${v[1] ? `<b style="color:var(--red)">−${fmt(v[1])}</b>` : ''}</div>`).join('') || '<p class="muted">Bu dönemde hareket yok.</p>';
+}
+const dTxt = d => ['coin', 'gem'].filter(k => d[k]).map(k => `<span style="color:${d[k] > 0 ? 'var(--green)' : 'var(--red)'}">${d[k] > 0 ? '+' : '−'}${RES[k][0]} ${fmt(Math.abs(d[k]))}</span>`).join(' ');
+seg(document.getElementById('cur'), CUR, [['coin', '🪙 Coin'], ['gem', '💎 Elmas']], v => { CUR = v; draw(); });
+shRefresh();
+</script>
+</body>
+</html>

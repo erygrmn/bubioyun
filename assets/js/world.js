@@ -38,9 +38,15 @@ const BLD = {
   lunapark:  ['Lunapark', '🎡', 'Ticaret', {coin: 1400, wood: 80, stone: 120}, 6, 2, {coin: 90}, 35, 'Eğlence bölgesinden coin geliri.'],
   kale:      ['Kale Surları', '🏯', 'Anıt', {coin: 3000, stone: 400}, 10, 3, null, 80, 'Krallığın prestij yapısı.'],
   saray:     ['Saray', '🏰', 'Anıt', {coin: 5000, wood: 200, stone: 500}, 12, 3, null, 150, 'Krallığın kalbi. Tek inşa edilebilir.'],
-  heykel:    ['Şampiyon Heykeli', '🗿', 'Anıt', {coin: 2500, stone: 300}, 8, 3, null, 90, 'En iyi başarılarını ölümsüzleştirir.']
+  heykel:    ['Şampiyon Heykeli', '🗿', 'Anıt', {coin: 2500, stone: 300}, 8, 3, null, 90, 'En iyi başarılarını ölümsüzleştirir.'],
+  rasathane: ['Rasathane', '🔭', 'Yaşam', {coin: 900, stone: 120}, 5, 1, null, 25, 'Gece gökyüzünü izlediğin gözlemevi.'],
+  denizfeneri: ['Deniz Feneri', '🗼', 'Ticaret', {coin: 1100, stone: 160}, 6, 1, {coin: 55}, 28, 'Gemilere yol gösterir, saatte coin geliri sağlar.'],
+  kristalkule: ['Kristal Kule', '🔮', 'Anıt', {coin: 3500, stone: 350}, 10, 3, null, 110, 'Gece parıldayan büyülü kule.'],
+  ejderyuvasi: ['Ejderha Yuvası', '🐉', 'Anıt', {coin: 4000, wood: 150, stone: 300}, 12, 3, null, 130, 'Krallığının efsanevi bekçisinin yuvası.']
 };
-const UNIQUE = ['oyunodasi', 'garaj', 'ciftlik', 'stadyum', 'malikane', 'belediye', 'saray'];
+/* Mağazadan bina planı alınarak açılan yapılar (159). Plan satın almak ile inşa etmek ayrı işlemlerdir. */
+const PLAN_BLD = {rasathane: 1, denizfeneri: 1, kristalkule: 1, ejderyuvasi: 1};
+const UNIQUE = ['oyunodasi', 'garaj', 'ciftlik', 'stadyum', 'malikane', 'belediye', 'saray', 'ejderyuvasi'];
 const MAXLV = 5;
 const bName = t => BLD[t][0], bIc = t => BLD[t][1];
 const upCost = (t, lv) => Object.fromEntries(Object.entries(BLD[t][3]).map(([k, v]) => [k, Math.round(v * (lv + 1) * 0.8 / 10) * 10]));
@@ -56,9 +62,13 @@ const ITEMS = {
   a_yaris: ['🏎️', 'Yarış Arabası', 'Araç'], a_arazi: ['🚙', 'Arazi Aracı', 'Araç'], a_motor: ['🏍️', 'Motosiklet', 'Araç'], a_kamyon: ['🚚', 'Kamyon', 'Araç'],
   a_traktor: ['🚜', 'Traktör', 'Araç'], a_pikap: ['🛻', 'Pikap', 'Araç'], a_roket: ['🚀', 'Roket Araba', 'Araç'], a_formula: ['🏁', 'Formula Aracı', 'Araç'],
   t_havuc: ['🥕', 'Havuç Tohumu', 'Tohum'], t_kabak: ['🎃', 'Balkabağı Tohumu', 'Tohum'], t_cilek: ['🍓', 'Çilek Fidesi', 'Tohum'],
-  hz15: ['⏩', 'Hızlandırıcı (15 dk)', 'Hızlandırıcı'], hz60: ['⏭️', 'Hızlandırıcı (1 saat)', 'Hızlandırıcı']
+  hz15: ['⏩', 'Hızlandırıcı (15 dk)', 'Hızlandırıcı'], hz60: ['⏭️', 'Hızlandırıcı (1 saat)', 'Hızlandırıcı'],
+  balon: ['🎈', 'Balon Standı', 'Dekorasyon'], havai: ['🎆', 'Havai Fişek Kulesi', 'Dekorasyon'], buket: ['💐', 'Çiçek Buketi', 'Dekorasyon'], pasta: ['🎂', 'Kutlama Pastası', 'Dekorasyon'],
+  akvaryum: ['🐠', 'Akvaryum', 'Mobilya'], gitar: ['🎸', 'Gitar', 'Mobilya'],
+  a_elektrik: ['🚘', 'Elektrikli Araba', 'Araç'], a_hover: ['🛸', 'Hover Araç', 'Araç'],
+  plan_rasathane: ['📜', 'Rasathane Planı', 'Plan'], plan_denizfeneri: ['📜', 'Deniz Feneri Planı', 'Plan'], plan_kristalkule: ['📜', 'Kristal Kule Planı', 'Plan'], plan_ejderyuvasi: ['📜', 'Ejderha Yuvası Planı', 'Plan']
 };
-const ITYPES = {'Dekorasyon': ['🌳', 'dekorasyon.html'], 'Mobilya': ['🛋️', 'malikanem.html'], 'Araç': ['🚗', 'garajim.html'], 'Tohum': ['🌱', 'ciftligim.html'], 'Hızlandırıcı': ['⏩', 'insaat-merkezi.html']};
+const ITYPES = {'Dekorasyon': ['🌳', 'dekorasyon.html'], 'Mobilya': ['🛋️', 'malikanem.html'], 'Araç': ['🚗', 'garajim.html'], 'Tohum': ['🌱', 'ciftligim.html'], 'Hızlandırıcı': ['⏩', 'insaat-merkezi.html'], 'Plan': ['📜', 'insaat-merkezi.html']};
 const iIc = i => ITEMS[i][0], iName = i => ITEMS[i][1];
 // Kilitli araçlar: yarış başarılarıyla açılır (sunucuda başarı motoru doğrular)
 const RACE_RECS = RECORDS.filter(r => (byId(r.g) || {}).g === 'Yarış');
@@ -206,6 +216,7 @@ function advanceStage() {
 function canBuild(t, s = W) {
   const d = BLD[t];
   if (s.stage < d[5]) return `${STAGES[d[5]].n} aşamasında açılır`;
+  if (PLAN_BLD[t] && !s.inv['plan_' + t]) return 'Bina planı gerekli (Bina mağazası)';
   if (UNIQUE.includes(t) && s.b.some(b => b.t === t)) return 'Bu yapıdan yalnız bir tane olabilir';
   if (d[2] === 'Anıt' && s.b.filter(b => BLD[b.t][2] === 'Anıt').length >= 6) return 'Krallıkta en fazla 6 anıt olabilir';
   if (builders(s) >= MAX_BUILDERS) return `Aynı anda en fazla ${MAX_BUILDERS} inşaat yapılabilir`;
@@ -219,6 +230,7 @@ function startBuild(t, x, y) {
     if (!isOpen(x, y, s)) throw new Error('Parsel açık değil');
     if (cellUse(x, y, s)) throw new Error('Parsel dolu');
     const d = pay(s, BLD[t][3]);
+    if (PLAN_BLD[t]) invAdd(s, 'plan_' + t, -1, 'Plan kullanıldı');
     s.b.push({u: 'b' + s.nextU++, t, x, y, lv: 1, st: 'build', end: Date.now() + BLD[t][4] * MIN, ver: 1, c: Date.now(), at: Date.now()});
     wlog(s, 'İnşaat', `${bName(t)} inşaatı başladı`, d, t);
   }, `🏗️ ${bName(t)} inşaatı başladı`);
@@ -341,7 +353,7 @@ const wachState = a => { const c = Math.min(a[5](), a[4]); return {c, ok: c >= a
 /* ---- Arkadaş dünyaları (062): sunucuda gizlilik + engel uygulanır ---- */
 const FWORLDS = (() => {
   const F = [['GeceKurtları', 1, 'all', true], ['PixelPrenses', 2, 'friends', true], ['TurboAli', 3, 'all', true], ['BulmacaUstası', 1, 'friends', true], ['YarışKralı', 2, 'off', true], ['Zeynep_07', 0, 'friends', false], ['KaptanMurat', 2, 'all', false], ['OyunAvcıları', 3, 'friends', false]];
-  const T = Object.keys(BLD), r = rng(77);
+  const T = Object.keys(BLD).filter(t => !PLAN_BLD[t]), r = rng(77);
   return F.map(([n, st, perm, fr], i) => {
     const s = {stage: st, open: [], b: [], deco: []}; const size = STAGES[st].size;
     for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (r() < .8) s.open.push(x + ',' + y);

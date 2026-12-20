@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mağaza – Oyun Dünyası</title>
+<meta name="description" content="Avatar, kostüm, tema, çerçeve, dekorasyon, bina ve araç ürünleri. Bakiyeni gör, vitrini incele, ürün seç ve satın al.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="magaza" data-mn="magaza">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html">🏠 Ana Sayfa</a><span class="sep">›</span>Mağaza</div>
+        <h1><span class="hi">🛒</span>Mağaza</h1>
+        <p class="lead">Avatar, kostüm, tema, çerçeve, dekorasyon, bina ve araç ürünleri. Bakiyeni gör, vitrini incele, ürün seç ve satın al.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🛒</span></div>
+      </section>
+      <nav class="panel acct-nav" id="mNav" aria-label="Mağaza menüsü"></nav>
+
+      <section class="panel"><div class="toolbar"><input class="input" id="q" style="flex:1;min-width:200px" placeholder="Mağazada ara…" aria-label="Mağazada ara"><div class="end"><a class="btn btn-ghost btn-sm" href="cuzdanim.html">👛 Cüzdanım</a> <a class="btn btn-primary btn-sm" href="premium-paketler.html">💎 Elmas al</a></div></div></section>
+      <div class="grid cols-4" id="stats"></div>
+      <section class="panel" id="srch" style="display:none"><div class="panel-head"><h2 id="sh"></h2></div><div class="wcards" id="sres"></div></section>
+      <div class="grid" style="grid-template-columns:1.6fr 1fr;gap:18px;align-items:start">
+        <div>
+          <section class="panel glow"><div class="panel-head"><h2>🗂️ Kategoriler</h2></div><div class="grid cols-4" id="cats"></div></section>
+          <section class="panel"><div class="panel-head"><h2>⭐ Vitrin</h2><span class="more">Her gün yenilenir</span></div><div class="wcards" id="grid"></div></section>
+        </div>
+        <div>
+          <section class="panel" style="border-color:var(--gold)"><div class="panel-head"><h2>🔥 Günün Fırsatı</h2><span class="more" id="left"></span></div><div id="deal"></div></section>
+          <section class="panel"><div class="panel-head"><h2>👑 Premium</h2></div><div id="prem"></div></section>
+          <section class="panel"><div class="panel-head"><h2>🛡️ Mağaza Kuralları</h2></div><ul class="check-list"><li>Fiyat, stok, sahiplik ve uygunluk sunucudan gelir; ödeme anında yeniden hesaplanır</li><li>Sahip olduğun ürün tekrar satılmaz</li><li>Sıralamada avantaj sağlayan ürün satılmaz</li><li>Coin ve elmas gerçek paraya çevrilemez</li></ul><a class="btn btn-ghost btn-block" style="margin-top:8px" href="sanal-para-kosullari.html">📄 Sanal para koşulları</a></section>
+        </div>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+<script src="assets/js/world.js"></script>
+<script src="assets/js/quests.js"></script>
+<script src="assets/js/leaders.js"></script>
+<script src="assets/js/social.js"></script>
+<script src="assets/js/shop.js"></script>
+<script>
+const ALL = ALLCATS();
+function draw() {
+  const own = ALL.filter(p => p.owned()).length;
+  document.getElementById('stats').innerHTML = statsHTML([['🪙', fmt(W.res.coin), 'Coin'], ['💎', fmt(W.res.gem), 'Elmas'], ['🛍️', own + '/' + ALL.length, 'Sahip olduğun ürün'], [isPrem() ? '👑' : '⭐', isPrem() ? premLeft() + ' gün' : 'Standart', 'Üyelik']]);
+  document.getElementById('cats').innerHTML = Object.entries(SHCATS).map(([k, c]) => { const L = catalog(k); return `<a class="icon-card" href="${c[2]}"><span class="ic">${c[0]}</span><h3>${c[1]}</h3><p>${c[3]}</p><span class="count">${L.length} ürün · ${L.filter(p => p.owned()).length} sende</span></a>`; }).join('');
+  const r = lRng(dKey(Date.now()) + 'vitrin'), V = ALL.filter(p => !p.owned() && ['buy', 'poor'].includes(pState(p).st) && p.id !== DEAL).sort(() => r() - .5).slice(0, 8);
+  document.getElementById('grid').innerHTML = V.map(p => pCard(p)).join('') || '<div class="empty-state"><span class="e">🏆</span>Vitrindeki her şey sende!</div>';
+  const d = PROD(DEAL);
+  document.getElementById('deal').innerHTML = d ? pCard(d) + '<p class="muted" style="font-weight:700;margin-top:8px">Fırsat ürünü her gün değişir; indirim ödeme anında yeniden doğrulanır.</p>' : '<p class="muted">Bugün fırsat yok.</p>';
+  document.getElementById('prem').innerHTML = isPrem() ? `<p style="font-weight:700">Premium üyeliğin <b>${fmtD(SH.prem.end)}</b> tarihine kadar aktif. Coin fiyatlarında %10 indirim uygulanıyor.</p><a class="btn btn-ghost btn-block" style="margin-top:8px" href="premium.html">👑 Üyeliğim</a>`
+    : `<ul class="check-list">${PREM_PERKS.slice(0, 4).map(x => `<li>${x[1]}</li>`).join('')}</ul><a class="btn btn-primary btn-block" style="margin-top:8px" href="premium-paketler.html">👑 Paketleri incele</a>`;
+  search();
+}
+function search() {
+  const t = document.getElementById('q').value.trim().toLocaleLowerCase('tr'), box = document.getElementById('srch');
+  if (t.length < 2) { box.style.display = 'none'; return; }
+  const L = ALL.filter(p => (p.n + ' ' + p.sub + ' ' + SHCATS[p.cat][1]).toLocaleLowerCase('tr').includes(t));
+  box.style.display = ''; document.getElementById('sh').textContent = `🔍 “${document.getElementById('q').value.trim()}” · ${L.length} ürün`;
+  document.getElementById('sres').innerHTML = L.map(p => pCard(p)).join('') || '<div class="empty-state"><span class="e">🔍</span>Ürün bulunamadı.</div>';
+}
+document.getElementById('q').oninput = search;
+const tick = () => document.getElementById('left').textContent = '⏳ ' + fmtLeft(addD(D0(Date.now()), 1) - Date.now());
+tick(); setInterval(tick, 1000);
+shRefresh();
+</script>
+</body>
+</html>

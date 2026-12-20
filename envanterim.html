@@ -43,7 +43,7 @@ const used = i => { const t = ITEMS[i][2];
   if (t === 'Dekorasyon') return W.deco.filter(d => d.i === i).length;
   if (t === 'Mobilya') return Object.values(W.man.rooms).flat().filter(f => f.i === i).length;
   if (t === 'Araç') return W.garage.show.includes(i) ? 1 : 0; return 0; };
-const useTxt = {'Dekorasyon': '🌳 Yerleştir', 'Mobilya': '🛋️ Yerleştir', 'Araç': '🅿️ Garaja git', 'Tohum': '🌱 Ek', 'Hızlandırıcı': '⏩ Kullan'};
+const useTxt = {'Dekorasyon': '🌳 Yerleştir', 'Mobilya': '🛋️ Yerleştir', 'Araç': '🅿️ Garaja git', 'Tohum': '🌱 Ek', 'Hızlandırıcı': '⏩ Kullan', 'Plan': '🏗️ İnşa et'};
 document.getElementById('types').innerHTML = ['Tümü', ...Object.keys(ITYPES)].map(t => `<button class="chip sm ${t === type ? 'on' : ''}" data-t="${t}">${t === 'Tümü' ? '🎒' : ITYPES[t][0]} ${t}</button>`).join('');
 document.getElementById('types').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; type = b.dataset.t; document.querySelectorAll('#types .chip').forEach(x => x.classList.toggle('on', x === b)); draw(); };
 q.oninput = draw; free.onchange = draw;

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Building Shop – Game World</title>
+<meta name="description" content="Building plans that bring new structures to your island. See the building type, construction cost and unlock requirement; buy the plan, then start construction separately.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="magaza" data-mn="bina">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span><a href="magaza.html" data-orig="Mağaza">Store</a><span class="sep">›</span>Building Shop</div>
+        <h1><span class="hi">🏗️</span>Building Shop</h1>
+        <p class="lead" data-orig="Adana yeni yapılar getiren bina planları. Bina türünü, inşaat maliyetini ve açılma şartını gör; planı satın al, inşaatı ayrıca başlat.">Building plans that bring new structures to your island. See the building type, construction cost and unlock requirement; buy the plan, then start construction separately.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">🏗️</span></div>
+      </section>
+      <nav class="panel acct-nav" id="mNav" aria-label="Shop menu"></nav>
+
+      <div class="note">📜 <b data-orig="Plan satın almak binayı kurmaz.">Buying a plan doesn't build the building.</b> Buying and building are two separate steps: the plan goes to your inventory, and you start construction from the Construction Center with your own resources. The plan is used when construction starts.</div>
+      <section class="panel glow"><div class="panel-head"><h2 data-orig="📜 Bina Planları">📜 Building Plans</h2><span class="more" id="cnt"></span></div><div id="list"></div></section>
+      <div class="grid cols-2">
+        <section class="panel"><div class="panel-head"><h2 data-orig="🏝️ Dünyan">🏝️ Your World</h2></div><div id="me"></div></section>
+        <section class="panel"><div class="panel-head"><h2 data-orig="🏗️ Plansız Yapılar">🏗️ Buildings Without Plans</h2></div><p class="muted" style="font-weight:700" data-orig="Ev, Oduncu, Pazar, Liman gibi temel yapılar plan gerektirmez; doğrudan İnşaat Merkezi’nden kurulur.">Basic structures like the House, Lumberjack, Market and Harbor need no plan; build them directly from the Construction Center.</p><a class="btn btn-ghost btn-block" style="margin-top:8px" href="insaat-merkezi.html" data-orig="🏗️ İnşaat Merkezi">🏗️ Construction Center</a></section>
+      </div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/account.js"></script>
+<script src="../assets/js/world.js"></script>
+<script src="../assets/js/quests.js"></script>
+<script src="../assets/js/leaders.js"></script>
+<script src="../assets/js/social.js"></script>
+<script src="../assets/js/shop.js"></script>
+<script>
+function draw() {
+  const L = catalog('bina');
+  document.getElementById('cnt').textContent = `${L.length} plan`;
+  document.getElementById('list').innerHTML = L.map(p => { const t = p.bt, d = BLD[t], s = pState(p), built = W.b.some(b => b.t === t), hasPlan = W.inv['plan_' + t] > 0;
+    const right = built ? '<span class="tag">✔ Kurulu</span>' : hasPlan ? `<a class="btn btn-green btn-sm" href="insaat-merkezi.html">🏗️ İnşa et</a>` : `<a class="btn btn-${s.st === 'buy' ? 'primary' : 'ghost'} btn-sm" href="urun-detay.html?p=${p.id}">${s.st === 'buy' || s.st === 'poor' ? '📜 Plan al · ' + s.txt : 'İncele'}</a>`;
+    return `<div class="list-row"><span style="font-size:34px">${d[1]}</span><div class="grow"><h4>${d[0]} <span class="pill ${SRAR[p.rar][1]}" style="margin-left:4px">${SRAR[p.rar][0]}</span></h4><p>${d[2]} · ${d[8]}</p>
+      <p>🏗️ İnşaat: ${resTxt(d[3])} · ⏱️ ${d[4]} dk · ✨ ${d[7]} prestij${d[6] ? ' · 📈 ' + resTxt(d[6]) + '/saat' : ''}</p>
+      <p>${W.stage >= d[5] ? '✔' : '🔒'} Açılma şartı: ${STAGES[d[5]].ic} ${STAGES[d[5]].n} aşaması${hasPlan && !built ? ' · <b style="color:var(--green)">📜 Plan envanterinde</b>' : ''}</p></div>${right}</div>`; }).join('');
+  document.getElementById('me').innerHTML = `<div class="kv-list"><div><span>Aşama</span><b>${STAGES[W.stage].ic} ${STAGES[W.stage].n}</b></div><div><span>Bina sayısı</span><b>${W.b.length}</b></div><div><span>Aktif inşaat</span><b>${builders()}/${MAX_BUILDERS}</b></div><div><span>Boş parsel</span><b>${freeCells().length}</b></div><div><span>Kaynaklar</span><b>${resTxt({wood: W.res.wood, stone: W.res.stone})}</b></div></div>`;
+}
+shRefresh();
+</script>
+</body>
+</html>

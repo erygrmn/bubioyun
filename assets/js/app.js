@@ -180,7 +180,7 @@ const NAV = [
   ['genel-liderlik.html','📶','Liderlik Sıralaması','lider'],
   ['gorev-merkezi.html','✉️','Görevler','gorev'],
   ['basari-merkezi.html','🎖️','Başarılar & Rozetler','basari'],
-  ['#','🛒','Mağaza'],
+  ['magaza.html','🛒','Mağaza','magaza'],
   ['dunyam.html','🗺️','Oyun Dünyam','dunya', '<span class="pill purple">Yeni</span>'],
   ['oyun-pasaportum.html','👁️','Oyun Pasaportu','pasaport'],
   ['lig-merkezi.html','🛡️','Ligler','lig'],
@@ -232,8 +232,8 @@ function buildShell() {
       <div class="premium-card">
         <div class="crown">👑</div>
         <h3>Premium Üyelik</h3>
-        <ul><li>Reklamsız oyun deneyimi</li><li>Özel avatar ve temalar</li><li>%50 daha fazla XP</li><li>Özel turnuva erişimi</li></ul>
-        <a href="#" class="btn btn-primary btn-sm btn-block" style="margin-top:10px">Premium'a Geç</a>
+        <ul><li>Reklamsız gezinme</li><li>Özel avatar ve temalar</li><li>Mağazada %10 indirim</li><li>Aylık coin ve elmas ödülü</li></ul>
+        <a href="premium.html" class="btn btn-primary btn-sm btn-block" style="margin-top:10px">Premium'a Geç</a>
       </div>
       <div class="side-island">🏰</div>`;
   }

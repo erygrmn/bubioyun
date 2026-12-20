@@ -76,7 +76,7 @@ function draw() {
       <section class="panel"><div class="panel-head"><h2>🎮 Uygun Oyunlar</h2><a class="more" href="${goHref(d)}">Tümü ›</a></div>
         ${games.map(g => `<a class="list-row" href="oyun-detay.html?id=${g.id}">${thumbS(g)}<div class="grow"><h4 style="font-size:14px">${g.n}</h4><p>${g.g} · ★ ${rating(g.r)}</p></div><span class="btn btn-orange btn-sm">▶</span></a>`).join('')}
       </section>
-      <section class="panel"><div class="panel-head"><h2>🎁 Ödül</h2></div><p style="font-size:18px;font-weight:800">${rwTxt(I.rw)}</p><p class="muted" style="font-size:12.5px;font-weight:600;margin-top:6px">Alınan ödüller XP geçmişine ve dünya cüzdanına işlenir. ${soon('165', 'Ödül merkezi')}</p>
+      <section class="panel"><div class="panel-head"><h2>🎁 Ödül</h2></div><p style="font-size:18px;font-weight:800">${rwTxt(I.rw)}</p><p class="muted" style="font-size:12.5px;font-weight:600;margin-top:6px">Alınan ödüller XP geçmişine ve dünya cüzdanına işlenir. <a href="odul-merkezi.html" style="color:var(--cyan);font-weight:800">Ödül merkezi</a></p>
         <a class="btn btn-ghost btn-sm" style="margin-top:8px" href="xp-gecmisi.html">XP geçmişi ›</a></section>
       <section class="panel"><div class="panel-head"><h2>📆 Önceki Dönemler</h2></div>
         ${other.map(o => `<a class="list-row" style="padding:6px 8px" href="gorev-detay.html?i=${encodeURIComponent(o.key)}"><div class="grow"><b style="font-size:13px">${PER[d.per].label(o.k)}</b><p>${fmt(o.c)}/${fmt(d.tgt)}</p></div><b style="font-size:12.5px" class="${o.ok ? 'green' : 'muted'}">${o.claim ? '✔ Alındı' : o.ok ? 'Tamamlandı' : 'Tamamlanmadı'}</b></a>`).join('')}

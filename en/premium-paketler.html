@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/js/i18n-en.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Packages – Game World</title>
+<meta name="description" content="Compare Premium plans by price, duration, benefits and renewal terms; browse gem packs.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>@media(max-width:900px){.page .grid[style*="grid-template-columns"]{grid-template-columns:1fr!important}}.page .grid>*{min-width:0}</style>
+</head>
+<body data-page="magaza" data-mn="paket">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="page">
+
+      <section class="hero sm">
+        <div class="crumb"><a href="index.html" data-orig="🏠 Ana Sayfa">🏠 Home</a><span class="sep">›</span><a href="magaza.html" data-orig="Mağaza">Store</a><span class="sep">›</span>Premium Packages</div>
+        <h1><span class="hi">💎</span>Premium Packages</h1>
+        <p class="lead" data-orig="Premium planlarını fiyat, süre, avantaj ve yenileme şartına göre karşılaştır; elmas paketlerini incele.">Compare Premium plans by price, duration, benefits and renewal terms; browse gem packs.</p>
+        <div class="hero-art"><span class="e" style="right:40px;top:24px;font-size:92px">💎</span></div>
+      </section>
+      <nav class="panel acct-nav" id="mNav" aria-label="Shop menu"></nav>
+
+      <section class="panel glow"><div class="panel-head"><h2 data-orig="👑 Premium Planları">👑 Premium Plans</h2><span class="more" data-orig="Fiyatlara KDV dahildir">Prices include VAT</span></div><div class="tbl-wrap"><table class="table" id="cmp"></table></div></section>
+      <section class="panel"><div class="panel-head"><h2 data-orig="💎 Elmas ve Coin Paketleri">💎 Gem and Coin Packs</h2></div><div class="wcards" id="packs"></div></section>
+      <div class="note">🔐 Price and terms are re-checked on the checkout page; if the amount you saw has changed, payment won't start. Card details are not stored by Game World. <a href="premium-kosullari.html" style="color:var(--cyan)" data-orig="Premium koşulları">Premium terms</a> · <a href="sanal-para-kosullari.html" style="color:var(--cyan)" data-orig="Sanal para koşulları">Virtual currency terms</a></div>
+    </div>
+    <footer class="footer" id="footer"></footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/account.js"></script>
+<script src="../assets/js/world.js"></script>
+<script src="../assets/js/quests.js"></script>
+<script src="../assets/js/leaders.js"></script>
+<script src="../assets/js/social.js"></script>
+<script src="../assets/js/shop.js"></script>
+<script>
+function draw() {
+  const K = Object.keys(PLANS), cur = isPrem() ? SH.prem.plan : null;
+  const row = (h, f) => `<tr><th style="text-align:left">${h}</th>${K.map(k => `<td>${f(k, PLANS[k])}</td>`).join('')}</tr>`;
+  document.getElementById('cmp').innerHTML = `<thead><tr><th></th>${K.map(k => `<th>${PLANS[k].ic} ${PLANS[k].n}${PLANS[k].tag ? `<br><span class="pill purple" style="margin-left:0">${PLANS[k].tag}</span>` : ''}</th>`).join('')}</tr></thead><tbody>`
+    + row('Fiyat', (k, p) => `<b style="font-size:18px">${fmtTL(p.tl)}</b>`) + row('Süre', (k, p) => p.d + ' gün') + row('Aylık maliyet', (k, p) => fmtTL(p.tl / (p.d / 30)))
+    + PREM_PERKS.map(x => row(x[0] + ' ' + x[1], () => '✅')).join('')
+    + row('Yenileme', (k, p) => p.note) + row('', k => cur === k ? `<span class="tag">✔ Aktif planın</span><br><a class="btn btn-ghost btn-sm" style="margin-top:6px" href="satin-al.html?plan=${k}">Süreyi uzat</a>` : `<a class="btn btn-primary btn-sm" href="satin-al.html?plan=${k}">Seç</a>`) + '</tbody>';
+  document.getElementById('packs').innerHTML = Object.entries(PACKS).map(([k, p]) => `<div class="wcard"><span class="ic">${p.ic}</span><h4>${p.n}</h4><p>${p.tag || (p.coin ? 'Coin paketi' : 'Elmas paketi')}</p><div class="foot"><b>${fmtTL(p.tl)}</b><a class="btn btn-primary btn-sm" style="margin-left:auto" href="satin-al.html?pack=${k}">Satın al</a></div></div>`).join('');
+}
+shRefresh();
+</script>
+</body>
+</html>
