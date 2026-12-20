@@ -148,8 +148,6 @@ function createApp(opts = {}) {
 
   const started = Date.now();
   route('GET', '/api/durum', () => ({ ok: true, surum: 1, yerel: dev, basladi: started }));
-  // Geçici tanı: vekilin ilettiği başlık adları (değerler gösterilmez)
-  route('GET', '/api/tani', req => ({ basliklar: Object.keys(req.headers), uzak: String(req.socket.remoteAddress || '').replace(/[0-9a-f]+$/i, 'x') }));
 
   route('GET', '/api/kullanici-adi', (req, url) => {
     const ad = String(url.searchParams.get('ad') || '').trim();
