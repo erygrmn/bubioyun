@@ -5,7 +5,7 @@
 <script src="../assets/js/i18n-en.js"></script>
 <script src="../assets/js/i18n.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Invoice and Payment History – Oyun Dünyası</title>
+<title>Invoice and Payment History – DDAOYUN</title>
 <meta name="description" content="Monthly invoices, balance top-ups, refunds and period records. View or print a document, or ask for support about a record. All records are reconciled with your balance.">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css">
@@ -78,7 +78,7 @@ function draw() {
   document.getElementById('ramt').max = Math.max(0, Math.floor(w.free));
   const inv = I.find(x => x.id === DOC), pay = AD.pays.find(x => x.id === DOC), a = AD.app;
   document.getElementById('docP').hidden = !(inv || pay);
-  const head = `<div class="kv-list"><div><span>Düzenleyen</span><b>Oyun Dünyası Teknoloji A.Ş.</b></div><div><span>Alıcı</span><b>${esc(a.company)}</b></div><div><span>VKN</span><b>${a.tax}</b></div><div><span>Fatura adresi</span><b>${esc(a.addr)}</b></div>`;
+  const head = `<div class="kv-list"><div><span>Düzenleyen</span><b>DDAOYUN Teknoloji A.Ş.</b></div><div><span>Alıcı</span><b>${esc(a.company)}</b></div><div><span>VKN</span><b>${a.tax}</b></div><div><span>Fatura adresi</span><b>${esc(a.addr)}</b></div>`;
   if (inv) document.getElementById('doc').innerHTML = head + `<div><span>Fatura no</span><b>${inv.id}</b></div><div><span>Dönem</span><b>${ym(inv.ym)}</b></div></div>
     <table class="table" style="margin-top:8px"><thead><tr><th>Kampanya</th><th>Tutar</th></tr></thead><tbody>${Object.entries(inv.rows).map(([id, v]) => { const c = adCamp(id); return `<tr><td>${c ? esc(c.name) : id} <small class="muted">${id}</small></td><td>${adTL(v)}</td></tr>`; }).join('')}
     <tr><td><b>Ara toplam</b></td><td>${adTL(inv.net)}</td></tr><tr><td>KDV %20</td><td>${adTL(inv.kdv)}</td></tr><tr><td><b>Genel toplam</b></td><td><b>${adTL(inv.tot)}</b></td></tr></tbody></table>

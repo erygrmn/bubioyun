@@ -5,7 +5,7 @@
 <script src="../assets/js/i18n-en.js"></script>
 <script src="../assets/js/i18n.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Quest Details – Oyun Dünyası</title>
+<title>Quest Details – DDAOYUN</title>
 <meta name="description" content="The quest's conditions, eligible games, reward and counted events.">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css">
@@ -45,7 +45,7 @@ function draw() {
   const I = iKey && qInstByKey(iKey);
   if (!I) { el.innerHTML = '<section class="panel"><div class="empty-state"><span class="e">🔍</span>Görev bulunamadı. <a href="gorev-merkezi.html" style="color:var(--cyan)">Görev Merkezi’ne dön</a></div></section>'; return; }
   const d = I.def, pct = Math.round(I.c / d.tgt * 100), tracked = Q.track.includes(d.id), now = Date.now();
-  document.querySelector('.hero h1').lastChild.textContent = d.n; document.title = d.n + ' – Oyun Dünyası';
+  document.querySelector('.hero h1').lastChild.textContent = d.n; document.title = d.n + ' – DDAOYUN';
   const counted = evIn(I.from, Math.min(I.to, now), defFilter(d)).slice(-12).reverse();
   const games = catGames(d.cat).slice(0, 6);
   const other = [1, 2, 3, 4].map(n => { const t = d.per === 'd' ? addD(I.from, -n) : d.per === 'w' ? addD(I.from, -7 * n) : d.per === 'm' ? +new Date(new Date(I.from).getFullYear(), new Date(I.from).getMonth() - n, 1) : seasonByNo(+I.k.slice(1) - n).from; return qInst(d, PER[d.per].key(t)); });
@@ -90,7 +90,7 @@ function drawCustom(el) {
   const c = Q.custom.find(x => x.id === cId);
   if (!c) { el.innerHTML = '<section class="panel"><div class="empty-state"><span class="e">🔍</span>Arkadaş görevi bulunamadı ya da süresi dolup silindi. <a href="gorev-olustur.html" style="color:var(--cyan)">Yeni görev oluştur</a></div></section>'; return; }
   const g = byId(c.g), now = Date.now(), mine = evIn(c.at, Math.min(c.to, now), e => e.g === c.g && e.score), best = mine.reduce((a, e) => Math.max(a, e.score), 0);
-  document.querySelector('.hero h1').lastChild.textContent = 'Arkadaş Görevi'; document.title = 'Arkadaş Görevi – Oyun Dünyası';
+  document.querySelector('.hero h1').lastChild.textContent = 'Arkadaş Görevi'; document.title = 'Arkadaş Görevi – DDAOYUN';
   const st = n => { const r = rng(n.length * 31 + c.at % 1000)(); return r < .35 ? ['✔ Tamamladı', 'green'] : r < .75 ? ['▶ Kabul etti', ''] : ['⏳ Bekliyor', 'muted']; };
   el.innerHTML = `<div class="grid" style="grid-template-columns:1.4fr 1fr">
     <section class="panel glow"><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">${thumbS(g)}<div style="flex:1"><span class="tag">✍️ Arkadaş görevi · ${c.id}</span><h2 style="font-size:22px;margin-top:6px">${g.n}: ${fmt(c.tgt)} skoru geç</h2>

@@ -1,5 +1,5 @@
 990	KVKK Privacy Notice
-991	KVKK Privacy Notice – Oyun Dünyası
+991	KVKK Privacy Notice – DDAOYUN
 992	For your rights under the KVKK
 993	Pick up where you left off, join tournaments and race your friends.
 994	Castle Defence 3
@@ -28,10 +28,10 @@
 1017	November 2026 · 960 suggestions
 1018	Category
 1019	Category Mastery
-1020	Category Mastery – Oyun Dünyası
+1020	Category Mastery – DDAOYUN
 1021	Category XP
 1022	Category not found.
-1023	Category – Oyun Dünyası
+1023	Category – DDAOYUN
 1024	Category: All
 1025	Categories
 1026	Explore Categories
@@ -85,7 +85,7 @@
 1074	Verify your identity
 1075	Personal Record
 1076	Personal Records
-1077	Personal Records – Oyun Dünyası
+1077	Personal Records – DDAOYUN
 1078	Your Personal Records
 1079	The personal world module (046–065) is coming soon.
 1080	Personal record
@@ -106,7 +106,7 @@
 1095	View Collection ›
 1096	The combo system is quick to learn but takes time to master.
 1097	Dashboard
-1098	Dashboard – Oyun Dünyası
+1098	Dashboard – DDAOYUN
 1099	Controls don't work
 1100	Subject
 1101	Subject Title
@@ -132,7 +132,7 @@
 1121	Can I change my username?
 1122	Changing your username
 1123	Terms of Use
-1124	Terms of Use – Oyun Dünyası
+1124	Terms of Use – DDAOYUN
 1125	Gambling, betting and games of chance
 1126	When you see behaviour that breaks the rules, use the button on the player's profile:
 1127	Founder & CEO
@@ -147,7 +147,7 @@
 1136	A Short Break, Big Fun!
 1137	Fun in No Time
 1138	Short Games
-1139	Short Games – Oyun Dünyası
+1139	Short Games – DDAOYUN
 1140	Short games page
 1141	Earn XP, badges and tokens with short games!
 1142	Curly
@@ -216,7 +216,7 @@
 1205	How
 1206	How can I create an account?
 1207	How It Works
-1208	How It Works – Oyun Dünyası
+1208	How It Works – DDAOYUN
 1209	What happens?
 1210	How often does it happen?
 1211	Why Short Games?
@@ -287,7 +287,7 @@
 1276	Session, security, cart
 1277	Sign out
 1278	Play and Win
-1279	Play – Oyun Dünyası
+1279	Play – DDAOYUN
 1280	Based on What You Play
 1281	You earn XP as you play and level up. Each level unlocks new badges and rewards.
 1282	Every session you played: date, duration, result and XP earned.
@@ -302,29 +302,29 @@
 1291	Plays
 1292	Game
 1293	Game Name or Idea
-1294	Game Details – Oyun Dünyası
+1294	Game Details – DDAOYUN
 1295	My Game World
-1296	Oyun Dünyası
-1297	Oyun Dünyası reached 2.4 million players
-1298	Oyun Dünyası Teknoloji A.Ş.
-1299	Oyun Dünyası is now home to more than 2.4 million registered players. Thanks to everyone who has been with us on this journey.
-1300	Oyun Dünyası is now faster and easier to use on phones.
-1301	Special games hand-picked by the Oyun Dünyası editorial team that you shouldn't miss!
-1302	The rules we all follow to keep Oyun Dünyası safe and fun for everyone.
-1303	Live status of Oyun Dünyası services and uptime for the last 90 days.
-1304	Oyun Dünyası – HTML5 Game Platform
-1305	Discover new games coming to Oyun Dünyası, follow the release calendar and be the first to play!
-1306	Playing, earning points and collecting rewards on Oyun Dünyası is easy. Learn how now!
-1307	Terms and content rules for brands advertising on Oyun Dünyası.
-1308	By using Oyun Dünyası you are deemed to accept the terms below. Please read them carefully.
-1309	Oyun Dünyası was founded in 2021 by a small team of gaming enthusiasts with a single idea:
-1310	Oyun Dünyası was designed so independent developers can publish their HTML5 games easily.
-1311	Oyun Dünyası reviews submitted games for security, performance and content, and may reject games it finds unsuitable, giving reasons. Review takes 3 business days on average.
-1312	Oyun Dünyası is a gaming universe where everyone can reach free, safe and fun HTML5 games in one click.
-1313	Welcome to Oyun Dünyası!
-1314	You must be at least 5 years old to register on Oyun Dünyası.
+1296	DDAOYUN
+1297	DDAOYUN reached 2.4 million players
+1298	DDAOYUN Teknoloji A.Ş.
+1299	DDAOYUN is now home to more than 2.4 million registered players. Thanks to everyone who has been with us on this journey.
+1300	DDAOYUN is now faster and easier to use on phones.
+1301	Special games hand-picked by the DDAOYUN editorial team that you shouldn't miss!
+1302	The rules we all follow to keep DDAOYUN safe and fun for everyone.
+1303	Live status of DDAOYUN services and uptime for the last 90 days.
+1304	DDAOYUN – HTML5 Game Platform
+1305	Discover new games coming to DDAOYUN, follow the release calendar and be the first to play!
+1306	Playing, earning points and collecting rewards on DDAOYUN is easy. Learn how now!
+1307	Terms and content rules for brands advertising on DDAOYUN.
+1308	By using DDAOYUN you are deemed to accept the terms below. Please read them carefully.
+1309	DDAOYUN was founded in 2021 by a small team of gaming enthusiasts with a single idea:
+1310	DDAOYUN was designed so independent developers can publish their HTML5 games easily.
+1311	DDAOYUN reviews submitted games for security, performance and content, and may reject games it finds unsuitable, giving reasons. Review takes 3 business days on average.
+1312	DDAOYUN is a gaming universe where everyone can reach free, safe and fun HTML5 games in one click.
+1313	Welcome to DDAOYUN!
+1314	You must be at least 5 years old to register on DDAOYUN.
 1315	Add Game (Max. 4 games)
 1316	Game Developer Panel
 1317	My Game History
-1318	My Game History – Oyun Dünyası
+1318	My Game History – DDAOYUN
 1319	Game Map

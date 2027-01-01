@@ -1,5 +1,5 @@
 /* =========================================================
-   Oyun Dünyası – Yönetim paneli çekirdeği (ekran 245–310)
+   DDAOYUN – Yönetim paneli çekirdeği (ekran 245–310)
    Yönetici oturumu ve rol/yetki matrisi, genel kayıt yöneticisi
    (liste, arama, filtre, ayrıntı, form, işlem), gerekçe zorunluluğu,
    iki adımlı doğrulama, çift onay ve değiştirilemez denetim izi.

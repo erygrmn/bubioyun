@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dijital Sertifikalarım – Oyun Dünyası</title>
+<title>Dijital Sertifikalarım – DDAOYUN</title>
 <meta name="description" content="Akademide tamamladığın öğrenme yollarının platform içi başarı belgeleri. Görüntüle, doğrula, paylaş.">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
@@ -50,7 +50,7 @@ function draw() {
   const F = find(cur), v = document.getElementById('view');
   if (!F) { v.innerHTML = cur ? `<div class="empty-state"><span class="e">✖</span>“${esc(cur)}” kodlu sertifika bulunamadı.</div>` : '<div class="empty-state"><span class="e">📜</span>Bir sertifika seç.</div>'; return; }
   const S = pathState(F.p);
-  v.innerHTML = `<div class="cert"><div style="font-size:40px">🎓</div><small style="letter-spacing:3px;font-weight:700">OYUN DÜNYASI AKADEMİSİ</small><h2>Başarı Sertifikası</h2><p>Bu belge,</p><div class="who">${esc(PROFILE.name || 'Oyuncu')}</div>
+  v.innerHTML = `<div class="cert"><div style="font-size:40px">🎓</div><small style="letter-spacing:3px;font-weight:700">DDAOYUN AKADEMİSİ</small><h2>Başarı Sertifikası</h2><p>Bu belge,</p><div class="who">${esc(PROFILE.name || 'Oyuncu')}</div>
     <p>adlı oyuncunun <b>${F.p.n}</b> öğrenme yolundaki ${F.p.steps.length} dersi başarıyla tamamladığını gösterir.</p>
     <p style="font-size:13px;margin-top:8px">${F.p.steps.map((s, i) => `✔ ${s.n}${S.steps[i] && S.steps[i].at ? ' · ' + fmtD(S.steps[i].at) : ''}`).join('<br>')}</p>
     <div class="meta"><span>📅 ${fmtD(F.c.at)}</span><span>🔑 ${F.c.code}</span><span>Platform içi başarı belgesidir · resmi akreditasyon değildir</span></div><span class="seal">🏅</span></div>

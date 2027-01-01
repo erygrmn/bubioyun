@@ -2,7 +2,7 @@
 661	EDITOR
 662	Parental Controls
 663	You can set a daily playtime limit from the Parental Controls panel. When time is up, your child gets a gentle warning.
-664	Parental Controls – Oyun Dünyası
+664	Parental Controls – DDAOYUN
 665	Enter the parental PIN (4 digits):
 666	You can manage playtime, content and chat settings with the parental control panel.
 667	How do I turn on parental controls?
@@ -13,7 +13,7 @@
 672	Editor's pick
 673	Editor's Choice bonus
 674	Editor's Picks
-675	Editor's Picks – Oyun Dünyası
+675	Editor's Picks – DDAOYUN
 676	Legend
 677	Legendary Driver
 678	Legendary Lord
@@ -38,7 +38,7 @@
 697	Highest
 698	High score
 699	Most Liked
-700	Most Liked – Oyun Dünyası
+700	Most Liked – DDAOYUN
 701	Area where you can improve most:
 702	Unblocked
 703	Unblock
@@ -73,12 +73,12 @@
 732	Try a different browser
 733	Favourite
 734	My Favourite Games
-735	My Favourite Games – Oyun Dünyası
+735	My Favourite Games – DDAOYUN
 736	Removed from favourites
 737	Added to favourites
 738	Add Favourites
 739	Lighthouse Point
-740	Your ideas are very valuable to us. Let's make Oyun Dünyası better together!
+740	Your ideas are very valuable to us. Let's make DDAOYUN better together!
 741	Filter, sort, play now.
 742	Filters reset
 743	Firefox · macOS · Berlin
@@ -112,9 +112,9 @@
 771	Upload and test your game with the Developer Panel and reach millions of players.
 772	Developer Share
 773	Developer Agreement
-774	Developer Agreement – Oyun Dünyası
+774	Developer Agreement – DDAOYUN
 775	Developer Relations
-776	The Developer grants Oyun Dünyası a worldwide, non-exclusive licence, valid for the term of the agreement, to publish, promote and run the game on the platform. All intellectual property rights in the game remain with the Developer.
+776	The Developer grants DDAOYUN a worldwide, non-exclusive licence, valid for the term of the agreement, to publish, promote and run the game on the platform. All intellectual property rights in the game remain with the Developer.
 777	The Developer agrees to fix critical bugs in their game within 14 days of being notified.
 778	Developers
 779	Development: %
@@ -139,7 +139,7 @@
 798	History
 799	Sign-in & Accounts
 800	Sign In
-801	Sign In – Oyun Dünyası
+801	Sign In – DDAOYUN
 802	Click the "Forgot password" link on the sign-in screen. A reset link will be sent to your e-mail address.
 803	Sign in
 804	By signing in you accept the
@@ -149,9 +149,9 @@
 808	Hidden games restored
 809	Restore hidden games
 810	Privacy Settings
-811	Privacy Settings – Oyun Dünyası
+811	Privacy Settings – DDAOYUN
 812	Privacy Policy
-813	Privacy Policy – Oyun Dünyası
+813	Privacy Policy – DDAOYUN
 814	Privacy concern
 815	For privacy questions: kvkk@oyundunyasi.com
 816	Go-Kart Race
@@ -188,7 +188,7 @@
 847	Security
 848	Security & Privacy
 849	Security Settings
-850	Security Settings – Oyun Dünyası
+850	Security Settings – DDAOYUN
 851	Security alert
 852	For your security, your request is processed once you click the confirmation link sent to your registered e-mail address. Unconfirmed requests are cancelled after 7 days.
 853	For your security, sessions on all devices were signed out and a notice was sent to your e-mail address. You can sign in with your new password.
@@ -215,7 +215,7 @@
 874	Insults, swearing and demeaning language are forbidden
 875	About me
 876	About Us
-877	About Us – Oyun Dünyası
+877	About Us – DDAOYUN
 878	To exercise your rights
 879	Which level?
 880	Add the games you'd like to see and our editorial team will review them.
@@ -278,11 +278,11 @@
 937	Account & Sign-in
 938	Account & Registration
 939	Account Settings
-940	Account Settings – Oyun Dünyası
+940	Account Settings – DDAOYUN
 941	Account No.
 942	Account Deletion and Data Requests
 943	You can create a request on the Account Deletion and Data Requests page. Your account is permanently deleted within 30 days.
-944	Account Deletion and Data Requests – Oyun Dünyası
+944	Account Deletion and Data Requests – DDAOYUN
 945	Account details
 946	Add account
 947	Account security
@@ -299,7 +299,7 @@
 958	How do I report someone who is cheating?
 959	Cheats, bots, macros and exploiting game bugs are forbidden
 960	Using cheats, bots, automation software or game exploits
-961	The services are provided “as is”. To the extent permitted by law, Oyun Dünyası cannot be held liable for interruptions caused by planned maintenance, technical failures or bugs in third-party developers' games.
+961	The services are provided “as is”. To the extent permitted by law, DDAOYUN cannot be held liable for interruptions caused by planned maintenance, technical failures or bugs in third-party developers' games.
 962	Netherlands
 963	Welcome,
 964	Welcome, {0}! Your account is now active and your 500 🪙 welcome gift has been added.

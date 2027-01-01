@@ -1,5 +1,5 @@
 /* =========================================================
-   Oyun Dünyası – Sosyal platform motoru (ekran 132–152)
+   DDAOYUN – Sosyal platform motoru (ekran 132–152)
    Arkadaşlık, istekler, mesajlar, sohbet ve oyun odaları, takip,
    topluluk akışı, takımlar, usta-çırak, engelleme ve şikayetler.
    Sunucunun yapacağı denetimler (engel, gizlilik, yaş, hız sınırı,

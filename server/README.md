@@ -1,4 +1,4 @@
-# Oyun Dünyası sunucusu
+# DDAOYUN sunucusu
 
 Sitenin sayfalarını sunar ve `/api` altında gerçek üyelik ile veri kaydını çalıştırır.
 Ek paket gerektirmez; yalnızca **Node.js 22.13 veya daha yenisi** (https://nodejs.org, LTS sürümü) gerekir.

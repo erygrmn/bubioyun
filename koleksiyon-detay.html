@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Koleksiyon Detayı – Oyun Dünyası</title>
+<title>Koleksiyon Detayı – DDAOYUN</title>
 <meta name="description" content="Setin eksik ve tamamlanan parçaları, tamamlanma oranı ve set ödülü.">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
@@ -41,7 +41,7 @@ function draw() {
   const c = COLL.find(x => x.id === sid), el = document.getElementById('main');
   if (!c) { el.innerHTML = '<section class="panel"><div class="empty-state"><span class="e">🔍</span>Set bulunamadı. <a href="koleksiyon-parcalari.html" style="color:var(--cyan)">Koleksiyon Parçaları’na dön</a></div></section>'; return; }
   const S = collState(c);
-  document.querySelector('.hero h1').lastChild.textContent = c.n; document.title = c.n + ' – Oyun Dünyası';
+  document.querySelector('.hero h1').lastChild.textContent = c.n; document.title = c.n + ' – DDAOYUN';
   el.innerHTML = `<section class="panel glow" style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">${ringHTML(S.pct, '%' + S.pct, 'tamam')}
     <div style="flex:1;min-width:200px"><h2 style="font-size:24px">${c.ic} ${c.n}</h2><p class="muted" style="font-weight:700">${S.have}/${S.P.length} parça · Set ödülü: ${rwTxt(c.rw)}</p></div>
     ${S.claimed ? '<b class="green">✔ Set ödülü alındı</b>' : S.done ? '<button type="button" class="btn btn-primary btn-lg" id="claim">🎁 Set ödülünü al</button>' : `<span class="tag">🔒 ${S.P.length - S.have} parça eksik</span>`}</section>

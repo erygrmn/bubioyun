@@ -1,5 +1,5 @@
 /* =========================================================
-   OYUN DÜNYASI – Ortak JS
+   DDAOYUN – Ortak JS
    - Oyun verisi (GAMES)
    - Sayfa iskeleti: sidebar, topbar, footer
    - Kart oluşturucu ve genel etkileşimler
@@ -226,7 +226,7 @@ function buildShell() {
   const side = document.getElementById('sidebar');
   if (side) {
     side.innerHTML = `
-      <a href="index.html" class="logo"><div class="logo-icon">🎮</div><div class="logo-text">OYUN<span>DÜNYASI</span></div></a>
+      <a href="index.html" class="logo"><div class="logo-icon">🎮</div><div class="logo-text">DDA<span>OYUN</span></div></a>
       <div class="logo-sub">HTML5 Oyun Platformu</div>
       <nav class="nav">${NAV.map(n => n[0] === 'title'
         ? `<div class="nav-title">${n[1]}</div>`
@@ -262,10 +262,10 @@ function buildShell() {
   if (foot) {
     foot.className = 'footer';
     foot.innerHTML = `
-      <a href="index.html" class="logo" style="padding:0"><div class="logo-icon" style="font-size:28px">🎮</div><div class="logo-text" style="font-size:18px">OYUN<span>DÜNYASI</span></div></a>
+      <a href="index.html" class="logo" style="padding:0"><div class="logo-icon" style="font-size:28px">🎮</div><div class="logo-text" style="font-size:18px">DDA<span>OYUN</span></div></a>
       <nav class="flinks"><a href="hakkimizda.html">Hakkımızda</a><a href="nasil-calisir.html">Nasıl Çalışır?</a><a href="sss.html">SSS</a><a href="yardim-merkezi.html">Yardım</a><a href="blog.html">Blog</a><a href="iletisim.html">İletişim</a><a href="reklamveren-paneli.html">Reklam Ver</a><a href="kurumsal-oyun-talebi.html">Kurumsal</a><a href="kullanim-kosullari.html">Kullanım Koşulları</a><a href="gizlilik-politikasi.html">Gizlilik Politikası</a><a href="kvkk.html">KVKK</a><a href="cerez-politikasi.html">Çerez Politikası</a></nav>
       <div class="social"><a href="#" aria-label="YouTube">▶</a><a href="#" aria-label="Discord">💬</a><a href="#" aria-label="Instagram">📷</a><a href="#" aria-label="X">𝕏</a></div>
-      <div class="copy">© 2025 Oyun Dünyası. Tüm hakları saklıdır.</div>`;
+      <div class="copy">© 2025 DDAOYUN. Tüm hakları saklıdır.</div>`;
   }
 }
 

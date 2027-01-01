@@ -163,7 +163,7 @@
 2142	Bazaar Bend
 2143	Rookie
 2144	Cookie Policy
-2145	Cookie Policy – Oyun Dünyası
+2145	Cookie Policy – DDAOYUN
 2146	Your cookie preferences were saved
 2147	Cookies are small text files that the website you visit stores in your browser. They are used to keep you signed in, remember your preferences and improve the site.
 2148	For questions about cookies you can write to kvkk@oyundunyasi.com.
@@ -190,7 +190,7 @@
 2169	Multiplayer
 2170	Multiplayer Rooms
 2171	Multiplayer Games
-2172	Multiplayer Games – Oyun Dünyası
+2172	Multiplayer Games – DDAOYUN
 2173	Lots of fun, but level 15 is a bit hard. I still loved it.
 2174	A really useful post, thanks!
 2175	Too many attempts. Please try again in 1 hour.
@@ -232,7 +232,7 @@
 2211	Why We Recommend:
 2212	Suggestions and
 2213	Suggestions and Feedback
-2214	Suggestions and Feedback – Oyun Dünyası
+2214	Suggestions and Feedback – DDAOYUN
 2215	Play at least 3 of the recommended games and win special rewards!
 2216	Your suggestion was passed to the editorial team, thanks!
 2217	E.g. Evening Lap
@@ -255,7 +255,7 @@
 2234	Join for free
 2235	Country
 2236	Sign Up
-2237	Sign Up – Oyun Dünyası
+2237	Sign Up – DDAOYUN
 2238	You must be at least 13 to sign up. Users aged 13–18 can sign up with parental consent.
 2239	Membership
 2240	Forming and performing the membership and service agreement
@@ -266,7 +266,7 @@
 2245	Violation
 2246	Two-Player
 2247	Two-Player Games
-2248	Two-Player Games – Oyun Dünyası
+2248	Two-Player Games – DDAOYUN
 2249	Turning off two-step verification
 2250	Setting up two-step verification
 2251	Two-player
@@ -280,13 +280,13 @@
 2259	Your progress was saved automatically. Click to continue.
 2260	Contact
 2261	Communication records
-2262	Contact – Oyun Dünyası
+2262	Contact – DDAOYUN
 2263	Contact:
 2264	Matching Your Interests
 2265	Shows campaigns based on your interests.
 2266	Related Game
 2267	We launched with our first 50 games.
-2268	Publish your first HTML5 game on Oyun Dünyası
+2268	Publish your first HTML5 game on DDAOYUN
 2269	First Race
 2270	Complete the first region and win special rewards!
 2271	First game
@@ -301,7 +301,7 @@
 2280	Statistics
 2281	Statistics hidden
 2282	My Statistics
-2283	My Statistics – Oyun Dünyası
+2283	My Statistics – DDAOYUN
 2284	A random game in the genre you want
 2285	Your Wishlist
 2286	Wishlist

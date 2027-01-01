@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Turnuva Detayı – Oyun Dünyası</title>
+<title>Turnuva Detayı – DDAOYUN</title>
 <meta name="description" content="Kurallar, ödüller, kontenjan, tarihler ve katılımcılar. Şartları incele, katıl.">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
@@ -50,7 +50,7 @@
 <script src="assets/js/tournaments.js"></script>
 <script>
 const T = tById(qs('t')) || defaultT();
-document.title = T.n + ' – Oyun Dünyası';
+document.title = T.n + ' – DDAOYUN';
 function draw() {
   const g = byId(T.g), s = tSt(T), now = Date.now(), F = field(T), why = eligibility(T, 'x');
   document.getElementById('moved').innerHTML = T.moved ? `<div class="note warn" style="margin-bottom:12px">📣 Tarih değişikliği: ${fmtDT(T.moved.from)} → <b>${fmtDT(T.start)}</b> (${ago(T.moved.at)} duyuruldu). ${isReg(T) || TS.remind[T.id] ? 'Abone olduğun için bildirim gönderildi.' : ''}</div>` : '';

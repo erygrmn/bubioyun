@@ -107,7 +107,7 @@
 2746	📨 New code sent
 2747	📬 Newsletter
 2748	📰 Campaigns and news
-2749	📱 Android · Oyun Dünyası
+2749	📱 Android · DDAOYUN
 2750	📱 Device
 2751	📱 Devices
 2752	📱 Mobile friendly

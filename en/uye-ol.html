@@ -5,7 +5,7 @@
 <script src="../assets/js/i18n-en.js"></script>
 <script src="../assets/js/i18n.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sign Up – Oyun Dünyası</title>
+<title>Sign Up – DDAOYUN</title>
 <meta name="robots" content="noindex">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css">
@@ -117,7 +117,7 @@ body{min-height:100vh}
 <body>
 <div class="auth">
   <section class="promo">
-    <a href="index.html" class="logo"><div class="logo-icon">🎮</div><div class="logo-text">OYUN<span>DÜNYASI</span></div></a>
+    <a href="index.html" class="logo"><div class="logo-icon">🎮</div><div class="logo-text">DDA<span>OYUN</span></div></a>
     <span class="floaty" style="right:60px;top:90px;font-size:100px">🚀</span><span class="floaty" style="right:210px;top:230px;font-size:64px">🎮</span><span class="floaty" style="right:40px;top:300px;font-size:70px">⭐</span><span class="floaty" style="right:160px;bottom:60px;font-size:56px">🎁</span>
     <h1>Join the<br><span class="grad">game world!</span></h1>
     <p class="lead" data-orig="Ücretsiz hesap aç; ilerlemeni kaydet, XP kazan, turnuvalara katıl.">Open a free account: save your progress, earn XP, join tournaments.</p>
@@ -204,7 +204,7 @@ f.onsubmit = e => { e.preventDefault(); err.classList.remove('show');
   if (f.pw.value.toLocaleLowerCase('tr').includes(f.un.value.trim().toLocaleLowerCase('tr'))) return fail('Şifre kullanıcı adını içermemeli.', f.pw);
   const a = age(); if (a === null) return fail('Doğum tarihini seç.', f.d);
   const bd = new Date(+f.y.value, +f.m.value, +f.d.value); if (bd.getMonth() !== +f.m.value) return fail('Geçersiz tarih (ör. 31 Şubat).', f.d);
-  if (a < 5) return fail('Oyun Dünyası’na kayıt için en az 5 yaşında olmalısın.', f.y);
+  if (a < 5) return fail('DDAOYUN’a kayıt için en az 5 yaşında olmalısın.', f.y);
   if (a < 13 && (!/^\S+@\S+\.\S+$/.test(f.pe.value) || f.pe.value === f.em.value)) return fail('Velinin e-posta adresini yaz (senin adresinden farklı olmalı).', f.pe);
   if (!f.terms.checked || !f.kvkk.checked) return fail('Devam etmek için zorunlu (*) onay kutularını işaretle.');
   const btn = document.getElementById('go'), BTN0 = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Hesap oluşturuluyor…';

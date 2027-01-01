@@ -1,5 +1,5 @@
 /* ============================================================
-   Oyun Dünyası – Kişisel oyun dünyası (ekran 046–065) ortak motoru
+   DDAOYUN – Kişisel oyun dünyası (ekran 046–065) ortak motoru
    NOT: Statik önyüz. Gerçek sistemde dünya durumu sunucuda tutulur;
    kaynak düşümü + kayıt tek işlemde (transaction) yapılır, olay geçmişi
    değişmez tabloya yazılır. Burada aynı kurallar tarayıcıda (localStorage)

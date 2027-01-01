@@ -1,5 +1,5 @@
 /* =========================================================
-   Oyun Dünyası – Oyun geliştirici paneli (ekran 184–205)
+   DDAOYUN – Oyun geliştirici paneli (ekran 184–205)
    Geliştirici başvurusu ve profili, HTML5 ZIP yükleme ve paket denetimi,
    oyunlar / sürümler / test ortamı (sandbox), yayın başvuruları,
    API dokümantasyonu, SDK, API anahtarları ve işlem kayıtları,

@@ -5,7 +5,7 @@
 <script src="../assets/js/i18n-en.js"></script>
 <script src="../assets/js/i18n.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Badge Details – Game World</title>
+<title>Badge Details – DDAOYUN</title>
 <meta name="description" content="The badge's condition, your progress, its source and the earning record.">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css">
@@ -43,7 +43,7 @@ function draw() {
   const a = achById(id), el = document.getElementById('main');
   if (!a) { el.innerHTML = '<section class="panel"><div class="empty-state"><span class="e">🔍</span>Rozet bulunamadı. <a href="basari-merkezi.html" style="color:var(--cyan)">Başarı Merkezi’ne dön</a></div></section>'; return; }
   const S = achState(a), hide = a.hidden && !S.earned;
-  document.querySelector('.hero h1').lastChild.textContent = hide ? 'Gizli Başarı' : a.n; document.title = (hide ? 'Gizli Başarı' : a.n) + ' – Oyun Dünyası';
+  document.querySelector('.hero h1').lastChild.textContent = hide ? 'Gizli Başarı' : a.n; document.title = (hide ? 'Gizli Başarı' : a.n) + ' – DDAOYUN';
   const rel = ACH.filter(x => x.cat === a.cat && x.id !== a.id).slice(0, 4);
   el.innerHTML = `<div class="grid" style="grid-template-columns:1.4fr 1fr">
     <div class="grid">

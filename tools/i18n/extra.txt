@@ -22,7 +22,7 @@ Yeni 4 haneli PIN	New 4-digit PIN
 Elmas ekle	Add gems
 Kontrol Paneli	Dashboard
 Seviye 24 	Level 24 
-© 2025 Oyun Dünyası. Tüm hakları saklıdır.	© 2025 Oyun Dünyası. All rights reserved.
+© 2025 DDAOYUN. Tüm hakları saklıdır.	© 2025 DDAOYUN. All rights reserved.
 SSS	FAQ
 KVKK	KVKK
 En yeni	Newest
@@ -228,7 +228,7 @@ Arkadaş	Friend
 Bu filtrede eşya yok.	No items match this filter.
 ??? Gizli Bölge	??? Hidden Region
 Ada Geliştirme	Island Development
-Ada Geliştirme – Oyun Dünyası	Island Development – Oyun Dünyası
+Ada Geliştirme – DDAOYUN	Island Development – DDAOYUN
 Ada dekorasyonu kaydedildi ({0} eşya)	Island decoration saved ({0} items)
 Adan köye dönüştü: evler, pazar, kütüphane ve liman ile köyünü geliştir.	Your island became a village: develop it with houses, a market, a library and a harbour.
 Adanı geliştirdikçe açılan rozetler. Bina ve bölge olayları başarı motoruna iletilir.	Badges unlocked as you develop your island. Building and region events are sent to the achievement engine.
@@ -265,12 +265,12 @@ Başarı	Achievement
 Başarılar	Achievements
 Belediye Binası	Town Hall
 Benim Oyun Dünyam	My Game World
-Benim Oyun Dünyam – Oyun Dünyası	My Game World – Oyun Dünyası
+Benim Oyun Dünyam – DDAOYUN	My Game World – DDAOYUN
 Bina	Building
-Bina Detayı – Oyun Dünyası	Building Details – Oyun Dünyası
+Bina Detayı – DDAOYUN	Building Details – DDAOYUN
 Bina Detayı	Building Details
 Bölge Detayı	Region Details
-Bölge Detayı – Oyun Dünyası	Region Details – Oyun Dünyası
+Bölge Detayı – DDAOYUN	Region Details – DDAOYUN
 Bölge	Region
 Bina başka bir yerde değişti. Sayfayı yenile	The building changed elsewhere. Refresh the page
 Bina bulunamadı	Building not found
@@ -317,20 +317,20 @@ Canlı skor	Live score
 Coin geliri	Coin income
 Coin geliri +40/sa	Coin income +40/h
 Dekorasyon Merkezi	Decoration Centre
-Dekorasyon Merkezi – Oyun Dünyası	Decoration Centre – Oyun Dünyası
+Dekorasyon Merkezi – DDAOYUN	Decoration Centre – DDAOYUN
 Dekorasyon eşyan yok.	You have no decoration items.
 Dekoratör	Decorator
 Devam eden	In progress
 Devam eden inşaat yok.	No construction in progress.
 Değirmen	Windmill
 Dünya Başarıları	World Achievements
-Dünya Başarıları – Oyun Dünyası	World Achievements – Oyun Dünyası
+Dünya Başarıları – DDAOYUN	World Achievements – DDAOYUN
 Dünya Gelişim Geçmişi	World Development History
-Dünya Gelişim Geçmişi – Oyun Dünyası	World Development History – Oyun Dünyası
+Dünya Gelişim Geçmişi – DDAOYUN	World Development History – DDAOYUN
 Dünya Haritası	World Map
-Dünya Haritası – Oyun Dünyası	World Map – Oyun Dünyası
+Dünya Haritası – DDAOYUN	World Map – DDAOYUN
 Dünya Ziyaretleri	World Visits
-Dünya Ziyaretleri – Oyun Dünyası	World Visits – Oyun Dünyası
+Dünya Ziyaretleri – DDAOYUN	World Visits – DDAOYUN
 Dünya başarısı	World achievement
 Dünya menüsü	World menu
 Dünyam	My World
@@ -344,7 +344,7 @@ En üst aşamadasın.	You're at the top stage.
 En üst seviye	Max level
 Envanter ›	Inventory ›
 Envanterim	My Inventory
-Envanterim – Oyun Dünyası	My Inventory – Oyun Dünyası
+Envanterim – DDAOYUN	My Inventory – DDAOYUN
 Envanter	Inventory
 Ev inşa edildi	House built
 Ev seviye 3 oldu	House reached level 3
@@ -363,13 +363,13 @@ Garaj seviye {0}'e geliştirilsin mi? Maliyet: {1}	Upgrade the garage to level {
 Garaj seviyesi	Garage level
 Garajdaki yarış arabası 🔥	The race car in the garage 🔥
 Garajım	My Garage
-Garajım – Oyun Dünyası	My Garage – Oyun Dünyası
+Garajım – DDAOYUN	My Garage – DDAOYUN
 Gece maçları	Night matches
 Gelişim hedeflerine bak ›	See development goals ›
 Genel Bakış	Overview
 Gizem Avcısı	Mystery Hunter
 Gizli Bölgeler	Hidden Regions
-Gizli Bölgeler – Oyun Dünyası	Hidden Regions – Oyun Dünyası
+Gizli Bölgeler – DDAOYUN	Hidden Regions – DDAOYUN
 Gizli bölge ödülü	Hidden region reward
 Görev henüz tamamlanmadı	Quest not completed yet
 Görev ödülü: 🏍️ Motosiklet	Quest reward: 🏍️ Motorcycle
@@ -409,7 +409,7 @@ Kesik çizgili bir parsele dokunarak satın al. Boş yeşil parsele dokunarak ya
 Kitaplık	Bookcase
 Krallık	Kingdom
 Krallık Yönetimi	Kingdom Management
-Krallık Yönetimi – Oyun Dünyası	Kingdom Management – Oyun Dünyası
+Krallık Yönetimi – DDAOYUN	Kingdom Management – DDAOYUN
 Krallık adı	Kingdom name
 Krallık aşaması gerekli	Kingdom stage required
 Krallık aşamasına ulaş	Reach the Kingdom stage
@@ -426,7 +426,7 @@ Kuyruk boş.	Queue is empty.
 Köy	Village
 Köy Kurucusu	Village Founder
 Köy Yönetimi	Village Management
-Köy Yönetimi – Oyun Dünyası	Village Management – Oyun Dünyası
+Köy Yönetimi – DDAOYUN	Village Management – DDAOYUN
 Köy aşaması için ada hedeflerinin tamamlanmış olması gerekir. Köyde evleri yükselterek nüfusu artırırsın; nüfus şehir aşamasının şartlarından biridir.	The village stage requires the island goals to be completed. Upgrade houses to grow the population; population is one of the city stage requirements.
 Köy aşamasına ulaş	Reach the Village stage
 Köylü	Villagers
@@ -449,7 +449,7 @@ Malikane {0}: {1} kaldırıldı	Mansion {0}: {1} removed
 Malikane {0}: {1} yerleştirildi	Mansion {0}: {1} placed
 Malikane: {0} açıldı	Mansion: {0} opened
 Malikanem	My Mansion
-Malikanem – Oyun Dünyası	My Mansion – Oyun Dünyası
+Malikanem – DDAOYUN	My Mansion – DDAOYUN
 Malikaneyi yükselt ›	Upgrade mansion ›
 Maliyet: {0} · Malikane seviye {1} gerekli (şu an {2})	Cost: {0} · Mansion level {1} required (now {2})
 Maliyet: {0} · Süre: {1} dk	Cost: {0} · Time: {1} min
@@ -473,7 +473,7 @@ Olay türü	Event type
 Ormanın derinliklerinde bir şey parlıyor…	Something glows deep in the forest…
 Oynadığın	Played
 Oyun Odam	My Game Room
-Oyun Odam – Oyun Dünyası	My Game Room – Oyun Dünyası
+Oyun Odam – DDAOYUN	My Game Room – DDAOYUN
 Oyun Odası	Game Room
 Oyun Odası inşa edildi	Game Room built
 Oyun odası teması satın alındı: {0}	Game room theme bought: {0}
@@ -541,7 +541,7 @@ Stadyum	Stadium
 Stadyum inşa edildi	Stadium built
 Stadyum ve Malikane seviye 3	Stadium and Mansion at level 3
 Stadyumum	My Stadium
-Stadyumum – Oyun Dünyası	My Stadium – Oyun Dünyası
+Stadyumum – DDAOYUN	My Stadium – DDAOYUN
 Strateji Kalesi	Strategy Fortress
 Süs Kayası	Ornamental Rock
 Sıra #{0}	Rank #{0}
@@ -651,7 +651,7 @@ inşa ediliyor. Kalan süre:	is under construction. Time left:
 Çiftlik hasadı ({0} parsel)	Farm harvest ({0} plots)
 Çiftlik: {0} açıldı	Farm: {0} opened
 Çiftliğim	My Farm
-Çiftliğim – Oyun Dünyası	My Farm – Oyun Dünyası
+Çiftliğim – DDAOYUN	My Farm – DDAOYUN
 Çiftçi	Farmer
 Çilek	Strawberry
 Çilek Fidesi	Strawberry Seedlings
@@ -688,7 +688,7 @@ Mutfak	Kitchen
 İnşa et	Build
 İnşaat	Construction
 İnşaat Merkezi	Construction Centre
-İnşaat Merkezi – Oyun Dünyası	Construction Centre – Oyun Dünyası
+İnşaat Merkezi – DDAOYUN	Construction Centre – DDAOYUN
 İnşaat Merkezi ›	Construction Centre ›
 İnşaat sürerken kaldırılamaz	Can't be removed during construction
 İnşaat yok. İşçilerin boşta.	No construction. Your builders are idle.
@@ -703,7 +703,7 @@ Mutfak	Kitchen
 Şehir	City
 Şehir Planlamacısı	City Planner
 Şehir Yönetimi	City Management
-Şehir Yönetimi – Oyun Dünyası	City Management – Oyun Dünyası
+Şehir Yönetimi – DDAOYUN	City Management – DDAOYUN
 Şehir aşamasına ulaş	Reach the City stage
 Şehir bölgeleri, tesisler ve gelişim göstergeleri.	City districts, facilities and development indicators.
 Şehir mutluluğunu artırır.	Increases city happiness.
@@ -972,7 +972,7 @@ Alınan ödüller XP geçmişine ve dünya cüzdanına işlenir.	Claimed rewards
 Alınan ödüller XP geçmişine ve dünya cüzdanına işlenir. {0}	Claimed rewards are recorded in your XP history and world wallet. {0}
 Alınmayı bekleyen ödül yok	No rewards waiting to be claimed
 Arkadaş Görevi	Friend Quest
-Arkadaş Görevi – Oyun Dünyası	Friend Quest – Oyun Dünyası
+Arkadaş Görevi – DDAOYUN	Friend Quest – DDAOYUN
 Arkadaş görevi bulunamadı ya da süresi dolup silindi.	Friend quest not found, or it expired and was removed.
 Arkadaş listen:	Your friends list:
 Arkadaşlarım	My friends
@@ -983,7 +983,7 @@ Avlanan rekor	Records hunted
 Ay Taşı	Moonstone
 Ayda bir kez seçilir	Chosen once a month
 Aylık Görevler	Monthly Quests
-Aylık Görevler – Oyun Dünyası	Monthly Quests – Oyun Dünyası
+Aylık Görevler – DDAOYUN	Monthly Quests – DDAOYUN
 Aynı anda en fazla 5 aktif görev oluşturabilirsin	You can have at most 5 active quests at a time
 Aç ve keşfet	Open and discover
 Ağaç dikme kampanyası: 1 milyon dakika oyun	Tree-planting drive: 1 million minutes played
@@ -1045,7 +1045,7 @@ Gece yarısına yakın parlar: saat 22:00’den sonra bir oyun oturumu tamamla.	
 Geçerli sonuç	Valid result
 Geçersiz süre	Invalid duration
 Geçilen, ödül bekleyen	Beaten, reward waiting
-Gizemli Oyun – Oyun Dünyası	Mystery Game – Oyun Dünyası
+Gizemli Oyun – DDAOYUN	Mystery Game – DDAOYUN
 Gizemli oyun keşfi: {0}	Mystery game discovery: {0}
 Gizemli oyun: {0}	Mystery game: {0}
 Gizli parça	Hidden piece
@@ -1053,12 +1053,12 @@ Gönderdiğin en iyi skor	Your best submitted score
 Gönderim hakkın bitti	You're out of submissions
 Görev	Quest
 Görev Detayı	Quest Details
-Görev Detayı – Oyun Dünyası	Quest Details – Oyun Dünyası
+Görev Detayı – DDAOYUN	Quest Details – DDAOYUN
 Görev Merkezi	Quest Centre
-Görev Merkezi – Oyun Dünyası	Quest Centre – Oyun Dünyası
+Görev Merkezi – DDAOYUN	Quest Centre – DDAOYUN
 Görev Merkezi’ne dön	Back to Quest Centre
 Görev Zincirleri	Quest Chains
-Görev Zincirleri – Oyun Dünyası	Quest Chains – Oyun Dünyası
+Görev Zincirleri – DDAOYUN	Quest Chains – DDAOYUN
 Görev ara…	Search quests…
 Görev bulunamadı.	Quest not found.
 Görev daveti kabul etmiyor	Doesn't accept quest invites
@@ -1069,22 +1069,22 @@ Görev şartı henüz sağlanmadı	Quest condition not met yet
 Göreve git ›	Go to quest ›
 Görevin şartları, uygun oyunlar, ödül ve sayılan olaylar.	The quest's conditions, eligible games, reward and counted events.
 Günlük Görevler	Daily Quests
-Günlük Görevler – Oyun Dünyası	Daily Quests – Oyun Dünyası
+Günlük Görevler – DDAOYUN	Daily Quests – DDAOYUN
 Günlük liderlik	Daily leaderboard
 Günün Meydan Okuması	Daily Challenge
-Günün Meydan Okuması – Oyun Dünyası	Daily Challenge – Oyun Dünyası
+Günün Meydan Okuması – DDAOYUN	Daily Challenge – DDAOYUN
 Günün meydan okuması: hedef	Daily challenge: target
 Günün meydan okuması: katılım	Daily challenge: participation
 Hafta boyunca farklı kategorileri dene, büyük ödülleri topla. Görev sürümü hafta başında sabitlenir.	Try different categories through the week and collect big rewards. Quest versions are pinned at the start of the week.
 Hafta içinde bir görevin kuralı değişse bile bu haftanın hedefi değişmez. Yeni sürüm gelecek hafta geçerli olur.	Even if a quest's rule changes mid-week, this week's target stays the same. The new version applies from next week.
 Hafta sonuna (Pazar 23:59) kadar	Until the end of the week (Sunday 23:59)
 Haftalık Görevler	Weekly Quests
-Haftalık Görevler – Oyun Dünyası	Weekly Quests – Oyun Dünyası
+Haftalık Görevler – DDAOYUN	Weekly Quests – DDAOYUN
 Haftalık Maraton · {0}	Weekly Marathon · {0}
 Haftalık oyun maratonu	Weekly game marathon
 Hafıza Oyunu’nu dene	Try Memory Game
 Hazine Avı	Treasure Hunt
-Hazine Avı – Oyun Dünyası	Treasure Hunt – Oyun Dünyası
+Hazine Avı – DDAOYUN	Treasure Hunt – DDAOYUN
 Hazine Sandığı	Treasure Chest
 Hedef rekor henüz geçilmedi	Target record not beaten yet
 Hedef skor	Target score
@@ -1117,7 +1117,7 @@ Kaçış Odası’nı bitir	Finish Escape Room
 Kaşifin Rotası	Explorer's Route
 Kelime Avı’nda 15 dakika oyna	Play Word Hunt for 15 minutes
 Kendi Görevini Oluştur	Create Your Own Quest
-Kendi Görevini Oluştur – Oyun Dünyası	Create Your Own Quest – Oyun Dünyası
+Kendi Görevini Oluştur – DDAOYUN	Create Your Own Quest – DDAOYUN
 Kendi rekorunu geç	Beat your own record
 Keşfedilmedi	Not discovered
 Keşfetmeyi bekliyor	Waiting to be discovered
@@ -1138,7 +1138,7 @@ Moto Yarış Pro’da 2 bölüm geç	Clear 2 levels in Moto Race Pro
 Orman Macerası’nda 2 bölüm geç	Clear 2 levels in Jungle Adventure
 Oturum doğrulanamadı (SDK imzası eşleşmedi)	Session could not be verified (SDK signature mismatch)
 Oyun Maratonu	Game Marathon
-Oyun Maratonu – Oyun Dünyası	Game Marathon – Oyun Dünyası
+Oyun Maratonu – DDAOYUN	Game Marathon – DDAOYUN
 Oyun bazlı liderlik	Per-game leaderboard
 Oyun detayı	Game details
 Oyun oturumu	Game session
@@ -1151,14 +1151,14 @@ Parça izi doğrulanmadı	Piece trail not verified
 Paslı Anahtar	Rusty Key
 Rastgele Oyun ›	Random Game ›
 Rekor Avcısı	Record Hunter
-Rekor Avcısı – Oyun Dünyası	Record Hunter – Oyun Dünyası
+Rekor Avcısı – DDAOYUN	Record Hunter – DDAOYUN
 Rekor avı: {0}	Record hunt: {0}
 Satranç Ustası’nda bir maç oyna	Play a match of Chess Master
 Sayılan	Counted
 Sayım	Counting
 Senin katkın: {0} {1}	Your contribution: {0} {1}
 Sezon Görevleri	Season Quests
-Sezon Görevleri – Oyun Dünyası	Season Quests – Oyun Dünyası
+Sezon Görevleri – DDAOYUN	Season Quests – DDAOYUN
 Sezon kapanınca 7 gün içinde alınmalıdır.	Must be claimed within 7 days after the season closes.
 Sezon merkezi	Season centre
 Sezona özel büyük hedefler. Sezon kapanınca yeni olay kabul edilmez, ödüllerini 7 gün içinde al.	Big season-only goals. Once the season closes no new events are accepted; claim your rewards within 7 days.
@@ -1177,12 +1177,12 @@ Takipten çıkar	Untrack
 Takipten çıkarıldı	Removed from tracking
 Tamamladığın görevlerin ödülünü hâlâ alabilirsin.	You can still claim rewards for quests you completed.
 Tamamlanan Görevler	Completed Quests
-Tamamlanan Görevler – Oyun Dünyası	Completed Quests – Oyun Dünyası
+Tamamlanan Görevler – DDAOYUN	Completed Quests – DDAOYUN
 Tamamlanan görev	Completed quests
 Tamamlanmadı	Not completed
 Topluluk 2 milyon bölüm geçsin	Community clears 2 million levels
 Topluluk Hedefleri	Community Goals
-Topluluk Hedefleri – Oyun Dünyası	Community Goals – Oyun Dünyası
+Topluluk Hedefleri – DDAOYUN	Community Goals – DDAOYUN
 Tüm adımlar tamamlanmadı	Not all steps are complete
 Tüm durumlar	All statuses
 Tüm oyuncular aynı hedefe oynuyor. Katkı yap, ödül eşiklerine birlikte ulaşın.	All players are playing towards the same goal. Contribute and reach the reward thresholds together.
@@ -1449,9 +1449,9 @@ Altın Anahtar	Golden Key
 Altın Sikke	Gold Coin
 Açılanlar	Unlocked
 Başarı Geçmişi	Achievement History
-Başarı Geçmişi – Oyun Dünyası	Achievement History – Game World
+Başarı Geçmişi – DDAOYUN	Achievement History – DDAOYUN
 Başarı Merkezi	Achievement Center
-Başarı Merkezi – Oyun Dünyası	Achievement Center – Game World
+Başarı Merkezi – DDAOYUN	Achievement Center – DDAOYUN
 Başarı Merkezi’ne dön	Back to Achievement Center
 Başarı Merkezi’ne git	Go to Achievement Center
 Başarı Sertifikası	Certificate of Achievement
@@ -1485,7 +1485,7 @@ Bulmaya git ›	Go find it ›
 Değişiklikler geri alındı	Changes reverted
 Değiştirilemez kayıt	Immutable record
 Dijital Sertifikalarım	My Digital Certificates
-Dijital Sertifikalarım – Oyun Dünyası	My Digital Certificates – Game World
+Dijital Sertifikalarım – DDAOYUN	My Digital Certificates – DDAOYUN
 Dost Uzaylı	Friendly Alien
 Doğrulanmış oyun olayları ·	Verified game events ·
 Doğrulanmış oyun olayları · {0}	Verified game events · {0}
@@ -1509,7 +1509,7 @@ Futbol Ligi Hafta Sonu Turnuvası	Football League Weekend Tournament
 Gece Yarışı Özel Turnuvası	Night Race Special Tournament
 Gizli Başarı	Hidden Achievement
 Gizli Başarılar	Hidden Achievements
-Gizli Başarılar – Oyun Dünyası	Hidden Achievements – Game World
+Gizli Başarılar – DDAOYUN	Hidden Achievements – DDAOYUN
 Gizli Başarılar ›	Hidden Achievements ›
 Gizli başarı	Hidden achievement
 Gizlilik ayarları	Privacy settings
@@ -1547,16 +1547,16 @@ Kelime Gücü	Word Power
 Kelime dağarcığı ve hızlı okuma.	Vocabulary and speed reading.
 Keşfedilmemiş gizli	Undiscovered hidden
 Koleksiyon Detayı	Collection Details
-Koleksiyon Detayı – Oyun Dünyası	Collection Details – Game World
+Koleksiyon Detayı – DDAOYUN	Collection Details – DDAOYUN
 Koleksiyon Parçaları	Collection Pieces
-Koleksiyon Parçaları – Oyun Dünyası	Collection Pieces – Game World
+Koleksiyon Parçaları – DDAOYUN	Collection Pieces – DDAOYUN
 Koleksiyon Parçaları’na dön	Back to Collection Pieces
 Korsan Haritası	Pirate Map
 Koşul sürümü	Condition version
 Kristal Beyin	Crystal Brain
 Kule Savunma 2’de 3 dalga geç	Clear 3 waves in Tower Defense 2
 Kupa Koleksiyonum	My Trophy Collection
-Kupa Koleksiyonum – Oyun Dünyası	My Trophy Collection – Game World
+Kupa Koleksiyonum – DDAOYUN	My Trophy Collection – DDAOYUN
 Kupa kesinleşmemiş ya da sana ait değil	The trophy is not final or not yours
 Kupa vitrinden kaldırıldı	Trophy removed from showcase
 Kupa yok	No trophy
@@ -1571,22 +1571,22 @@ Müzende oyun yok.	No games in your museum.
 Nadir	Rare
 Nadirlik	Rarity
 OD-XXXXXX	OD-XXXXXX
-OYUN DÜNYASI AKADEMİSİ	GAME WORLD ACADEMY
+DDAOYUN AKADEMİSİ	DDAOYUN ACADEMY
 Okul Tatili Strateji Kupası	School Holiday Strategy Cup
 Oyun Akademisi	Game Academy
-Oyun Akademisi – Oyun Dünyası	Game Academy – Game World
+Oyun Akademisi – DDAOYUN	Game Academy – DDAOYUN
 Oyun Akademisi’nden bir sertifika al	Get a certificate from the Game Academy
 Oyun Akademisi’ne git	Go to Game Academy
 Oyun Müzem	My Game Museum
-Oyun Müzem – Oyun Dünyası	My Game Museum – Game World
+Oyun Müzem – DDAOYUN	My Game Museum – DDAOYUN
 Oyun Müzem ›	My Game Museum ›
 Oyun Pasaportum	My Game Passport
-Oyun Pasaportum – Oyun Dünyası	My Game Passport – Game World
+Oyun Pasaportum – DDAOYUN	My Game Passport – DDAOYUN
 Oyuncu Kariyeri ›	Player Career ›
 Oyuncu Unvanları	Player Titles
-Oyuncu Unvanları – Oyun Dünyası	Player Titles – Game World
+Oyuncu Unvanları – DDAOYUN	Player Titles – DDAOYUN
 Oyuncu Vitrini	Player Showcase
-Oyuncu Vitrini – Oyun Dünyası	Player Showcase – Game World
+Oyuncu Vitrini – DDAOYUN	Player Showcase – DDAOYUN
 Oyuncu Vitrini ›	Player Showcase ›
 Oyuncu vitrini güncellendi	Player showcase updated
 Oyunlardan, hazine avından ve görev zincirlerinden kazandığın parçalar. Eksik parçaların kaynağına git, setleri tamamla.	Pieces you earned from games, treasure hunts and quest chains. Go to the source of missing pieces and complete the sets.
@@ -1605,9 +1605,9 @@ Polis Sireni	Police Siren
 Profilde sergilenen	Shown on profile
 Profilinde görünecek rozetleri, kupayı, unvanı ve oyunları seç. Yalnız sahip olduğun içerikler yayımlanır.	Choose the badges, trophy, title and games shown on your profile. Only content you own is published.
 Rozet Detayı	Badge Details
-Rozet Detayı – Oyun Dünyası	Badge Details – Game World
+Rozet Detayı – DDAOYUN	Badge Details – DDAOYUN
 Rozet Koleksiyonum	My Badge Collection
-Rozet Koleksiyonum – Oyun Dünyası	My Badge Collection – Game World
+Rozet Koleksiyonum – DDAOYUN	My Badge Collection – DDAOYUN
 Rozet bulunamadı.	Badge not found.
 Rozet vitrinden kaldırıldı	Badge removed from showcase
 Rozetin kazanma şartı, ilerlemen, kaynağı ve kazanım kaydı.	The badge's condition, your progress, its source and the earning record.
@@ -1723,7 +1723,7 @@ yolu başlatıldı	path started
 “{0}” kodlu sertifika bulunamadı.	No certificate found with code “{0}”.
 ” kodlu sertifika bulunamadı.	” not found.
 ” unvanı	” title
-ℹ️ Akademi sertifikaları Oyun Dünyası içindeki oyun başarılarını belgeler. Resmi bir eğitim kurumu belgesi ya da akreditasyon değildir.	ℹ️ Academy certificates document game achievements inside Game World. They are not an official educational document or accreditation.
+ℹ️ Akademi sertifikaları DDAOYUN içindeki oyun başarılarını belgeler. Resmi bir eğitim kurumu belgesi ya da akreditasyon değildir.	ℹ️ Academy certificates document game achievements inside DDAOYUN. They are not an official educational document or accreditation.
 ℹ️ Başarılar, oyunlardan gelen doğrulanmış olaylar sayıldıkça kendiliğinden açılır. Her başarının rozeti koleksiyonuna eklenir, ödülü bir kez alınır. Gizli başarıların şartı kazanılana kadar gösterilmez:	ℹ️ Achievements unlock automatically as verified events from games are counted. Each achievement's badge is added to your collection and its reward can be claimed once. Hidden achievements keep their condition secret until earned:
 ℹ️ Kupalar yalnız itiraz süresi bitmiş, kesinleşmiş turnuva sonuçlarından gelir. İlk üçe girdiğin turnuvalar kupa dolabına eklenir. Turnuva sonuçları:	ℹ️ Trophies come only from final tournament results whose appeal period has ended. Tournaments where you finished in the top three are added to your trophy cabinet. Tournament results:
 ℹ️ Parçalar doğrulanmış oyun olaylarıyla düşer ve envantere olay kimliğiyle bir kez yazılır. Aynı parçayı tekrar bulursan adedi artar. Parça kaynakları:	ℹ️ Pieces drop from verified game events and are written to your inventory once per event ID. Finding the same piece again increases its count. Piece sources:
@@ -1836,7 +1836,7 @@ Oyun seçilmedi	No games selected
 <span class="tag">⚠️ İnceleniyor</span>	<span class="tag">⚠️ Under review</span>
 Abone olduğun için bildirim gönderildi.	You were notified because you're subscribed.
 Aile Ligi	Family League
-Aile Ligi – Oyun Dünyası	Family League – Game World
+Aile Ligi – DDAOYUN	Family League – DDAOYUN
 Aile adı	Family name
 Aile grubundan ayrıldın	You left the family group
 Aile grubundan ayrılmak istiyor musun?	Do you want to leave the family group?
@@ -1900,7 +1900,7 @@ Dereceler, skorlar, ödüller ve itiraz durumu. Hile incelemesinden sonra sonuç
 Diskalifiye: hile incelemesinde skor geçersiz sayıldı	Disqualified: score invalidated in the cheat review
 Doğrulanmış e-posta	Verified email
 Düello Detayı	Duel Details
-Düello Detayı – Oyun Dünyası	Duel Details – Game World
+Düello Detayı – DDAOYUN	Duel Details – DDAOYUN
 Düello bulunamadı.	Duel not found.
 Düello sonucu	Duel result
 Düello süresi doldu	The duel has expired
@@ -1932,7 +1932,7 @@ Haftalık Yarış Kupası	Weekly Race Cup
 Hatırlatma kaldırıldı	Reminder removed
 Havuz %60 / %30 / %10 olarak ilk üçe dağıtılır ve yayınlarken bakiyenden düşülür.	The pool is split 60% / 30% / 10% among the top three and deducted from your balance when you publish.
 Hayalet Rakip	Ghost Rival
-Hayalet Rakip – Oyun Dünyası	Ghost Rival – Game World
+Hayalet Rakip – DDAOYUN	Ghost Rival – DDAOYUN
 Hayalet Rakip ›	Ghost Rival ›
 Hayalet yarışı	Ghost race
 Henüz deneme yok.	No attempts yet.
@@ -1981,7 +1981,7 @@ Kurum davet kodu	Organization invite code
 Kurum içi takma ad	In-company nickname
 Kurumdan ayrıl	Leave organization
 Kurumsal Lig	Corporate League
-Kurumsal Lig – Oyun Dünyası	Corporate League – Game World
+Kurumsal Lig – DDAOYUN	Corporate League – DDAOYUN
 Kurumsal ligden ayrıldın, kurum verilerin silindi	You left the corporate league; your organization data was deleted
 Kurumsal ligden ayrılırsan kurum içi skorların silinir. Emin misin?	If you leave the corporate league your in-company scores are deleted. Are you sure?
 Kış Oyun Olimpiyatı	Winter Game Olympics
@@ -1995,14 +1995,14 @@ Mor: son yarışın ·	Purple: your last race ·
 New York	New York
 Olimpiyat	Olympics
 Olimpiyat Detayı	Olympics Details
-Olimpiyat Detayı – Oyun Dünyası	Olympics Details – Game World
+Olimpiyat Detayı – DDAOYUN	Olympics Details – DDAOYUN
 Olimpiyat Madalya Tablosu	Olympics Medal Table
-Olimpiyat Madalya Tablosu – Oyun Dünyası	Olympics Medal Table – Game World
+Olimpiyat Madalya Tablosu – DDAOYUN	Olympics Medal Table – DDAOYUN
 Oynamayan taraf hükmen kaybeder	The side that doesn't play loses by forfeit
 Oynanıyor	In play
 Oyun Düellosu	Game Duel
-Oyun Düellosu – Oyun Dünyası	Game Duel – Game World
-Oyun Olimpiyatları – Oyun Dünyası	Game Olympics – Game World
+Oyun Düellosu – DDAOYUN	Game Duel – DDAOYUN
+Oyun Olimpiyatları – DDAOYUN	Game Olympics – DDAOYUN
 Oyun sürümleri uyumsuz	Game versions don't match
 Planlanan yarışmalar takvimi. Saat dilimini seç, etkinlikleri filtrele, hatırlatma kur.	Calendar of planned competitions. Pick a time zone, filter events, set reminders.
 Rakip	Opponent
@@ -2045,22 +2045,22 @@ Tur başı 20 dk	20 min per round
 Tur başı 30 dk	30 min per round
 Turbo Ekip	Turbo Crew
 Turnuva Canlı Takip	Tournament Live Tracking
-Turnuva Canlı Takip – Oyun Dünyası	Tournament Live Tracking – Game World
+Turnuva Canlı Takip – DDAOYUN	Tournament Live Tracking – DDAOYUN
 Turnuva Detayı	Tournament Details
-Turnuva Detayı – Oyun Dünyası	Tournament Details – Game World
+Turnuva Detayı – DDAOYUN	Tournament Details – DDAOYUN
 Turnuva Eleme Tablosu	Tournament Bracket
-Turnuva Eleme Tablosu – Oyun Dünyası	Tournament Bracket – Game World
+Turnuva Eleme Tablosu – DDAOYUN	Tournament Bracket – DDAOYUN
 Turnuva Merkezi	Tournament Center
-Turnuva Merkezi – Oyun Dünyası	Tournament Center – Game World
+Turnuva Merkezi – DDAOYUN	Tournament Center – DDAOYUN
 Turnuva Oluştur	Create Tournament
-Turnuva Oluştur – Oyun Dünyası	Create Tournament – Game World
+Turnuva Oluştur – DDAOYUN	Create Tournament – DDAOYUN
 Turnuva Oyun Ekranı	Tournament Play Screen
-Turnuva Oyun Ekranı – Oyun Dünyası	Tournament Play Screen – Game World
+Turnuva Oyun Ekranı – DDAOYUN	Tournament Play Screen – DDAOYUN
 Turnuva Sonuçları	Tournament Results
-Turnuva Sonuçları – Oyun Dünyası	Tournament Results – Game World
+Turnuva Sonuçları – DDAOYUN	Tournament Results – DDAOYUN
 Turnuva Sonuçları ›	Tournament Results ›
 Turnuva Takvimi	Tournament Calendar
-Turnuva Takvimi – Oyun Dünyası	Tournament Calendar – Game World
+Turnuva Takvimi – DDAOYUN	Tournament Calendar – DDAOYUN
 Turnuva adı	Tournament name
 Turnuva ara	Search tournaments
 Turnuva ara…	Search tournaments…
@@ -2074,10 +2074,10 @@ Turnuva menüsü	Tournament menu
 Turnuva sonucu	Tournament result
 Turnuva ödül havuzu: {0}	Tournament prize pool: {0}
 Turnuvalarım	My Tournaments
-Turnuvalarım – Oyun Dünyası	My Tournaments – Game World
+Turnuvalarım – DDAOYUN	My Tournaments – DDAOYUN
 Turnuvanın	I confirm the tournament complies with the
 Turnuvaya Katıl	Join Tournament
-Turnuvaya Katıl – Oyun Dünyası	Join Tournament – Game World
+Turnuvaya Katıl – DDAOYUN	Join Tournament – DDAOYUN
 Turnuvaya özel oyun oturumu. Kalan hakkını gör, karşılaşmayı başlat, doğrulanmış sonucunu gönder.	A tournament-only game session. See your attempts left, start a match, submit your verified result.
 Tüm etkinlikler	All events
 Tüm formatlar	All formats
@@ -2362,12 +2362,12 @@ kayıtlı olduğun:	you're registered for:
 <span class="muted">sayılmıyor</span>	<span class="muted">not counted</span>
 <span class="tag">📍 Şehrin</span>	<span class="tag">📍 Your city</span>
 Arkadaş Sıralaması	Friends Ranking
-Arkadaş Sıralaması – Oyun Dünyası	Friends Ranking – Game World
+Arkadaş Sıralaması – DDAOYUN	Friends Ranking – DDAOYUN
 Arkadaşlarınla sıralamanı karşılaştır, birini seç ve düello gönder. Engellediğin kişiler listede yer almaz.	Compare your ranking with your friends, pick one and send a duel. People you blocked are not listed.
 Ay kapanınca sonuç arşivlenir ve değişmez	When the month closes, results are archived and never change
 Aylık Görevler ›	Monthly Quests ›
 Aylık Liderlik	Monthly Leaderboard
-Aylık Liderlik – Oyun Dünyası	Monthly Leaderboard – Game World
+Aylık Liderlik – DDAOYUN	Monthly Leaderboard – DDAOYUN
 Aylık hedefler:	Monthly goals:
 Aylık sıralama: ay seç, dönemin liderlerini ve dereceni incele. Kapanan aylar arşivde kalır.	Monthly ranking: pick a month and see its leaders and your placing. Closed months stay in the archive.
 Ayrıl	Leave
@@ -2403,7 +2403,7 @@ Düello yalnız arkadaşlığın sürdüğü ve engel olmayan oyunculara gönder
 Düello ·	Duel ·
 Düello · {0}	Duel · {0}
 Dünya Liderliği	World Leaderboard
-Dünya Liderliği – Oyun Dünyası	World Leaderboard – Game World
+Dünya Liderliği – DDAOYUN	World Leaderboard – DDAOYUN
 Düzeltmeleri göster	Show corrections
 En eski rekor	Oldest record
 En fazla 3 hedefe katılabilirsin. Tamamlanan hedeflerin ödülü sezon kapanışında hesabına geçer.	You can join up to 3 goals. Rewards for completed goals are credited when the season closes.
@@ -2414,7 +2414,7 @@ En çok katkı verenler	Top contributors
 En üst lig	Top league
 En üst ligdesin!	You're in the top league!
 Genel Liderlik	Overall Leaderboard
-Genel Liderlik – Oyun Dünyası	Overall Leaderboard – Game World
+Genel Liderlik – DDAOYUN	Overall Leaderboard – DDAOYUN
 Genel XP	Overall XP
 Genel sıran	Your overall rank
 Geçen sezon	Last season
@@ -2422,13 +2422,13 @@ Geçmiş sezonlardaki ligin, sıran ve aldığın ödüller. Kapanan sezonların
 Gizlersen genel listede kalırsın, bölgesel listelerden çıkarsın	If you hide it, you stay in the overall list but leave regional lists
 Gizlilik Ayarları ›	Privacy Settings ›
 Günlük Liderlik	Daily Leaderboard
-Günlük Liderlik – Oyun Dünyası	Daily Leaderboard – Game World
+Günlük Liderlik – DDAOYUN	Daily Leaderboard – DDAOYUN
 Günün Meydan Okuması ›	Daily Challenge ›
 Günün sıralaması: gün sonuna kalan süre, puan değişimi ve günün liderleri.	Today's ranking: time left in the day, point changes and today's leaders.
 Hafta pazartesi 00:00’da başlar; puanlar anlık görünümden hesaplanır	The week starts Monday 00:00; points come from a live snapshot
 Haftalık Görevler ›	Weekly Quests ›
 Haftalık Liderlik	Weekly Leaderboard
-Haftalık Liderlik – Oyun Dünyası	Weekly Leaderboard – Game World
+Haftalık Liderlik – DDAOYUN	Weekly Leaderboard – DDAOYUN
 Haftalık hedefler:	Weekly goals:
 Haftalık sıralama: hafta seç, yükselenleri ve kendi yerini gör.	Weekly ranking: pick a week, see who climbed and where you stand.
 Hedeften ayrıldın.	You left the goal.
@@ -2442,7 +2442,7 @@ II ve I’de LP < 0 → bir kademe aşağı (75 LP)	In II and I, LP < 0 → down
 III → II → I · kademe başı 100 LP	III → II → I · 100 LP per division
 III’ten alt lige düşülmez	Can't drop below III to a lower league
 Kategori Liderliği	Category Leaderboard
-Kategori Liderliği – Oyun Dünyası	Category Leaderboard – Game World
+Kategori Liderliği – DDAOYUN	Category Leaderboard – DDAOYUN
 Kategori bazlı puan ve uzmanlık listesi. Puanlar oyun zorluğuna göre normalize edilerek sıralanır.	Category points and expertise list. Points are normalized by game difficulty.
 Kategorideki oyun	Games in category
 Katkı	Contribution
@@ -2459,13 +2459,13 @@ Liderlik	Leaderboards
 Liderlik menüsü	Leaderboard menu
 Lig & Sezon	League & Season
 Lig Detayı	League Details
-Lig Detayı – Oyun Dünyası	League Details – Game World
+Lig Detayı – DDAOYUN	League Details – DDAOYUN
 Lig Merkezi	League Center
-Lig Merkezi – Oyun Dünyası	League Center – Game World
+Lig Merkezi – DDAOYUN	League Center – DDAOYUN
 Lig basamakları, sezon bilgisi ve yükselme şartları. Lig puanı (LP) deneyim puanından (XP) ayrı tutulur.	League tiers, season info and promotion requirements. League points (LP) are kept separate from experience points (XP).
 Lig tabanının (III) altına düşülmez	You can't drop below a league's floor (III)
 Lig İlerlemem	My League Progress
-Lig İlerlemem – Oyun Dünyası	My League Progress – Game World
+Lig İlerlemem – DDAOYUN	My League Progress – DDAOYUN
 Ligin kuralları, ödülleri, yükselme ve düşme eşikleri. Kural sürümü sezon boyunca sabittir.	League rules, rewards, and promotion and demotion thresholds. The rule version is fixed for the season.
 Listede oyuncu	Players in list
 Mevcut ligin, lig puanın (LP), yükselme eşiği ve son maçlarının LP etkisi.	Your current league, league points (LP), promotion threshold and the LP effect of recent matches.
@@ -2474,7 +2474,7 @@ Oynanan dakika başına 1 (oturum başı en fazla 30)	1 per minute played (max 3
 Oyun & Kategori	Game & Category
 Oyun Bazlı	By Game
 Oyun Bazlı Liderlik	Game Leaderboard
-Oyun Bazlı Liderlik – Oyun Dünyası	Game Leaderboard – Game World
+Oyun Bazlı Liderlik – DDAOYUN	Game Leaderboard – DDAOYUN
 Oyun adı	Game name
 Oyun ve bölüm bazında skor tablosu. Oyunun skor türüne göre sıralanır; rekoru hedefle.	Score table per game and level, sorted by the game's score type. Go for the record.
 Oyuncu ara…	Search players…
@@ -2485,9 +2485,9 @@ Senin katkın	Your contribution
 Senin sıran ·	Your rank ·
 Senin sıran · {0} {1}	Your rank · {0} {1}
 Sezon Geçmişi	Season History
-Sezon Geçmişi – Oyun Dünyası	Season History – Game World
+Sezon Geçmişi – DDAOYUN	Season History – DDAOYUN
 Sezon Merkezi	Season Center
-Sezon Merkezi – Oyun Dünyası	Season Center – Game World
+Sezon Merkezi – DDAOYUN	Season Center – DDAOYUN
 Sezon başında bir önceki ligine göre yerleşirsin	At season start you are placed based on your previous league
 Sezon finali	Season finale
 Sezon görevleri ›	Season quests ›
@@ -2514,7 +2514,7 @@ Sıralamadaki oyuncu	Players ranked
 Sıralaması	Ranking
 Sıran	Your rank
 Takım Sıralaması	Team Ranking
-Takım Sıralaması – Oyun Dünyası	Team Ranking – Game World
+Takım Sıralaması – DDAOYUN	Team Ranking – DDAOYUN
 Takım puanı	Team points
 Takım sırası	Team rank
 Takımlar	Teams
@@ -2530,13 +2530,13 @@ Turnuvada ilk 10	Top 10 in a tournament
 Turnuvada ilk 3	Top 3 in a tournament
 Turnuvada ilk 50	Top 50 in a tournament
 Tüm Zamanların Liderleri	All-Time Leaders
-Tüm Zamanların Liderleri – Oyun Dünyası	All-Time Leaders – Game World
+Tüm Zamanların Liderleri – DDAOYUN	All-Time Leaders – DDAOYUN
 Tüm ayarlar:	All settings:
 Tüm bölümler (en iyi)	All levels (best)
 Tüm kategoriler	All categories
 Tüm şehirler	All cities
 Türkiye Liderliği	Türkiye Leaderboard
-Türkiye Liderliği – Oyun Dünyası	Türkiye Leaderboard – Game World
+Türkiye Liderliği – DDAOYUN	Türkiye Leaderboard – DDAOYUN
 Türkiye sıran	Your Türkiye rank
 Türkiye’deki oyuncuların sıralaması. Ülke bilgisi isteğe bağlıdır; gizleyen oyuncular bu listede görünmez.	Ranking of players in Türkiye. Country info is optional; players who hide it don't appear here.
 Usta ve Efsane: 200 LP gerekir	Master and Legend: 200 LP required
@@ -2590,7 +2590,7 @@ takımına katıldın.	team joined.
 İspanya	Spain
 Şampiyonluk (son 6 sezon)	Titles (last 6 seasons)
 Şehir Detayı	City Details
-Şehir Detayı – Oyun Dünyası	City Details – Game World
+Şehir Detayı – DDAOYUN	City Details – DDAOYUN
 Şehir değiştirdiğinde bu sezonki puanın yeni şehrine sayılır	If you change city, this season's points count for the new city
 Şehir puanı = şehrin en iyi 30 oyuncusunun sezon puanı	City points = season points of the city's top 30 players
 Şehir puanına ×1,5	×1.5 city points
@@ -2598,9 +2598,9 @@ takımına katıldın.	team joined.
 Şehir sırası	City rank
 Şehir takımları sezon boyunca yarışır. Şehrini seç, oynadıkça şehrine puan kazandır.	City teams compete all season. Pick your city and earn points for it as you play.
 Şehir Şampiyonları	City Champions
-Şehir Şampiyonları – Oyun Dünyası	City Champions – Game World
+Şehir Şampiyonları – DDAOYUN	City Champions – DDAOYUN
 Şehir şampiyonu belirlenir	City champion decided
-Şehirler Ligi – Oyun Dünyası	City League – Game World
+Şehirler Ligi – DDAOYUN	City League – DDAOYUN
 Şehrin	Your city
 Şehrin oyuncuları, katkılar, kazanılan unvanlar ve şehir etkinlikleri.	The city's players, contributions, titles won and city events.
 Şehrin yıldızı	City star
@@ -2808,19 +2808,19 @@ Amblem	Emblem
 Aranmayı kapatan profiller sonuçlarda çıkmaz	Profiles that turned off search don't appear in results
 Ara…	Search…
 Arkadaş Bul	Find Friends
-Arkadaş Bul – Oyun Dünyası	Find Friends – Game World
+Arkadaş Bul – DDAOYUN	Find Friends – DDAOYUN
 Arkadaş adı yaz, yeni konuşma başlat…	Type a friend's name to start a conversation…
 Arkadaş ara	Search friends
 Arkadaş ara…	Search friends…
 Arkadaş listen, çevrimiçi durumları ve oynadıkları oyunlar. Davet et, mesaj yaz veya arkadaşlıktan çıkar.	Your friends list, their online status and the games they're playing. Invite, message or unfriend.
 Arkadaş sınırına (300) ulaştın	You've reached the friend limit (300)
-Arkadaşlarım – Oyun Dünyası	My Friends – Game World
+Arkadaşlarım – DDAOYUN	My Friends – DDAOYUN
 Arkadaşlarını davet et	Invite your friends
 Arkadaşlarının durumu da kendi gizlilik ayarlarına göre görünür; gizleyenler "🔒 Durum gizli" olarak listelenir.	Your friends' status also follows their own privacy settings; those who hide it are listed as "🔒 Status hidden".
 Arkadaşlık isteği	Friend request
 Arkadaşlık ve takip ilişkisi kaldırılır	Friendship and follow links are removed
 Arkadaşlık İstekleri	Friend Requests
-Arkadaşlık İstekleri – Oyun Dünyası	Friend Requests – Game World
+Arkadaşlık İstekleri – DDAOYUN	Friend Requests – DDAOYUN
 Arkadaşlıktan çıkar	Unfriend
 Arkadaşım önerdi 🙂	A friend recommended you 🙂
 Aynı anda tek bir rehberlik isteğin olabilir	You can have only one mentoring request at a time
@@ -2918,7 +2918,7 @@ Engellediğin kimse yok.	You haven't blocked anyone.
 Engellediğin oyuncuların paylaşımlarını görmezsin	You don't see posts from players you blocked
 Engellediğin veya seni engelleyen oyuncular görünmez	Players you blocked or who blocked you don't appear
 Engellenen Oyuncular	Blocked Players
-Engellenen Oyuncular – Oyun Dünyası	Blocked Players – Game World
+Engellenen Oyuncular – DDAOYUN	Blocked Players – DDAOYUN
 Engellenen oyuncular ›	Blocked players ›
 Engelli oyuncu davet edilemez	Blocked players can't be invited
 Eşleşen oyuncu bulunamadı.	No matching players found.
@@ -3002,7 +3002,7 @@ Mesaj en fazla 300 karakter olabilir	A message can be at most 300 characters
 Mesaj topluluk kurallarına uymayan bir ifade içeriyor	The message contains wording that breaks community rules
 Mesaj yazmak için önce odaya gir	Enter the room first to write
 Mesaj yaz…	Write a message…
-Mesajlar – Oyun Dünyası	Messages – Game World
+Mesajlar – DDAOYUN	Messages – DDAOYUN
 Mevcut takımından ({0}) ayrılmalısın	You must leave your current team ({0})
 Minikler Odası	Little Ones' Room
 Mod	Mode
@@ -3024,15 +3024,15 @@ Odayı kapatana veya maçı başlatana kadar ev sahibi sensin. Davet bağlantıs
 Olur, akşam bakarız 👍	Sure, let's check tonight 👍
 Oluşturunca üretilir	Generated on creation
 Oyun Odaları	Game Rooms
-Oyun Odaları – Oyun Dünyası	Game Rooms – Game World
+Oyun Odaları – DDAOYUN	Game Rooms – DDAOYUN
 Oyun Odası Oluştur	Create Game Room
-Oyun Odası Oluştur – Oyun Dünyası	Create Game Room – Game World
-Oyun Odası – Oyun Dünyası	Game Room – Game World
+Oyun Odası Oluştur – DDAOYUN	Create Game Room – DDAOYUN
+Oyun Odası – DDAOYUN	Game Room – DDAOYUN
 Oyuncu adı	Player name
 Oyuncu bul ›	Find players ›
 Oyuncu topluluk kuralları konusunda uyarıldı.	The player was warned about community rules.
 Oyuncu Şikayetleri	Player Reports
-Oyuncu Şikayetleri – Oyun Dünyası	Player Reports – Game World
+Oyuncu Şikayetleri – DDAOYUN	Player Reports – DDAOYUN
 Oyuncuların başarı paylaşımları. Kendi başarını paylaş, tepki ver, yorum yaz veya uygunsuz içeriği bildir.	Players' achievement posts. Share your own, react, comment or report inappropriate content.
 Oyuncuya 7 günlük sohbet kısıtlaması uygulandı.	The player received a 7-day chat restriction.
 Parola (isteğe bağlı)	Password (optional)
@@ -3071,7 +3071,7 @@ Seviye şartı	Level requirement
 Sezon ilk 3	Season top 3
 Sezon sırası	Season rank
 Sohbet Odaları	Chat Rooms
-Sohbet Odaları – Oyun Dünyası	Chat Rooms – Game World
+Sohbet Odaları – DDAOYUN	Chat Rooms – DDAOYUN
 Son ortak maç	Last shared match
 Sosyal menü	Social menu
 Spam ve reklam yapma	No spam or advertising
@@ -3079,7 +3079,7 @@ Strateji Kulübü	Strategy Club
 Sunulan kanıtlar kural ihlali için yeterli bulunmadı.	The evidence wasn't enough to show a rule violation.
 Takibi bırak	Unfollow
 Takip Ettiklerim	Following
-Takip Ettiklerim – Oyun Dünyası	Following – Game World
+Takip Ettiklerim – DDAOYUN	Following – DDAOYUN
 Takip bırakıldı.	Unfollowed.
 Takip ettiklerinden yeni paylaşım yok.	No new posts from people you follow.
 Takip ettiğin oyuncular ve son paylaşımları. Takibi bırakabilir veya profillerini açabilirsin.	Players you follow and their latest posts. Unfollow or open their profiles.
@@ -3088,20 +3088,20 @@ Takipçi ara	Search followers
 Takipçi bulunamadı.	No followers found.
 Takipçi ve takip listelerimi gizle	Hide my follower and following lists
 Takipçilerim	My Followers
-Takipçilerim – Oyun Dünyası	My Followers – Game World
+Takipçilerim – DDAOYUN	My Followers – DDAOYUN
 Takipçiyi kaldırmak onu engellemez; tekrar takip edebilir. Kalıcı olarak uzak tutmak için engelle.	Removing a follower doesn't block them; they can follow again. Block them to keep them away.
 Takım Başvuruları	Team Applications
-Takım Başvuruları – Oyun Dünyası	Team Applications – Game World
+Takım Başvuruları – DDAOYUN	Team Applications – DDAOYUN
 Takım Görevleri	Team Quests
-Takım Görevleri – Oyun Dünyası	Team Quests – Game World
+Takım Görevleri – DDAOYUN	Team Quests – DDAOYUN
 Takım Karşılaşmaları	Team Matches
-Takım Karşılaşmaları – Oyun Dünyası	Team Matches – Game World
+Takım Karşılaşmaları – DDAOYUN	Team Matches – DDAOYUN
 Takım Oluştur	Create Team
-Takım Oluştur – Oyun Dünyası	Create Team – Game World
+Takım Oluştur – DDAOYUN	Create Team – DDAOYUN
 Takım Profili	Team Profile
-Takım Profili – Oyun Dünyası	Team Profile – Game World
+Takım Profili – DDAOYUN	Team Profile – DDAOYUN
 Takım Yönetimi	Team Management
-Takım Yönetimi – Oyun Dünyası	Team Management – Game World
+Takım Yönetimi – DDAOYUN	Team Management – DDAOYUN
 Takım adı	Team name
 Takım adı 3–20 karakter olmalı (harf, rakam, boşluk)	Team name must be 3–20 characters (letters, digits, spaces)
 Takım ara	Search teams
@@ -3132,7 +3132,7 @@ Takımca 40 kez ilk 3	Top 3 finishes 40 times as a team
 Takımca tamamlanan haftalık ortak hedefler, üye katkıları ve ödüller. Katkın, takıma katıldığın andan itibaren sayılır.	Weekly shared team goals, member contributions and rewards. Your contribution counts from the moment you joined.
 Takımlar dengeli değil	Teams aren't balanced
 Takımlar ve Klanlar	Teams and Clans
-Takımlar ve Klanlar – Oyun Dünyası	Teams and Clans – Game World
+Takımlar ve Klanlar – DDAOYUN	Teams and Clans – DDAOYUN
 Takımsız	No team
 Takımım	My Team
 Takımın · {0}	Your team · {0}
@@ -3145,7 +3145,7 @@ Tebrikler! 🎉	Congrats! 🎉
 Telefon veya e-posta gibi kişisel bilgiler paylaşılamaz	Personal info like phone or email can't be shared
 Teşekkürler 🙏	Thanks 🙏
 Topluluk Akışı	Community Feed
-Topluluk Akışı – Oyun Dünyası	Community Feed – Game World
+Topluluk Akışı – DDAOYUN	Community Feed – DDAOYUN
 Topluluk Hedefleri ›	Community Goals ›
 Topluluk akışı	Community feed
 Tur taktikleri, rekorlar ve araçlar	Lap tactics, records and vehicles
@@ -3160,7 +3160,7 @@ Tüm modlar	All modes
 Tüm tipler	All types
 Usta-Çırak	Mentoring
 Usta-Çırak Merkezi	Mentoring Center
-Usta-Çırak Merkezi – Oyun Dünyası	Mentoring Center – Game World
+Usta-Çırak Merkezi – DDAOYUN	Mentoring Center – DDAOYUN
 Yalnız Lider ve Yardımcılar yanıt verebilir	Only the Leader and Officers can respond
 Yalnız davetle	Invite only
 Yalnız doğrulanmış rehberler	Verified mentors only
@@ -3540,7 +3540,7 @@ Alınabilir	Claimable
 Alınabilir ödül	Claimable reward
 Ara toplam (KDV hariç)	Subtotal (excl. VAT)
 Araç Mağazası	Vehicle Shop
-Araç Mağazası – Oyun Dünyası	Vehicle Shop – Game World
+Araç Mağazası – DDAOYUN	Vehicle Shop – DDAOYUN
 Araç satın almak için dünyanda Garaj olmalı	You need a Garage in your world to buy vehicles
 Araç sergiden kaldırıldı	Vehicle removed from display
 Arkadaş seç…	Choose a friend…
@@ -3549,7 +3549,7 @@ Arkadaşına sanal hediye gönder. Alıcının izni, bakiye ve tekrar işlem kon
 Art arda {0} gündür giriş yapıyorsun. 7 güne ulaşınca haftalık seri ödülü açılır.	You've logged in {0} days in a row. Reach 7 days to unlock the weekly streak reward.
 Avantaj sağladığı için satılmaz	Not sold because it gives an advantage
 Avatar Mağazası	Avatar Shop
-Avatar Mağazası – Oyun Dünyası	Avatar Shop – Game World
+Avatar Mağazası – DDAOYUN	Avatar Shop – DDAOYUN
 Avatar {0} seçeneği. Satın aldıktan sonra Avatar Oluşturucu’da kullanabilirsin.	Avatar {0} option. After buying it, you can use it in the Avatar Creator.
 Avatar, kostüm, tema, çerçeve, dekorasyon, bina ve araç ürünleri. Bakiyeni gör, vitrini incele, ürün seç ve satın al.	Avatar, costume, theme, frame, decoration, building and vehicle items. See your balance, browse the showcase, pick an item and buy it.
 Aylık Premium	Monthly Premium
@@ -3574,12 +3574,12 @@ Bildirim imzası doğrulandı	Notification signature verified
 Bildirimdeki sipariş bulunamadı	The order in the notification was not found
 Bildirimdeki tutar siparişle eşleşmiyor	The amount in the notification doesn't match the order
 Bina Mağazası	Building Shop
-Bina Mağazası – Oyun Dünyası	Building Shop – Game World
+Bina Mağazası – DDAOYUN	Building Shop – DDAOYUN
 Bina planı gerekli (Bina mağazası)	Building plan required (Building Shop)
 Bina sayısı	Buildings
 Bitiş	End
 Boş parsel	Free plots
-Bu alan ödeme sağlayıcısının sayfasını temsil eder. Kart bilgileri yalnız sağlayıcıda girilir; Oyun Dünyası kart numarası görmez ve saklamaz.	This area represents the payment provider's page. Card details are entered only with the provider; Game World never sees or stores card numbers.
+Bu alan ödeme sağlayıcısının sayfasını temsil eder. Kart bilgileri yalnız sağlayıcıda girilir; DDAOYUN kart numarası görmez ve saklamaz.	This area represents the payment provider's page. Card details are entered only with the provider; DDAOYUN never sees or stores card numbers.
 Bu araç başarıyla açılır, satılmaz	This vehicle unlocks through an achievement and isn't sold
 Bu araç garajında yok	This vehicle isn't in your garage
 Bu bildirim zaten işlendi	This notification has already been processed
@@ -3619,7 +3619,7 @@ Cüzdanım	My Wallet
 Defter sırası	Ledger position
 Defterden hesaplanan	Calculated from ledger
 Dekorasyon Mağazası	Decoration Shop
-Dekorasyon Mağazası – Oyun Dünyası	Decoration Shop – Game World
+Dekorasyon Mağazası – DDAOYUN	Decoration Shop – DDAOYUN
 Deniz Feneri	Lighthouse
 Deniz Feneri Planı	Lighthouse Plan
 Devam etmek için koşulları onayla	Accept the terms to continue
@@ -3682,7 +3682,7 @@ Güçlendirici	Booster
 Harcama bakiyeyi aşamaz; yetersiz bakiyede işlem hiç yazılmadan reddedilir.	Spending can't exceed your balance; with insufficient balance the transaction is rejected before anything is written.
 Havai Fişek Kulesi	Firework Tower
 Hediye Gönder	Send a Gift
-Hediye Gönder – Oyun Dünyası	Send a Gift – Game World
+Hediye Gönder – DDAOYUN	Send a Gift – DDAOYUN
 Hediye almayı kapatan oyunculara gönderilemez	Gifts can't be sent to players who turned gifts off
 Hediye bulunamadı	Gift not found
 Hediye gönder ›	Send a gift ›
@@ -3690,7 +3690,7 @@ Hediye gönderene geri iade edildi	The gift was returned to the sender
 Hediye kabul edildi ({0}): {1} {2} +1	Gift accepted ({0}): {1} {2} +1
 Hediye verdiğin kişi	People you gifted
 Hediyelerim	My Gifts
-Hediyelerim – Oyun Dünyası	My Gifts – Game World
+Hediyelerim – DDAOYUN	My Gifts – DDAOYUN
 Henüz hareket yok.	No activity yet.
 Henüz hediye göndermedin.	You haven't sent any gifts yet.
 Henüz kostümün yok.	You have no costumes yet.
@@ -3716,7 +3716,7 @@ Kayıtlar silinmez ve değiştirilmez	Records are never deleted or changed
 Korku temalı dünya görünümü ve ses efektleri.	A horror-themed world look and sound effects.
 Kostüm	Costume
 Kostüm Mağazası	Costume Shop
-Kostüm Mağazası – Oyun Dünyası	Costume Shop – Game World
+Kostüm Mağazası – DDAOYUN	Costume Shop – DDAOYUN
 Kostüm yalnız uyumlu karaktere giyilir	A costume can only be worn by a matching character
 Kostüm çıkarıldı	Costume removed
 Krallığının efsanevi bekçisinin yuvası.	The nest of your kingdom's legendary guardian.
@@ -3732,7 +3732,7 @@ Malikanendeki odalara yerleştirilir. Envanterine eklenir.	Placed in your mansio
 Maç, sıralama veya ödülde avantaj sağlayan ürün satılmaz	Items that give an advantage in matches, rankings or rewards are not sold
 Maçlarda iki kat XP. Sıralamada avantaj sağladığı için satışa kapatıldı.	Double XP in matches. Removed from sale because it gives a ranking advantage.
 Mağaza menüsü	Shop menu
-Mağaza – Oyun Dünyası	Shop – Game World
+Mağaza – DDAOYUN	Shop – DDAOYUN
 Mağazada %10 indirim	10% off in the shop
 Mağazada ara	Search the shop
 Mağazada ara…	Search the shop…
@@ -3742,7 +3742,7 @@ Miktar	Amount
 Mobil ödeme	Mobile payment
 Mobilya için önce Malikane kurmalısın	Build a Mansion first to buy furniture
 Nebula Giysisi	Nebula Suit
-OYUN DÜNYASI · Bilgi Fişi (demo)	GAME WORLD · Receipt (demo)
+DDAOYUN · Bilgi Fişi (demo)	DDAOYUN · Receipt (demo)
 Onay bekleyen sipariş yok	No order is waiting for approval
 Otomatik yenileme	Auto-renewal
 Otomatik yenileme kapatıldı. Üyeliğin bitiş tarihine kadar sürer	Auto-renewal turned off. Your membership lasts until its end date
@@ -3754,7 +3754,7 @@ Plan satın almak binayı kurmaz.	Buying a plan doesn't build the building.
 {0} Plan satın almak binayı kurmaz; inşaat ayrı işlemle, İnşaat Merkezi’nden başlatılır.	{0} Buying a plan doesn't build it; construction is a separate step started from the Construction Center.
 Premium Altın	Premium Gold
 Premium Paketler	Premium Packages
-Premium Paketler – Oyun Dünyası	Premium Packages – Game World
+Premium Paketler – DDAOYUN	Premium Packages – DDAOYUN
 Premium Taç	Premium Crown
 Premium Taç çerçeve, Buz tema, Premium Altın kapak, Yıldız Hale	Premium Crown frame, Ice theme, Premium Gold cover, Star Halo
 Premium avantajların, üyelik durumun ve bitiş tarihin. Paketleri incele, otomatik yenilemeyi yönet.	Your Premium benefits, membership status and end date. Browse packages and manage auto-renewal.
@@ -3790,7 +3790,7 @@ Sahip olduğun çerçeve tekrar satılmaz	Frames you own aren't sold again
 Sahip olduğun ürün	Items you own
 Sahip olduğun ürün tekrar satılmaz	Items you own aren't sold again
 Sanal Cüzdanım	My Virtual Wallet
-Sanal Cüzdanım – Oyun Dünyası	My Virtual Wallet – Game World
+Sanal Cüzdanım – DDAOYUN	My Virtual Wallet – DDAOYUN
 Sanal araçlar yarışlarda hız avantajı vermez	Virtual vehicles give no speed advantage in races
 Sanal para koşulları	Virtual currency terms
 Sanatçı Çıkartma Paketi	Artist Sticker Pack
@@ -3799,7 +3799,7 @@ Sanatçı Çıkartma Paketi ve sezon kozmetikleri	Artist Sticker Pack and season
 Satılan içerik yalnız görünüm, ses veya hikâye ekler	Content for sale only adds visuals, sound or story
 Satın Al	Buy
 Satın Alma	Checkout
-Satın Alma – Oyun Dünyası	Checkout – Game World
+Satın Alma – DDAOYUN	Checkout – DDAOYUN
 Satın aldığın parçalar Avatar Oluşturucu’da kilitsiz görünür. Sahip olunan parça tekrar satılmaz.	Parts you buy appear unlocked in the Avatar Creator. Owned parts aren't sold again.
 Satın alma	Purchase
 Satın alma kapalı	Purchases off
@@ -3822,7 +3822,7 @@ Seç	Choose
 Seçmek için tıkla	Click to select
 Sipariş	Order
 Sipariş Geçmişi	Order History
-Sipariş Geçmişi – Oyun Dünyası	Order History – Game World
+Sipariş Geçmişi – DDAOYUN	Order History – DDAOYUN
 Sipariş No	Order No
 Sipariş bulunamadı	Order not found
 Sipariş bulunamadı.	Order not found.
@@ -3836,7 +3836,7 @@ Sonraki hareket	Later movements
 Süreyi uzat	Extend
 Sıralamada avantaj sağlayan ürün satılmaz	Items that give a ranking advantage are not sold
 Tema Mağazası	Theme Shop
-Tema Mağazası – Oyun Dünyası	Theme Shop – Game World
+Tema Mağazası – DDAOYUN	Theme Shop – DDAOYUN
 Tema rengi	Theme color
 Ters kayıt: {0} iadesi ({1})	Reversal: {0} refund ({1})
 Toplam kazanç	Total earned
@@ -3918,7 +3918,7 @@ Okudum ve kabul ediyorum:	I have read and accept:
 Premium üyelik koşulları	Premium membership terms
 Çerçeve	Frame
 Çerçeve Mağazası	Frame Shop
-Çerçeve Mağazası – Oyun Dünyası	Frame Shop – Game World
+Çerçeve Mağazası – DDAOYUN	Frame Shop – DDAOYUN
 Çift XP Güçlendirici	Double XP Booster
 Çiçek Buketi	Flower Bouquet
 Ödeme bildirimi doğrulanamadı (imza geçersiz). Sipariş değişmedi	Payment notification couldn't be verified (invalid signature). The order is unchanged
@@ -3927,14 +3927,14 @@ Premium üyelik koşulları	Premium membership terms
 Ödeme: {0}{1}	Payment: {0}{1}
 Ödenecek	To pay
 Ödül Merkezi	Reward Center
-Ödül Merkezi – Oyun Dünyası	Reward Center – Game World
+Ödül Merkezi – DDAOYUN	Reward Center – DDAOYUN
 Ödül artık geçerli değil	The reward is no longer valid
 Ödül verilmedi	No reward given
 Ödül şartı henüz sağlanmadı:	Reward requirement not met yet:
 Ödül, reklam sağlayıcısı tamamlanmayı doğruladıktan sonra verilir	The reward is given after the ad provider verifies completion
 Ödüllü Reklam	Rewarded Ads
 Ödüllü Reklam Merkezi	Rewarded Ad Center
-Ödüllü Reklam Merkezi – Oyun Dünyası	Rewarded Ad Center – Game World
+Ödüllü Reklam Merkezi – DDAOYUN	Rewarded Ad Center – DDAOYUN
 Ödüllü reklam izlendi	Rewarded ad watched
 Ödüllü reklamlar yine isteğe bağlı kalır	Rewarded ads stay optional
 Ödülün süresi doldu	The reward has expired
@@ -3943,10 +3943,10 @@ Premium üyelik koşulları	Premium membership terms
 Özel kozmetikler ve ek içerik paketleri. İçeriği incele, kilidini aç. Yaş uygunluğu ve rekabet avantajı denetlenir.	Special cosmetics and add-on content packs. Review the content and unlock it. Age suitability and competitive advantage are checked.
 Özel İçerik	Special Content
 Özel İçerik Mağazası	Special Content Shop
-Özel İçerik Mağazası – Oyun Dünyası	Special Content Shop – Game World
+Özel İçerik Mağazası – DDAOYUN	Special Content Shop – DDAOYUN
 Ürün	Item
 Ürün Detay	Item Details
-Ürün Detay – Oyun Dünyası	Item Details – Game World
+Ürün Detay – DDAOYUN	Item Details – DDAOYUN
 Ürün açıklaması, fiyat, uyumluluk ve sahiplik bilgisi. Fiyat onay anında yeniden hesaplanır; aynı satın alma iki kez işlenmez.	Item description, price, compatibility and ownership. The price is recalculated when you confirm; the same purchase is never processed twice.
 Ürün bulunamadı	Item not found
 Ürün bulunamadı veya artık satışta değil.	Item not found or no longer for sale.
@@ -3966,7 +3966,7 @@ Premium üyelik koşulları	Premium membership terms
 İzlemek zorunda değilsin; hiçbir oyun özelliği reklama bağlı değildir.	You don't have to watch; no game feature depends on ads.
 İşlem	Transaction
 İşlem Geçmişi	Transaction History
-İşlem Geçmişi – Oyun Dünyası	Transaction History – Game World
+İşlem Geçmişi – DDAOYUN	Transaction History – DDAOYUN
 İşlem No	Transaction No
 İşlem anahtarı	Transaction key
 İşlem no veya açıklama…	Transaction no or description…
@@ -4109,7 +4109,7 @@ Premium üyelik koşulları	Premium membership terms
 🔎 Ayrıntılar	🔎 Details
 🔎 Sipariş Ayrıntısı	🔎 Order Details
 🔎 İşlem Ayrıntısı	🔎 Transaction Details
-🔐 Fiyat ve koşullar ödeme sayfasında yeniden doğrulanır; sayfada gördüğün tutar değişmişse ödeme başlamaz. Kart bilgileri Oyun Dünyası’nda tutulmaz.	🔐 Price and terms are re-checked on the checkout page; if the amount you saw has changed, payment won't start. Card details are not stored by Game World.
+🔐 Fiyat ve koşullar ödeme sayfasında yeniden doğrulanır; sayfada gördüğün tutar değişmişse ödeme başlamaz. Kart bilgileri DDAOYUN’da tutulmaz.	🔐 Price and terms are re-checked on the checkout page; if the amount you saw has changed, payment won't start. Card details are not stored by DDAOYUN.
 🔐 Ödemeyi başlat · {0}	🔐 Start payment · {0}
 🔒 Satışta değil	🔒 Not for sale
 🔒 Seviye {0}’de ücretsiz açılır	🔒 Unlocks free at level {0}
@@ -4285,11 +4285,11 @@ Bu sürüm henüz test edilip bitirilmedi	This version hasn't been tested and co
 Bu sürüm zaten yayında	This version is already published
 Buz Koridoru	Ice Corridor
 Bölüm Oluşturucu	Level Builder
-Bölüm Oluşturucu – Oyun Dünyası	Level Builder – Game World
+Bölüm Oluşturucu – DDAOYUN	Level Builder – DDAOYUN
 Bölüm Test Ekranı	Level Test Screen
-Bölüm Test Ekranı – Oyun Dünyası	Level Test Screen – Game World
+Bölüm Test Ekranı – DDAOYUN	Level Test Screen – DDAOYUN
 Bölüm Yayınlama	Publish Level
-Bölüm Yayınlama – Oyun Dünyası	Publish Level – Game World
+Bölüm Yayınlama – DDAOYUN	Publish Level – DDAOYUN
 Bölüm adı	Level name
 Bölüm açıklaması, yazarı, puanı ve yorumları. Oyna, değerlendir ya da uygunsuz içeriği bildir.	The level's description, author, rating and comments. Play, rate or report inappropriate content.
 Bölüm bulunamadı	Level not found
@@ -4326,7 +4326,7 @@ En yüksek puan	Highest rated
 En çok 2 dakikada bir otomatik sürüm oluşur	An automatic version is made at most every 2 minutes
 En çok oynanan	Most played
 En İyi Topluluk Tasarımları	Best Community Designs
-En İyi Topluluk Tasarımları – Oyun Dünyası	Best Community Designs – Game World
+En İyi Topluluk Tasarımları – DDAOYUN	Best Community Designs – DDAOYUN
 En İyiler	Top Picks
 Engel Koşusu	Obstacle Run
 Eğitici bir yanı da olabilir.	It could have an educational side too.
@@ -4383,7 +4383,7 @@ Nesne sınırı aşıldı ({0}/{1})	Object limit exceeded ({0}/{1})
 Ok tuşları / WASD ya da alttaki düğmelerle hareket et.	Move with the arrow keys / WASD or the buttons below.
 Okyanus Keşfi	Ocean Discovery
 Oluşturduğum Bölümler	Levels I Created
-Oluşturduğum Bölümler – Oyun Dünyası	Levels I Created – Game World
+Oluşturduğum Bölümler – DDAOYUN	Levels I Created – DDAOYUN
 Oluşturucuda her değişiklik otomatik kaydedilir	Every change in the builder is saved automatically
 Ortalama puan	Average rating
 Oylama dönemi bitti	The voting period is over
@@ -4392,11 +4392,11 @@ Oylama {0} tarihinde kapanır	Voting closes on {0}
 Oylamaya çıkan adaylar	Candidates up for vote are on the
 Oynanamıyor / hatalı	Unplayable / broken
 Oyun Editörü	Game Editor
-Oyun Editörü – Oyun Dünyası	Game Editor – Game World
+Oyun Editörü – DDAOYUN	Game Editor – DDAOYUN
 Oyun Fikirleri	Game Ideas
-Oyun Fikirleri – Oyun Dünyası	Game Ideas – Game World
+Oyun Fikirleri – DDAOYUN	Game Ideas – DDAOYUN
 Oyun Oylama	Game Vote
-Oyun Oylama – Oyun Dünyası	Game Vote – Game World
+Oyun Oylama – DDAOYUN	Game Vote – DDAOYUN
 Oyun geri alındı	Vote taken back
 Oyunculara bölümünü anlat (en fazla 200 karakter)	Tell players about your level (max 200 characters)
 Oyuncuların tasarladığı bölümler. Türe göre filtrele, puana göre sırala ve oyna. Yalnız onaylanmış içerik görünür.	Levels designed by players. Filter by genre, sort by rating and play. Only approved content is shown.
@@ -4440,7 +4440,7 @@ Taslak bulunamadı	Draft not found
 Taslak yok	No drafts
 Taslak yok.	No drafts.
 Taslaklarım	My Drafts
-Taslaklarım – Oyun Dünyası	My Drafts – Game World
+Taslaklarım – DDAOYUN	My Drafts – DDAOYUN
 Taslakların yalnız sana aittir, başkası göremez	Your drafts are yours alone; no one else can see them
 Taslağın ve yayındaki sürüm ayrı tutulur. Taslağı düzenlemek yayındaki bölümü değiştirmez; yeni sürümü test edip yeniden göndermen gerekir.	Your draft and the published version are kept separate. Editing the draft doesn't change the live level; you need to test the new version and submit it again.
 Taş Labirent	Stone Maze
@@ -4450,9 +4450,9 @@ Test edilen sürüm	Tested version
 Toplam oy	Total votes
 Toplam oynanma	Total plays
 Topluluk Bölüm Detay	Community Level Details
-Topluluk Bölüm Detay – Oyun Dünyası	Community Level Details – Game World
+Topluluk Bölüm Detay – DDAOYUN	Community Level Details – DDAOYUN
 Topluluk Bölümleri	Community Levels
-Topluluk Bölümleri – Oyun Dünyası	Community Levels – Game World
+Topluluk Bölümleri – DDAOYUN	Community Levels – DDAOYUN
 Topluluk bölümleri ›	Community levels ›
 Topluluk bölümü	Community level
 Tuzaklar arasında yol bul	Find a way between the traps
@@ -4716,12 +4716,12 @@ Doğrulanmadı	Not verified
 🔍 İncelemede	🔍 Under review
 🧭 Geliştirici paneline git	🧭 Go to the developer panel
 API Anahtarları	API Keys
-API Anahtarları – Oyun Dünyası	API Keys – Game World
+API Anahtarları – DDAOYUN	API Keys – DDAOYUN
 API Dokümantasyonu	API Documentation
-API Dokümantasyonu – Oyun Dünyası	API Documentation – Game World
+API Dokümantasyonu – DDAOYUN	API Documentation – DDAOYUN
 API anahtarı oluştur ›	Create an API key ›
 API İşlem Kayıtları	API Request Logs
-API İşlem Kayıtları – Oyun Dünyası	API Request Logs – Game World
+API İşlem Kayıtları – DDAOYUN	API Request Logs – DDAOYUN
 API ›	API ›
 Ad ve soyadını tam yaz	Write your full name
 Adres	Address
@@ -4801,7 +4801,7 @@ Bu sürüm zaten onaylandı	This version is already approved
 Bölüm 1 başladı	Level 1 started
 Bölüm 1 tamamlandı	Level 1 completed
 Bölüm Entegrasyonu	Level Integration
-Bölüm Entegrasyonu – Oyun Dünyası	Level Integration – Game World
+Bölüm Entegrasyonu – DDAOYUN	Level Integration – DDAOYUN
 Bölüm ilerlemesini kaydeder. Kayıt en fazla 64 KB; şema sürümü oyunla aynı olmalı.	Saves level progress. A save is at most 64 KB; its schema version must match the game.
 Bölüm kaydı okuma/yazma	Read/write level saves
 Bölüm sayısı 3–30 arasında olmalı	Number of levels must be 3–30
@@ -4843,16 +4843,16 @@ Entegrasyon anahtarlarını üret, döndür ve iptal et. Gizli anahtarlar yalnı
 Eski istemci yeni şemalı kaydı yükleyemez (409)	An old client can't load a save with a newer schema (409)
 Etiketler (virgülle, en fazla 6)	Tags (comma-separated, up to 6)
 Gelir Raporları	Revenue Reports
-Gelir Raporları – Oyun Dünyası	Revenue Reports – Game World
+Gelir Raporları – DDAOYUN	Revenue Reports – DDAOYUN
 Gelir raporu ›	Revenue report ›
 Gelir ve ödeme	Revenue and payouts
 Gelir ve ödeme okuma	Read revenue and payouts
-Geliştirici Başvurusu – Oyun Dünyası	Developer Application – Game World
+Geliştirici Başvurusu – DDAOYUN	Developer Application – DDAOYUN
 Geliştirici Destek Merkezi	Developer Support Centre
-Geliştirici Destek Merkezi – Oyun Dünyası	Developer Support Centre – Game World
-Geliştirici Paneli – Oyun Dünyası	Developer Panel – Game World
+Geliştirici Destek Merkezi – DDAOYUN	Developer Support Centre – DDAOYUN
+Geliştirici Paneli – DDAOYUN	Developer Panel – DDAOYUN
 Geliştirici Profili	Developer Profile
-Geliştirici Profili – Oyun Dünyası	Developer Profile – Game World
+Geliştirici Profili – DDAOYUN	Developer Profile – DDAOYUN
 Geliştirici Sözleşmesi ›	Developer Agreement ›
 Geliştirici adı	Developer name
 Geliştirici adı 3–40 karakter olmalı	Developer name must be 3–40 characters
@@ -4892,7 +4892,7 @@ HMAC-SHA256 imzası taşır.	HMAC-SHA256 signature.
 HTML5 oyununu ZIP paketi olarak yükle. Arşiv boyutu, giriş dosyası, yasaklı dosyalar, izinler ve gömülü anahtarlar otomatik denetlenir.	Upload your HTML5 game as a ZIP package. Archive size, entry file, forbidden files, permissions and embedded keys are checked automatically.
 Harflerden kelime kur, kuleni göğe yükselt.	Build words from letters and raise your tower to the sky.
 Hata Raporları	Error Reports
-Hata Raporları – Oyun Dünyası	Error Reports – Game World
+Hata Raporları – DDAOYUN	Error Reports – DDAOYUN
 Hata düzeltmeleri	Bug fixes
 Hata oranı	Error rate
 Hatasız bir testten sonra yayın başvurusu gönderebilirsin.	After an error-free test you can submit for publishing.
@@ -4970,32 +4970,32 @@ Oturum süresi	Session length
 Oturum yenileme düzeltmesi	Session refresh fix
 Oturum, tekil oyuncu, tamamlanma ve geri dönüş oranları. Dönem ve oyun seç; bot ve test oturumları rapordan ayrılır.	Sessions, unique players, completion and retention rates. Pick a period and game; bot and test sessions are excluded.
 Oturumun süresi doldu	Session expired
-Oyun Dünyası API’si için entegrasyon rehberi: uç noktalar, olay şemaları, hata kodları, kimlik doğrulama, limitler ve örnek kodlar.	Integration guide for the Game World API: endpoints, event schemas, error codes, authentication, limits and code samples.
-Oyun Dünyası SDK paketleri, sürüm notları ve uyumluluk bilgisi. İndirdiğin paketin bütünlüğünü SHA-256 özetiyle doğrula.	Game World SDK packages, release notes and compatibility. Verify your download with its SHA-256 digest.
-Oyun Dünyası Teknoloji A.Ş. · Bu belge bilgilendirme amaçlıdır.	Oyun Dünyası Teknoloji A.Ş. · This document is for information only.
+DDAOYUN API’si için entegrasyon rehberi: uç noktalar, olay şemaları, hata kodları, kimlik doğrulama, limitler ve örnek kodlar.	Integration guide for the DDAOYUN API: endpoints, event schemas, error codes, authentication, limits and code samples.
+DDAOYUN SDK paketleri, sürüm notları ve uyumluluk bilgisi. İndirdiğin paketin bütünlüğünü SHA-256 özetiyle doğrula.	DDAOYUN SDK packages, release notes and compatibility. Verify your download with its SHA-256 digest.
+DDAOYUN Teknoloji A.Ş. · Bu belge bilgilendirme amaçlıdır.	DDAOYUN Teknoloji A.Ş. · This document is for information only.
 Oyun Düzenleme	Edit Game
-Oyun Düzenleme – Oyun Dünyası	Edit Game – Game World
+Oyun Düzenleme – DDAOYUN	Edit Game – DDAOYUN
 Oyun Performans Raporları	Game Performance Reports
-Oyun Performans Raporları – Oyun Dünyası	Game Performance Reports – Game World
+Oyun Performans Raporları – DDAOYUN	Game Performance Reports – DDAOYUN
 Oyun Sürümleri	Game Versions
-Oyun Sürümleri – Oyun Dünyası	Game Versions – Game World
+Oyun Sürümleri – DDAOYUN	Game Versions – DDAOYUN
 Oyun Test Ortamı	Game Test Environment
-Oyun Test Ortamı – Oyun Dünyası	Game Test Environment – Game World
+Oyun Test Ortamı – DDAOYUN	Game Test Environment – DDAOYUN
 Oyun Yükleme	Upload Game
-Oyun Yükleme – Oyun Dünyası	Upload Game – Game World
+Oyun Yükleme – DDAOYUN	Upload Game – DDAOYUN
 Oyun adı 3–40 karakter olmalı	Game name must be 3–40 characters
 Oyun başladı	Game started
 Oyun paketi burada değişmez; yeni sürüm yükle	The game package doesn't change here; upload a new version
 Oyun yükle	Upload game
 Oyun İstatistikleri	Game Statistics
-Oyun İstatistikleri – Oyun Dünyası	Game Statistics – Game World
+Oyun İstatistikleri – DDAOYUN	Game Statistics – DDAOYUN
 Oyuncu için oyun oturumu açar. Oturum 30 dakika geçerlidir.	Opens a game session for a player. The session is valid for 30 minutes.
 Oyuncular kayıtlarını	Players see their saves on the
 Oyuncuların göreceği geliştirici adı, tanıtım ve oyunların. Kişisel iletişim bilgilerin ayrı tutulur ve herkese açık profilde görünmez.	The developer name, intro and games players will see. Your personal contact details are kept separate and never appear on the public profile.
 Oyuncuya XP kazandıran olay. Sunucu kuralları: olay başına en fazla 500, oturum başına en fazla 2.000 XP.	An event that gives the player XP. Server rules: at most 500 per event and 2,000 XP per session.
-Oyunlarım – Oyun Dünyası	My Games – Game World
+Oyunlarım – DDAOYUN	My Games – DDAOYUN
 Oyunlarından gelen hatalar; hata kodu, sürüm, cihaz ve tekrar adımlarıyla gruplanır. Durumu güncelle; hassas veriler raporlardan temizlenir.	Errors from your games, grouped by error code, version, device and repro steps. Update their status; sensitive data is stripped from reports.
-Oyunlarını Oyun Dünyası’nda yayınlamak için yayıncı kaydı oluştur. Kimlik/işletme bilgisi, portföy ve sözleşme onayı gerekir.	Register as a publisher to release your games on Game World. Identity/business details, a portfolio and agreement acceptance are required.
+Oyunlarını DDAOYUN’da yayınlamak için yayıncı kaydı oluştur. Kimlik/işletme bilgisi, portföy ve sözleşme onayı gerekir.	Register as a publisher to release your games on DDAOYUN. Identity/business details, a portfolio and agreement acceptance are required.
 Oyunlarının yayın durumu, performansı ve gelir özeti tek ekranda. Yeni oyun yükle veya raporlara geç.	Your games' publishing status, performance and revenue on one screen. Upload a new game or jump to reports.
 Oyunlarının yüklenme süresi, hata oranı ve kare hızı; sürüm ve cihaz bazında. Telemetri örneklenir ve kişisel veri tutulmaz.	Load time, error rate and frame rate of your games by version and device. Telemetry is sampled and no personal data is kept.
 Oyunu oyunculara anlat (en az 20 karakter)	Describe the game to players (at least 20 characters)
@@ -5032,7 +5032,7 @@ Renkli balonları patlat, kombo yap, rekorunu kır.	Pop colourful balloons, chai
 SDK başlatıldı (sandbox)	SDK initialised (sandbox)
 SDK ve API	SDK and API
 SDK İndirme	SDK Downloads
-SDK İndirme – Oyun Dünyası	SDK Downloads – Game World
+SDK İndirme – DDAOYUN	SDK Downloads – DDAOYUN
 SDK’yı indir ›	Download the SDK ›
 Safari tablette oyunu aç, ilk kuleyi yerleştir	Open the game in Safari on a tablet and place the first tower
 Sahne geçişlerinde otomatik kayıt	Auto-save on scene changes
@@ -5045,7 +5045,7 @@ Sandbox testleri	Sandbox tests
 Sandbox · ödül yok	Sandbox · no rewards
 Ses dosyası yüklenemedi: assets/sfx/boom.ogg (404)	Sound file failed to load: assets/sfx/boom.ogg (404)
 Skor Entegrasyonu	Score Integration
-Skor Entegrasyonu – Oyun Dünyası	Score Integration – Game World
+Skor Entegrasyonu – DDAOYUN	Score Integration – DDAOYUN
 Skor gönderimi	Score submissions
 Skor gönderme	Send scores
 Skor kaydı. Değer, oyunun skor aralığında olmalı; anormal skorlar incelemeye alınır (202).	Records a score. The value must be within the game's score range; abnormal scores go to review (202).
@@ -5108,7 +5108,7 @@ Web sitesi	Website
 Web sitesi https:// ile başlamalı	Website must start with https://
 XP / skor / bölüm entegrasyonu	XP / score / level integration
 XP Entegrasyonu	XP Integration
-XP Entegrasyonu – Oyun Dünyası	XP Integration – Game World
+XP Entegrasyonu – DDAOYUN	XP Integration – DDAOYUN
 XP miktarı	XP amount
 XP ve oyun olayı gönderme	Send XP and game events
 XP ve skor çağrıları C#’tan	XP and score calls from C#
@@ -5117,11 +5117,11 @@ Yalnız .zip, en fazla 50 MB ve 1.500 dosya	Only .zip, at most 50 MB and 1,500 f
 Yalnız daha önce yayınlanmış bir sürüme dönülebilir	You can only go back to a previously published version
 Yalnız etkin anahtar döndürülebilir	Only an active key can be rotated
 Yalnız kendi projelerin için talep açabilirsin	You can only open requests for your own projects
-Yalnız sen ve Oyun Dünyası ekibi görür	Only you and the Game World team can see this
+Yalnız sen ve DDAOYUN ekibi görür	Only you and the DDAOYUN team can see this
 Yanıt	Response
 Yanıt yaz	Write a reply
 Yayın Başvuruları	Publishing Requests
-Yayın Başvuruları – Oyun Dünyası	Publishing Requests – Game World
+Yayın Başvuruları – DDAOYUN	Publishing Requests – DDAOYUN
 Yayında değil	Not live
 Yayında oyunun olunca oturumlar burada görünür.	Sessions appear here once you have a live game.
 Yayında sürüm yok	No live version
@@ -5213,7 +5213,7 @@ test ortamı	test environment
 Çökme	Crashes
 Çözülen	Resolved
 Ödeme Geçmişi	Payout History
-Ödeme Geçmişi – Oyun Dünyası	Payout History – Game World
+Ödeme Geçmişi – DDAOYUN	Payout History – DDAOYUN
 Ödeme dönemleri ve durumları (yalnız sunucu anahtarı).	Payout periods and statuses (server key only).
 Ödeme her ayın 15’inde gönderilir	Payouts are sent on the 15th of each month
 Ödeme kaydını inceledik. Mutabakat her ayın 10’unda tamamlanır; ödemeler 15’inde doğrulanmış alıcı hesabına gönderilir.	We checked the payout record. Reconciliation completes on the 10th of each month; payouts go to your verified payee account on the 15th.
@@ -5612,7 +5612,7 @@ Fatura e-postası	Billing email
 Fatura no	Invoice no.
 Fatura ve Ödeme	Invoices and Payments
 Fatura ve Ödeme Geçmişi	Invoice and Payment History
-Fatura ve Ödeme Geçmişi – Oyun Dünyası	Invoice and Payment History – Oyun Dünyası
+Fatura ve Ödeme Geçmişi – DDAOYUN	Invoice and Payment History – DDAOYUN
 Faturalanan (KDV dahil)	Invoiced (incl. VAT)
 Faturalanan net	Invoiced net
 Finans	Finance
@@ -5658,7 +5658,7 @@ Hassas kategorilerle hedefleme yok	No targeting by sensitive categories
 Hassas veri kategorileriyle hedefleme yapılamaz	Targeting by sensitive data categories is not allowed
 Hedef Kitle	Target Audience
 Hedef Kitle Seçimi	Target Audience
-Hedef Kitle Seçimi – Oyun Dünyası	Target Audience – Oyun Dünyası
+Hedef Kitle Seçimi – DDAOYUN	Target Audience – DDAOYUN
 Hedef bağlantı	Destination link
 Hedef bağlantı https:// ile başlayan geçerli bir adres olmalı	The destination link must be a valid address starting with https://
 Hedef bağlantı reklam politikasına aykırı bir siteye gidiyor	The destination link goes to a site that violates the ad policy
@@ -5674,7 +5674,7 @@ Henüz talebin yok. Kurumsal talep için reklamveren hesabı gerekmez.	You have 
 Henüz ödeme yok.	No payments yet.
 Kampanya	Campaign
 Kampanya Oluştur	Create Campaign
-Kampanya Oluştur – Oyun Dünyası	Create Campaign – Oyun Dünyası
+Kampanya Oluştur – DDAOYUN	Create Campaign – DDAOYUN
 Kampanya adı	Campaign name
 Kampanya adı 3–60 karakter olmalı	Campaign name must be 3–60 characters
 Kampanya bulunamadı	Campaign not found
@@ -5687,7 +5687,7 @@ Kampanya yok.	No campaigns.
 Kampanya zaten kapalı	The campaign is already closed
 Kampanyalara bloke	Held for campaigns
 Kampanyalarım	My Campaigns
-Kampanyalarım – Oyun Dünyası	My Campaigns – Oyun Dünyası
+Kampanyalarım – DDAOYUN	My Campaigns – DDAOYUN
 Kampanyalarım ›	My campaigns ›
 Kampanyalarının bütçe, gösterim ve performans özeti tek ekranda. Yeni kampanya oluştur veya raporlara geç.	Budget, impressions and performance of your campaigns on one screen. Create a new campaign or go to reports.
 Kamu	Public sector
@@ -5723,7 +5723,7 @@ Kurum adı	Organisation name
 Kurum adını yaz	Enter the organisation name
 Kurumsal Oyun	Corporate Game
 Kurumsal Oyun Talebi	Corporate Game Request
-Kurumsal Oyun Talebi – Oyun Dünyası	Corporate Game Request – Oyun Dünyası
+Kurumsal Oyun Talebi – DDAOYUN	Corporate Game Request – DDAOYUN
 Kıtır Atıştırmalık A.Ş.	Kıtır Snacks Inc.
 Kıtır Kupası	Kıtır Cup
 Kıtır Mısır kışa hazır!	Kıtır Corn is ready for winter!
@@ -5748,7 +5748,7 @@ Onaya gönderilen kampanyanın kalan bütçesi bakiyende bloke edilir	The remain
 Onaylandı. Turnuva takvimine eklendi.	Approved. Added to the tournament calendar.
 Ortak kullanım (marka + platform)	Shared use (brand + platform)
 Ortalama CPM	Average CPM
-Oyun Dünyası’nda reklam vermek için firma kaydı oluştur. Firma, yetkili, fatura ve sözleşme bilgileri incelenir; bazı sektörler reklam veremez.	Register your company to advertise on Oyun Dünyası. Company, contact, billing and contract details are reviewed; some sectors cannot advertise.
+DDAOYUN’da reklam vermek için firma kaydı oluştur. Firma, yetkili, fatura ve sözleşme bilgileri incelenir; bazı sektörler reklam veremez.	Register your company to advertise on DDAOYUN. Company, contact, billing and contract details are reviewed; some sectors cannot advertise.
 Oyun arası geçiş	Interstitial
 Oyun fikri	Game idea
 Oyun fikrini anlat (en az 30 karakter)	Describe the game idea (at least 30 characters)
@@ -5766,11 +5766,11 @@ Performans ›	Performance ›
 Platformun oyuncularının önemli bölümü 18 yaş altıdır.	A large share of the platform's players are under 18.
 Raporlanacak kampanya yok.	No campaigns to report.
 Reklam Alanları	Ad Placements
-Reklam Alanları – Oyun Dünyası	Ad Placements – Oyun Dünyası
+Reklam Alanları – DDAOYUN	Ad Placements – DDAOYUN
 Reklam Bütçesi	Ad Budget
-Reklam Bütçesi – Oyun Dünyası	Ad Budget – Oyun Dünyası
+Reklam Bütçesi – DDAOYUN	Ad Budget – DDAOYUN
 Reklam Performansı	Ad Performance
-Reklam Performansı – Oyun Dünyası	Ad Performance – Oyun Dünyası
+Reklam Performansı – DDAOYUN	Ad Performance – DDAOYUN
 Reklam alanı	Ad placement
 Reklam başlığı	Ad headline
 Reklam başlığı 3–40 karakter olmalı	Ad headline must be 3–40 characters
@@ -5782,9 +5782,9 @@ Reklam, bu kategorilerde oynayan 13 yaş üstü oyunculara gösterilir.	The ad i
 Reklam, seçili kategorilerdeki sayfalarda gösterilir; oyuncu profili kullanılmaz.	The ad is shown on pages in the selected categories; player profiles are not used.
 Reklamlarımın çocuklara uygun içerik politikasına uyacağını onaylıyorum.	I confirm my ads will follow the child-appropriate content policy.
 Reklamveren Başvurusu	Advertiser Application
-Reklamveren Başvurusu – Oyun Dünyası	Advertiser Application – Oyun Dünyası
+Reklamveren Başvurusu – DDAOYUN	Advertiser Application – DDAOYUN
 Reklamveren Paneli	Advertiser Panel
-Reklamveren Paneli – Oyun Dünyası	Advertiser Panel – Oyun Dünyası
+Reklamveren Paneli – DDAOYUN	Advertiser Panel – DDAOYUN
 Reklamveren başvurun inceleniyor	Your advertiser application is under review
 Reklamveren başvurun reddedildi	Your advertiser application was rejected
 Reklamveren hesabın zaten onaylı	Your advertiser account is already approved
@@ -5808,10 +5808,10 @@ Sponsor görseli (PNG/JPG, en fazla 1 MB, isteğe bağlı)	Sponsor image (PNG/JP
 Sponsor simgesi	Sponsor icon
 Sponsorlu Oyun	Sponsored Game
 Sponsorlu Oyun Talebi	Sponsored Game Request
-Sponsorlu Oyun Talebi – Oyun Dünyası	Sponsored Game Request – Oyun Dünyası
+Sponsorlu Oyun Talebi – DDAOYUN	Sponsored Game Request – DDAOYUN
 Sponsorlu Turnuva	Sponsored Tournament
 Sponsorlu Turnuva Oluştur	Create Sponsored Tournament
-Sponsorlu Turnuva Oluştur – Oyun Dünyası	Create Sponsored Tournament – Oyun Dünyası
+Sponsorlu Turnuva Oluştur – DDAOYUN	Create Sponsored Tournament – DDAOYUN
 Standart oyun (5–10 bölüm)	Standard game (5–10 levels)
 Sıralama, oyunun hile korumalı skorlarıyla belirlenir	Ranking uses the game's cheat-protected scores
 Tahmini erişim	Estimated reach
@@ -5942,9 +5942,9 @@ tıklama	clicks
 İstenen teslim tarihi	Requested delivery date
 İç Anadolu	Central Anatolia
 ’den başlayan · en az	and up · at least
-“{0}” sektörü Oyun Dünyası’nda reklam veremez	The “{0}” sector cannot advertise on Oyun Dünyası
+“{0}” sektörü DDAOYUN’da reklam veremez	The “{0}” sector cannot advertise on DDAOYUN
 ” alanında reklam gösterilmez	” placement
-” sektörü Oyun Dünyası’nda reklam veremez	” sector cannot advertise on Oyun Dünyası
+” sektörü DDAOYUN’da reklam veremez	” sector cannot advertise on DDAOYUN
 ₺ olmalı	₺
 ₺ yükleyebilirsin	₺
 ↩️ İade Talebi	↩️ Refund Request
@@ -6104,7 +6104,7 @@ Satış ekibi en geç 2 iş günü içinde dönecek	The sales team will get back
 : bütçe aşımı	: budget overrun
 : kritik eşik aşıldı	: critical threshold exceeded
 API Yönetimi	API Management
-API Yönetimi – Oyun Dünyası	API Management – Game World
+API Yönetimi – DDAOYUN	API Management – DDAOYUN
 API anahtarları ve limitler	API keys and limits
 API uçları, anahtar kapsamı, limit ve hata oranı. Anahtarı iptal et veya limiti düzenle; kimlik doğrulama, kapsam ve denetim kaydı zorunludur.	API endpoints, key scopes, limits and error rates. Revoke a key or edit its limit; authentication, scope and an audit record are required.
 API v2 kullanımdan kalkıyor; v3’e geçin.	API v2 is being retired; switch to v3.
@@ -6155,7 +6155,7 @@ Bahar Şampiyonası kayıtları açıldı.	Spring Championship registration is o
 Bakiye eksiye düşemez	Balance cannot go negative
 Bakım Modu	Maintenance Mode
 Bakım Modu Yönetimi	Maintenance Mode Management
-Bakım Modu Yönetimi – Oyun Dünyası	Maintenance Mode Management – Game World
+Bakım Modu Yönetimi – DDAOYUN	Maintenance Mode Management – DDAOYUN
 Bakım kaydı yok.	No maintenance records.
 Bakım mesajı burada görünür.	The maintenance message appears here.
 Bakım modu AÇIK	Maintenance mode ON
@@ -6167,7 +6167,7 @@ Bakım öncesi tam yedek alındı	Full backup taken before maintenance
 Bana ata	Assign to me
 Banner ve Ana Sayfa	Banners and Home Page
 Banner ve Ana Sayfa Yönetimi	Banner and Home Page Management
-Banner ve Ana Sayfa Yönetimi – Oyun Dünyası	Banner and Home Page Management – Game World
+Banner ve Ana Sayfa Yönetimi – DDAOYUN	Banner and Home Page Management – DDAOYUN
 Banner, vitrin sırası, bağlantı ve cihaz önizlemesi. Ana sayfa bloklarını düzenle; yayın önizlemesi ve geçerli bağlantı kontrolü yapılır.	Banners, showcase order, links and device preview. Edit home page blocks; a publish preview and a valid-link check are run.
 Basamak adı	Tier name
 Bayrak: karanlık tema	Flag: dark theme
@@ -6179,7 +6179,7 @@ Bağlantı hatası, tekrar dene	Connection error, try again
 Bağlantı kontrol edildi	Link checked
 Bağlantı yayınlamadan önce kontrol edilir.	The link is checked before publishing.
 Başarı Yönetimi	Achievement Management
-Başarı Yönetimi – Oyun Dünyası	Achievement Management – Game World
+Başarı Yönetimi – DDAOYUN	Achievement Management – DDAOYUN
 Başarı adı	Achievement name
 Başarı olay koşulları ve ödül eşikleri. Başarı oluştur ve etkinleştir; koşul motoru test olaylarıyla doğrulanır.	Achievement event conditions and reward thresholds. Create and activate achievements; the condition engine is verified with test events.
 Başka kategoriyle birleştir	Merge into another category
@@ -6190,7 +6190,7 @@ Başvuruyu onayla	Approve application
 Belge yok	No documents
 Belgeleri doğrula	Verify documents
 Bildirim Yönetimi	Notification Management
-Bildirim Yönetimi – Oyun Dünyası	Notification Management – Game World
+Bildirim Yönetimi – DDAOYUN	Notification Management – DDAOYUN
 Bildirim kampanyaları	Notification campaigns
 Bildirim kuyruğunu gönder	Send the notification queue
 Bildirim türü, hedef rol, kanal ve zaman. Tasarla, önizle ve gönder; kullanıcı izni, hız sınırı ve tekrar gönderim kontrol edilir.	Notification type, target role, channel and time. Design, preview and send; user consent, rate limits and duplicate sends are checked.
@@ -6201,7 +6201,7 @@ Bina inşaatı	Building construction
 Bina türleri	Building types
 Bina türü, seviye, maliyet ve süre. Bina planı ve yükseltme kuralı tanımla; maliyet dengesi ve eski dünya kayıtlarıyla uyum test edilir.	Building type, level, cost and duration. Define building plans and upgrade rules; cost balance and compatibility with existing world saves are tested.
 Bina ve Geliştirme Yönetimi	Building and Upgrade Management
-Bina ve Geliştirme Yönetimi – Oyun Dünyası	Building and Upgrade Management – Game World
+Bina ve Geliştirme Yönetimi – DDAOYUN	Building and Upgrade Management – DDAOYUN
 Bir oyuncunun gün içindeki olay sayısı	A player's events in a day
 Bir oyundan en fazla 6 parça düşer;	At most 6 pieces drop from one game;
 Bir oyundan en fazla 6 parça düşer; {0} parça için en az {1} kaynak oyun gerekli	At most 6 pieces drop from one game; {0} pieces need at least {1} source games
@@ -6214,11 +6214,11 @@ Bitiş başlangıçtan sonra olmalı	End must be after start
 Bitiş başlangıçtan önce olamaz	End cannot be before start
 Bitiş tarihi geçmiş	End date has passed
 Blog Yönetimi	Blog Management
-Blog Yönetimi – Oyun Dünyası	Blog Management – Game World
+Blog Yönetimi – DDAOYUN	Blog Management – DDAOYUN
 Bot (ayrıldı)	Bot (left)
 Bot Tespit	Bot Detection
 Bot Tespit Merkezi	Bot Detection Centre
-Bot Tespit Merkezi – Oyun Dünyası	Bot Detection Centre – Game World
+Bot Tespit Merkezi – DDAOYUN	Bot Detection Centre – DDAOYUN
 Branş	Event
 Branşlar, etaplar, madalyalar ve takvim. Olimpiyat branşı oluştur, sonuçları kesinleştir; branş sonuçları ve madalya hesabı tutarlı olmalıdır.	Events, stages, medals and schedule. Create Olympic events and finalise results; event results and the medal count must be consistent.
 Brüt gelir	Gross revenue
@@ -6248,7 +6248,7 @@ Bulmaca Odası	Puzzle Room
 Bulmaca Ormanı	Puzzle Forest
 Bulmaca Yolculuğu	Puzzle Journey
 Bölge Yönetimi	Region Management
-Bölge Yönetimi – Oyun Dünyası	Region Management – Game World
+Bölge Yönetimi – DDAOYUN	Region Management – DDAOYUN
 Bölge adı	Region name
 Bölge adı, tema, oyunlar ve açılma koşulu. Bölge ekle, şart düzenle; ön koşul grafiği ve oyunların yayın durumu doğrulanır.	Region name, theme, games and unlock condition. Add regions and edit conditions; the prerequisite graph and the games' publish status are verified.
 Bölge kendisinin ön koşulu olamaz	A region cannot be its own prerequisite
@@ -6284,7 +6284,7 @@ Defter ›	Ledger ›
 Defterde bu hesaba ait son işlem yok.	No recent ledger entries for this account.
 Demo yönetim paneli.	Demo admin panel.
 Destek Talebi Yönetimi	Support Ticket Management
-Destek Talebi Yönetimi – Oyun Dünyası	Support Ticket Management – Game World
+Destek Talebi Yönetimi – DDAOYUN	Support Ticket Management – DDAOYUN
 Destek Talepleri	Support Tickets
 Destek kuyruğu	Support queue
 Destek talebi	Support ticket
@@ -6296,7 +6296,7 @@ Değişkenler uyuşmuyor: Türkçe	Variables don't match: Turkish
 Değişkenler uyuşmuyor: Türkçe {0}, İngilizce {1}	Variables don't match: Turkish {0}, English {1}
 Değişkenler: {{ad}} {{kullanici}} {{link}} {{kod}} {{tarih}} {{tutar}} {{oyun}}	Variables: {{ad}} {{kullanici}} {{link}} {{kod}} {{tarih}} {{tutar}} {{oyun}}
 Dil Yönetimi	Language Management
-Dil Yönetimi – Oyun Dünyası	Language Management – Game World
+Dil Yönetimi – DDAOYUN	Language Management – DDAOYUN
 Dil anahtarları	Language keys
 Dil anahtarları, çeviriler ve eksik metinler. Çeviriyi düzenle ve yayınla; varsayılan dile geri dönüş ve değişken uyumu test edilir.	Language keys, translations and missing text. Edit and publish translations; fallback to the default language and variable matching are tested.
 Dosya türü:	File type:
@@ -6305,7 +6305,7 @@ Doğrulama kodu hatalı	Verification code is wrong
 Doğrulama kodu iste (kod 5 dakika geçerlidir)	Request a verification code (valid for 5 minutes)
 Durum sayfası güncellendi	Status page updated
 Duyuru Yönetimi	Announcement Management
-Duyuru Yönetimi – Oyun Dünyası	Announcement Management – Game World
+Duyuru Yönetimi – DDAOYUN	Announcement Management – DDAOYUN
 Duyuru en az 24 saat önce yayınlandı	The announcement was published at least 24 hours ago
 Duyuru en fazla 60 gün yayında kalabilir	An announcement can stay live for at most 60 days
 Duyuru metni	Announcement text
@@ -6317,7 +6317,7 @@ Döngü:	Cycle:
 Döngüsel hiyerarşi oluşur:	This would create a circular hierarchy:
 Dönüşüm	Conversion
 Dünya Haritası Yönetimi	World Map Management
-Dünya Haritası Yönetimi – Oyun Dünyası	World Map Management – Game World
+Dünya Haritası Yönetimi – DDAOYUN	World Map Management – DDAOYUN
 Dünya haritası yayınlandı v	World map published v
 Dünya haritası, bölgeler ve bağlantı grafiği. Haritayı düzenle, önizle ve yayınla; erişilemeyen bölge ve sürüm geçişi kontrol edilir.	World map, regions and connection graph. Edit, preview and publish the map; unreachable regions and version migration are checked.
 Düzeltilen işlem:	Corrected transaction:
@@ -6334,7 +6334,7 @@ Dışa aktarıldı (	Exported (
 E-posta adresimi değiştiremiyorum	I can't change my email address
 E-posta adresini doğrula	Verify your email address
 E-posta Şablonları	Email Templates
-E-posta Şablonları – Oyun Dünyası	Email Templates – Game World
+E-posta Şablonları – DDAOYUN	Email Templates – DDAOYUN
 E-posta şablonları	Email templates
 Efsane rozeti	Legend badge
 Ekle / Düzenle	Add / Edit
@@ -6356,7 +6356,7 @@ Eski SDK sürümü kullanılıyor	Old SDK version in use
 Eski kayıtlar	Existing saves
 Eski sürüm paketinden skor	Score from an old version package
 Etiket Yönetimi	Tag Management
-Etiket Yönetimi – Oyun Dünyası	Tag Management – Game World
+Etiket Yönetimi – DDAOYUN	Tag Management – DDAOYUN
 Etiket kendisiyle birleştirilemez	A tag cannot be merged into itself
 Etiket listesi, eş anlamlılar ve kullanım sayısı. Etiket oluştur, birleştir veya kaldır; arama indeksi ve ilişkiler güncellenir.	Tag list, synonyms and usage count. Create, merge or remove tags; the search index and relations are updated.
 Etiket {0} oyunda kullanılıyor; önce birleştir veya oyunlardan çıkar	The tag is used in {0} games; merge it or remove it from the games first
@@ -6390,13 +6390,13 @@ Gelir dönemleri	Revenue periods
 Gelir dönemleri, paylaşım, kesinti ve ödeme. Mutabakat yap, ödemeyi onayla; sözleşme oranları ve finans çift kontrolü uygulanır.	Revenue periods, share, deductions and payouts. Reconcile and approve payouts; contract rates and finance dual control apply.
 Gelir ve Gider	Revenue and Costs
 Gelir ve Gider Raporları	Revenue and Cost Reports
-Gelir ve Gider Raporları – Oyun Dünyası	Revenue and Cost Reports – Game World
+Gelir ve Gider Raporları – DDAOYUN	Revenue and Cost Reports – DDAOYUN
 Gelir, gider, iade ve dönem mutabakatı. Rapor oluştur ve dışa aktar; finans kayıtları ödeme sağlayıcısı ve muhasebe ile karşılaştırılır.	Revenue, costs, refunds and period reconciliation. Build and export reports; finance records are compared with the payment provider and accounting.
 Geliştirici Gelir Yönetimi	Developer Revenue Management
-Geliştirici Gelir Yönetimi – Oyun Dünyası	Developer Revenue Management – Game World
+Geliştirici Gelir Yönetimi – DDAOYUN	Developer Revenue Management – DDAOYUN
 Geliştirici Geliri	Developer Revenue
 Geliştirici Yönetimi	Developer Management
-Geliştirici Yönetimi – Oyun Dünyası	Developer Management – Game World
+Geliştirici Yönetimi – DDAOYUN	Developer Management – DDAOYUN
 Geliştirici aptalın teki	The developer is an idiot
 Geliştirici başvuruları, projeler ve sözleşme durumu. Onayla, askıya al, belgeleri incele; hak sahipliği ve proje erişimleri doğrulanır.	Developer applications, projects and contract status. Approve, suspend and review documents; rights ownership and project access are verified.
 Geliştirici başvurusu	Developer application
@@ -6434,9 +6434,9 @@ Gönderilecek test olayı sayısı	Number of test events to send
 Gönderim zamanı	Send time
 Gönderim zamanı geçmişte	Send time is in the past
 Görev Yönetimi	Quest Management
-Görev Yönetimi – Oyun Dünyası	Quest Management – Game World
+Görev Yönetimi – DDAOYUN	Quest Management – DDAOYUN
 Görev Zinciri Yönetimi	Quest Chain Management
-Görev Zinciri Yönetimi – Oyun Dünyası	Quest Chain Management – Game World
+Görev Zinciri Yönetimi – DDAOYUN	Quest Chain Management – DDAOYUN
 Görev adı	Task name
 Görev adı, zaman, son çalışma ve hata. Görevi zamanla veya yeniden çalıştır; tekil çalıştırma kilidi ve tekrar güvenliği uygulanır.	Task name, schedule, last run and errors. Schedule or rerun tasks; a single-run lock and retry safety apply.
 Görev düğümleri, sıra ve bağımlılıklar. Zincir tasarla ve test et; döngü ve erişilemeyen adım kontrolü yapılır.	Quest nodes, order and dependencies. Design and test chains; cycles and unreachable steps are checked.
@@ -6457,7 +6457,7 @@ Günlük sınır tek olay XP’sinden az olamaz	The daily limit cannot be lower 
 Günlük üst sınır (XP)	Daily cap (XP)
 Güvenli oyun için 5 öneri	5 tips for safe play
 Güvenlik Kayıtları	Security Logs
-Güvenlik Kayıtları – Oyun Dünyası	Security Logs – Game World
+Güvenlik Kayıtları – DDAOYUN	Security Logs – DDAOYUN
 Güvenlik olayları	Security events
 Güvenlik vakası aç	Open a security case
 Güvensiz bağlantı (https değil):	Insecure link (not https):
@@ -6496,7 +6496,7 @@ Hesap çalma iddiası	Account theft claim
 Hesaplandı:	Calculated:
 Hile Tespit	Cheat Detection
 Hile Tespit Merkezi	Cheat Detection Centre
-Hile Tespit Merkezi – Oyun Dünyası	Cheat Detection Centre – Game World
+Hile Tespit Merkezi – DDAOYUN	Cheat Detection Centre – DDAOYUN
 Hile incelemesi	Cheat review
 Hile incelemesi tamamlanmadı	Cheat review not completed
 Hile incelemesini tamamla	Complete cheat review
@@ -6521,7 +6521,7 @@ Karar ver	Decide
 Karar veren	Decided by
 Kararla kapat	Close with decision
 Kategori Yönetimi	Category Management
-Kategori Yönetimi – Oyun Dünyası	Category Management – Game World
+Kategori Yönetimi – DDAOYUN	Category Management – DDAOYUN
 Kategori adı	Category name
 Kategori ağacı, sıra ve görünürlük. Kategori ekle, taşı veya birleştir; döngüsel hiyerarşi engellenir, oyun ilişkileri korunur.	Category tree, order and visibility. Add, move or merge categories; circular hierarchies are blocked and game relations are kept.
 Kategori kendi altına taşınamaz	A category cannot be moved under itself
@@ -6555,20 +6555,20 @@ Klan listesi, üyeler, roller ve ihlaller. Takımı incele ve yetkili yaptırım
 Klanı kapat	Close clan
 Kod gönder	Send code
 Koleksiyon Yönetimi	Collection Management
-Koleksiyon Yönetimi – Oyun Dünyası	Collection Management – Game World
+Koleksiyon Yönetimi – DDAOYUN	Collection Management – DDAOYUN
 Koleksiyon setleri	Collection sets
 Koşul	Condition
 Koşul değişikliği yeni sürüm olarak kaydedilir; mevcut damgalar oyuncuların pasaportunda kalır.	A condition change is saved as a new version; existing stamps stay in players' passports.
 Koşul motoru, eşiğin bir eksiğinde tetiklenmemeli, eşikte bir kez tetiklenmelidir.	The condition engine must not trigger one below the threshold and must trigger once at the threshold.
 Kullanıcı Davranış Raporları	User Behaviour Reports
-Kullanıcı Davranış Raporları – Oyun Dünyası	User Behaviour Reports – Game World
+Kullanıcı Davranış Raporları – DDAOYUN	User Behaviour Reports – DDAOYUN
 Kullanıcı Davranışı	User Behaviour
 Kullanıcılara gösterilecek mesaj	Message shown to users
 Kullanıcılara gösterilecek mesajı yaz (en az 10 karakter)	Write the message shown to users (at least 10 characters)
 Kullanım	Usage
 Kullanıma al	Put into use
 Kupa Yönetimi	Trophy Management
-Kupa Yönetimi – Oyun Dünyası	Trophy Management – Game World
+Kupa Yönetimi – DDAOYUN	Trophy Management – DDAOYUN
 Kupa adı	Trophy name
 Kupa türü, derece ve turnuva bağlantısı. Kupa tanımla ve sonuçla eşleştir; kesinleşmemiş sonuçtan kupa verilmez.	Trophy type, rank and tournament link. Define trophies and match them to results; no trophy is given from an unfinalised result.
 Kuralı yayınla	Publish rule
@@ -6595,9 +6595,9 @@ Kış etkinliğinin görevleri, ödülleri ve ipuçları.	Quests, rewards and ti
 Kış sporları	Winter sports
 Liderlik Tabloları	Leaderboards
 Liderlik Tablosu Yönetimi	Leaderboard Management
-Liderlik Tablosu Yönetimi – Oyun Dünyası	Leaderboard Management – Game World
+Liderlik Tablosu Yönetimi – DDAOYUN	Leaderboard Management – DDAOYUN
 Lig Yönetimi	League Management
-Lig Yönetimi – Oyun Dünyası	League Management – Game World
+Lig Yönetimi – DDAOYUN	League Management – DDAOYUN
 Lig basamakları	League tiers
 Lig basamakları, puanlar ve yükselme / düşme koşulları. Lig kuralını yayınla; sezon içi kural değişiklikleri sürümlenir ve gelecek hafta yürürlüğe girer.	League tiers, points and promotion / relegation rules. Publish league rules; mid-season rule changes are versioned and take effect next week.
 Lig puanlarını hesapla	Calculate league points
@@ -6615,10 +6615,10 @@ Marka kullanım izni belgesi olmadan sözleşme doğrulanamaz	The contract canno
 Masaüstü ✅ · Telefon ✅ · Tablet ✅ · Konsol hatası yok	Desktop ✅ · Phone ✅ · Tablet ✅ · No console errors
 Mağaza alışverişi	Shop purchase
 Mağaza Ürün Yönetimi	Shop Product Management
-Mağaza Ürün Yönetimi – Oyun Dünyası	Shop Product Management – Game World
+Mağaza Ürün Yönetimi – DDAOYUN	Shop Product Management – DDAOYUN
 Mağaza Ürünleri	Shop Products
 Mağaza ürünleri	Shop products
-Merhaba {{ad}}, Hesabını etkinleştirmek için kodun: {{kod}} Ya da bağlantıya tıkla: https://oyundunyasi.com/dogrula?k={{kod}} Oyun Dünyası	Hi {{ad}}, your code to activate your account: {{kod}} Or click the link: https://oyundunyasi.com/dogrula?k={{kod}} Game World
+Merhaba {{ad}}, Hesabını etkinleştirmek için kodun: {{kod}} Ya da bağlantıya tıkla: https://oyundunyasi.com/dogrula?k={{kod}} DDAOYUN	Hi {{ad}}, your code to activate your account: {{kod}} Or click the link: https://oyundunyasi.com/dogrula?k={{kod}} DDAOYUN
 Merhaba {{ad}}, {{tutar}} tutarındaki faturana panelden ulaşabilirsin: http://oyundunyasi.com/fatura	Hi {{ad}}, your invoice for {{tutar}} is in your panel: http://oyundunyasi.com/fatura
 Merhaba {{ad}}, Şifreni sıfırlamak için: {{link}} Bu isteği sen yapmadıysan bu e-postayı yok say.	Hi {{ad}}, to reset your password: {{link}} If you didn't request this, ignore this email.
 Mesajı kaldır	Remove message
@@ -6640,7 +6640,7 @@ Olay türü, XP miktarı, günlük sınır ve kural sürümü. Kural tasarla, te
 Olay şartı	Event condition
 Olayı kapat	Close incident
 Olimpiyat Yönetimi	Olympics Management
-Olimpiyat Yönetimi – Oyun Dünyası	Olympics Management – Game World
+Olimpiyat Yönetimi – DDAOYUN	Olympics Management – DDAOYUN
 Olimpiyat branşları	Olympic events
 Olumsuz eleştiri veya düşük puan gizleme gerekçesi olamaz; yorum görünür kalmalı	Negative criticism or a low rating is not a reason to hide; the review must stay visible
 Oluşturuldu	Created
@@ -6664,19 +6664,19 @@ Oturum başına oyun	Games per session
 Oturum hunisi, geri dönüş ve kategori davranışı. Dönem seç, toplu rapor çıkar; kişisel veri azaltılır, izin ve saklama sınırı uygulanır.	Session funnel, retention and category behaviour. Pick a period and export aggregate reports; personal data is minimised and consent and retention limits apply.
 Oturum örüntüsü, hız ve otomasyon sinyalleri. Şüpheli trafiği incele ve sınırla; yanlış pozitifler izlenir, risk bazlı doğrulama uygulanır.	Session patterns, speed and automation signals. Review and limit suspicious traffic; false positives are tracked and risk-based verification applies.
 Oyun API	Game API
-Oyun Dünyası Stüdyo	Game World Studio
-Oyun Dünyası – Ücretsiz HTML5 Oyunları	Game World – Free HTML5 Games
+DDAOYUN Stüdyo	DDAOYUN Studio
+DDAOYUN – Ücretsiz HTML5 Oyunları	DDAOYUN – Free HTML5 Games
 Oyun Ekleme ve Düzenleme	Add and Edit Games
-Oyun Ekleme ve Düzenleme – Oyun Dünyası	Add and Edit Games – Game World
+Oyun Ekleme ve Düzenleme – DDAOYUN	Add and Edit Games – DDAOYUN
 Oyun Onay Merkezi	Game Approval Centre
-Oyun Onay Merkezi – Oyun Dünyası	Game Approval Centre – Game World
+Oyun Onay Merkezi – DDAOYUN	Game Approval Centre – DDAOYUN
 Oyun Pasaportu Yönetimi	Game Passport Management
-Oyun Pasaportu Yönetimi – Oyun Dünyası	Game Passport Management – Game World
+Oyun Pasaportu Yönetimi – DDAOYUN	Game Passport Management – DDAOYUN
 Oyun Performansı	Game Performance
 Oyun Sürüm Yönetimi	Game Version Management
-Oyun Sürüm Yönetimi – Oyun Dünyası	Game Version Management – Game World
+Oyun Sürüm Yönetimi – DDAOYUN	Game Version Management – DDAOYUN
 Oyun Yönetimi	Game Management
-Oyun Yönetimi – Oyun Dünyası	Game Management – Game World
+Oyun Yönetimi – DDAOYUN	Game Management – DDAOYUN
 Oyun başlatma	Game start
 Oyun editörü	Game editor
 Oyun hata oranı, yüklenme süresi ve sürüm karşılaştırması. Sorunlu oyunu tespit et ve incelemeye gönder; test ve gerçek trafik ayrılır, ölçüm zamanı gösterilir.	Game error rate, load time and version comparison. Spot problem games and send them to review; test and real traffic are separated and the measurement time is shown.
@@ -6724,14 +6724,14 @@ Premium abonelik	Premium subscription
 Premium aldım ama hesabıma geçmedi	I bought Premium but it didn't reach my account
 Premium paketler	Premium plans
 Premium Üyelik Yönetimi	Premium Membership Management
-Premium Üyelik Yönetimi – Oyun Dünyası	Premium Membership Management – Game World
+Premium Üyelik Yönetimi – DDAOYUN	Premium Membership Management – DDAOYUN
 Puan katsayısı	Point multiplier
 Puan tablosu	Points table
 Rapor dışa aktarıldı:	Report exported:
 Raporlar ›	Reports ›
 Reklam Kampanyaları	Ad Campaigns
 Reklam Kampanyası Yönetimi	Ad Campaign Management
-Reklam Kampanyası Yönetimi – Oyun Dünyası	Ad Campaign Management – Game World
+Reklam Kampanyası Yönetimi – DDAOYUN	Ad Campaign Management – DDAOYUN
 Reklam geliri	Ad revenue
 Reklam izleme ödülü	Ad watch reward
 Reklam kampanyaları	Ad campaigns
@@ -6739,7 +6739,7 @@ Reklam onayı	Ad approval
 Reklam çok fazla ve oyun sürekli donuyor.	Too many ads and the game keeps freezing.
 Reklamsız, aylık 1.000 coin, özel çerçeve	Ad-free, 1,000 coins a month, special frame
 Reklamveren Yönetimi	Advertiser Management
-Reklamveren Yönetimi – Oyun Dünyası	Advertiser Management – Game World
+Reklamveren Yönetimi – DDAOYUN	Advertiser Management – DDAOYUN
 Reklamveren firmaları	Advertiser companies
 Ret gerekçesi yaz (en az	Write a rejection reason (at least
 Ret gerekçesi yaz (en az {0} karakter)	Write a rejection reason (at least {0} characters)
@@ -6759,7 +6759,7 @@ Rol oluşturuldu:	Role created:
 Rolün için gösterge yok	No metrics for your role
 Rolüne düşen bekleyen iş yok.	No pending work for your role.
 Rozet Yönetimi	Badge Management
-Rozet Yönetimi – Oyun Dünyası	Badge Management – Game World
+Rozet Yönetimi – DDAOYUN	Badge Management – DDAOYUN
 Rozet adı	Badge name
 Rozet görseli, nadirlik ve kazanım şartı. Rozet ekle ve yayınla; sahiplik kayıtları ve kural sürümü korunur.	Badge image, rarity and earning condition. Add and publish badges; ownership records and rule versions are kept.
 Rozet koleksiyonlarda kalır; yeni oyuncular kazanamaz.	The badge stays in collections; new players can't earn it.
@@ -6768,7 +6768,7 @@ S2 – ciddi yavaşlama	S2 – severe slowdown
 S3 – sınırlı etki	S3 – limited impact
 SDK 3.0 yenilikleri	What's new in SDK 3.0
 SEO Yönetimi	SEO Management
-SEO Yönetimi – Oyun Dünyası	SEO Management – Game World
+SEO Yönetimi – DDAOYUN	SEO Management – DDAOYUN
 SEO açıklaması (en fazla 160)	SEO description (max 160)
 SEO başlığı (en fazla 60)	SEO title (max 60)
 SEO başlığı ve açıklaması doldurulmadan onaya gönderilemez	Cannot be sent for approval without an SEO title and description
@@ -6778,9 +6778,9 @@ Sabit 100 ms tıklama aralığı	Constant 100 ms click interval
 Sahte katkıyı düş	Remove fake contribution
 Sanal Ekonomi	Virtual Economy
 Sanal Ekonomi Yönetimi	Virtual Economy Management
-Sanal Ekonomi Yönetimi – Oyun Dünyası	Virtual Economy Management – Game World
+Sanal Ekonomi Yönetimi – DDAOYUN	Virtual Economy Management – DDAOYUN
 Sanal Para İşlem Kayıtları	Virtual Currency Transactions
-Sanal Para İşlem Kayıtları – Oyun Dünyası	Virtual Currency Transactions – Game World
+Sanal Para İşlem Kayıtları – DDAOYUN	Virtual Currency Transactions – DDAOYUN
 Satranç (deneme)	Chess (trial)
 Satın almış oyuncuların ürünü envanterlerinde kalır.	Players who bought it keep the product in their inventory.
 Satır biçimi hatalı: “	Bad line format: “
@@ -6806,7 +6806,7 @@ Seviye 15 + 3 rozet	Level 15 + 3 badges
 Seviye 25	Level 25
 Seviye 5	Level 5
 Seviye Yönetimi	Level Management
-Seviye Yönetimi – Oyun Dünyası	Level Management – Game World
+Seviye Yönetimi – DDAOYUN	Level Management – DDAOYUN
 Seviye başına maliyet çarpanı	Cost multiplier per level
 Seviye eşikleri yayınlandı v	Level thresholds published v
 Seviye eşikleri, unvanlar ve açılan haklar. Eşikleri düzenle ve etkisini önizle; eşikler artan sırada olmalı, yayın için geçiş planı gerekir.	Level thresholds, titles and unlocked perks. Edit thresholds and preview the impact; thresholds must be ascending and publishing needs a migration plan.
@@ -6817,7 +6817,7 @@ Seviyesi düşecek	Will level down
 Seviyesi yükselecek	Will level up
 Sezon 5 · Kış	Season 5 · Winter
 Sezon Yönetimi	Season Management
-Sezon Yönetimi – Oyun Dünyası	Season Management – Game World
+Sezon Yönetimi – DDAOYUN	Season Management – DDAOYUN
 Sezon adı	Season name
 Sezon kapanışı	Season closing
 Sezon tarihi, ödül, lig ve kapanış durumu. Sezon oluştur, kapat ve arşivle; kapanış tekrarlanabilir ve ödüller her oyuncuya bir kez verilir.	Season dates, rewards, league and closing status. Create, close and archive seasons; closing can be rerun and each player gets rewards once.
@@ -6828,9 +6828,9 @@ Simüle et	Simulate
 Sipariş, sağlayıcı işlem kimliği, iade ve durum. Mutabakat yap, yetkili iade başlat; imzalı sağlayıcı bildirimi ve çift ödeme kontrolü uygulanır.	Order, provider transaction ID, refund and status. Reconcile and start authorised refunds; signed provider notifications and double-charge checks apply.
 Siparişler	Orders
 Sistem Ayarları	System Settings
-Sistem Ayarları – Oyun Dünyası	System Settings – Game World
+Sistem Ayarları – DDAOYUN	System Settings – DDAOYUN
 Sistem Logları	System Logs
-Sistem Logları – Oyun Dünyası	System Logs – Game World
+Sistem Logları – DDAOYUN	System Logs – DDAOYUN
 Sistem ayarı değişti	System setting changed
 Sistem logları	System logs
 Skor dağılımının 6σ üstü	6σ above the score distribution
@@ -6841,7 +6841,7 @@ Skor tablolarda görünmez; oyuncunun hesabı etkilenmez.	The score is hidden fr
 Skoru karantinaya al	Quarantine score
 Sohbet (WebSocket)	Chat (WebSocket)
 Sohbet Moderasyonu	Chat Moderation
-Sohbet Moderasyonu – Oyun Dünyası	Chat Moderation – Game World
+Sohbet Moderasyonu – DDAOYUN	Chat Moderation – DDAOYUN
 Sohbet kaydı	Chat log
 Sohbet kısıtı (saat)	Chat restriction (hours)
 Sohbet raporları	Chat reports
@@ -6860,11 +6860,11 @@ Sonuçları kesinleştir	Finalise results
 Sosyal medya	Social media
 Spam / reklam	Spam / advertising
 Sponsor Yönetimi	Sponsor Management
-Sponsor Yönetimi – Oyun Dünyası	Sponsor Management – Game World
+Sponsor Yönetimi – DDAOYUN	Sponsor Management – DDAOYUN
 Sponsor, sözleşme, etkinlik ve teslimat. Sponsorluk kaydı oluştur ve takip et; marka hakları ve ödül taahhütleri doğrulanır.	Sponsor, contract, event and delivery. Create and track sponsorships; brand rights and prize pledges are verified.
 Stok (0 = sınırsız)	Stock (0 = unlimited)
 Sunucu Performansı	Server Performance
-Sunucu Performansı – Oyun Dünyası	Server Performance – Game World
+Sunucu Performansı – DDAOYUN	Server Performance – DDAOYUN
 Sunucu ve CDN	Servers and CDN
 Sözleşmeyi doğrula	Verify contract
 Süper yönetici	Super admin
@@ -6891,7 +6891,7 @@ Takım Ruhu	Team Spirit
 Takım Sohbeti	Team Chat
 Takım kurma	Team creation
 Takım ve Klan Yönetimi	Team and Clan Management
-Takım ve Klan Yönetimi – Oyun Dünyası	Team and Clan Management – Game World
+Takım ve Klan Yönetimi – DDAOYUN	Team and Clan Management – DDAOYUN
 Takım ve Klanlar	Teams and Clans
 Takım ve klanlar	Teams and clans
 Talep kuyruğu, öncelik, atanan kişi ve süre. Ata, yanıtla ve kapat; rol erişimi ve tüm durum geçişleri kaydedilir.	Ticket queue, priority, assignee and time. Assign, reply and close; role access and every status change are logged.
@@ -6921,11 +6921,11 @@ Test trafiği gerçek ortalamalara katılmaz.	Test traffic is not included in re
 Test ve bot trafiği hariç.	Excluding test and bot traffic.
 Toplam değer (₺)	Total value (₺)
 Trafik Analizleri	Traffic Analytics
-Trafik Analizleri – Oyun Dünyası	Traffic Analytics – Game World
+Trafik Analizleri – DDAOYUN	Traffic Analytics – DDAOYUN
 Turbo Takım	Turbo Team
 Turnuva Kralı	Tournament King
 Turnuva Yönetimi	Tournament Management
-Turnuva Yönetimi – Oyun Dünyası	Tournament Management – Game World
+Turnuva Yönetimi – DDAOYUN	Tournament Management – DDAOYUN
 Turnuva bulunamadı	Tournament not found
 Turnuva formatı, kayıt, eşleşme ve ödül. Turnuvayı yayınla ve sonucu onayla; kural sürümü, itirazlar ve hile incelemesi tamamlanmadan sonuç kesinleşmez.	Tournament format, registration, matchmaking and prizes. Publish tournaments and approve results; a result isn't final until the rule version, appeals and cheat review are done.
 Turnuva giriş ücreti	Tournament entry fee
@@ -6958,7 +6958,7 @@ Veritabanı (birincil)	Database (primary)
 Vitrin sırası	Showcase order
 Web (statik)	Web (static)
 XP Kural Yönetimi	XP Rule Management
-XP Kural Yönetimi – Oyun Dünyası	XP Rule Management – Game World
+XP Kural Yönetimi – DDAOYUN	XP Rule Management – DDAOYUN
 XP Kuralları	XP Rules
 XP düzeltme	XP adjustment
 XP düzeltmesi yeni bir kayıt olarak eklenir; geçmiş kazanımlar değiştirilmez.	An XP adjustment is added as a new entry; past earnings are not changed.
@@ -6979,7 +6979,7 @@ Yasak nedeni, süre, karar ve itiraz. Yasağı incele, süresi dolanı kaldır; 
 Yasak süresi dolmamış	The ban has not expired
 Yasak önerisi	Ban proposal
 Yasaklı Hesaplar	Banned Accounts
-Yasaklı Hesaplar – Oyun Dünyası	Banned Accounts – Game World
+Yasaklı Hesaplar – DDAOYUN	Banned Accounts – DDAOYUN
 Yasaklı hesaplar	Banned accounts
 Yavaş sorgu 812 ms	Slow query 812 ms
 Yayın aralığı	Publish window
@@ -6996,7 +6996,7 @@ Yaş politikası: 13 yaş altına ödüllü video veya oyun arası reklam göste
 Yedek al	Take backup
 Yedek tarihi, kapsam, bütünlük ve geri yükleme testi. Yedek başlat, test ortamına geri yükle; şifreleme, ayrı depolama ve geri dönüş onayı gerekir.	Backup date, scope, integrity and restore test. Start backups and restore to the test environment; encryption, separate storage and rollback approval are required.
 Yedekleme Yönetimi	Backup Management
-Yedekleme Yönetimi – Oyun Dünyası	Backup Management – Game World
+Yedekleme Yönetimi – DDAOYUN	Backup Management – DDAOYUN
 Yedekler AES-256 ile şifrelenir ve ayrı bölgede saklanır. Saklama: günlük 30 gün, haftalık tam 12 hafta.	Backups are encrypted with AES-256 and stored in a separate region. Retention: daily for 30 days, weekly full for 12 weeks.
 Yeni XP ve skor uçları, sandbox iyileştirmeleri.	New XP and score endpoints, sandbox improvements.
 Yeni cihazdan giriş + şifre değişikliği + coin transferi	Login from a new device + password change + coin transfer
@@ -7012,7 +7012,7 @@ Yeniden aç	Reopen
 Yeniden etkinleştir	Reactivate
 Yetki yönetimi iznini yalnız süper yönetici verebilir	Only a super admin can grant the permission management permission
 Yorum Yönetimi	Review Management
-Yorum Yönetimi – Oyun Dünyası	Review Management – Game World
+Yorum Yönetimi – DDAOYUN	Review Management – DDAOYUN
 Yorum listesi, puan, raporlar ve durum. Yorumu incele, gizle veya geri yükle; meşru olumsuz yorum sırf puanı düşürdüğü için kaldırılmaz.	Review list, rating, reports and status. Review, hide or restore reviews; a legitimate negative review is not removed just for lowering the rating.
 Yorum yazma	Writing reviews
 Yönetici	Admin
@@ -7026,11 +7026,11 @@ Yönetici oturumu	Admin session
 Yönetici oturumu açıldı	Admin session opened
 Yönetici rolleri, izin matrisi ve erişim geçmişi. Rol oluştur, yetki ata veya kaldır; en az yetki, iki adımlı doğrulama ve ayrıcalık yükseltme denetimi uygulanır.	Admin roles, permission matrix and access history. Create roles and grant or revoke permissions; least privilege, two-step verification and privilege escalation checks apply.
 Yönetici ve Yetki Yönetimi	Admin and Permission Management
-Yönetici ve Yetki Yönetimi – Oyun Dünyası	Admin and Permission Management – Game World
+Yönetici ve Yetki Yönetimi – DDAOYUN	Admin and Permission Management – DDAOYUN
 Yönetici zaten bu rolde	The admin already has this role
 Yöneticiler ve Yetkiler	Admins and Permissions
 Yönetim Paneli	Admin Panel
-Yönetim Paneli – Oyun Dünyası	Admin Panel – Game World
+Yönetim Paneli – DDAOYUN	Admin Panel – DDAOYUN
 Yönetim menüsü	Admin menu
 Yönlendirme	Referral
 Yükselme (ilk %)	Promotion (top %)
@@ -7045,7 +7045,7 @@ Zaman (cron)	Schedule (cron)
 Zaman aşımı: skor servisi 3000 ms	Timeout: score service 3000 ms
 Zamanla / yayınla	Schedule / publish
 Zamanlanmış Görevler	Scheduled Tasks
-Zamanlanmış Görevler – Oyun Dünyası	Scheduled Tasks – Game World
+Zamanlanmış Görevler – DDAOYUN	Scheduled Tasks – DDAOYUN
 Zamanlanmış görevler	Scheduled tasks
 Zincir adı	Chain name
 Zincir en az 2 adım olmalı	A chain needs at least 2 steps
@@ -7074,7 +7074,7 @@ geçersiz skor hariç tutuldu	invalid scores excluded
 geçersiz skor hariç)	invalid scores excluded)
 geçersiz:	invalid:
 görev	quests
-hakkında ayrıntılı yazı. Oyun Dünyası ekibi olarak bu hafta…	in detail. This week at Game World…
+hakkında ayrıntılı yazı. DDAOYUN ekibi olarak bu hafta…	in detail. This week at DDAOYUN…
 harf, rakam ve _	letters, digits and _
 hata %{0}, yüklenme {1} sn	error {0}%, load {1} s
 hesabında iki adımlı doğrulama kapalı; önce açılmalı	has two-step verification off; turn it on first
@@ -7141,7 +7141,7 @@ yeni sürüm	new version
 Çubuklar: milyon coin cinsinden toplam arz. Enflasyon sınırı oyuncu başına günde +40 coin; şu an {0}.	Bars: total supply in millions of coins. The inflation limit is +40 coins per player per day; currently {0}.
 Çıkış	Out
 Ödeme Yönetimi	Payment Management
-Ödeme Yönetimi – Oyun Dünyası	Payment Management – Game World
+Ödeme Yönetimi – DDAOYUN	Payment Management – DDAOYUN
 Ödeme bildirimi imzası doğrulanamadı	Payment notification signature could not be verified
 Ödeme köprüsü	Payment bridge
 Ödeme sağlayıcı komisyonu	Payment provider fees
@@ -7181,10 +7181,10 @@ yeni sürüm	new version
 Ürün, fiyat, stok, uygunluk ve yayın durumu. Ürün oluştur, fiyat güncelle veya yayından çek; satın alma anındaki fiyat ve sahiplik korunur.	Product, price, stock, eligibility and publish status. Create products, update prices or take them down; the price at purchase and ownership are kept.
 Üst kategori	Parent category
 Üye Detay ve İşlem Geçmişi	Member Details and Activity History
-Üye Detay ve İşlem Geçmişi – Oyun Dünyası	Member Details and Activity History – Game World
+Üye Detay ve İşlem Geçmişi – DDAOYUN	Member Details and Activity History – DDAOYUN
 Üye Detayı	Member Details
 Üye Yönetimi	Member Management
-Üye Yönetimi – Oyun Dünyası	Member Management – Game World
+Üye Yönetimi – DDAOYUN	Member Management – DDAOYUN
 Üye listesi, durum, rol ve kayıt tarihi. Ara, filtrele ve yetkili hesap işlemi yap; hassas alanlar maskelenir, yaptırım gerekçesi kaydedilir.	Member list, status, role and sign-up date. Search, filter and take authorised account actions; sensitive fields are masked and sanction reasons are logged.
 Üyeler	Members
 Üyeler klansız kalır; kişisel ilerlemeleri ve kupaları korunur.	Members are left without a clan; their personal progress and trophies are kept.
@@ -7251,11 +7251,11 @@ yeni sürüm	new version
 Şehir katkıları	City contributions
 Şehir listesi, dönem, katkı ve puan kuralları. Şehir ligini başlat, sonuçları onayla; şehir bilgisi isteğe bağlıdır, sahte katkı kontrol edilir.	City list, period, contributions and points rules. Start the city league and approve results; city info is optional and fake contributions are checked.
 Şehirler Ligi Yönetimi	City League Management
-Şehirler Ligi Yönetimi – Oyun Dünyası	City League Management – Game World
+Şehirler Ligi Yönetimi – DDAOYUN	City League Management – DDAOYUN
 Şifre sıfırlama	Password reset
 Şifreleme	Encryption
 Şikayet Yönetimi	Report Management
-Şikayet Yönetimi – Oyun Dünyası	Report Management – Game World
+Şikayet Yönetimi – DDAOYUN	Report Management – DDAOYUN
 Şikayet bekliyor	Reports waiting
 Şikayet kuyruğu	Report queue
 Şikayet kuyruğu, kanıt, öncelik ve karar. İncele, ata ve karar ver; gerekçe, kanıt erişimi ve itiraz süreci kayıtlıdır.	Report queue, evidence, priority and decision. Review, assign and decide; reasons, evidence access and the appeal process are logged.
@@ -7264,7 +7264,7 @@ yeni sürüm	new version
 Şimdi çalıştır	Run now
 Şirket	Company
 Şüpheli Hesap Yönetimi	Suspicious Account Management
-Şüpheli Hesap Yönetimi – Oyun Dünyası	Suspicious Account Management – Game World
+Şüpheli Hesap Yönetimi – DDAOYUN	Suspicious Account Management – DDAOYUN
 Şüpheli Hesaplar	Suspicious Accounts
 Şüpheli hesap	Suspicious account
 Şüpheli katkı	Suspicious contribution
@@ -7641,7 +7641,7 @@ Yarış Gezgini	Racing Explorer
 {0} dk → {1} dk	{0} min → {1} min
 haftalık etkinliklere katılan aktif bir takım.	an active team that joins weekly events.
 aşım	overrun
-{0} hakkında ayrıntılı yazı. Oyun Dünyası ekibi olarak bu hafta…	A detailed post about {0}. This week at Game World…
+{0} hakkında ayrıntılı yazı. DDAOYUN ekibi olarak bu hafta…	A detailed post about {0}. This week at DDAOYUN…
 Kohort (hafta)	Cohort (week)
 {0} istek/dk	{0} req/min
 skor	score

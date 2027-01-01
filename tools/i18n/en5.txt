@@ -40,7 +40,7 @@
 1689	Full screen
 1690	Completely Random
 1691	My Completed Games
-1692	My Completed Games – Oyun Dünyası
+1692	My Completed Games – DDAOYUN
 1693	Your Completed Games
 1694	Completed Levels
 1695	Completed levels
@@ -49,7 +49,7 @@
 1698	Completed
 1699	Per completion
 1700	Tank Battle 2P
-1701	Either party may terminate the agreement with 30 days' notice. In case of serious breach, Oyun Dünyası may remove the game immediately.
+1701	Either party may terminate the agreement with 30 days' notice. In case of serious breach, DDAOYUN may remove the game immediately.
 1702	Browser
 1703	Browser and app notifications
 1704	Update your browser
@@ -69,7 +69,7 @@
 1718	Played with one button, ideal for playing with family.
 1719	Boat Race
 1720	Technical Support
-1721	If a tournament is cancelled due to technical problems, entry fees are refunded. Oyun Dünyası reserves the right to change tournament rules provided it announces them.
+1721	If a tournament is cancelled due to technical problems, entry fees are refunded. DDAOYUN reserves the right to change tournament rules provided it announces them.
 1722	Technical data
 1723	Chief Technology Officer
 1724	Teknopark, Floor 3 No: 12
@@ -99,7 +99,7 @@
 1748	Community
 1749	Community Team
 1750	Community Guidelines
-1751	Community Guidelines – Oyun Dünyası
+1751	Community Guidelines – DDAOYUN
 1752	Community Pick
 1753	Community Manager
 1754	Community guidelines updated
@@ -119,7 +119,7 @@
 1768	Tournament Start:
 1769	Tournament Winner
 1770	Tournament Rules
-1771	Tournament Rules – Oyun Dünyası
+1771	Tournament Rules – DDAOYUN
 1772	Tournament Rules ›
 1773	Tournament not found.
 1774	A rare currency given for tournament placings and season rewards. Unlocks special content.
@@ -149,7 +149,7 @@
 1798	See All Game Results ›
 1799	See All Player Results ›
 1800	All Games
-1801	All Games – Oyun Dünyası
+1801	All Games – DDAOYUN
 1802	See All Games ›
 1803	All Badges ›
 1804	All FAQs ›
@@ -163,7 +163,7 @@
 1812	Show the all-player average
 1813	Pick a surprise from all games
 1814	All popular games
-1815	All ad creatives are reviewed within 2 business days before going live. Oyun Dünyası may reject ads it finds unsuitable, giving reasons.
+1815	All ad creatives are reviewed within 2 business days before going live. DDAOYUN may reject ads it finds unsuitable, giving reasons.
 1816	All systems operational
 1817	All tournament scores pass through an automatic cheat detection system. Suspicious scores are reviewed; prizes are held during review.
 1818	All time
@@ -212,7 +212,7 @@
 1861	At most 3 records can be added to the showcase
 1862	Website
 1863	XP History
-1864	XP History – Oyun Dünyası
+1864	XP History – DDAOYUN
 1865	XP left
 1866	XP and levels
 1867	XP is awarded only for game sessions verified on the server. Cheated or interrupted sessions don't count.
@@ -220,7 +220,7 @@
 1869	Stranger
 1870	Upcoming Game
 1871	Upcoming Games
-1872	Upcoming Games – Oyun Dünyası
+1872	Upcoming Games – DDAOYUN
 1873	Coming Soon
 1874	Only me
 1875	Only at least
@@ -238,10 +238,10 @@
 1887	Help
 1888	Help & Support
 1889	Help Centre
-1890	Help Centre – Oyun Dünyası
+1890	Help Centre – DDAOYUN
 1891	Left unfinished
 1892	My Unfinished Games
-1893	My Unfinished Games – Oyun Dünyası
+1893	My Unfinished Games – DDAOYUN
 1894	Your Unfinished Games
 1895	Unfinished
 1896	You have no unfinished games.
@@ -279,9 +279,9 @@
 1928	Find Your New Favourite
 1929	New Game
 1930	New Game Request
-1931	New Game Request – Oyun Dünyası
+1931	New Game Request – DDAOYUN
 1932	New Games
-1933	New Games – Oyun Dünyası
+1933	New Games – DDAOYUN
 1934	From New Games
 1935	Request a new link
 1936	New blog post

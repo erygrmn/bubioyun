@@ -1,5 +1,5 @@
 /* ============================================================
-   Oyun Dünyası – Görev ve meydan okuma (ekran 066–080) ortak motoru
+   DDAOYUN – Görev ve meydan okuma (ekran 066–080) ortak motoru
    NOT: Statik önyüz. Gerçek sistemde görev motoru sunucuda çalışır:
    oyun SDK'sından gelen doğrulanmış olayları (oturum, bölüm, skor) sunucu
    takvimine göre dönemlere ayırır, her dönem için tekil görev örneği açar

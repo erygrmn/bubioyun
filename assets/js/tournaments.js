@@ -1,5 +1,5 @@
 /* =========================================================
-   Oyun Dünyası – Turnuva ve rekabet motoru (ekran 095–112)
+   DDAOYUN – Turnuva ve rekabet motoru (ekran 095–112)
    Turnuvalar takvim şablonlarından üretilir; durumlar gerçek saate göre ilerler.
    Katılım, karşılaşma tokenı, skor doğrulama, itiraz, ödül ve kupa kayıtları
    localStorage 'tourn' anahtarında tutulur. Ödüller görev motoru (qGive) ile verilir.

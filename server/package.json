@@ -1,8 +1,8 @@
 {
-  "name": "oyun-dunyasi-sunucu",
+  "name": "ddaoyun-sunucu",
   "version": "0.1.0",
   "private": true,
-  "description": "Oyun Dünyası sunucusu (üyelik, veri kaydı). Ek paket gerektirmez.",
+  "description": "DDAOYUN sunucusu (üyelik, veri kaydı). Ek paket gerektirmez.",
   "main": "server.js",
   "engines": { "node": ">=22.13" },
   "scripts": {

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Güvenlik Ayarları – Oyun Dünyası</title>
+<title>Güvenlik Ayarları – DDAOYUN</title>
 <meta name="robots" content="noindex">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
@@ -57,7 +57,7 @@ const SEC = Object.assign({twofa: PROFILE.security.twofa, pwAt: NOW - 120 * DAY,
 const saveSec = () => store.set('secState', SEC);
 let SESS = store.get('secSessions', null) || [
   {id: 's1', dev: '💻 Windows · Chrome', loc: 'İstanbul, TR', ip: '88.•••.•••.24', at: NOW, cur: true},
-  {id: 's2', dev: '📱 Android · Oyun Dünyası', loc: 'İstanbul, TR', ip: '176.•••.•••.9', at: NOW - 5 * HOUR},
+  {id: 's2', dev: '📱 Android · DDAOYUN', loc: 'İstanbul, TR', ip: '176.•••.•••.9', at: NOW - 5 * HOUR},
   {id: 's3', dev: '📲 iPad · Safari', loc: 'Ankara, TR', ip: '85.•••.•••.130', at: NOW - 3 * DAY},
   {id: 's4', dev: '💻 macOS · Firefox', loc: 'Berlin, DE', ip: '91.•••.•••.77', at: NOW - 9 * DAY, odd: true}];
 const LOG = store.get('secLog', [[NOW - 9 * HOUR, '🔓 Yeni cihazdan giriş', 'Chrome · Windows · İstanbul'], [NOW - 9 * DAY, '⚠️ Alışılmadık konumdan giriş', 'Firefox · macOS · Berlin'], [NOW - 120 * DAY, '🔑 Şifre değiştirildi', 'Tüm oturumlar kapatıldı'], [NOW - 410 * DAY, '🎉 Hesap oluşturuldu', '']]);

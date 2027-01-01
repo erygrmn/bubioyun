@@ -1,5 +1,5 @@
 /* ============================================================
-   Oyun Dünyası – Başarı ve koleksiyon (ekran 081–094) ortak motoru
+   DDAOYUN – Başarı ve koleksiyon (ekran 081–094) ortak motoru
    NOT: Statik önyüz. Gerçek sistemde başarı motoru sunucuda çalışır:
    doğrulanmış olaylara göre koşulları değerlendirir, kazanımı (koşul sürümüyle)
    değişmez kayda yazar, parça kazanımlarını envantere tekil olay kimliğiyle işler.

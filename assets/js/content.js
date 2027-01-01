@@ -1,5 +1,5 @@
 /* =========================================================
-   OYUN DÜNYASI – İçerik verisi (duyurular, blog, destek)
+   DDAOYUN – İçerik verisi (duyurular, blog, destek)
    Gerçek sistemde bu veriler API'den gelir.
    ========================================================= */
 
@@ -34,7 +34,7 @@ const ANNOUNCEMENTS = [
          'Başlıca değişiklikler: kullanıcı adlarına ilişkin yeni kurallar, raporlama sürecinin hızlandırılması ve tekrar eden ihlallerde uygulanacak yaptırımların netleştirilmesi.']},
   {id:6, cat:'Güncelleme', e:'📱', bg:'linear-gradient(135deg,#c54dff,#2a1070)', date:'12 Kasım 2026',
    title:'Mobil deneyim iyileştirildi',
-   sum:'Oyun Dünyası artık telefonlarda daha hızlı ve kullanışlı.',
+   sum:'DDAOYUN artık telefonlarda daha hızlı ve kullanışlı.',
    body:['Mobil cihazlarda sayfa yüklenme süreleri ortalama %35 kısaldı. Menü, arama ve oyun kartları küçük ekranlara göre yeniden düzenlendi.']}
 ];
 
@@ -55,9 +55,9 @@ const POSTS = [
          ['h','Yaşa uygun içerik'],['p','Oyunlar yaş gruplarına göre etiketlenir. İçerik filtresiyle yalnızca uygun yaş grubundaki oyunların görünmesini sağlayabilirsiniz.'],
          ['h','Sohbeti kontrol edin'],['p','Sohbet özelliğini tamamen kapatabilir veya yalnızca hazır mesajlarla sınırlandırabilirsiniz.']]},
   {id:3, cat:'Geliştirici', e:'💻', bg:'linear-gradient(135deg,#22e3ff,#2a1070)', date:'27 Kasım 2026', read:8, author:['Can Y.','👨‍💻','Geliştirici İlişkileri'],
-   title:'İlk HTML5 oyununu Oyun Dünyası\'nda yayınla',
+   title:'İlk HTML5 oyununu DDAOYUN\'da yayınla',
    sum:'Geliştirici Paneli ile oyununu yükle, test et ve milyonlarca oyuncuya ulaştır.',
-   body:[['p','Oyun Dünyası, bağımsız geliştiricilerin HTML5 oyunlarını kolayca yayınlayabilmesi için tasarlandı.'],
+   body:[['p','DDAOYUN, bağımsız geliştiricilerin HTML5 oyunlarını kolayca yayınlayabilmesi için tasarlandı.'],
          ['h','1. Geliştirici hesabı aç'],['p','Profilinden Geliştirici Paneli\'ni etkinleştir ve Geliştirici Sözleşmesi\'ni onayla.'],
          ['h','2. Oyununu paketle'],['p','Oyununun index.html dosyasını ve tüm kaynaklarını tek bir ZIP dosyası halinde hazırla. Maksimum boyut 50 MB\'dır.'],
          ['h','3. Yükle ve test et'],['p','Yükleme sonrası oyunun güvenli bir test ortamında açılır. Mobil ve masaüstü uyumluluğunu buradan kontrol edebilirsin.'],
@@ -75,9 +75,9 @@ const POSTS = [
          ['h','Hafıza ve dikkat'],['p','Desenleri hatırlamak ve eşleştirmek kısa süreli hafızayı çalıştırır.'],
          ['h','Problem çözme'],['p','Her bölüm yeni bir problem sunar; farklı stratejiler denemek esnek düşünmeyi geliştirir.']]},
   {id:6, cat:'Haber', e:'🌍', bg:'linear-gradient(135deg,#5fe0ff,#1f8a4a)', date:'8 Kasım 2026', read:3, author:['Murat D.','🧔','Topluluk Ekibi'],
-   title:'Oyun Dünyası 2,4 milyon oyuncuya ulaştı',
+   title:'DDAOYUN 2,4 milyon oyuncuya ulaştı',
    sum:'Topluluğumuz büyümeye devam ediyor. Teşekkürler!',
-   body:[['p','Oyun Dünyası artık 2,4 milyondan fazla kayıtlı oyuncuya ev sahipliği yapıyor. Bu yolculukta bizimle olan herkese teşekkür ederiz.']]}
+   body:[['p','DDAOYUN artık 2,4 milyondan fazla kayıtlı oyuncuya ev sahipliği yapıyor. Bu yolculukta bizimle olan herkese teşekkür ederiz.']]}
 ];
 
 const TICKET_SEED = [

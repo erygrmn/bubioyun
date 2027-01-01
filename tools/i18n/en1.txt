@@ -20,7 +20,7 @@
 349	AtlasTR
 350	AtlasTR challenged you to a duel
 351	Avatar Creator
-352	Avatar Creator – Oyun Dünyası
+352	Avatar Creator – DDAOYUN
 353	Avatars, themes, badges, costumes and more!
 354	Europe
 355	Month
@@ -81,7 +81,7 @@
 410	Start reminders, results
 411	Main changes: new rules for usernames, a faster reporting process and clearer sanctions for repeated violations.
 412	Skill Analysis
-413	Skill Analysis – Oyun Dünyası
+413	Skill Analysis – DDAOYUN
 414	Skill Games
 415	You can cancel the deletion request by signing in during the waiting period
 416	No waiting
@@ -101,7 +101,7 @@
 430	Thanks for your report!
 431	Notifications turned on
 432	My Notifications
-433	My Notifications – Oyun Dünyası
+433	My Notifications – DDAOYUN
 434	Your notifications
 435	Running information security processes
 436	It is not a scientific aptitude or intelligence test.
@@ -123,8 +123,8 @@
 452	Contact us
 453	Would you like to join us?
 454	Blog
-455	Blog Post – Oyun Dünyası
-456	Blog – Oyun Dünyası
+455	Blog Post – DDAOYUN
+456	Blog – DDAOYUN
 457	Block Building World
 458	Releasing This Month
 459	This Week
@@ -196,9 +196,9 @@
 525	Level 9 – Harbour Track
 526	Choose Level ›
 527	Level Select
-528	Level Select – Oyun Dünyası
+528	Level Select – DDAOYUN
 529	Level Result
-530	Level Complete – Oyun Dünyası
+530	Level Complete – DDAOYUN
 531	Level Complete!
 532	Level-based · 3-star system
 533	You prefer level-based progression.
@@ -251,11 +251,11 @@
 580	Remembering and matching patterns trains short-term memory.
 581	Support
 582	Support Ticket
-583	Support Ticket Details – Oyun Dünyası
+583	Support Ticket Details – DDAOYUN
 584	Create Support Ticket
-585	Create Support Ticket – Oyun Dünyası
+585	Create Support Ticket – DDAOYUN
 586	My Support Tickets
-587	My Support Tickets – Oyun Dünyası
+587	My Support Tickets – DDAOYUN
 588	Our support team is with you 24/7.
 589	Support tickets, feedback
 590	Answering support tickets
@@ -303,9 +303,9 @@
 632	Status
 633	See status ›
 634	Announcement
-635	Announcement – Oyun Dünyası
+635	Announcement – DDAOYUN
 636	Announcements
-637	Announcements – Oyun Dünyası
+637	Announcements – DDAOYUN
 638	Read announcement ›
 639	DÜNYASI
 640	Duel
@@ -317,7 +317,7 @@
 646	Edit
 647	Think, plan, win!
 648	E-mail
-649	E-mail Verification – Oyun Dünyası
+649	E-mail Verification – DDAOYUN
 650	E-mail address
 651	Your e-mail address
 652	Your e-mail address has been updated

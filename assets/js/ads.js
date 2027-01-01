@@ -1,5 +1,5 @@
 /* =========================================================
-   Oyun Dünyası – Reklamveren paneli (ekran 206–217)
+   DDAOYUN – Reklamveren paneli (ekran 206–217)
    Reklamveren başvurusu, kampanya oluşturma ve onay akışı, reklam
    alanları ve envanter, hedef kitle (çocuklara davranışsal hedefleme
    yok), performans (geçersiz trafik ayıklanır), bütçe ve harcama
@@ -82,7 +82,7 @@ function adApply(f) {
     const co = String(f.company || '').trim(), tax = String(f.tax || '').replace(/\s/g, '');
     if (co.length < 5) throw new Error('Firma unvanını tam yaz');
     if (!/^\d{10}$/.test(tax)) throw new Error('Vergi kimlik numarası 10 haneli olmalı');
-    if (AD_BANNED.includes(f.sector)) throw new Error(`“${f.sector}” sektörü Oyun Dünyası’nda reklam veremez`);
+    if (AD_BANNED.includes(f.sector)) throw new Error(`“${f.sector}” sektörü DDAOYUN’da reklam veremez`);
     if (!AD_SECTORS.includes(f.sector)) throw new Error('Sektör seç');
     if (String(f.person || '').trim().length < 5) throw new Error('Yetkili kişinin adını ve soyadını yaz');
     if (!adMail(f.email)) throw new Error('Geçerli bir yetkili e-postası yaz');

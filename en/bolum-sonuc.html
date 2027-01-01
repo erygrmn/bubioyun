@@ -5,7 +5,7 @@
 <script src="../assets/js/i18n-en.js"></script>
 <script src="../assets/js/i18n.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Level Complete – Oyun Dünyası</title>
+<title>Level Complete – DDAOYUN</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css">
 <style>
@@ -166,7 +166,7 @@ document.getElementById('shareBtn').onclick = async () => {
   const text = `🏁 ${g.n} yarışında ${pos}. oldum! ${'⭐'.repeat(stars)} · Skor ${document.getElementById('scoreVal').textContent} · Süre ${document.getElementById('time').textContent}. Sen de dene:`;
   const url = location.href.replace(/bolum-sonuc\.html.*/, `oyun-detay.html?id=${g.id}`);
   try {
-    if (navigator.share) await navigator.share({title:'Oyun Dünyası', text, url});
+    if (navigator.share) await navigator.share({title:'DDAOYUN', text, url});
     else { await navigator.clipboard.writeText(text + ' ' + url); toast('Sonuç panoya kopyalandı, istediğin yere yapıştırabilirsin'); }
   } catch (e) { if (e.name !== 'AbortError') toast('Paylaşılamadı: ' + e.message); }
 };

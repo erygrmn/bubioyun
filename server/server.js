@@ -38,5 +38,5 @@ const mtime = () => { try { return fs.statSync(RESTART).mtimeMs; } catch { retur
 const m0 = mtime();
 setInterval(() => { if (mtime() !== m0) { console.log('Yeniden başlatma isteği alındı.'); server.close(); setTimeout(() => process.exit(0), 1500).unref(); } }, 5000).unref();
 server.listen(PORT, HOST, () => {
-  console.log(`\n🎮 Oyun Dünyası sunucusu çalışıyor: ${E.SITE_ADRESI || `http://localhost:${PORT}`}\n   E-posta: ${smtp ? 'SMTP ' + smtp.host : 'yerel (gönderilmez)'}  ·  Durdurmak için Ctrl+C\n`);
+  console.log(`\n🎮 DDAOYUN sunucusu çalışıyor: ${E.SITE_ADRESI || `http://localhost:${PORT}`}\n   E-posta: ${smtp ? 'SMTP ' + smtp.host : 'yerel (gönderilmez)'}  ·  Durdurmak için Ctrl+C\n`);
 });

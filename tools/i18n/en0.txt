@@ -21,11 +21,11 @@
 20	(optional)
 21	({0} ratings)
 22	(Multiplayer)
-23	(“Oyun Dünyası”) and the natural or legal person uploading games via the Developer Panel (“Developer”).
-24	(“Oyun Dünyası”) and the persons and organisations (“Advertiser”) placing ads on the Oyun Dünyası platform.
-25	(“Oyun Dünyası”, “we”) and users who visit or register on the platform (“User”, “you”).
-26	(“Oyun Dünyası”, “we”), we care about your privacy. This policy explains which data is processed when you use the platform.
-27	(“Oyun Dünyası”, “we”) within the scope described below.
+23	(“DDAOYUN”) and the natural or legal person uploading games via the Developer Panel (“Developer”).
+24	(“DDAOYUN”) and the persons and organisations (“Advertiser”) placing ads on the DDAOYUN platform.
+25	(“DDAOYUN”, “we”) and users who visit or register on the platform (“User”, “you”).
+26	(“DDAOYUN”, “we”), we care about your privacy. This policy explains which data is processed when you use the platform.
+27	(“DDAOYUN”, “we”) within the scope described below.
 28	).
 29	=
 30	**Season rewards:** The top 100 players get an exclusive badge; the top 10 get Premium membership and gem rewards.
@@ -325,6 +325,6 @@
 324	December 2026 · 3,240 suggestions
 325	December 2026.
 326	Search Results
-327	Search Results – Oyun Dünyası
+327	Search Results – DDAOYUN
 328	Show in search
 329	Interface language

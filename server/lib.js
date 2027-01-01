@@ -31,7 +31,7 @@ const code6 = () => String(crypto.randomInt(100000, 1000000));
 /* ---- Kurallar (önyüzdeki uye-ol.html ile aynı) ---- */
 const NAME_RE = /^[A-Za-z0-9_.ÇĞİÖŞÜçğıöşü]{3,16}$/;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const RESERVED = ['admin', 'administrator', 'moderator', 'destek', 'oyundunyasi', 'yonetim', 'yönetim', 'sistem', 'root'];
+const RESERVED = ['admin', 'administrator', 'moderator', 'destek', 'oyundunyasi', 'ddaoyun', 'yonetim', 'yönetim', 'sistem', 'root'];
 const lowerTr = s => String(s).toLocaleLowerCase('tr');
 const emailKey = s => String(s).trim().toLowerCase();
 function strength(p) {
@@ -108,20 +108,20 @@ function smtpSend(cfg, to, subject, text) {
     const addr = v => (String(v).match(/<([^>]+)>/) || [, v])[1];
     (async () => {
       await expect(220);
-      await cmd('EHLO oyun-dunyasi', 250);
+      await cmd('EHLO ddaoyun', 250);
       if (!implicit) {
         await cmd('STARTTLS', 220);
         sock.removeListener('data', onData);
         sock = tls.connect({ socket: sock, servername: cfg.host, ...(cfg.tls || {}) }); attach(sock);
         await new Promise(ok => sock.once('secureConnect', ok));
-        await cmd('EHLO oyun-dunyasi', 250);
+        await cmd('EHLO ddaoyun', 250);
       }
       await cmd('AUTH LOGIN', 334); await cmd(b64(cfg.user), 334); await cmd(b64(cfg.pass), 235);
       await cmd(`MAIL FROM:<${addr(from)}>`, 250);
       await cmd(`RCPT TO:<${addr(to)}>`, 250);
       await cmd('DATA', 354);
       const body = [
-        `From: =?UTF-8?B?${b64('Oyun Dünyası')}?= <${addr(from)}>`, `To: <${addr(to)}>`, `Subject: =?UTF-8?B?${b64(subject)}?=`,
+        `From: =?UTF-8?B?${b64('DDAOYUN')}?= <${addr(from)}>`, `To: <${addr(to)}>`, `Subject: =?UTF-8?B?${b64(subject)}?=`,
         `Date: ${new Date().toUTCString()}`, `Message-ID: <${crypto.randomBytes(12).toString('hex')}@${addr(from).split('@')[1] || 'localhost'}>`,
         'MIME-Version: 1.0', 'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: base64', '',
         b64(text).replace(/.{76}/g, '$&\r\n'),

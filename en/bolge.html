@@ -5,7 +5,7 @@
 <script src="../assets/js/i18n-en.js"></script>
 <script src="../assets/js/i18n.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Region Details – Oyun Dünyası</title>
+<title>Region Details – DDAOYUN</title>
 <meta name="description" content="The region's games, quests and rewards.">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css">
@@ -44,7 +44,7 @@
 <script>
 const rid = REGIONS[new URLSearchParams(location.search).get('r')] ? new URLSearchParams(location.search).get('r') : 'r1';
 const RG = REGIONS[rid];
-document.title = RG[0] + ' – Oyun Dünyası';
+document.title = RG[0] + ' – DDAOYUN';
 document.getElementById('hIc').textContent = RG[1]; document.getElementById('hT').textContent = RG[0];
 document.getElementById('hL').textContent = `${RG[2]} oyunlarının bölgesi. Oyunları oynayarak bölgeyi keşfet, görevleri tamamlayıp ödül kazan.`;
 document.querySelector('.hero').style.background = GENRE[RG[2]].bg;

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Duyuru Detay – Oyun Dünyası</title>
+<title>Duyuru Detay – DDAOYUN</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <style>
@@ -48,7 +48,7 @@
 <script src="assets/js/content.js"></script>
 <script>
 const a = ANNOUNCEMENTS.find(x => x.id == qs('id')) || ANNOUNCEMENTS[0];
-document.title = a.title + ' – Oyun Dünyası';
+document.title = a.title + ' – DDAOYUN';
 document.getElementById('aTitle').textContent = a.title;
 document.getElementById('aCrumb').textContent = a.cat;
 document.getElementById('aMeta').textContent = `📅 ${a.date} · ${a.cat}`;

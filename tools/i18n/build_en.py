@@ -181,7 +181,7 @@ def build(src, name):
 
 os.makedirs(os.path.join(SITE, 'en'), exist_ok=True)
 with open(os.path.join(SITE, 'assets/js/i18n-en.js'), 'w', encoding='utf-8', newline='\n') as f:
-    f.write('/* Oyun Dünyası – İngilizce sözlük (build_en.py üretir; elle düzenlemeyin) */\nwindow.I18N = ')
+    f.write('/* DDAOYUN – İngilizce sözlük (build_en.py üretir; elle düzenlemeyin) */\nwindow.I18N = ')
     json.dump(D, f, ensure_ascii=False, separators=(',', ':'), sort_keys=True)
     f.write(';\n')
 n = 0

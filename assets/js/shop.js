@@ -1,5 +1,5 @@
 /* =========================================================
-   Oyun Dünyası – Mağaza ve ekonomi motoru (ekran 153–172)
+   DDAOYUN – Mağaza ve ekonomi motoru (ekran 153–172)
    Ürün kataloğu, fiyat hesabı, satın alma, cüzdan defteri, ödüller,
    ödüllü reklam, hediyeler, premium üyelik, gerçek para siparişleri.
    NOT: Statik önyüz. Gerçek sistemde fiyat, stok, sahiplik ve uygunluk

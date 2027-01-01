@@ -1,5 +1,5 @@
 /* =========================================================
-   Oyun Dünyası – Liderlik, lig ve sezon motoru (ekran 113–131)
+   DDAOYUN – Liderlik, lig ve sezon motoru (ekran 113–131)
    Oyuncu havuzu deterministik üretilir; oyuncunun kendi puanları
    doğrulanmış oyun olaylarından (quests.js VALID), turnuva ve düello
    kayıtlarından (localStorage 'tourn') hesaplanır.

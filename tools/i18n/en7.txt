@@ -14,13 +14,13 @@
 2323	Passwords don't match
 2324	Passwords don't match.
 2325	Forgot Password
-2326	Forgot Password – Oyun Dünyası
+2326	Forgot Password – DDAOYUN
 2327	Forgot password
 2328	I forgot my password, how do I reset it?
 2329	I forgot my password, what should I do?
 2330	Your account stays safe even if your password is stolen. At sign-in, a code from the authenticator app on your phone (Google Authenticator, Microsoft Authenticator, etc.) is required.
 2331	Your password was updated
-2332	Don't share your password with anyone; Oyun Dünyası staff will never ask for it
+2332	Don't share your password with anyone; DDAOYUN staff will never ask for it
 2333	Did you forget
 2334	Forgot your password?
 2335	Hide password
@@ -35,8 +35,8 @@
 2344	– Level Select
 2345	– Trailer
 2346	– Play
-2347	– Oyun Dünyası
-2348	– Oyun Dünyası Blog
+2347	– DDAOYUN
+2348	– DDAOYUN Blog
 2349	– Player Profile
 2350	– each can be used once if you can't access your phone. Store them somewhere safe; these codes won't be shown again.
 2351	— Unknown

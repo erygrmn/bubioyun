@@ -1,5 +1,5 @@
 /* ============================================================
-   Oyun Dünyası – çalışma anı çeviri katmanı (/en/ sayfaları)
+   DDAOYUN – çalışma anı çeviri katmanı (/en/ sayfaları)
    Sayfaların durağan metni derleme sırasında çevrilir (build_en.py).
    Bu dosya, JS'in sonradan ürettiği metinleri aynı sözlükle çevirir:
    - tam eşleşme:  "Kaydet" -> "Save"

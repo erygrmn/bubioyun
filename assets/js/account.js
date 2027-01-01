@@ -1,5 +1,5 @@
 /* ============================================================
-   Oyun Dünyası – Üyelik ve oyuncu profili (ekran 022–045) ortak verisi
+   DDAOYUN – Üyelik ve oyuncu profili (ekran 022–045) ortak verisi
    NOT: Statik önyüz. Gerçek sistemde bu verilerin tamamı sunucudan gelir
    (bakiye, XP defteri, oturumlar, bulut kayıtları). Burada tarayıcıda
    (localStorage) tutulan demo veriler ve tekrarlanabilir (seed'li) örnekler kullanılır.
@@ -125,7 +125,7 @@ const allSaves = () => [...localSaves(), ...SEED_SAVES.filter(s => !DELETED_SAVE
 const QUOTA_MB = 100;
 
 /* ---- Bildirimler ---- */
-const NOTIF_SEED = FRESH ? [{id: 'N1', type: 'reward', ic: '🎉', title: 'Oyun Dünyası’na hoş geldin!', body: '500 🪙 hoş geldin hediyen hesabına yüklendi. İlk oyununu oyna, 10 XP kazan.', at: NOW, href: 'oyunlar.html'}] : [
+const NOTIF_SEED = FRESH ? [{id: 'N1', type: 'reward', ic: '🎉', title: 'DDAOYUN’a hoş geldin!', body: '500 🪙 hoş geldin hediyen hesabına yüklendi. İlk oyununu oyna, 10 XP kazan.', at: NOW, href: 'oyunlar.html'}] : [
   ['reward','🎁','Günlük giriş ödülün hazır','7. gün serisi! 150 🪙 seni bekliyor.', 0.3, 'panel.html'],
   ['friend','👥','NightWolf arkadaşlık isteği gönderdi','Ortak 12 arkadaşınız var.', 2, 'profil.html?u=NightWolf'],
   ['tour','🏆','Haftalık Yarış Turnuvası 1 saat sonra','Kaydın onaylandı. Hazır ol!', 5, 'turnuvalarim.html'],

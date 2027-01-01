@@ -5,7 +5,7 @@
 <script src="../assets/js/i18n-en.js"></script>
 <script src="../assets/js/i18n.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Order History – Game World</title>
+<title>Order History – DDAOYUN</title>
 <meta name="description" content="Purchases you made with real money: order number, status, amount and document. Payment, refund and entitlement records are matched.">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css">
@@ -57,7 +57,7 @@ function draw() {
   if (o.st === 'iade') recs.push(['↩️ İade kaydı', 'iade edildi · ' + fmtD(o.refundAt), 'RFD-' + o.id.slice(-5)]);
   det.innerHTML = `<h3>${it.ic} ${it.n}</h3><div class="kv-list" style="margin-top:6px"><div><span>Sipariş no</span><b><code>${o.id}</code></b></div><div><span>Tarih</span><b>${fmtDT(o.at)}</b></div><div><span>Tutar</span><b>${fmtTL(o.tl)}</b></div><div><span>Yöntem</span><b>${o.method}</b></div><div><span>Durum</span><b>${ORD_ST[o.st][0]}</b></div></div>
     <h4 style="margin-top:12px">🔗 Eşleşen kayıtlar</h4>${recs.map(r => `<div class="list-row"><div class="grow"><h4>${r[0]}</h4><p>${r[1]}</p></div><code>${r[2]}</code></div>`).join('')}
-    ${doc ? `<div class="panel" style="margin-top:10px;background:#fff;color:#111"><b>OYUN DÜNYASI · Bilgi Fişi (demo)</b><p style="font-size:12px">Belge no: ${o.id}<br>Tarih: ${fmtDT(o.at)}<br>Ürün: ${it.n}<br>KDV hariç: ${fmtTL(o.tl / 1.2)}<br>KDV (%20): ${fmtTL(o.tl - o.tl / 1.2)}<br><b>Toplam: ${fmtTL(o.tl)}</b><br>Ödeme: <span>${o.method}</span>${o.st === 'iade' ? '<br><b>İADE EDİLDİ</b>' : ''}</p></div>` : ''}
+    ${doc ? `<div class="panel" style="margin-top:10px;background:#fff;color:#111"><b>DDAOYUN · Bilgi Fişi (demo)</b><p style="font-size:12px">Belge no: ${o.id}<br>Tarih: ${fmtDT(o.at)}<br>Ürün: ${it.n}<br>KDV hariç: ${fmtTL(o.tl / 1.2)}<br>KDV (%20): ${fmtTL(o.tl - o.tl / 1.2)}<br><b>Toplam: ${fmtTL(o.tl)}</b><br>Ödeme: <span>${o.method}</span>${o.st === 'iade' ? '<br><b>İADE EDİLDİ</b>' : ''}</p></div>` : ''}
     <div style="display:grid;gap:8px;margin-top:10px">
       ${['tamam', 'iade'].includes(o.st) ? `<button type="button" class="btn btn-ghost" id="doc">${doc ? 'Belgeyi gizle' : '📄 Belgeyi görüntüle'}</button>` : ''}
       ${['bekliyor', 'ebeveyn'].includes(o.st) ? `<a class="btn btn-primary" href="satin-al.html?order=${o.id}">💳 Ödemeye devam et</a>` : ''}

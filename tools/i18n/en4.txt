@@ -1,14 +1,14 @@
 1320	Game Bug
 1321	Game Bug Report
-1322	Game Bug Report – Oyun Dünyası
+1322	Game Bug Report – DDAOYUN
 1323	Game Bug
 1324	Game Comparison
 1325	The Game Comparison tool is live! You can select 4 games at once and compare them by difficulty, average play time, number of levels and editor rating.
-1326	Game Comparison – Oyun Dünyası
+1326	Game Comparison – DDAOYUN
 1327	Game Categories
-1328	Game Categories – Oyun Dünyası
+1328	Game Categories – DDAOYUN
 1329	My Game Saves
-1330	My Game Saves – Oyun Dünyası
+1330	My Game Saves – DDAOYUN
 1331	Game Museum
 1332	Game Olympics
 1333	Game Olympics Season 8 has officially started! Every game you play during the season adds to your own ranking as well as your city's and team's total score.
@@ -56,9 +56,9 @@
 1375	Player
 1376	Player Support
 1377	Player Career
-1378	Player Career – Oyun Dünyası
+1378	Player Career – DDAOYUN
 1379	Player Profile
-1380	Player Profile – Oyun Dünyası
+1380	Player Profile – DDAOYUN
 1381	Number of Players
 1382	Player not found.
 1383	The top-rated games according to player reviews, the ones that won everyone's hearts!
@@ -81,7 +81,7 @@
 1400	My Games
 1401	Save game
 1402	Explain how the game is played and why it excites you.
-1403	The terms between us and developers who publish their games on Oyun Dünyası.
+1403	The terms between us and developers who publish their games on DDAOYUN.
 1404	Choose Your Game
 1405	Publish your game or get in touch with our team.
 1406	Prepare your game's index.html file and all its assets in a single ZIP file. Maximum size is 50 MB.
@@ -110,7 +110,7 @@
 1429	Because the platform serves users of all ages, the following ads are not accepted:
 1430	Discover the newest and most exciting games just added to the platform!
 1431	Tell us the game you want to see on the platform. Requests with the most votes get priority!
-1432	All rights to designs, logos, software and content on the platform belong to Oyun Dünyası or the relevant developers. For content submitted by users (comments, etc.), Oyun Dünyası is deemed to be granted a non-exclusive licence to use it within the platform.
+1432	All rights to designs, logos, software and content on the platform belong to DDAOYUN or the relevant developers. For content submitted by users (comments, etc.), DDAOYUN is deemed to be granted a non-exclusive licence to use it within the platform.
 1433	You may use the platform only for personal, non-commercial purposes. The following are strictly forbidden:
 1434	Attempting to disrupt the security or operation of the platform
 1435	Platinum League
@@ -118,14 +118,14 @@
 1437	Popular
 1438	Popular Game
 1439	Popular Games
-1440	Popular Games – Oyun Dünyası
+1440	Popular Games – DDAOYUN
 1441	Popular and highly rated
 1442	Popularity
 1443	Position
 1444	Play-time pool of Premium players
 1445	Premium Membership
 1446	Premium Membership Terms
-1447	Premium Membership Terms – Oyun Dünyası
+1447	Premium Membership Terms – DDAOYUN
 1448	Premium payment charged twice
 1449	I was charged twice on my card for Premium membership.
 1450	What does Premium membership offer?
@@ -139,10 +139,10 @@
 1458	You can cancel any time from Profile > Subscription. Your perks continue until the end of the current period.
 1459	You can cancel any time from Profile > Subscription. After cancelling, your perks continue until the end of the paid period.
 1460	Edit Profile
-1461	Edit Profile – Oyun Dünyası
+1461	Edit Profile – DDAOYUN
 1462	Profile link copied
 1463	Profile Customisation
-1464	Profile Customisation – Oyun Dünyası
+1464	Profile Customisation – DDAOYUN
 1465	View Profile
 1466	Open my profile ›
 1467	Enable the Developer Panel from your profile and accept the Developer Agreement.
@@ -155,7 +155,7 @@
 1474	Opponent found: {0} · {1}. The match is starting…
 1475	Rally Legend
 1476	Random Game
-1477	Random Game – Oyun Dünyası
+1477	Random Game – DDAOYUN
 1478	A 1v1 ranked match against a random opponent!
 1479	Your reflex, memory, attention, speed and strategy scores. Calculated from game measurements.
 1480	Guides, tips, developer stories and news from the platform.
@@ -168,7 +168,7 @@
 1487	Ad-free gaming experience
 1488	Ad-free games, 2× daily coins, exclusive badges and early-access games.
 1489	Advertiser Agreement
-1490	Advertiser Agreement – Oyun Dünyası
+1490	Advertiser Agreement – DDAOYUN
 1491	Set a record
 1492	You'll be able to choose here when you set a record.
 1493	Records are usually the result of dozens of attempts. After each attempt, think about where you lost time and focus on small improvements.
@@ -191,13 +191,13 @@
 1510	Tuesday
 1511	How Should We Surprise You?
 1512	Games for You
-1513	Games for You – Oyun Dünyası
+1513	Games for You – DDAOYUN
 1514	Pick for You
 1515	Recommendations for You
 1516	Let us pick a surprise game just for you!
 1517	Virtual Currency Terms
-1518	Virtual Currency Terms – Oyun Dünyası
-1519	Virtual currency is not real money, does not create ownership rights and is a limited licence of use valid only within Oyun Dünyası.
+1518	Virtual Currency Terms – DDAOYUN
+1519	Virtual currency is not real money, does not create ownership rights and is a limited licence of use valid only within DDAOYUN.
 1520	Virtual item:
 1521	Industrial Zone
 1522	Yellow
@@ -251,7 +251,7 @@
 1570	Simulation Games
 1571	System
 1572	System Status
-1573	System Status – Oyun Dünyası
+1573	System Status – DDAOYUN
 1574	System, reward, tournament and friend notifications. Mark as read or change your preferences.
 1575	Required for the site to work; cannot be turned off.
 1576	Measures anonymously how you use the site.
@@ -315,7 +315,7 @@
 1634	FAQs, guides and creating a support ticket.
 1635	Frequently Asked
 1636	Frequently Asked Questions
-1637	Frequently Asked Questions – Oyun Dünyası
+1637	Frequently Asked Questions – DDAOYUN
 1638	Limit:
 1639	Limit: {0} min/day · limit reached on {1} days
 1640	Limits are enforced on the server; the child account cannot change the settings. For details see

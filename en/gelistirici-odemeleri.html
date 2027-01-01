@@ -5,7 +5,7 @@
 <script src="../assets/js/i18n-en.js"></script>
 <script src="../assets/js/i18n.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Payout History – Game World</title>
+<title>Payout History – DDAOYUN</title>
 <meta name="description" content="Your developer payouts: period, amount, status and document. Payouts go to your verified payee account after reconciliation.">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css">
@@ -68,7 +68,7 @@ function draw() {
   document.getElementById('payee').innerHTML = y ? `<div class="kv-list"><div><span>Hesap sahibi</span><b>${esc(y.name)}</b></div><div><span>IBAN</span><b>${dvIbanMask(y.iban)}</b></div><div><span>Durum</span><b>${y.ok ? '<span class="status done">Doğrulandı</span>' : '<span class="status down">Doğrulanmadı</span>'}</b></div></div>` : '<div class="note">⛔ Doğrulanmış alıcı hesabın yok. Ödemeler hesap doğrulanana kadar bekletilir.</div>';
   const p = P.find(x => x.id === DOC);
   document.getElementById('docP').hidden = !p;
-  if (p) document.getElementById('doc').innerHTML = `<div class="kv-list"><div><span>Belge no</span><b>${p.id}</b></div><div><span>Alıcı</span><b>${esc(DV.app.legal)}</b></div><div><span>${DV.app.type === 'sirket' ? 'VKN' : 'TCKN'}</span><b>${DV.app.idNo.slice(0, 2)}•••••${DV.app.idNo.slice(-2)}</b></div><div><span>Hesap</span><b>${y ? dvIbanMask(y.iban) : '—'}</b></div><div><span>Dönem</span><b>${dvYm(p.ym)}</b></div><div><span>Tutar</span><b>${dvMoney(p.amt)}</b></div><div><span>Durum</span><b>${DV_PST[p.st][0]}</b></div><div><span>Tarih</span><b>${fmtD(p.at)}</b></div></div><p class="muted" style="font-weight:700;margin-top:8px">Oyun Dünyası Teknoloji A.Ş. · Bu belge bilgilendirme amaçlıdır.</p>`;
+  if (p) document.getElementById('doc').innerHTML = `<div class="kv-list"><div><span>Belge no</span><b>${p.id}</b></div><div><span>Alıcı</span><b>${esc(DV.app.legal)}</b></div><div><span>${DV.app.type === 'sirket' ? 'VKN' : 'TCKN'}</span><b>${DV.app.idNo.slice(0, 2)}•••••${DV.app.idNo.slice(-2)}</b></div><div><span>Hesap</span><b>${y ? dvIbanMask(y.iban) : '—'}</b></div><div><span>Dönem</span><b>${dvYm(p.ym)}</b></div><div><span>Tutar</span><b>${dvMoney(p.amt)}</b></div><div><span>Durum</span><b>${DV_PST[p.st][0]}</b></div><div><span>Tarih</span><b>${fmtD(p.at)}</b></div></div><p class="muted" style="font-weight:700;margin-top:8px">DDAOYUN Teknoloji A.Ş. · Bu belge bilgilendirme amaçlıdır.</p>`;
 }
 document.getElementById('tbl').onclick = e => { const b = e.target.closest('[data-doc]'); if (b) { DOC = DOC === b.dataset.doc ? '' : b.dataset.doc; draw(); if (DOC) document.getElementById('docP').scrollIntoView({behavior: 'smooth'}); } };
 document.getElementById('pr').onclick = () => window.print();

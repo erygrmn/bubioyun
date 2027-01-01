@@ -5,7 +5,7 @@
 <script src="../assets/js/i18n-en.js"></script>
 <script src="../assets/js/i18n.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Account Settings – Oyun Dünyası</title>
+<title>Account Settings – DDAOYUN</title>
 <meta name="robots" content="noindex">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css">
@@ -88,7 +88,7 @@ document.getElementById('save').onclick = () => {
 };
 document.getElementById('export').onclick = () => {
   const data = {profil: PROFILE, tercihler: store.get('acctPrefs', {}), favoriler: JSON.parse(localStorage.getItem('favs') || '[]'), xpDefteri: LEDGER, oturumlar: SESSIONS, kayitlar: allSaves(), olusturma: new Date().toISOString(), not: 'Demo dışa aktarma. Gerçek sistemde veri talebi KVKK kapsamında 30 gün içinde e-postayla iletilir.'};
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'})); a.download = 'oyun-dunyasi-verilerim.json'; a.click(); URL.revokeObjectURL(a.href); toast('📦 Veri dosyan indirildi');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'})); a.download = 'ddaoyun-verilerim.json'; a.click(); URL.revokeObjectURL(a.href); toast('📦 Veri dosyan indirildi');
 };
 document.getElementById('logout').onclick = async () => { if (!confirm('Çıkış yapılsın mı?')) return; await OD.logout(); location.href = 'giris.html'; };
 </script>

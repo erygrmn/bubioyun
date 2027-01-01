@@ -1,5 +1,5 @@
 /* =========================================================
-   Oyun Dünyası – Oyun editörü ve topluluk bölümleri (ekran 173–183)
+   DDAOYUN – Oyun editörü ve topluluk bölümleri (ekran 173–183)
    Izgara motoru (grid2d) ile bölüm tasarlama, taslak ve otomatik kayıt
    sürümleri, test (sandbox) ve yayın başvurusu, topluluk kataloğu,
    değerlendirme, en iyi tasarımlar, oyun fikirleri ve oylama.

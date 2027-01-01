@@ -1,4 +1,4 @@
-/* Oyun Dünyası sunucusu: sitenin sayfalarını sunar ve /api altında üyelik + veri kaydı uçlarını çalıştırır.
+/* DDAOYUN sunucusu: sitenin sayfalarını sunar ve /api altında üyelik + veri kaydı uçlarını çalıştırır.
    Ek paket gerektirmez (Node.js 22.13+ yeterli). Başlatmak için: node server/server.js */
 'use strict';
 const http = require('node:http');
@@ -123,8 +123,8 @@ function createApp(opts = {}) {
     const code = L.code6(), now = Date.now();
     S.codeSet.run(user.id, L.sha256(code), now + CODE_TTL, now);
     const to = user.child ? user.parent_email : user.email;
-    sendMail(to, 'Oyun Dünyası doğrulama kodun',
-      (user.child ? `${user.name} adlı çocuğunuz Oyun Dünyası'na kayıt oldu. Onaylıyorsanız bu kodu kullanın: ${code}`
+    sendMail(to, 'DDAOYUN doğrulama kodun',
+      (user.child ? `${user.name} adlı çocuğunuz DDAOYUN'a kayıt oldu. Onaylıyorsanız bu kodu kullanın: ${code}`
         : `Merhaba ${user.name}, e-posta doğrulama kodun: ${code}`) + `\nKod 10 dakika geçerlidir. Bu isteği sen yapmadıysan bu e-postayı yok sayabilirsin.`);
     return { to: L.mask(to), expiresAt: now + CODE_TTL, resendAt: now + CODE_COOLDOWN, ...(dev ? { devCode: code } : {}) };
   }
@@ -164,7 +164,7 @@ function createApp(opts = {}) {
     if (!L.EMAIL_RE.test(email) || email.length > 254) fail(400, 'eposta', 'Geçerli bir e-posta adresi yaz.');
     const pp = L.passwordProblem(pw, name); if (pp) fail(400, 'sifre', pp);
     const birth = L.validBirth(+b.yil, +b.ay, +b.gun); if (!birth) fail(400, 'dogum', 'Geçersiz doğum tarihi.');
-    const age = L.ageOn(birth); if (age < 5) fail(400, 'yas', 'Oyun Dünyası’na kayıt için en az 5 yaşında olmalısın.');
+    const age = L.ageOn(birth); if (age < 5) fail(400, 'yas', 'DDAOYUN’a kayıt için en az 5 yaşında olmalısın.');
     const child = age < 13, parent = child ? String(b.veliEposta || '').trim() : null;
     if (child && (!L.EMAIL_RE.test(parent) || L.emailKey(parent) === L.emailKey(email))) fail(400, 'veli', 'Velinin e-posta adresini yaz (senin adresinden farklı olmalı).');
     if (!b.kosullar || !b.kvkk) fail(400, 'onay', 'Devam etmek için zorunlu (*) onay kutularını işaretle.');
@@ -253,7 +253,7 @@ function createApp(opts = {}) {
     const t = L.token(); S.resetIns.run(L.sha256(t), u.id, Date.now() + RESET_TTL);
     const site = publicUrl || `${trustProxy && req.headers['x-forwarded-proto'] === 'https' ? 'https' : 'http'}://${req.headers.host || 'localhost'}${basePath}`;
     const link = `${site}/sifremi-unuttum.html?token=${t}`;
-    sendMail(u.email, 'Oyun Dünyası şifre sıfırlama', `Merhaba ${u.name}, şifreni sıfırlamak için bu bağlantıyı aç (30 dakika geçerli, tek kullanımlık):\n${link}\nBu isteği sen yapmadıysan bu e-postayı yok sayabilirsin; şifren değişmez.`);
+    sendMail(u.email, 'DDAOYUN şifre sıfırlama', `Merhaba ${u.name}, şifreni sıfırlamak için bu bağlantıyı aç (30 dakika geçerli, tek kullanımlık):\n${link}\nBu isteği sen yapmadıysan bu e-postayı yok sayabilirsin; şifren değişmez.`);
     return { ok: true, ...(dev ? { devLink: `sifremi-unuttum.html?token=${t}` } : {}) };
   });
 
@@ -276,7 +276,7 @@ function createApp(opts = {}) {
       if (u.status === 'pending') { S.activate.run(u.id); S.codeDel.run(u.id); }
       secLog(u.id, '🔑 Şifre sıfırlandı', 'Tüm oturumlar kapatıldı');
     });
-    sendMail(u.email, 'Oyun Dünyası şifren değişti', `Merhaba ${u.name}, şifren az önce sıfırlandı ve tüm cihazlardaki oturumların kapatıldı. Bunu sen yapmadıysan hemen bizimle iletişime geç.`);
+    sendMail(u.email, 'DDAOYUN şifren değişti', `Merhaba ${u.name}, şifren az önce sıfırlandı ve tüm cihazlardaki oturumların kapatıldı. Bunu sen yapmadıysan hemen bizimle iletişime geç.`);
     return { ok: true };
   });
 
@@ -292,7 +292,7 @@ function createApp(opts = {}) {
       if (b.digerleri) S.sessDelOthers.run(u.id, a.session.id);
       secLog(u.id, '🔑 Şifre değiştirildi', b.digerleri ? 'Diğer oturumlar kapatıldı' : '');
     });
-    sendMail(u.email, 'Oyun Dünyası şifren değişti', `Merhaba ${u.name}, şifren az önce değiştirildi. Bunu sen yapmadıysan hemen şifreni sıfırla.`);
+    sendMail(u.email, 'DDAOYUN şifren değişti', `Merhaba ${u.name}, şifren az önce değiştirildi. Bunu sen yapmadıysan hemen şifreni sıfırla.`);
     return { ok: true, sifreTarihi: now };
   });
 
